@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumeau numérique ESP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Idée de mise en page : la page est une descente. Le ciel porte le bilan, le sol s'ouvre sur les puits,
+   la profondeur porte la fiche du puits, le socle rocheux porte les preuves. */
+:root {
+  color-scheme: light;
+  --ciel: #e9eef1;        /* fond de surface */
+  --brume: #f6f8f9;       /* panneaux en surface */
+  --encre: #14222d;       /* texte, mesure */
+  --sourdine: #55646f;    /* texte secondaire */
+  --trait: #c7d1d7;       /* filets */
+  --terre: #1b242b;       /* sous-sol */
+  --terre-2: #222d35;     /* panneaux en sous-sol */
+  --socle: #12191e;       /* socle rocheux */
+  --craie: #e8eef1;       /* texte en sous-sol */
+  --craie-2: #9fb0ba;     /* texte secondaire en sous-sol */
+  --filon: #33414b;       /* filets en sous-sol */
+  --huile: #c9860f;  --huile-n: #d08f25;   /* huile : jour / nuit */
+  --eau: #1f87a8;    --eau-n: #3a9fc0;     /* eau */
+  --modele: #6b4fe0; --modele-n: #9b8af5;  /* tout ce qui vient du modèle */
+  --alerte: #d93f45; --alerte-n: #f06a6f;  /* état critique, jamais une série */
+  --titre: "Big Shoulders Display", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --texte: "Geologica", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ciel); color: var(--encre); font: 400 15px/1.5 var(--texte); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: .005em; }
+h1 { font-size: clamp(34px, 4.2vw, 58px); font-weight: 800; }
+h2 { font-size: clamp(30px, 4.6vw, 46px); }
+h3 { font-size: 22px; letter-spacing: .01em; }
+p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--modele); outline-offset: 2px; border-radius: 4px; }
+.hero .barre3d :focus-visible, .bilan-s :focus-visible, .fond :focus-visible, .socle :focus-visible { outline-color: var(--modele-n); }
+.cadre { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+.num { font-family: var(--titre); font-weight: 700; letter-spacing: .01em; }
+.petit { font-size: 13px; color: var(--sourdine); }
+.fond .petit, .socle .petit, .bilan-s .petit { color: var(--craie-2); }
+
+/* ---------- héros : le site en 3D, le titre dans le ciel ---------- */
+.hero { position: relative; background: var(--terre); overflow: hidden; }
+#coupe { display: block; width: 100%; height: min(100vh, 920px); min-height: 640px; cursor: grab; }
+#coupe:active { cursor: grabbing; }
+.hero:fullscreen #coupe { height: 100vh; }
+.surimp { position: absolute; left: 0; right: 0; top: 0; padding-top: clamp(16px, 3vw, 34px); pointer-events: none; display: grid; grid-template-columns: 1fr auto; gap: 14px 40px; align-items: start; }
+.surimp > * { pointer-events: auto; }
+.surimp h1 { white-space: nowrap; }
+.surimp p.these { max-width: 78ch; font-size: clamp(14px, 1.2vw, 15px); margin-top: 8px; color: var(--sourdine); }
+.poste { display: grid; gap: 10px; justify-items: end; }
+.horloge { display: flex; align-items: center; gap: 14px; }
+.horloge .jour { font-family: var(--titre); font-weight: 800; font-size: 52px; line-height: .9; white-space: nowrap; }
+.horloge .jour small { font-family: var(--texte); font-size: 13px; font-weight: 400; color: var(--sourdine); margin-left: 6px; }
+.cmd { display: flex; gap: 8px; align-items: center; flex-wrap: nowrap; justify-content: flex-end; }
+.btn { border: 1.5px solid var(--encre); background: rgba(233,238,241,.6); border-radius: 999px; padding: 7px 16px; font-weight: 500; min-height: 40px; }
+.btn:hover { background: var(--encre); color: var(--ciel); }
+.btn.plein { background: var(--encre); color: var(--ciel); }
+.btn.plein:hover { background: #24384a; }
+.btn:disabled { opacity: .4; cursor: default; }
+input[type=range] { accent-color: var(--encre); width: 100%; min-height: 28px; }
+.fond input[type=range], .bilan-s input[type=range] { accent-color: var(--modele-n); }
+#curseur { width: 270px; }
+.mini { display: grid; justify-items: end; gap: 6px; margin-top: 4px; }
+.mini .g { font-family: var(--titre); font-weight: 800; font-size: 38px; line-height: 1; }
+.mini .g small { font-family: var(--texte); font-size: 13px; font-weight: 400; color: var(--sourdine); margin-left: 6px; }
+.bascule { display: inline-flex; border: 1.5px solid var(--encre); border-radius: 999px; padding: 3px; background: rgba(246,248,249,.85); }
+.bascule button { border: 0; background: transparent; border-radius: 999px; padding: 7px 16px; min-height: 38px; font-weight: 500; }
+.bascule button[aria-pressed=true] { background: var(--encre); color: var(--ciel); }
+.bascule button[aria-pressed=true].m { background: var(--modele); color: #fff; }
+.hero.sous .surimp h1, .hero.sous .surimp p.these { opacity: 0; transition: opacity .5s; }
+.hero .surimp h1, .hero .surimp p.these { transition: opacity .5s; }
+.hero.sous .horloge .jour, .hero.sous .mini .g { color: var(--craie); }
+.hero.sous .horloge .jour small, .hero.sous .mini .g small { color: var(--craie-2); }
+.hero.sous .btn { border-color: var(--craie); color: var(--craie); background: rgba(18,25,30,.6); }
+.hero.sous .btn.plein { background: var(--craie); color: var(--terre); }
+.hero.sous input[type=range] { accent-color: var(--craie); }
+.etqs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.etq { position: absolute; left: 0; top: 0; text-align: center; color: var(--encre); white-space: nowrap; will-change: transform; }
+.etq .nom { font-family: var(--titre); font-weight: 700; font-size: 20px; letter-spacing: .03em; display: inline-block; padding: 1px 9px; border-radius: 5px; background: rgba(233,238,241,.8); }
+.etq.actif { z-index: 2; }
+.etq.actif .nom { background: var(--encre); color: var(--ciel); }
+.etq .v { font-size: 13px; line-height: 1.25; margin-top: 3px; background: rgba(233,238,241,.8); border-radius: 5px; padding: 2px 7px; display: block; width: fit-content; margin-left: auto; margin-right: auto; }
+.etq .v b { font-weight: 600; }
+.etq .mod { color: var(--modele); }
+.etq .drap { display: block; width: fit-content; margin: 4px auto 0; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+.etq .drap.al { background: var(--alerte); color: #fff; }
+.etq .drap.ar { background: #fff; color: var(--alerte); border: 1.5px solid var(--alerte); }
+.etq .drap.es { background: var(--encre); color: var(--ciel); }
+.etq.pompe { text-align: left; color: var(--craie); }
+.etq.pompe .nom { background: var(--huile-n); color: #1d1404; }
+.etq.pompe .v { display: block; background: rgba(18,25,30,.84); padding: 7px 10px; margin: 4px 0 0; font-size: 13px; line-height: 1.45; }
+.barre3d { position: absolute; left: 0; right: 0; bottom: 44px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 0 12px; }
+.choix { display: inline-flex; background: rgba(18,25,30,.8); border-radius: 999px; padding: 3px; }
+.choix button, .btn3 { border: 0; background: transparent; color: var(--craie); border-radius: 999px; padding: 7px 13px; min-height: 38px; font-weight: 500; font-size: 14px; }
+.choix button { font-family: var(--titre); font-size: 17px; letter-spacing: .03em; padding: 5px 12px; }
+.choix button[aria-pressed=true] { background: var(--craie); color: var(--terre); }
+.btn3 { background: rgba(18,25,30,.8); }
+.btn3:hover, .choix button:hover { background: rgba(60,76,88,.95); }
+.choix button[aria-pressed=true]:hover { background: var(--craie); }
+.legcoupe { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; font-size: 12.5px; color: var(--craie-2); padding: 0 12px; }
+.legcoupe i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.legcoupe i.car { border-radius: 2px; height: 11px; width: 7px; }
+#sans3d { padding: 220px 16px 80px; color: var(--craie); }
+.bulle { position: absolute; pointer-events: none; background: var(--craie); color: var(--terre); font-size: 12.5px; line-height: 1.35; padding: 7px 10px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); opacity: 0; transition: opacity .12s; z-index: 5; }
+.graphe { position: relative; }
+.graphe svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* ---------- bilan avec / sans ---------- */
+.bilan-s { background: var(--terre); color: var(--craie); padding: 40px 0 10px; }
+.bilan { display: grid; grid-template-columns: minmax(300px, 1fr) 1.5fr; gap: 24px 52px; align-items: start; margin-top: 18px; }
+.bilan-s > .cadre > p.chapo { max-width: 66ch; color: var(--craie-2); margin-top: 10px; }
+.gain .gros { font-family: var(--titre); font-weight: 800; font-size: clamp(56px, 7.4vw, 100px); line-height: .9; letter-spacing: -.01em; white-space: nowrap; }
+.gain .gros span { font-size: .34em; font-weight: 700; margin-left: .18em; letter-spacing: .01em; }
+.gain .dollars { font-size: 17px; margin-top: 10px; }
+.gain .dollars b { font-weight: 600; }
+.causes { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; }
+.causes li { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: baseline; font-size: 14px; }
+.causes i { width: 12px; height: 12px; border-radius: 3px; display: block; transform: translateY(1px); }
+.causes b { font-weight: 600; white-space: nowrap; }
+details.hyp { margin-top: 12px; }
+details.hyp summary { cursor: pointer; font-size: 14px; font-weight: 500; padding: 6px 0; width: fit-content; }
+.hypgrille { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 22px; padding: 10px 0 6px; }
+.hypgrille label { display: grid; gap: 3px; font-size: 13px; color: var(--craie-2); }
+.hypgrille input { border: 1.5px solid var(--filon); background: var(--terre-2); border-radius: 6px; padding: 6px 9px; width: 100%; color: var(--craie); }
+.source { display: inline-block; font-size: 11.5px; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; font-weight: 500; white-space: nowrap; }
+.source.d { background: #1d3b47; color: #a9dcec; }
+.source.h { background: #453715; color: #f0d594; }
+
+/* ---------- fond : fiche du puits ---------- */
+.fond { background: var(--terre); color: var(--craie); padding: 44px 0 50px; }
+.fichetete { display: flex; gap: 14px 22px; align-items: baseline; flex-wrap: wrap; margin-bottom: 20px; }
+.fichetete h2 span { color: var(--craie-2); font-weight: 600; font-size: .5em; margin-left: .5em; letter-spacing: .02em; }
+.puces { display: flex; gap: 8px; flex-wrap: wrap; }
+.puce { font-size: 12.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--filon); color: var(--craie); }
+.puce.al { background: var(--alerte-n); border-color: var(--alerte-n); color: #2a0b0c; }
+.puce.mo { border-color: var(--modele-n); color: var(--modele-n); }
+.grille { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px 40px; }
+.bloc h3 { margin-bottom: 4px; }
+.bloc > p.petit { margin-bottom: 12px; max-width: 60ch; }
+.tetepuits { display: grid; grid-template-columns: auto auto 1fr; gap: 6px 26px; align-items: end; margin: 6px 0 14px; }
+.tetepuits .val { font-family: var(--titre); font-weight: 800; font-size: 58px; line-height: .9; }
+.tetepuits .val small { font-family: var(--texte); font-size: 13px; font-weight: 400; margin-left: 4px; color: var(--craie-2); }
+.tetepuits .lab { font-size: 13px; color: var(--craie-2); }
+.tetepuits .mod .val { color: var(--modele-n); }
+.muet { border: 1px dashed var(--filon); border-radius: 8px; padding: 18px; color: var(--craie-2); font-size: 14px; max-width: 56ch; }
+.reglages { display: grid; gap: 14px; }
+.reglage { display: grid; grid-template-columns: 96px 1fr 76px; gap: 12px; align-items: center; font-size: 14px; }
+.reglage output { text-align: right; font-weight: 600; }
+.apercu { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px 18px; margin: 16px 0; padding: 14px 0; border-top: 1px solid var(--filon); border-bottom: 1px solid var(--filon); }
+.apercu div { font-size: 12.5px; color: var(--craie-2); }
+.apercu b { display: block; font-family: var(--titre); font-size: 26px; font-weight: 700; color: var(--craie); line-height: 1.05; }
+.apercu b.m { color: var(--modele-n); }
+.apercu b.hd { color: var(--alerte-n); }
+.rangee { display: flex; gap: 10px; flex-wrap: wrap; }
+.fond .btn { border-color: var(--craie-2); color: var(--craie); background: transparent; }
+.fond .btn:hover { background: var(--craie); color: var(--terre); }
+.fond .btn.modele { border-color: var(--modele-n); background: var(--modele-n); color: #17112e; }
+.fond .btn.modele:hover { background: #b3a6f8; }
+.journal { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.journal li { display: grid; grid-template-columns: 54px 44px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--filon); font-size: 13.5px; align-items: baseline; }
+.journal li:first-child { border-top: 0; }
+.journal .j { font-family: var(--titre); font-weight: 700; font-size: 17px; color: var(--craie-2); }
+.journal .p { font-weight: 600; }
+.journal li.alerte .t, .journal li.arret .t { color: var(--alerte-n); }
+.journal li.action .t { color: #b9e3c4; }
+.vide { color: var(--craie-2); font-size: 14px; padding: 8px 0; }
+
+/* ---------- socle : preuves ---------- */
+.socle { background: var(--socle); color: var(--craie); padding: 46px 0 60px; }
+.socle > .cadre > p.chapo { max-width: 68ch; color: var(--craie-2); margin: 12px 0 30px; font-size: 16px; }
+.preuves { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 44px; }
+.preuve h3 { margin-bottom: 6px; }
+.preuve p { color: var(--craie-2); font-size: 14px; max-width: 58ch; }
+.preuve p b { color: var(--craie); font-weight: 600; }
+.preuve .graphe { margin: 14px 0 8px; }
+.preuve.large { grid-column: 1 / -1; }
+table.t { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 12px; }
+table.t th, table.t td { text-align: right; padding: 6px 8px; border-top: 1px solid var(--filon); }
+table.t th { font-weight: 500; color: var(--craie-2); border-top: 0; }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+.barre { height: 8px; border-radius: 4px; background: var(--modele-n); display: block; }
+.limites { margin-top: 40px; border-top: 1px solid var(--filon); padding-top: 26px; display: grid; grid-template-columns: 1fr 2fr; gap: 18px 44px; }
+.limites ul { margin: 0; padding-left: 18px; color: var(--craie-2); font-size: 14.5px; display: grid; gap: 8px; max-width: 72ch; }
+.limites li b { color: var(--craie); font-weight: 600; }
+.pied { margin-top: 34px; font-size: 12.5px; color: var(--craie-2); }
+#erreur { padding: 40px 0; font-size: 16px; }
+
+@media (max-width: 860px) {
+  #coupe { height: max(100svh, 740px); min-height: 0; }
+  .surimp { grid-template-columns: 1fr; gap: 8px; }
+  .surimp p.these { display: none; }
+  .surimp h1 { white-space: normal; }
+  .poste { justify-items: start; gap: 6px; }
+  .horloge .jour { font-size: 40px; }
+  .cmd { justify-content: flex-start; }
+  .btn { padding: 6px 12px; min-height: 38px; white-space: nowrap; font-size: 14px; }
+  .horloge { gap: 10px; }
+  .horloge .jour small { display: none; }
+  #curseur { width: min(100%, 340px); }
+  .mini { justify-items: start; grid-auto-flow: row; }
+  .mini .g { font-size: 30px; }
+  .bilan, .grille, .preuves, .limites { grid-template-columns: 1fr; }
+  .etq .nom { font-size: 16px; padding: 1px 6px; }
+  .etq .v { font-size: 11.5px; padding: 1px 5px; }
+  .etq .v .lib { display: none; }
+  .btn3 { font-size: 13px; padding: 6px 11px; }
+  #tourg, #tourd, #plein, .legcoupe .aide { display: none; }
+  .barre3d { bottom: 62px; }
+  .legcoupe { font-size: 11.5px; gap: 4px 12px; }
+  .reglage { grid-template-columns: 78px 1fr 64px; }
+  .tetepuits { grid-template-columns: auto auto; }
+  .tetepuits .val { font-size: 46px; }
+  .journal li { grid-template-columns: 46px 38px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<section class="hero" id="sol" aria-label="Le site simulé en trois dimensions">
+  <canvas id="coupe" role="img" aria-label="Vue en trois dimensions du site : cinq puits équipés de pompes immergées, du réservoir à la surface. Faites glisser pour tourner autour du site."></canvas>
+  <div class="etqs" id="etq"></div>
+  <p class="cadre" id="sans3d" hidden>La vue en trois dimensions demande WebGL, indisponible dans ce navigateur. Le reste de la page fonctionne normalement.</p>
+  <div class="surimp cadre">
+    <div>
+      <h1>Jumeau numérique ESP</h1>
+      <p class="these">Un site de production simulé : cinq puits équipés de pompes immergées. Notre modèle estime la pression en tête de chaque puits et repère ce qui s’en écarte. Le site compte ce qu’on gagne à l’écouter.</p>
+    </div>
+    <div class="poste">
+      <div class="horloge">
+        <div class="jour" id="jour">J 0<small>sur 180</small></div>
+        <div class="cmd">
+          <button class="btn plein" id="lecture" type="button">Pause</button>
+          <button class="btn" id="vitesse" type="button">Vitesse ×1</button>
+        </div>
+      </div>
+      <input type="range" id="curseur" min="0" max="179" step="1" value="0" aria-label="Jour de simulation">
+      <div class="mini">
+        <div class="g" id="minigain">+0 bbl<small>grâce au modèle</small></div>
+        <div class="bascule" role="group" aria-label="Monde affiché">
+          <button type="button" class="m" id="mA" aria-pressed="true">Avec le modèle</button>
+          <button type="button" id="mB" aria-pressed="false">Sans le modèle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="barre3d">
+    <div class="choix" id="choix" role="group" aria-label="Puits sélectionné"></div>
+    <button class="btn3" id="plonger" type="button">Plonger jusqu’à la pompe</button>
+    <button class="btn3" id="tourg" type="button">Rapprocher</button>
+    <button class="btn3" id="tourd" type="button">Éloigner</button>
+    <button class="btn3" id="plein" type="button">Plein écran</button>
+  </div>
+  <div class="legcoupe"><span><i style="background:var(--huile-n)"></i>huile</span><span><i style="background:var(--eau-n)"></i>eau</span><span><i class="car" style="background:var(--encre);outline:1px solid var(--craie-2)"></i>pression mesurée</span><span><i class="car" style="background:var(--modele-n)"></i>pression attendue par le modèle</span><span class="aide">Glissez pour tourner autour du site</span></div>
+</section>
+
+<section class="bilan-s" aria-label="Bilan avec et sans le modèle">
+  <div class="cadre">
+    <h2>Ce que le modèle rapporte</h2>
+    <p class="chapo">Deux exploitations du même site tournent en parallèle, avec les mêmes aléas et les mêmes incidents. L’une suit le modèle, l’autre non. Le compteur donne l’écart.</p>
+    <div class="bilan">
+      <div class="gain">
+        <p class="petit" id="gainlab">Huile produite en plus grâce au modèle, au jour 0</p>
+        <div class="gros" id="gainbbl">0<span>bbl</span></div>
+        <p class="dollars" id="gaindol"></p>
+        <ul class="causes" id="causes"></ul>
+      </div>
+      <div>
+        <div class="graphe" id="g-gain"></div>
+        <p class="petit" id="gainnote"></p>
+        <details class="hyp">
+          <summary>Hypothèses du bilan (modifiables)</summary>
+          <div class="hypgrille" id="hyp"></div>
+          <p class="petit">Les puits simulés réagissent selon un moteur physique calé sur les données, et l’écart entre mesure et modèle y est rejoué à partir des erreurs réelles du modèle sur des jours qu’il n’a pas vus. Les montants ne valent que pour ces hypothèses.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fond">
+  <div class="cadre">
+    <div class="fichetete">
+      <h2 id="fnom">Puits P-5</h2>
+      <div class="puces" id="fpuces"></div>
+    </div>
+    <div class="grille">
+      <div class="bloc">
+        <h3>Tête de puits</h3>
+        <p class="petit" id="ftxt"></p>
+        <div id="ftete"></div>
+        <div class="graphe" id="g-jauge"></div>
+        <div class="graphe" id="g-residu" style="margin-top:18px"></div>
+        <p class="petit" id="fresnote"></p>
+      </div>
+      <div class="bloc">
+        <h3>Où part la pression</h3>
+        <p class="petit">De l’aspiration de la pompe à la ligne de surface, aujourd’hui. La pompe ajoute, la colonne et la duse retirent ; la tête de puits, c’est ce qui reste.</p>
+        <div class="graphe" id="g-echelle"></div>
+        <p class="petit" id="echnote"></p>
+      </div>
+      <div class="bloc">
+        <h3>Et si on changeait la consigne ?</h3>
+        <p class="petit">Le moteur physique calcule le nouveau point de fonctionnement, le modèle annonce la pression en tête attendue. Rien n’est appliqué tant que vous ne validez pas.</p>
+        <div class="reglages">
+          <div class="reglage"><label for="rf">Fréquence</label><input type="range" id="rf" step="0.5"><output id="of" for="rf"></output></div>
+          <div class="reglage"><label for="rs">Duse</label><input type="range" id="rs" step="1"><output id="os" for="rs"></output></div>
+        </div>
+        <div class="apercu" id="apercu"></div>
+        <div class="rangee">
+          <button class="btn modele" id="appliquer" type="button">Appliquer la consigne</button>
+          <button class="btn" id="annuler" type="button">Revenir à la consigne en place</button>
+        </div>
+      </div>
+      <div class="bloc">
+        <h3>Provoquer un incident sur ce puits</h3>
+        <p class="petit">L’incident démarre demain, dans les deux mondes. Regardez qui le voit, et quand.</p>
+        <div class="rangee" style="margin-bottom:22px">
+          <button class="btn" data-scen="depots" type="button">Encrasser le tubing</button>
+          <button class="btn" data-scen="derive" type="button">Faire dériver le capteur</button>
+          <button class="btn" data-scen="eau" type="button">Faire arriver l’eau</button>
+          <button class="btn" id="raz" type="button">Remettre le site à zéro</button>
+        </div>
+        <h3>Journal du site</h3>
+        <ul class="journal" id="journal"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="socle">
+  <div class="cadre">
+    <h2>Ce qui tient le modèle debout</h2>
+    <p class="chapo">Le site ci-dessus est simulé. Ce qui suit ne l’est pas : chaque chiffre vient des relevés réels des cinq puits, sur des journées que le modèle n’a pas vues pendant son apprentissage.</p>
+    <div class="preuves" id="preuves"></div>
+    <div class="limites">
+      <h3>Ce que le modèle ne sait pas faire</h3>
+      <ul id="limites"></ul>
+    </div>
+    <p class="pied" id="pied"></p>
+  </div>
+</section>
+<div class="cadre" id="erreur" hidden></div>
+
+<script>
+/* Cœur du jumeau : modèle ML embarqué, domaine de validité, moteur nodal, simulation Avec / Sans.
+   Aucune dépendance au DOM : testé sous Node contre les prédictions Python. */
+const Core = (() => {
+  let D, W;                       // données exportées par le notebook, liste des puits
+  const F = ['Freq', 'Choke', 'FLP_psig', 'Pi_psia', 'Pd_psia', 'DPp', 'Rate', 'BSW', 'Q2'];
+  const nan = v => v === null || v === undefined || Number.isNaN(v);
+
+  function init(data) { D = data; W = data.modele.puits; return api; }
+
+  /* ---------- modèle : ½ ridge par puits + ½ réseau de neurones (3 graines) ---------- */
+  function vec(x) { return [x.Freq, x.Choke, x.FLP_psig, x.Pi_psia, x.Pd_psia, x.DPp, x.Rate, x.BSW, nan(x.Rate) ? NaN : (x.Rate / 1000) ** 2]; }
+  function ridge(w, v) {
+    const m = D.modele.ridge[w], n = v.length; let y = m.b;
+    for (let i = 0; i < n; i++) y += m.coef[i] * ((nan(v[i]) ? m.med[i] : v[i]) - m.mean[i]) / m.scale[i];
+    for (let j = 0; j < m.ind.length; j++) y += m.coef[n + j] * ((nan(v[m.ind[j]]) ? 1 : 0) - m.mean[n + j]) / m.scale[n + j];
+    return y;
+  }
+  function mlp(w, v) {
+    const m = D.modele.mlp, wi = W.indexOf(w), raw = v.concat(W.map((_, i) => (i === wi ? 1 : 0))), n = raw.length;
+    const z = new Float64Array(n + m.ind.length);
+    for (let i = 0; i < n; i++) z[i] = ((nan(raw[i]) ? m.med[i] : raw[i]) - m.mean[i]) / m.scale[i];
+    for (let j = 0; j < m.ind.length; j++) z[n + j] = ((nan(raw[m.ind[j]]) ? 1 : 0) - m.mean[n + j]) / m.scale[n + j];
+    let s = 0;
+    for (const net of m.nets) {
+      let a = z;
+      for (let l = 0; l < net.W.length; l++) {
+        const Wl = net.W[l], bl = net.b[l], out = new Float64Array(Wl.length), last = l === net.W.length - 1;
+        for (let j = 0; j < Wl.length; j++) {
+          let t = bl[j]; const row = Wl[j];
+          for (let i = 0; i < row.length; i++) t += row[i] * a[i];
+          out[j] = last || t > 0 ? t : 0;
+        }
+        a = out;
+      }
+      s += a[0];
+    }
+    return (s / m.nets.length) * m.ys + m.ym;
+  }
+  function predict(w, x) { const v = vec(x); return 0.5 * ridge(w, v) + 0.5 * mlp(w, v); }
+
+  /* ---------- domaine de validité : distance aux 5 plus proches voisins d'entraînement ---------- */
+  function domain(w, x) {
+    const r = D.domaine.ref[w], f = D.domaine.feats, n = f.length, z = new Float64Array(n), best = [1e9, 1e9, 1e9, 1e9, 1e9];
+    for (let i = 0; i < n; i++) z[i] = nan(x[f[i]]) ? 0 : (x[f[i]] - r.med[i]) / r.ect[i];
+    for (const p of r.X) {
+      let d = 0; for (let i = 0; i < n; i++) { const e = z[i] - p[i]; d += e * e; }
+      d = Math.sqrt(d / n);
+      if (d < best[4]) { best[4] = d; best.sort((a, b) => a - b); }
+    }
+    return (best[0] + best[1] + best[2] + best[3] + best[4]) / 5;
+  }
+  function domainClass(s) { return s > D.domaine.hors ? 2 : s > D.domaine.limite ? 1 : 0; }
+
+  /* ---------- moteur nodal au nœud « tête de puits », ancré sur un jour réel du jeu de test ---------- */
+  function nodal(w, f1, S1, flp1, bsw1, kx = 0) {
+    const e = D.ancres[w], p = D.physique[w];
+    const f0 = e.Freq, S0 = e.Choke, Q0 = e.Rate, DP0 = e.DPp, perte0 = e.Pd_psia - e.whp, duse0 = Math.max(e.whp - e.FLP_psig, 3);
+    const hc0 = DP0 / (f0 / 50) ** 2, fc0 = Q0 / (f0 / 50) / 1000, c = Math.min(Math.max(p.c_pompe, 0.10 * hc0 / fc0 ** 2), 0.5 * hc0 / fc0 ** 2);
+    const dbsw = nan(bsw1) ? 0 : bsw1 - e.BSW;
+    const etat = Q => {
+      const DPp = Math.max(hc0 - c * ((Q / (f1 / 50) / 1000) ** 2 - fc0 ** 2), 0) * (f1 / 50) ** 2;
+      const Pi = e.Pi_psia - (Q - Q0) / p.J, Pd = Pi + DPp;
+      const perte = perte0 + p.b_bsw * dbsw + (p.k_frot + kx) * (Q / 1000) ** 2 - p.k_frot * (Q0 / 1000) ** 2;
+      return { Rate: Q, DPp, Pi_psia: Pi, Pd_psia: Pd, WHP: Pd - perte, perte, duse: Pd - perte - flp1 };
+    };
+    const g = Q => etat(Q).WHP - (flp1 + duse0 * (Q / Q0) ** 2 * (S0 / S1) ** 4);
+    let a = 0.15 * Q0, b = 3.2 * Q0, ga = g(a), gb = g(b);
+    if (!(ga > 0 && gb < 0)) return null;
+    for (let i = 0; i < 48; i++) { const m = 0.5 * (a + b), gm = g(m); if (gm > 0) a = m; else b = m; }
+    return etat(0.5 * (a + b));
+  }
+
+  /* ---------- simulation ---------- */
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  const median = a => { const s = a.slice().sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : 0.5 * (s[n / 2 - 1] + s[n / 2]); };
+
+  const DEFAUT = { H: 180, pre: 30, seed: 11, T_B: 14, T_A: 42, h_test: 4, d_act: 3, t_trip: 1, h_clean: 12, prix: 70, scen: [], cons: [] };
+
+  function psh(w) { const e = D.ancres[w]; return e.whp + Math.max(90, 0.3 * e.whp); }
+
+  function simulate(cfg0) {
+    const cfg = Object.assign({}, DEFAUT, cfg0), H = cfg.H, pre = cfg.pre, N = H + pre, r0 = rng(cfg.seed);
+    const out = { cfg, H, puits: {}, journal: [], site: { A: new Float64Array(H), B: new Float64Array(H), gTest: new Float64Array(H), gTrip: new Float64Array(H), gDet: new Float64Array(H) } };
+    const log = (jour, w, monde, type, texte) => { if (jour >= 0) out.journal.push({ jour, w, monde, type, texte }); };
+    W.forEach((w, wi) => {
+      const e = D.ancres[w], rr = rng(cfg.seed * 97 + wi * 13 + 5);
+      // entrées exogènes communes aux deux mondes : bruit de ligne, erreur réelle du modèle (résidus hors échantillon)
+      const pool = []; D.residus[w].res.forEach((v, i) => { if (!nan(v) && D.residus[w].stable[i]) pool.push(v); });
+      const off = Math.floor(rr() * pool.length), eta = new Float64Array(N), nf = new Float64Array(N);
+      const sf = 1.58 * D.bruit_flp[w]; let n = 0;
+      for (let t = 0; t < N; t++) { eta[t] = pool[(off + t) % pool.length]; n = 0.8 * n + 0.6 * sf * gauss(rr); nf[t] = n; }
+      const eta0 = median(Array.from(eta.slice(0, 14)));           // le modèle est ancré à la mise en service
+      const b0 = e.whp - predict(w, e), seuil = D.detecteur.seuils[w], lam = D.detecteur.lam, PSH = psh(w);
+      const scen = cfg.scen.filter(s => s.w === w), cons = cfg.cons.filter(c => c.w === w).sort((a, b) => a.jour - b.jour);
+      const mk = () => ({ f: new Float32Array(H), S: new Float32Array(H), flp: new Float32Array(H), pi: new Float32Array(H), dp: new Float32Array(H), pd: new Float32Array(H),
+        whp: new Float32Array(H), mes: new Float32Array(H), virt: new Float32Array(H), res: new Float32Array(H), z: new Float32Array(H), q: new Float32Array(H), bsw: new Float32Array(H),
+        huile: new Float32Array(H), pot: new Float32Array(H), etat: new Uint8Array(H), alerte: new Uint8Array(H), dom: new Float32Array(H), qtest: new Float32Array(H), bswtest: new Float32Array(H),
+        lTest: new Float32Array(H), lTrip: new Float32Array(H), tests: 0, alertes: 0, arrets: 0 });
+      const res = { A: mk(), B: mk(), PSH, seuil, q80: D.intervalles[w].q80 };
+      for (const monde of ['A', 'B']) {
+        const o = res[monde], avec = monde === 'A', Tt = avec ? cfg.T_A : cfg.T_B;
+        let f = e.Freq, S = e.Choke, qtest = e.Rate, bswtest = e.BSW, prochain = -pre + 3 + wi * 3, arretJusqua = -1e9, ci = 0, dernierChgt = -1e9;
+        const fautes = scen.map(s => Object.assign({ fin: 1e9 }, s)), actions = [];
+        let buf = [], z = 0, suite = 0, enquete = false;
+        for (let t = -pre; t < H; t++) {
+          const k = t + pre;
+          while (ci < cons.length && cons[ci].jour <= t) { f = cons[ci].f; S = cons[ci].S; dernierChgt = t; buf = []; z = 0; suite = 0; ci++; if (avec) log(t, w, 'AB', 'consigne', `Consigne appliquée : ${f.toFixed(1)} Hz, duse ${S.toFixed(0)}`); }
+          // défauts actifs
+          let kx = 0, g = 0, bsw = e.BSW;
+          for (const s of fautes) {
+            if (t < s.jour) continue; const dt = Math.min(t, s.fin) - s.jour;
+            if (s.type === 'depots' && t < s.fin) kx += (s.vitesse * dt) / (e.Rate / 1000) ** 2;
+            if (s.type === 'derive' && t < s.fin) g += s.vitesse * dt;
+            if (s.type === 'eau') bsw += s.delta * Math.min(1, (t - s.jour) / s.tau);
+          }
+          const flp = e.FLP_psig + nf[k];
+          const st = nodal(w, f, S, flp, bsw, kx) || nodal(w, e.Freq, e.Choke, e.FLP_psig, e.BSW, 0);
+          // actions planifiées (nettoyage, recalibrage)
+          let fracTest = 0, fracNet = 0;
+          for (const a of actions) if (a.jour === t && !a.fait && a.type !== 'essai') {
+            a.fait = true;
+            if (a.type === 'nettoyage') { fautes.forEach(s => { if (s.type === 'depots' && s.fin > t) s.fin = t; }); fracNet = cfg.h_clean / 24; buf = []; z = 0; suite = 0; enquete = false; log(t, w, monde, 'action', 'Nettoyage du tubing : pertes de charge revenues à la normale'); }
+            if (a.type === 'recal') {
+              const reel = fautes.some(s => s.type === 'derive' && s.fin > t); fautes.forEach(s => { if (s.type === 'derive' && s.fin > t) s.fin = t; });
+              if (reel) { buf = []; z = 0; suite = 0; enquete = false; log(t, w, monde, 'action', 'Capteur WHP recalibré : il dérivait, corrigé sans arrêter le puits'); }
+              else if (Math.abs(z) > seuil) { actions.push({ jour: t + 7, type: 'essai', suivi: true }); log(t, w, monde, 'action', 'Capteur WHP conforme, l’écart persiste : essai de contrôle dans 7 jours'); }
+              else { buf = []; z = 0; suite = 0; enquete = false; log(t, w, monde, 'action', 'Capteur WHP conforme, l’écart s’est résorbé : alerte close'); }
+            }
+            if (a.type === 'maj') { buf = []; z = 0; suite = 0; enquete = false; }
+          }
+          const enArret = t < arretJusqua;
+          // essai de puits : calendrier, ou déclenché par une alerte
+          let essai = false;
+          if (!enArret && (t >= prochain || actions.some(a => a.type === 'essai' && a.jour === t && !a.fait))) {
+            essai = true;
+            const sain = nodal(w, f, S, flp, bswtest, 0) || st, dQ = (st.Rate - sain.Rate) / sain.Rate, dB = bsw - bswtest, declenche = t < prochain;
+            const suivi = actions.some(a => a.type === 'essai' && a.jour === t && a.suivi);
+            actions.forEach(a => { if (a.type === 'essai' && a.jour === t) a.fait = true; });
+            if (t >= prochain) prochain = t + Tt; else prochain = Math.max(prochain, t + Math.round(Tt / 2));
+            fracTest = cfg.h_test / 24; o.tests += t >= 0 ? 1 : 0;
+            if (dB >= 3) { log(t, w, monde, 'diag', `Essai${declenche ? ' déclenché par l’alerte' : ' programmé'} : BSW ${bswtest.toFixed(0)} → ${bsw.toFixed(0)} %, percée d’eau confirmée`); actions.push({ jour: t + 1, type: 'maj' }); }
+            else if (dQ <= -0.03) { log(t, w, monde, 'diag', `Essai${declenche ? ' déclenché par l’alerte' : ' programmé'} : débit ${(100 * dQ).toFixed(0)} % sous l’attendu, dépôts dans le tubing`); if (!actions.some(a => a.type === 'nettoyage' && !a.fait)) actions.push({ jour: t + cfg.d_act, type: 'nettoyage' }); }
+            else if (declenche && suivi) { log(t, w, monde, 'diag', 'Essai de contrôle : débit et BSW toujours conformes, alerte close'); actions.push({ jour: t + 1, type: 'maj' }); }
+            else if (declenche) { log(t, w, monde, 'diag', 'Essai déclenché par l’alerte : débit et BSW conformes, on vérifie le capteur'); actions.push({ jour: t + cfg.d_act, type: 'recal' }); }
+            qtest = st.Rate; bswtest = bsw;
+          }
+          // mesure, capteur virtuel, résidu
+          const x = { Freq: f, Choke: S, FLP_psig: flp, Pi_psia: st.Pi_psia, Pd_psia: st.Pd_psia, DPp: st.DPp, Rate: qtest, BSW: bswtest };
+          const mod = predict(w, x) + b0;
+          const vrai = predict(w, Object.assign({}, x, { Rate: st.Rate, BSW: bsw })) + b0 - kx * (st.Rate / 1000) ** 2;   // colonne réelle : modèle sur l'état vrai, moins les dépôts
+          st.WHP = vrai;
+          let mes = vrai + (eta[k] - eta0) + g, etat = 0;
+          // déclenchement de sécurité sur pression haute mesurée
+          if (!enArret && mes > PSH) {
+            arretJusqua = t + cfg.t_trip; o.arrets += t >= 0 ? 1 : 0; fautes.forEach(s => { if (s.type === 'derive' && s.fin > t) s.fin = t + cfg.t_trip; });
+            log(t, w, monde, 'arret', `Déclenchement pression haute (${mes.toFixed(0)} psi lus pour ${st.WHP.toFixed(0)} réels) : puits arrêté`); buf = []; z = 0; suite = 0; enquete = false;
+          }
+          const arret = t < arretJusqua, fracArret = arret ? Math.min(1, arretJusqua - t) : 0;
+          if (arret) etat = 2; else if (fracNet) etat = 3; else if (essai) etat = 1;
+          // détecteur (monde Avec uniquement)
+          const stable = !arret && t - dernierChgt >= 2 && !fracNet;
+          const r = mes - mod; let base = NaN, al = 0;
+          const ref = buf.slice(Math.max(0, buf.length - 21), Math.max(0, buf.length - 6)).filter(v => !nan(v));
+          if (ref.length >= 7) base = median(ref);
+          if (stable && !nan(base)) { z = lam * (r - base) + (1 - lam) * z; suite = Math.abs(z) > seuil ? suite + 1 : 0; }
+          if (avec && t >= 0 && suite >= 2 && !enquete && stable) {
+            al = 1; enquete = true; o.alertes += t >= 0 ? 1 : 0; actions.push({ jour: t + 1, type: 'essai' });
+            log(t, w, 'A', 'alerte', `Alerte : WHP mesurée ${z > 0 ? 'au-dessus' : 'en dessous'} de l’attendu de ${Math.abs(z).toFixed(0)} psi (seuil ${seuil.toFixed(0)})`);
+          }
+          buf.push(stable ? r : NaN);
+          if (t >= 0) {
+            const up = Math.max(0, 1 - fracArret - fracTest - fracNet), pot = st.Rate * (1 - bsw / 100);
+            o.f[t] = f; o.S[t] = S; o.flp[t] = flp; o.pi[t] = st.Pi_psia; o.dp[t] = st.DPp; o.pd[t] = st.Pd_psia; o.whp[t] = arret ? NaN : st.WHP; o.mes[t] = arret ? NaN : mes;
+            o.virt[t] = mod + (nan(base) ? 0 : base); o.res[t] = arret ? NaN : r - (nan(base) ? 0 : base); o.z[t] = z; o.q[t] = arret ? 0 : st.Rate; o.bsw[t] = bsw; o.huile[t] = pot * up; o.pot[t] = pot;
+            o.etat[t] = etat; o.alerte[t] = al; o.qtest[t] = qtest; o.bswtest[t] = bswtest; o.dom[t] = avec ? domain(w, x) : 0;
+            o.lTest[t] = pot * fracTest; o.lTrip[t] = pot * fracArret;
+          }
+        }
+        o.fautes = fautes;
+      }
+      out.puits[w] = res;
+      for (let t = 0; t < H; t++) {
+        out.site.A[t] += res.A.huile[t]; out.site.B[t] += res.B.huile[t];
+        out.site.gTest[t] += res.B.lTest[t] - res.A.lTest[t]; out.site.gTrip[t] += res.B.lTrip[t] - res.A.lTrip[t];
+      }
+    });
+    const s = out.site; s.cumA = new Float64Array(H); s.cumB = new Float64Array(H); s.cTest = new Float64Array(H); s.cTrip = new Float64Array(H); s.cDet = new Float64Array(H);
+    let a = 0, b = 0, ct = 0, cp = 0;
+    for (let t = 0; t < H; t++) { a += s.A[t]; b += s.B[t]; ct += s.gTest[t]; cp += s.gTrip[t]; s.cumA[t] = a; s.cumB[t] = b; s.cTest[t] = ct; s.cTrip[t] = cp; s.cDet[t] = a - b - ct - cp; }
+    out.journal.sort((x, y) => x.jour - y.jour);
+    return out;
+  }
+
+  function apercu(w, f, S, flp, bswVrai, qtest, bswtest, kx = 0) {
+    const e = D.ancres[w], st = nodal(w, f, S, flp, bswVrai, kx); if (!st) return null;
+    const b0 = e.whp - predict(w, e), x = { Freq: f, Choke: S, FLP_psig: flp, Pi_psia: st.Pi_psia, Pd_psia: st.Pd_psia, DPp: st.DPp, Rate: qtest, BSW: bswtest };
+    return Object.assign({ physique: st.WHP, modele: predict(w, x) + b0, dom: domain(w, x), huile: st.Rate * (1 - bswVrai / 100) }, st);
+  }
+  const api = { init, apercu, predict, domain, domainClass, nodal, simulate, psh, DEFAUT, get data() { return D; }, get puits() { return W; }, F };
+  return api;
+})();
+
+
+</script>
+<script>
+/* Scène 3D du site (WebGL brut, sans bibliothèque) : bloc de terrain en écorché, strates, réservoir,
+   cinq puits ESP, fluides, jauges de pression, caméra orbitale et plongée dans un puits. */
+function Scene3D(canvas, opts) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false }) || canvas.getContext('experimental-webgl');
+  if (!gl) return null;
+  const BX = 11, BZ = 6.5, FOND = -12.6, OWC = -8.9, NP = 56, NR = 14;
+  const POS = [{ x: -8.0, z: -1.6 }, { x: -4.0, z: 1.7 }, { x: 0.0, z: -0.5 }, { x: 4.0, z: 2.0 }, { x: 8.0, z: -1.3 }];
+  const dome = (x, z) => 1.3 * Math.exp(-(x * x / 70 + z * z / 34));
+  const wave = (x, z) => 0.16 * Math.sin(x * 0.55 + z * 0.4) + 0.08 * Math.sin(x * 1.3 - z * 0.9);
+  const hz = (b, x, z) => b + dome(x, z) * Math.min(1.25, Math.max(0, -b / 7)) + wave(x, z) * Math.min(1, -b / 3);
+  const terrain = (x, z) => 0.2 * Math.sin(x * 0.35 + 1.0) * Math.cos(z * 0.45) + 0.09 * Math.sin(x * 0.9 + z * 0.7);
+  const ZC = -4.7, XSEP = 9.1;                         // collecteur et séparateur
+  const puits = POS.map(p => {
+    const y0 = terrain(p.x, p.z), top = hz(-7.9, p.x, p.z), perf = Math.max(top - 1.15, OWC + 0.3);
+    return { x: p.x, z: p.z, y0, perf, esp0: perf + 0.75, esp1: perf + 2.15, fond: perf - 0.35 };
+  });
+
+  /* ---------- géométrie ---------- */
+  const V = [], T = [];                                 // opaque, translucide : pos(3) nrm(3) col(4) kind(1)
+  const push = (A, p, n, c, k) => A.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2], c[3], k);
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  function quad(A, a, b, c, d, col, k, n) { n = n || norm(cross(sub(b, a), sub(d, a))); [a, b, c, a, c, d].forEach(p => push(A, p, n, col, k)); }
+  function box(A, cx, cy, cz, sx, sy, sz, col, k) {
+    const x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2;
+    quad(A, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], col, k); quad(A, [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], col, k);
+    quad(A, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], col, k); quad(A, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], col, k);
+    quad(A, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], col, k); quad(A, [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], col, k);
+  }
+  function cyl(A, a, b, r, col, k, seg = 12, caps = true) {
+    const ax = norm(sub(b, a)), up = Math.abs(ax[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], u = norm(cross(up, ax)), v = cross(ax, u);
+    for (let i = 0; i < seg; i++) {
+      const t0 = (i / seg) * 6.2832, t1 = ((i + 1) / seg) * 6.2832;
+      const n0 = [u[0] * Math.cos(t0) + v[0] * Math.sin(t0), u[1] * Math.cos(t0) + v[1] * Math.sin(t0), u[2] * Math.cos(t0) + v[2] * Math.sin(t0)];
+      const n1 = [u[0] * Math.cos(t1) + v[0] * Math.sin(t1), u[1] * Math.cos(t1) + v[1] * Math.sin(t1), u[2] * Math.cos(t1) + v[2] * Math.sin(t1)];
+      const p = (c, n) => [c[0] + n[0] * r, c[1] + n[1] * r, c[2] + n[2] * r];
+      const a0 = p(a, n0), a1 = p(a, n1), b0 = p(b, n0), b1 = p(b, n1);
+      [[a0, n0], [a1, n1], [b1, n1], [a0, n0], [b1, n1], [b0, n0]].forEach(q => push(A, q[0], q[1], col, k));
+      if (caps) { [[b, ax], [b0, ax], [b1, ax]].forEach(q => push(A, q[0], q[1], col, k)); [[a, [-ax[0], -ax[1], -ax[2]]], [a1, [-ax[0], -ax[1], -ax[2]]], [a0, [-ax[0], -ax[1], -ax[2]]]].forEach(q => push(A, q[0], q[1], col, k)); }
+    }
+  }
+  function nappe(A, f, nx, nz, col, k) {
+    const P = (i, j) => { const x = -BX + (2 * BX * i) / nx, z = -BZ + (2 * BZ * j) / nz; return [x, f(x, z), z]; };
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const a = P(i, j + 1), b = P(i + 1, j + 1), c = P(i + 1, j), d = P(i, j);
+      quad(A, a, b, c, d, col, k);
+    }
+  }
+  // sol du bloc, parois (dedans : opaques ; dehors : verre teinté), terrain
+  quad(V, [-BX, FOND, BZ], [BX, FOND, BZ], [BX, FOND, -BZ], [-BX, FOND, -BZ], [0.07, 0.09, 0.11, 1], 0);
+  const NW = 36;
+  function paroi(x0, z0, x1, z1) {
+    for (let i = 0; i < NW; i++) {
+      const a = i / NW, b = (i + 1) / NW, xa = x0 + (x1 - x0) * a, za = z0 + (z1 - z0) * a, xb = x0 + (x1 - x0) * b, zb = z0 + (z1 - z0) * b;
+      const p0 = [xa, FOND, za], p1 = [xb, FOND, zb], p2 = [xb, terrain(xb, zb), zb], p3 = [xa, terrain(xa, za), za];
+      quad(V, p0, p1, p2, p3, [1, 1, 1, 1], 1);                       // face tournée vers l'intérieur
+      quad(T, p1, p0, p3, p2, [1, 1, 1, 0.2], 5);                      // même paroi vue de dehors
+    }
+  }
+  paroi(-BX, -BZ, BX, -BZ); paroi(BX, -BZ, BX, BZ); paroi(BX, BZ, -BX, BZ); paroi(-BX, BZ, -BX, -BZ);
+  const nTW = T.length / 11;                             // parois vitrées : dessinées en dernier, faces avant seulement
+  nappe(V, terrain, 44, 26, [0.62, 0.6, 0.53, 1], 2);
+  // horizons translucides : toit du réservoir, contact huile-eau, deux limites de couches
+  nappe(T, (x, z) => hz(-7.9, x, z), 30, 18, [0.85, 0.58, 0.16, 0.2], 3);
+  nappe(T, () => OWC, 16, 10, [0.23, 0.62, 0.75, 0.26], 4);
+  nappe(T, (x, z) => hz(-3.6, x, z), 22, 14, [0.75, 0.82, 0.88, 0.05], 3);
+  // équipements de surface
+  const ACIER = [0.33, 0.39, 0.44, 1], SOMBRE = [0.16, 0.21, 0.25, 1], CLAIR = [0.72, 0.74, 0.72, 1];
+  puits.forEach((p, i) => {
+    const k = 10 + i;
+    box(V, p.x, p.y0 + 0.04, p.z, 1.9, 0.08, 1.9, [0.72, 0.7, 0.63, 1], 2);                           // dalle
+    cyl(T, [p.x, p.fond, p.z], [p.x, p.y0 + 0.1, p.z], 0.15, [0.62, 0.7, 0.76, 0.3], k, 12, false);     // tubing vitré : on voit le fluide
+    cyl(V, [p.x, p.esp0, p.z], [p.x, p.esp1, p.z], 0.3, [0.62, 0.44, 0.14, 1], k, 14);                // pompe
+    for (let s = 1; s < 6; s++) cyl(V, [p.x, p.esp0 + (s * (p.esp1 - p.esp0)) / 6 - 0.015, p.z], [p.x, p.esp0 + (s * (p.esp1 - p.esp0)) / 6 + 0.015, p.z], 0.325, SOMBRE, 0, 14, false);
+    cyl(V, [p.x, p.esp0 - 0.62, p.z], [p.x, p.esp0 - 0.06, p.z], 0.25, [0.23, 0.28, 0.33, 1], k, 12);  // moteur
+    cyl(V, [p.x, p.y0, p.z], [p.x, p.y0 + 0.95, p.z], 0.15, ACIER, k, 10);                             // tête de puits
+    box(V, p.x, p.y0 + 0.62, p.z, 0.9, 0.16, 0.16, ACIER, k); box(V, p.x, p.y0 + 1.02, p.z, 0.34, 0.12, 0.34, SOMBRE, 0);
+    box(V, p.x - 0.5, p.y0 + 0.62, p.z, 0.08, 0.3, 0.3, [0.7, 0.2, 0.18, 1], 0);                       // volant de duse
+    cyl(V, [p.x + 0.45, p.y0 + 0.62, p.z], [p.x + 0.45, p.y0 + 0.14, p.z], 0.07, ACIER, 0, 8, false);  // ligne de production
+    cyl(V, [p.x + 0.45, terrain(p.x, p.z) + 0.14, p.z], [p.x + 0.45, terrain(p.x, ZC) + 0.14, ZC], 0.07, ACIER, 0, 8, false);
+  });
+  cyl(V, [puits[0].x + 0.45, 0.14, ZC], [XSEP - 1.2, 0.14, ZC], 0.1, ACIER, 0, 8);                    // collecteur
+  cyl(V, [XSEP - 1.25, 0.72, ZC], [XSEP + 1.25, 0.72, ZC], 0.52, CLAIR, 0, 18);                       // séparateur
+  box(V, XSEP - 0.8, 0.22, ZC, 0.2, 0.44, 0.8, SOMBRE, 0); box(V, XSEP + 0.8, 0.22, ZC, 0.2, 0.44, 0.8, SOMBRE, 0);
+  cyl(V, [XSEP + 1.2, 0.2, ZC + 1.0], [XSEP + 1.2, 2.6, ZC + 1.0], 0.05, SOMBRE, 0, 6);               // torche
+  box(V, -9.2, 0.5, 4.7, 1.9, 0.9, 1.1, [0.5, 0.56, 0.6, 1], 0); box(V, -6.9, 0.5, 4.7, 1.9, 0.9, 1.1, [0.5, 0.56, 0.6, 1], 0);   // groupes électrogènes
+  box(V, -4.4, 0.62, 4.7, 1.5, 1.15, 1.2, [0.84, 0.85, 0.83, 1], 0);                                   // local variateurs
+
+  /* ---------- programmes ---------- */
+  function prog(vs, fs) {
+    const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+    const p = gl.createProgram(); gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p;
+  }
+  const GEO = `float dome(vec2 p){return 1.3*exp(-(p.x*p.x/70.0+p.y*p.y/34.0));}
+float wave(vec2 p){return 0.16*sin(p.x*0.55+p.y*0.4)+0.08*sin(p.x*1.3-p.y*0.9);}
+float hz(float b,vec2 p){return b+dome(p)*min(1.25,max(0.0,-b/7.0))+wave(p)*min(1.0,-b/3.0);}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*437.585);}`;
+  const pMesh = prog(`attribute vec3 aPos;attribute vec3 aNrm;attribute vec4 aCol;attribute float aKind;uniform mat4 uMVP;
+varying vec3 vPos;varying vec3 vNrm;varying vec4 vCol;varying float vKind;
+void main(){vPos=aPos;vNrm=aNrm;vCol=aCol;vKind=aKind;gl_Position=uMVP*vec4(aPos,1.0);}`,
+    `precision highp float;varying vec3 vPos;varying vec3 vNrm;varying vec4 vCol;varying float vKind;uniform vec3 uCam;uniform float uSel;
+${GEO}
+vec3 strata(vec3 p){vec2 q=p.xz;float y=p.y;vec3 c;
+ float h1=hz(-1.3,q),h2=hz(-3.6,q),h3=hz(-5.9,q),h4=hz(-7.9,q),h5=hz(-10.2,q);
+ if(y>h1)c=vec3(.31,.30,.27);else if(y>h2)c=vec3(.235,.262,.285);else if(y>h3)c=vec3(.186,.218,.246);
+ else if(y>h4)c=vec3(.128,.152,.178);else if(y>h5)c=(y>${OWC.toFixed(1)})?vec3(.46,.31,.10):vec3(.10,.29,.36);else c=vec3(.072,.092,.112);
+ c*=0.93+0.07*sin((y-dome(q)*0.8)*9.0+wave(q)*6.0);
+ c*=0.96+0.08*hash(floor(vec2(p.x+p.z,p.y)*9.0));
+ float e=min(min(abs(y-h1),abs(y-h2)),min(min(abs(y-h3),abs(y-h4)),abs(y-h5)));
+ c+=vec3(.09)*smoothstep(.05,.0,e);return c;}
+void main(){vec3 n=normalize(vNrm);float diff=max(dot(n,normalize(vec3(.42,.82,.38))),0.0);
+ vec3 base=vCol.rgb;float a=vCol.a;float lit=.52+.58*diff;
+ if(vKind>0.5&&vKind<1.5){base=strata(vPos);lit=.86+.2*diff;}
+ else if(vKind>1.5&&vKind<2.5){base*=.93+.12*hash(floor(vPos.xz*5.0));}
+ else if(vKind>2.5&&vKind<3.5){lit=1.0;}
+ else if(vKind>3.5&&vKind<4.5){if(vPos.y>hz(-7.9,vPos.xz))discard;lit=1.0;}
+ else if(vKind>4.5&&vKind<5.5){base=strata(vPos);lit=1.0;}
+ else if(vKind>9.5){float s=1.0-step(.5,abs(vKind-10.0-uSel));base=mix(base,vec3(.97,.98,1.0),s*.34);lit=mix(lit,1.12,s*.8);}
+ vec3 c=base*lit;float d=distance(vPos,uCam);float f=clamp((d-24.0)/80.0,0.0,.5)*step(vPos.y,-0.5);
+ c=mix(c,vec3(.085,.115,.14),f);gl_FragColor=vec4(c*a,a);}`);
+  const pPts = prog(`attribute vec3 aPos;attribute vec4 aCol;attribute vec2 aSz;uniform mat4 uMVP;uniform float uScale;varying vec4 vCol;varying float vShape;
+void main(){vCol=aCol;vShape=aSz.y;gl_Position=uMVP*vec4(aPos,1.0);gl_PointSize=min(aSz.x*uScale/gl_Position.w,256.0);}`,
+    `precision mediump float;varying vec4 vCol;varying float vShape;
+void main(){float d=length(gl_PointCoord-vec2(0.5))*2.0;float a;
+ if(vShape<0.5)a=smoothstep(1.0,0.25,d);else if(vShape<1.5)a=smoothstep(0.2,0.0,abs(d-0.78))*step(d,1.0);else a=pow(max(1.0-d,0.0),2.2);
+ gl_FragColor=vec4(vCol.rgb*vCol.a*a,(vShape>0.5&&vShape<1.5)?vCol.a*a:0.0);}`);
+  const pBg = prog(`attribute vec2 aP;varying float vy;void main(){vy=aP.y*.5+.5;gl_Position=vec4(aP,0.999,1.0);}`,
+    `precision mediump float;varying float vy;void main(){vec3 ciel=vec3(.914,.933,.945),brume=vec3(.74,.80,.84),terre=vec3(.106,.141,.169);
+ vec3 c=mix(brume,ciel,smoothstep(.42,.95,vy));c=mix(terre,c,smoothstep(.02,.4,vy));gl_FragColor=vec4(c,1.0);}`);
+
+  const buf = (data, usage) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, usage || gl.STATIC_DRAW); return b; };
+  const bV = buf(new Float32Array(V)), nV = V.length / 11, bT = buf(new Float32Array(T)), nT = T.length / 11;
+  const bBg = buf(new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]));
+  const dynMesh = new Float32Array(5 * 2 * 36 * 11), bD = buf(dynMesh, gl.DYNAMIC_DRAW);
+  const NPT = 5 * (NP + NR + 6) + 16, dynPts = new Float32Array(NPT * 9), bP = buf(dynPts, gl.DYNAMIC_DRAW);
+  const loc = (p, names, f) => Object.fromEntries(names.map(n => [n, f.call(gl, p, n)]));
+  const aM = loc(pMesh, ['aPos', 'aNrm', 'aCol', 'aKind'], gl.getAttribLocation), uM = loc(pMesh, ['uMVP', 'uCam', 'uSel'], gl.getUniformLocation);
+  const aP = loc(pPts, ['aPos', 'aCol', 'aSz'], gl.getAttribLocation), uP = loc(pPts, ['uMVP', 'uScale'], gl.getUniformLocation);
+  const aB = gl.getAttribLocation(pBg, 'aP');
+
+  /* ---------- caméra ---------- */
+  const persp = (fy, as, n, f) => { const t = 1 / Math.tan(fy / 2), nf = 1 / (n - f); return [t / as, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) * nf, -1, 0, 0, 2 * f * n * nf, 0]; };
+  const lookAt = (e, c) => { const z = norm(sub(e, c)), x = norm(cross([0, 1, 0], z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1]; };
+  const mul = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+  const FOV = 0.62;
+  let W = 1, H = 1, dpr = 1, mvp = null, oeil = [0, 0, 30];
+  const cam = { az: -0.42, el: 0.3, dist: 34, t: [0, -4.6, 0] }, but = { az: -0.42, el: 0.3, dist: 34, t: [0, -4.6, 0] };
+  let mode = 'site', sel = 4, libre = false, t0 = performance.now(), visible = true, etat = null, labels = [], mort = false;
+  const calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cadrage() {
+    const as = W / H, dw = (BX + (as < 0.9 ? 0.4 : 2.2)) / (Math.tan(FOV / 2) * as), dh = 11.6 / Math.tan(FOV / 2);
+    if (mode === 'site') { but.dist = Math.max(dw, dh) * 1.02; but.t = [0, -4.9, 0]; but.el = Math.min(Math.max(but.el, 0.1), 1.0); }
+    else { const p = puits[sel]; but.dist = as < 0.9 ? 12 : 9.5; but.t = [p.x, (p.esp0 + p.esp1) / 2 + 0.7, p.z]; but.el = 0.1; }
+  }
+  function resize() {
+    const r = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+    cadrage();
+  }
+  function projeter(p) {
+    const m = mvp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+    if (w <= 0.01) return null;
+    return [((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * 0.5 + 0.5) * W / dpr, (1 - ((m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * 0.5 + 0.5)) * H / dpr, w];
+  }
+
+  /* ---------- trajet des fluides ---------- */
+  function trajet(i, s) {                                // s de 0 (perforations) à 1 (séparateur)
+    const p = puits[i], L1 = p.y0 + 0.62 - p.perf, L2 = Math.abs(p.z - ZC) + 0.5, L3 = XSEP - 1.2 - p.x, L = L1 + L2 + L3, d = s * L;
+    if (d < L1) return [p.x, p.perf + d, p.z, 0];
+    if (d < L1 + L2) { const u = (d - L1) / L2; return [p.x + 0.45, terrain(p.x, p.z) + 0.24, p.z + (ZC - p.z) * u, 1]; }
+    return [p.x + 0.45 + (d - L1 - L2), 0.3, ZC, 1];
+  }
+
+  /* ---------- rendu ---------- */
+  function bind(b, A, stride, spec) { gl.bindBuffer(gl.ARRAY_BUFFER, b); spec.forEach(([n, sz, off]) => { if (A[n] < 0) return; gl.enableVertexAttribArray(A[n]); gl.vertexAttribPointer(A[n], sz, gl.FLOAT, false, stride * 4, off * 4); }); }
+  const MESH = [['aPos', 3, 0], ['aNrm', 3, 3], ['aCol', 4, 6], ['aKind', 1, 10]];
+  function frame(now) {
+    if (mort) return; requestAnimationFrame(frame);
+    if (!visible || !etat) return;
+    const t = (now - t0) / 1000, k = calme ? 1 : 0.075;
+    if (!libre && mode === 'site' && !calme) but.az = -0.42 + 0.3 * Math.sin(t * 0.11);
+    cam.az += (but.az - cam.az) * k; cam.el += (but.el - cam.el) * k; cam.dist += (but.dist - cam.dist) * k;
+    for (let j = 0; j < 3; j++) cam.t[j] += (but.t[j] - cam.t[j]) * k;
+    oeil = [cam.t[0] + cam.dist * Math.cos(cam.el) * Math.sin(cam.az), cam.t[1] + cam.dist * Math.sin(cam.el), cam.t[2] + cam.dist * Math.cos(cam.el) * Math.cos(cam.az)];
+    const PR = persp(FOV, W / H, 0.5, 220); PR[9] = mode === 'site' ? (W / H < 0.9 ? 0.46 : 0.5) : 0.0; mvp = mul(PR, lookAt(oeil, cam.t));
+    gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    gl.useProgram(pBg); gl.bindBuffer(gl.ARRAY_BUFFER, bBg); gl.enableVertexAttribArray(aB); gl.vertexAttribPointer(aB, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
+    gl.useProgram(pMesh); gl.uniformMatrix4fv(uM.uMVP, false, new Float32Array(mvp)); gl.uniform3f(uM.uCam, oeil[0], oeil[1], oeil[2]); gl.uniform1f(uM.uSel, sel);
+    bind(bV, aM, 11, MESH); gl.drawArrays(gl.TRIANGLES, 0, nV);
+    // jauges au-dessus des têtes de puits : mesure (clair) et valeur attendue par le modèle (violet)
+    let o = 0; const D = dynMesh, tmp = [];
+    etat.puits.forEach((e, i) => {
+      const p = puits[i], y = p.y0 + 1.25, h1 = e.arret || !(e.mes > 0) ? 0.02 : (e.mes / etat.whpMax) * 2.5, h2 = (e.virt / etat.whpMax) * 2.5;
+      tmp.length = 0; box(tmp, p.x + (etat.avec ? 0.17 : 0), y + h1 / 2, p.z, 0.24, h1, 0.24, [0.08, 0.13, 0.18, 1], 3);
+      if (etat.avec && e.virt > 0) box(tmp, p.x - 0.17, y + h2 / 2, p.z, 0.24, h2, 0.24, [0.42, 0.31, 0.88, 1], 3);
+      D.set(tmp, o); o += tmp.length;
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, bD); gl.bufferSubData(gl.ARRAY_BUFFER, 0, D.subarray(0, o)); bind(bD, aM, 11, MESH); gl.drawArrays(gl.TRIANGLES, 0, o / 11);
+    // translucides
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    bind(bT, aM, 11, MESH); gl.disable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, nTW, nT - nTW); gl.enable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, 0, nTW);
+    // particules, halos, alertes (additif)
+    const P = dynPts; let q = 0;
+    const pt = (x, y, z, r, g, b, a, sz, sh) => { P[q++] = x; P[q++] = y; P[q++] = z; P[q++] = r; P[q++] = g; P[q++] = b; P[q++] = a; P[q++] = sz; P[q++] = sh; };
+    etat.puits.forEach((e, i) => {
+      const p = puits[i], v = e.arret ? 0 : 0.035 + 0.075 * e.debit;
+      for (let j = 0; j < NP; j++) {
+        const ph = ((j * 0.61803 + i * 0.37) % 1 + (calme ? 0 : t * v)) % 1, c = trajet(i, ph), eau = ((j * 7 + i * 3) % NP) / NP < e.bsw;
+        const fade = Math.min(1, ph * 14, (1 - ph) * 10) * (e.arret ? 0.12 : 1) * (c[3] ? 0.75 : 1);
+        if (eau) pt(c[0], c[1], c[2], 0.25, 0.68, 0.86, 0.95 * fade, c[3] ? 0.26 : 0.5, 0); else pt(c[0], c[1], c[2], 0.96, 0.64, 0.14, 0.95 * fade, c[3] ? 0.26 : 0.5, 0);
+      }
+      for (let j = 0; j < NR; j++) {
+        const ph = ((j * 0.37 + i * 0.21) % 1 + (calme ? 0 : t * v * 1.6)) % 1, ang = j * 2.399 + i, rad = 2.3 * (1 - ph) + 0.12, eau = ((j * 5 + i) % NR) / NR < e.bsw, a = Math.min(1, ph * 6) * (e.arret ? 0.1 : 0.8);
+        pt(p.x + rad * Math.cos(ang), p.perf + 0.25 * Math.sin(ang * 1.7) * (1 - ph), p.z + rad * Math.sin(ang) * 0.8, eau ? 0.25 : 0.93, eau ? 0.68 : 0.62, eau ? 0.86 : 0.14, a, 0.32, 0);
+      }
+      const pul = e.arret ? 0.08 : 0.5 + 0.22 * Math.sin(t * (2 + e.freq / 12) + i);
+      pt(p.x, (p.esp0 + p.esp1) / 2, p.z, 1.0, 0.62, 0.16, pul, 2.8, 2);
+      pt(p.x, p.perf, p.z, 0.95, 0.55, 0.12, e.arret ? 0.05 : 0.35, 2.2, 2);
+      if (e.alerte) { const s = 1 + (calme ? 0 : 0.22 * Math.sin(t * 4)); pt(p.x, p.y0 + 0.7, p.z, 0.85, 0.25, 0.27, 0.95, 3.4 * s, 1); }
+      if (e.arret) pt(p.x, p.y0 + 0.7, p.z, 0.85, 0.25, 0.27, 0.9, 2.4, 1);
+      
+    });
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(pPts); gl.uniformMatrix4fv(uP.uMVP, false, new Float32Array(mvp)); gl.uniform1f(uP.uScale, H * 0.9);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.bufferSubData(gl.ARRAY_BUFFER, 0, P.subarray(0, q)); bind(bP, aP, 9, [['aPos', 3, 0], ['aCol', 4, 3], ['aSz', 2, 7]]);
+    gl.drawArrays(gl.POINTS, 0, q / 9); gl.depthMask(true);
+    // étiquettes HTML accrochées aux points 3D
+    for (const l of labels) {
+      const s = projeter(l.pos()); const ok = s && s[0] > -60 && s[0] < W / dpr + 60 && s[1] > -40 && s[1] < H / dpr + 40 && (!l.si || l.si());
+      l.el.style.display = ok ? '' : 'none';
+      if (ok) l.el.style.transform = `translate(${s[0].toFixed(1)}px,${s[1].toFixed(1)}px) translate(-50%,-100%)`;
+    }
+  }
+
+  /* ---------- interaction ---------- */
+  let drag = null;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: but.az, el: but.el, d: 0, souris: e.pointerType === 'mouse' }; try { canvas.setPointerCapture(e.pointerId); } catch (_) {} });
+  canvas.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.d = Math.max(drag.d, Math.hypot(dx, dy));
+    if (drag.d > 5) { libre = true; but.az = drag.az - dx * 0.0065; if (drag.souris) but.el = Math.min(1.05, Math.max(0.05, drag.el + dy * 0.005)); }
+  });
+  const fin = e => {
+    if (!drag) return; const clic = drag.d <= 5; drag = null;
+    if (clic && mvp) {
+      const r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 46;
+      puits.forEach((p, i) => { for (let s = 0; s <= 10; s++) { const c = projeter([p.x, p.fond + (p.y0 + 2.4 - p.fond) * s / 10, p.z]); if (c) { const d = Math.hypot(c[0] - x, c[1] - y); if (d < bd) { bd = d; best = i; } } } });
+      if (best >= 0 && opts.onSelect) opts.onSelect(best);
+    }
+  };
+  canvas.addEventListener('pointerup', fin); canvas.addEventListener('pointercancel', () => { drag = null; });
+  if (window.IntersectionObserver) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize(); requestAnimationFrame(frame);
+
+  return {
+    puits, resize,
+    etat(e) { etat = e; },
+    etiquettes(l) { labels = l; },
+    choisir(i) { sel = i; cadrage(); },
+    plonger(on) { mode = on ? 'puits' : 'site'; if (on) libre = true; cadrage(); },
+    zoom(f) { but.dist = Math.min(80, Math.max(5, but.dist * f)); },
+    get mode() { return mode; },
+    arreter() { mort = true; },
+  };
+}
+
+</script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  let D;
+  try { const r = await fetch('jumeau.json'); if (!r.ok) throw new Error('HTTP ' + r.status); D = await r.json(); }
+  catch (e) { const z = $('erreur'); z.hidden = false; z.textContent = 'Les données du modèle (jumeau.json) n’ont pas pu être chargées : ' + e.message + '. Rechargez la page.'; return; }
+  Core.init(D);
+  const W = Core.puits, NOM = w => 'P-' + (W.indexOf(w) + 1), P = D.preuves;
+  const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }), n1 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const f0 = v => nf.format(Math.round(v)), f1 = v => n1.format(v), sg = v => (v >= 0 ? '+' : '−') + f0(Math.abs(v));
+  const calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const C = { encre: '#14222d', sourd: '#55646f', trait: '#c7d1d7', craie: '#e8eef1', craie2: '#9fb0ba', filon: '#33414b', mod: '#6b4fe0', modN: '#9b8af5', huile: '#c9860f', huileN: '#d08f25', eau: '#1f87a8', eauN: '#3a9fc0', al: '#d93f45', alN: '#f06a6f' };
+
+  const demo = () => [{ jour: 12, w: 'W05', type: 'derive', vitesse: 2.5 }, { jour: 48, w: 'W02', type: 'depots', vitesse: 2 }, { jour: 96, w: 'W04', type: 'eau', delta: 12, tau: 20 }];
+  const S = { cfg: Object.assign({}, Core.DEFAUT, { scen: demo(), cons: [] }), sim: null, jour: 30, lecture: !calme, vit: 0, monde: 'A', sel: 4, plonge: false };
+  const VIT = [2, 6, 16];
+  const HJ = () => S.sim.H, d = () => Math.min(HJ() - 1, Math.max(0, Math.floor(S.jour)));
+  const monde = () => S.sim.puits[W[S.sel]][S.monde];
+
+  /* ---------- petits outils de tracé ---------- */
+  const X = (v, a, b, r0, r1) => r0 + ((v - a) / (b - a || 1)) * (r1 - r0);
+  function pas(lo, hi, n) { const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p, st = (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p, out = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) out.push(Math.round(v / st) * st); return out; }
+  const larg = (id, max) => Math.max(300, Math.min(max || 720, Math.round($(id).clientWidth || 560)));
+  const chemin = (xs, ys) => { let s = '', pen = false; for (let i = 0; i < xs.length; i++) { if (ys[i] === null || Number.isNaN(ys[i])) { pen = false; continue; } s += (pen ? 'L' : 'M') + xs[i].toFixed(1) + ' ' + ys[i].toFixed(1); pen = true; } return s; };
+  function bulle(host, svgSel, fn) {               // fn(xRatio) -> {html, x(px ratio), y(px ratio)} ou null
+    let b = host.querySelector('.bulle'); if (!b) { b = document.createElement('div'); b.className = 'bulle'; host.appendChild(b); }
+    const svg = host.querySelector('svg'); if (!svg) return;
+    const mv = e => { const r = svg.getBoundingClientRect(), o = fn((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); if (!o) { b.style.opacity = 0; return; } b.innerHTML = o.html; b.style.left = (o.x * r.width) + 'px'; b.style.top = (o.y * r.height) + 'px'; b.style.opacity = 1; };
+    svg.addEventListener('pointermove', mv); svg.addEventListener('pointerdown', mv); svg.addEventListener('pointerleave', () => { b.style.opacity = 0; });
+  }
+
+  /* ---------- scène 3D ---------- */
+  const hote = $('etq'), etqs = [], HAUT = [];
+  const scene = Scene3D($('coupe'), { onSelect: i => choisir(i) });
+  if (!scene) { $('coupe').style.display = 'none'; $('sans3d').hidden = false; }
+  W.forEach((w, i) => { const el = document.createElement('div'); el.className = 'etq'; hote.appendChild(el); etqs.push(el); });
+  const pompe = document.createElement('div'); pompe.className = 'etq pompe'; hote.appendChild(pompe);
+  if (scene) scene.etiquettes(etqs.map((el, i) => ({ el, pos: () => { const p = scene.puits[i]; return [p.x, p.y0 + 1.45 + (HAUT[i] || 1.5), p.z]; }, si: () => !S.plonge || i === S.sel }))
+    .concat([{ el: pompe, pos: () => { const p = scene.puits[S.sel]; return [p.x + 0.9, p.esp1 + 0.5, p.z]; }, si: () => S.plonge }]));
+
+  /* ---------- simulation ---------- */
+  function resimuler() { S.sim = Core.simulate(S.cfg); $('curseur').max = HJ() - 1; traceGain(); maj(true); }
+  function cumul(arr, t, v) { let n = 0; for (let i = 0; i <= t; i++) if (arr[i] === v) n++; return n; }
+
+  /* ---------- bilan ---------- */
+  let gainGeo = null;
+  function traceGain() {
+    const s = S.sim.site, H = HJ(), Wd = larg('g-gain', 760), etroit = Wd < 480, Hh = etroit ? 250 : 270, l = 40, r = etroit ? 112 : 132, t = 16, b = 30;
+    const tot = Array.from(s.cumA, (v, i) => v - s.cumB[i]), series = [['Total', tot, C.craie, 2.8], ['Essais de puits évités', s.cTest, C.modN, 1.8], ['Arrêts intempestifs évités', s.cTrip, C.huileN, 1.8], ['Incidents traités plus tôt', s.cDet, C.eauN, 1.8]];
+    let lo = 0, hi = 1; series.forEach(z => { for (const v of z[1]) { if (v < lo) lo = v; if (v > hi) hi = v; } }); hi *= 1.08; lo = lo < 0 ? lo * 1.15 : 0;
+    const xs = Array.from({ length: H }, (_, i) => X(i, 0, H - 1, l, Wd - r)), Y = v => X(v, lo, hi, Hh - b, t);
+    let g = '';
+    pas(lo, hi, 4).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width="${v === 0 ? 1.4 : 0.7}"/><text x="${l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11.5" fill="${C.craie2}">${f0(v / 1000)}</text>`; });
+    (etroit ? [0, 60, 120, 179] : [0, 30, 60, 90, 120, 150, 179]).forEach(j => { g += `<text x="${xs[j]}" y="${Hh - 9}" text-anchor="middle" font-size="11.5" fill="${C.craie2}">J ${j}</text>`; });
+    g += `<text x="${l - 8}" y="${t - 2}" text-anchor="end" font-size="11" fill="${C.craie2}">kbbl</text>`;
+    const fins = series.map(z => ({ n: z[0], y: Y(z[1][H - 1]), c: z[2] })).sort((a, b2) => a.y - b2.y);
+    for (let i = 1; i < fins.length; i++) if (fins[i].y - fins[i - 1].y < 15) fins[i].y = fins[i - 1].y + 15;
+    series.forEach(z => { g += `<path d="${chemin(xs, Array.from(z[1], Y))}" fill="none" stroke="${z[2]}" stroke-width="${z[3]}" stroke-linejoin="round"/>`; });
+    fins.forEach(f => { g += `<circle cx="${Wd - r + 8}" cy="${f.y - 4}" r="4" fill="${f.c}"/><text x="${Wd - r + 17}" y="${f.y}" font-size="11.5" fill="${C.craie}">${f.n.replace(' évités', '').replace(' traités plus tôt', ' vus tôt')}</text>`; });
+    g += `<g id="gcur"><line id="gcl" y1="${t}" y2="${Hh - b}" stroke="${C.craie2}" stroke-width="1" stroke-dasharray="3 3"/><circle id="gcp" r="5.5" fill="${C.craie}" stroke="#1b242b" stroke-width="2"/></g>`;
+    $('g-gain').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Huile gagnée cumulée avec le modèle, par cause, sur 180 jours">${g}</svg>`;
+    gainGeo = { xs, Y, tot, Wd, Hh, l, r };
+    bulle($('g-gain'), 'svg', px => { const j = Math.round(X(px * Wd, l, Wd - r, 0, H - 1)); if (j < 0 || j >= H) return null; return { html: `<b>Jour ${j}</b><br>Total ${sg(tot[j])} bbl<br>Essais évités ${sg(s.cTest[j])}<br>Arrêts évités ${sg(s.cTrip[j])}<br>Incidents vus tôt ${sg(s.cDet[j])}`, x: xs[j] / Wd, y: Y(tot[j]) / Hh }; });
+  }
+  function majBilan() {
+    const s = S.sim.site, j = d(), g = s.cumA[j] - s.cumB[j], cfg = S.sim.cfg;
+    $('gainlab').textContent = `Huile produite en plus grâce au modèle, au jour ${j}`;
+    $('gainbbl').innerHTML = `${sg(g)}<span>bbl</span>`; $('minigain').innerHTML = `${sg(g)} bbl<small>grâce au modèle</small>`;
+    $('gaindol').innerHTML = `soit <b>${sg(g * cfg.prix / 1000)} k$</b> à ${cfg.prix} $ le baril, sur ${f0(s.cumA[j] / 1000)} kbbl produits`;
+    let tA = 0, tB = 0, aA = 0, sB = 0; W.forEach(w => { const p = S.sim.puits[w]; tA += cumul(p.A.etat, j, 1); tB += cumul(p.B.etat, j, 1); for (let i = 0; i <= j; i++) { aA += p.A.alerte[i]; if (p.B.etat[i] === 2 && (i === 0 || p.B.etat[i - 1] !== 2)) sB++; } });
+    $('causes').innerHTML = [[C.modN, 'Essais de puits évités', s.cTest[j], `${tA} essais avec le modèle, ${tB} sans`], [C.huileN, 'Arrêts intempestifs évités', s.cTrip[j], `${sB} arrêt${sB > 1 ? 's' : ''} sans le modèle`], [C.eauN, 'Incidents traités plus tôt', s.cDet[j], `${aA} alerte${aA > 1 ? 's' : ''} du modèle jusqu’ici`]]
+      .map(c => `<li><i style="background:${c[0]}"></i><span>${c[1]}<br><span class="petit">${c[3]}</span></span><b>${sg(c[2])} bbl</b></li>`).join('');
+    if (gainGeo) { const x = gainGeo.xs[j], y = gainGeo.Y(gainGeo.tot[j]); $('gcl').setAttribute('x1', x); $('gcl').setAttribute('x2', x); $('gcp').setAttribute('cx', x); $('gcp').setAttribute('cy', y); }
+    $('gainnote').textContent = `Avec le modèle : un essai tous les ${cfg.T_A} jours et à chaque alerte. Sans : un essai tous les ${cfg.T_B} jours, comme dans l’historique du champ.`;
+  }
+
+  /* ---------- étiquettes et état de la scène ---------- */
+  function majScene() {
+    const j = d(), avec = S.monde === 'A'; let whpMax = 1;
+    const etats = W.map((w, i) => {
+      const p = S.sim.puits[w], o = p[S.monde], e = D.ancres[w]; let al = false;
+      if (avec) for (let k = Math.max(0, j - 4); k <= j; k++) if (o.alerte[k]) al = true;
+      const arret = o.etat[j] === 2, mes = o.mes[j], virt = o.virt[j]; whpMax = Math.max(whpMax, p.PSH);
+      let drap = arret ? '<span class="drap ar">à l’arrêt</span>' : al ? '<span class="drap al">alerte</span>' : o.etat[j] === 1 ? '<span class="drap es">essai de puits</span>' : o.etat[j] === 3 ? '<span class="drap es">nettoyage</span>' : '';
+      etqs[i].className = 'etq' + (i === S.sel ? ' actif' : '');
+      etqs[i].innerHTML = `<span class="nom">${NOM(w)}</span><div class="v"><b>${arret ? '—' : f0(mes)}</b> psi<span class="lib"> mesurés</span>${avec ? `<br><span class="mod"><b>${f0(virt)}</b><span class="lib"> attendus</span></span>` : ''}</div>${drap}`;
+      HAUT[i] = 2.5 * Math.max(arret ? 0 : mes, avec ? virt : 0) / 420;
+      return { debit: Math.min(1, o.q[j] / (1.5 * e.Rate)), bsw: o.bsw[j] / 100, freq: o.f[j], mes, virt, alerte: al, arret };
+    });
+    const o = monde(), w = W[S.sel];
+    pompe.innerHTML = `<span class="nom">Pompe ${NOM(w)}</span><div class="v"><b>${f1(o.f[j])}</b> Hz<br>aspiration <b>${f0(o.pi[j])}</b> psi<br>+<b>${f0(o.dp[j])}</b> psi par la pompe<br>refoulement <b>${f0(o.pd[j])}</b> psi</div>`;
+    if (scene) scene.etat({ avec, whpMax: 420, puits: etats });
+  }
+
+  /* ---------- fiche du puits ---------- */
+  function jauge() {
+    const j = d(), w = W[S.sel], p = S.sim.puits[w], o = monde(), avec = S.monde === 'A', Wd = larg('g-jauge'), Hh = 86, l = 14, r = 14;
+    const lo = Math.min(o.flp[j], o.virt[j] - p.q80) - 25, hi = p.PSH + 25, Xp = v => X(v, lo, hi, l, Wd - r), y = 44;
+    let g = `<line x1="${l}" x2="${Wd - r}" y1="${y}" y2="${y}" stroke="${C.filon}" stroke-width="6" stroke-linecap="round"/>`;
+    pas(lo, hi, Wd < 420 ? 4 : 6).forEach(v => { g += `<text x="${Xp(v)}" y="${Hh - 6}" text-anchor="middle" font-size="11" fill="${C.craie2}">${f0(v)}</text><line x1="${Xp(v)}" x2="${Xp(v)}" y1="${y + 8}" y2="${y + 13}" stroke="${C.craie2}" stroke-width="1"/>`; });
+    g += `<line x1="${Xp(o.flp[j])}" x2="${Xp(o.flp[j])}" y1="${y - 9}" y2="${y + 9}" stroke="${C.craie2}" stroke-width="2"/><text x="${Xp(o.flp[j])}" y="${y - 14}" text-anchor="middle" font-size="11" fill="${C.craie2}">ligne</text>`;
+    g += `<line x1="${Xp(p.PSH)}" x2="${Xp(p.PSH)}" y1="${y - 12}" y2="${y + 12}" stroke="${C.alN}" stroke-width="2.5"/><text x="${Xp(p.PSH)}" y="${y - 17}" text-anchor="end" font-size="11" fill="${C.alN}">sécurité pression haute</text>`;
+    if (avec) g += `<rect x="${Xp(o.virt[j] - p.q80)}" y="${y - 7}" width="${Xp(o.virt[j] + p.q80) - Xp(o.virt[j] - p.q80)}" height="14" rx="4" fill="${C.modN}" opacity=".32"/><line x1="${Xp(o.virt[j])}" x2="${Xp(o.virt[j])}" y1="${y - 11}" y2="${y + 11}" stroke="${C.modN}" stroke-width="3"/>`;
+    if (!Number.isNaN(o.mes[j])) g += `<circle cx="${Xp(o.mes[j])}" cy="${y}" r="6.5" fill="${C.craie}" stroke="${'#1b242b'}" stroke-width="2"/>`;
+    $('g-jauge').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Pression en tête de puits : mesure, valeur attendue par le modèle, pression de ligne et seuil de sécurité">${g}</svg>`;
+  }
+  function residu() {
+    const j = d(), w = W[S.sel], p = S.sim.puits[w], o = monde(), avec = S.monde === 'A', Wd = larg('g-residu'), Hh = 190, l = 38, r = 12, t = 12, b = 26, N = 90, a = Math.max(0, j - N + 1);
+    const js = []; for (let i = a; i <= j; i++) js.push(i);
+    const xs = js.map(i => X(i, a, Math.max(a + N - 1, j), l, Wd - r)); let g = '';
+    if (avec) {
+      let m = p.seuil * 1.7; js.forEach(i => { if (!Number.isNaN(o.res[i])) m = Math.max(m, Math.abs(o.res[i]) * 1.1, Math.abs(o.z[i]) * 1.1); }); m = Math.min(m, p.seuil * 8);
+      const Y = v => X(Math.max(-m, Math.min(m, v)), -m, m, Hh - b, t);
+      g += `<rect x="${l}" y="${Y(p.seuil)}" width="${Wd - r - l}" height="${Y(-p.seuil) - Y(p.seuil)}" fill="${C.modN}" opacity=".13"/><line x1="${l}" x2="${Wd - r}" y1="${Y(0)}" y2="${Y(0)}" stroke="${C.filon}" stroke-width="1"/>`;
+      pas(-m, m, 4).forEach(v => { g += `<text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${v > 0 ? '+' : ''}${f0(v)}</text>`; });
+      g += `<path d="${chemin(xs, js.map(i => Y(o.res[i])))}" fill="none" stroke="${C.craie2}" stroke-width="1" opacity=".8"/><path d="${chemin(xs, js.map(i => Y(o.z[i])))}" fill="none" stroke="${C.modN}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      js.forEach((i, k) => { if (o.alerte[i]) g += `<circle cx="${xs[k]}" cy="${Y(o.z[i])}" r="6" fill="${C.alN}" stroke="#1b242b" stroke-width="2"/>`; });
+      g += `<text x="${Wd - r}" y="${Y(p.seuil) - 5}" text-anchor="end" font-size="11" fill="${C.modN}">seuil d’alerte ±${f0(p.seuil)} psi</text>`;
+      $('fresnote').innerHTML = `Écart entre mesure et attendu sur ${js.length} jours. Trait fin : écart du jour. Trait violet : écart lissé, celui qui déclenche l’alerte. <span class="source d">mesuré</span> Seuil et bruit viennent des erreurs réelles du modèle sur ${NOM(w)} (${w} dans les données).`;
+      window.__res = { js, xs, Y, o, Wd, Hh };
+    } else {
+      let lo = 1e9, hi = -1e9; js.forEach(i => { if (!Number.isNaN(o.mes[i])) { lo = Math.min(lo, o.mes[i]); hi = Math.max(hi, o.mes[i]); } }); lo -= 15; hi += 15; const Y = v => X(v, lo, hi, Hh - b, t);
+      pas(lo, hi, 4).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width=".7"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${f0(v)}</text>`; });
+      g += `<path d="${chemin(xs, js.map(i => Y(o.mes[i])))}" fill="none" stroke="${C.craie}" stroke-width="1.8"/>`;
+      $('fresnote').textContent = 'Sans modèle, il n’y a que la mesure. Rien ne dit si elle est normale pour les conditions du jour : une dérive lente du capteur ou un tubing qui s’encrasse ressemblent à une journée ordinaire.';
+      window.__res = { js, xs, Y, o, Wd, Hh, sans: true };
+    }
+    [0, Math.floor((js.length - 1) / 2), js.length - 1].forEach(k => { g += `<text x="${xs[k]}" y="${Hh - 7}" text-anchor="${k === 0 ? 'start' : k === js.length - 1 ? 'end' : 'middle'}" font-size="11" fill="${C.craie2}">J ${js[k]}</text>`; });
+    $('g-residu').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="${avec ? 'Écart entre la pression mesurée et la pression attendue par le modèle' : 'Pression mesurée en tête de puits'}">${g}</svg>`;
+    bulle($('g-residu'), 'svg', px => { const R = window.__res, x = px * R.Wd; let k = 0, bd = 1e9; R.xs.forEach((v, i) => { if (Math.abs(v - x) < bd) { bd = Math.abs(v - x); k = i; } }); const i = R.js[k]; if (Number.isNaN(R.o.mes[i])) return { html: `<b>Jour ${i}</b><br>puits à l’arrêt`, x: R.xs[k] / R.Wd, y: 0.3 };
+      return R.sans ? { html: `<b>Jour ${i}</b><br>mesure ${f0(R.o.mes[i])} psi`, x: R.xs[k] / R.Wd, y: R.Y(R.o.mes[i]) / R.Hh } : { html: `<b>Jour ${i}</b><br>mesure ${f0(R.o.mes[i])} psi, attendu ${f0(R.o.virt[i])}<br>écart lissé ${sg(R.o.z[i])} psi`, x: R.xs[k] / R.Wd, y: R.Y(R.o.z[i]) / R.Hh }; });
+  }
+  function echelle() {
+    const j = d(), o = monde(), Wd = larg('g-echelle'), etroit = Wd < 440, Hh = 268, l = 40, r = 4, t = 20, b = 46, arret = o.etat[j] === 2;
+    const pi = o.pi[j], dp = o.dp[j], pd = o.pd[j], whp = arret ? o.flp[j] : o.whp[j], flp = o.flp[j];
+    const cols = [[etroit ? 'Aspir.' : 'Aspiration', 0, pi, C.craie2, f0(pi)], ['Pompe', pi, pd, C.huileN, '+' + f0(dp)], [etroit ? 'Refoul.' : 'Refoulement', 0, pd, C.craie2, f0(pd)], ['Colonne', whp, pd, '#5d7786', '−' + f0(pd - whp)], [etroit ? 'Tête' : 'Tête de puits', 0, whp, C.craie, f0(whp)], ['Duse', flp, whp, '#5d7786', '−' + f0(whp - flp)], ['Ligne', 0, flp, C.craie2, f0(flp)]];
+    const hi = pd * 1.08, Y = v => X(v, 0, hi, Hh - b, t), bw = (Wd - l - r) / cols.length; let g = '';
+    pas(0, hi, 4).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width=".7"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${f0(v)}</text>`; });
+    cols.forEach((c, i) => {
+      const x = l + i * bw + bw * 0.16, w2 = bw * 0.68, y0 = Y(Math.max(c[1], c[2])), h = Math.max(2.5, Y(Math.min(c[1], c[2])) - y0);
+      g += `<rect x="${x}" y="${y0}" width="${w2}" height="${h}" rx="3" fill="${c[3]}"/><text x="${x + w2 / 2}" y="${y0 - 6}" text-anchor="middle" font-size="${etroit ? 11 : 12.5}" font-weight="600" fill="${C.craie}">${c[4]}</text><text x="${x + w2 / 2}" y="${Hh - b + 17}" text-anchor="middle" font-size="${etroit ? 10.5 : 11.5}" fill="${C.craie2}">${c[0]}</text>`;
+      if (i < cols.length - 1) { const yy = Y(i % 2 === 0 ? c[2] : cols[i + 1][2]); g += `<line x1="${x + w2}" x2="${x + bw}" y1="${yy}" y2="${yy}" stroke="${C.craie2}" stroke-width="1" stroke-dasharray="2 3"/>`; }
+    });
+    g += `<text x="${l - 7}" y="${t - 7}" text-anchor="end" font-size="11" fill="${C.craie2}">psi</text>`; $('echnote').textContent = arret ? 'Puits à l’arrêt : pas de débit, la tête de puits est à la pression de ligne.' : `Fréquence ${f1(o.f[j])} Hz, duse ${f0(o.S[j])}, débit ${f0(o.q[j])} bbl/j dont ${f0(o.bsw[j])} % d’eau (ordre de grandeur).`;
+    $('g-echelle').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Bilan de pression du puits, de l’aspiration de la pompe à la ligne de surface">${g}</svg>`;
+  }
+  function majFiche(tout) {
+    const j = d(), w = W[S.sel], p = S.sim.puits[w], o = monde(), avec = S.monde === 'A', e = D.ancres[w], arret = o.etat[j] === 2;
+    $('fnom').innerHTML = `Puits ${NOM(w)}<span>calé sur ${w}, état du ${new Date(e.date).toLocaleDateString('fr-FR')}</span>`;
+    const dc = avec ? Core.domainClass(o.dom[j]) : 0, pu = [];
+    pu.push(`<span class="puce${arret ? ' al' : ''}">${arret ? 'À l’arrêt' : o.etat[j] === 1 ? 'Essai de puits en cours' : o.etat[j] === 3 ? 'Nettoyage en cours' : 'En production'}</span>`);
+    if (avec) { pu.push(`<span class="puce mo">Modèle : ${['dans son domaine', 'en limite de domaine', 'hors domaine'][dc]}</span>`); let al = false; for (let k = Math.max(0, j - 4); k <= j; k++) if (o.alerte[k]) al = true; if (al) pu.push('<span class="puce al">Alerte en cours</span>'); }
+    pu.push(`<span class="puce">Dernier essai : ${f0(o.qtest[j])} bbl/j, ${f0(o.bswtest[j])} % d’eau</span>`);
+    $('fpuces').innerHTML = pu.join('');
+    $('ftxt').textContent = avec ? 'La mesure du capteur, et ce que le modèle attend à partir des autres capteurs du puits. La bande violette contient la mesure 8 jours sur 10 quand tout va bien.' : 'Ce que voit l’exploitant sans le modèle : la mesure du capteur, la pression de ligne et le seuil de sécurité.';
+    $('ftete').innerHTML = `<div class="tetepuits"><div><div class="lab">mesurée</div><div class="val">${arret ? '—' : f0(o.mes[j])}<small>psi</small></div></div>${avec ? `<div class="mod"><div class="lab">attendue par le modèle</div><div class="val">${f0(o.virt[j])}<small>± ${f0(p.q80)} psi</small></div></div>` : ''}</div>`;
+    jauge(); residu(); echelle(); majJournal();
+    if (tout) reglages();
+  }
+  function majJournal() {
+    const j = d(), ev = S.sim.journal.filter(x => x.jour <= j && (x.monde === S.monde || x.monde === 'AB')).slice(-8).reverse();
+    $('journal').innerHTML = ev.length ? ev.map(x => `<li class="${x.type}"><span class="j">J ${x.jour}</span><span class="p">${NOM(x.w)}</span><span class="t">${x.texte}</span></li>`).join('') : `<li class="vide">Rien à signaler pour l’instant${S.monde === 'B' ? ' : sans modèle, le journal ne se remplit qu’aux essais programmés et aux arrêts' : ''}.</li>`;
+  }
+
+  /* ---------- « et si ? » ---------- */
+  function reglages() {
+    const j = d(), w = W[S.sel], o = monde(), e = D.ancres[w], L = D.limites[w], rf = $('rf'), rs = $('rs');
+    rf.min = Math.max(22, Math.floor(Math.min(L.Freq[0], e.Freq - 5))); rf.max = Math.min(64, Math.ceil(Math.max(L.Freq[1], e.Freq + 5)) + 2); rf.value = o.f[j];
+    rs.min = Math.max(8, Math.floor(Math.min(L.Choke[0], e.Choke * 0.75))); rs.max = Math.ceil(Math.max(L.Choke[1], e.Choke * 1.25)) + 4; rs.value = o.S[j];
+    apercu();
+  }
+  function apercu() {
+    const j = d(), w = W[S.sel], p = S.sim.puits[w], o = monde(), f = +$('rf').value, s = +$('rs').value;
+    $('of').textContent = f1(f) + ' Hz'; $('os').textContent = f0(s);
+    const a = Core.apercu(w, f, s, o.flp[j], o.bswtest[j], o.qtest[j], o.bswtest[j]), act = Core.apercu(w, o.f[j], o.S[j], o.flp[j], o.bswtest[j], o.qtest[j], o.bswtest[j]);
+    const change = Math.abs(f - o.f[j]) > 0.01 || Math.abs(s - o.S[j]) > 0.01; $('appliquer').disabled = !change || !a; $('annuler').disabled = !change;
+    if (!a || !act) { $('apercu').innerHTML = '<div>Point de fonctionnement introuvable pour cette consigne.</div>'; return; }
+    const dc = Core.domainClass(a.dom), marge = p.PSH - a.modele, dq = a.huile - act.huile;
+    $('apercu').innerHTML = `<div><b class="m">${f0(a.modele)} psi</b>pression en tête attendue (± ${f0(p.q80)})</div><div><b>${f0(a.Rate)} bbl/j</b>débit liquide, ordre de grandeur</div><div><b>${change ? sg(dq) : '±0'} bbl/j</b>huile, par rapport à aujourd’hui</div><div><b>${f0(a.DPp)} psi</b>apportés par la pompe</div><div><b class="${marge < 15 ? 'hd' : ''}">${f0(marge)} psi</b>de marge avant la sécurité</div><div><b class="${dc === 2 ? 'hd' : ''}">${['Connu', 'En limite', 'Jamais vu'][dc]}</b>${['le modèle a vu des points proches', 'peu de points proches à l’entraînement', 'hors domaine : prévision à ne pas croire'][dc]}</div>`;
+  }
+
+  /* ---------- rafraîchissement ---------- */
+  let dernier = -1;
+  function maj(tout) {
+    const j = d(); dernier = j;
+    $('jour').innerHTML = `J ${j}<small>sur ${HJ()}</small>`; $('curseur').value = j;
+    $('lecture').textContent = S.lecture ? 'Pause' : j >= HJ() - 1 ? 'Rejouer' : 'Lecture';
+    majBilan(); majScene(); majFiche(tout);
+  }
+  function choisir(i) { S.sel = i; if (scene) scene.choisir(i); document.querySelectorAll('#choix button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); maj(true); }
+  let avant = performance.now();
+  function boucle(now) {
+    requestAnimationFrame(boucle); const dt = Math.min(0.1, (now - avant) / 1000); avant = now;
+    if (S.lecture) { S.jour += dt * VIT[S.vit]; if (S.jour >= HJ() - 1) { S.jour = HJ() - 1; S.lecture = false; maj(false); } }
+    if (d() !== dernier) maj(false);
+  }
+
+  /* ---------- commandes ---------- */
+  $('choix').innerHTML = W.map((w, i) => `<button type="button" aria-pressed="${i === S.sel}">${NOM(w)}</button>`).join('');
+  document.querySelectorAll('#choix button').forEach((b, i) => b.addEventListener('click', () => choisir(i)));
+  $('plonger').addEventListener('click', () => { S.plonge = !S.plonge; if (scene) scene.plonger(S.plonge); $('plonger').textContent = S.plonge ? 'Remonter en surface' : 'Plonger jusqu’à la pompe'; $('sol').classList.toggle('sous', S.plonge); majScene(); });
+  $('tourg').addEventListener('click', () => scene && scene.zoom(0.82)); $('tourd').addEventListener('click', () => scene && scene.zoom(1.22));
+  $('plein').addEventListener('click', () => { const el = $('sol'); try { (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen()).catch(() => {}); } catch (_) {} });
+  document.addEventListener('fullscreenchange', () => { if (scene) setTimeout(scene.resize, 60); });
+  $('lecture').addEventListener('click', () => { if (!S.lecture && d() >= HJ() - 1) S.jour = 0; S.lecture = !S.lecture; maj(false); });
+  $('vitesse').addEventListener('click', () => { S.vit = (S.vit + 1) % VIT.length; $('vitesse').textContent = 'Vitesse ×' + [1, 3, 8][S.vit]; });
+  $('curseur').addEventListener('input', e => { S.jour = +e.target.value; S.lecture = false; maj(true); });
+  const mondeBtn = m => { S.monde = m; $('mA').setAttribute('aria-pressed', m === 'A'); $('mB').setAttribute('aria-pressed', m === 'B'); maj(true); };
+  $('mA').addEventListener('click', () => mondeBtn('A')); $('mB').addEventListener('click', () => mondeBtn('B'));
+  $('rf').addEventListener('input', apercu); $('rs').addEventListener('input', apercu);
+  $('annuler').addEventListener('click', reglages);
+  $('appliquer').addEventListener('click', () => { const j = d(); S.cfg.cons = S.cfg.cons.filter(c => !(c.w === W[S.sel] && c.jour > j)).concat([{ jour: j + 1, w: W[S.sel], f: +$('rf').value, S: +$('rs').value }]); if (S.jour < HJ() - 2) S.jour = j + 1; resimuler(); });
+  document.querySelectorAll('[data-scen]').forEach(b => b.addEventListener('click', () => {
+    const j = d(), t = b.dataset.scen, base = { jour: j + 1, w: W[S.sel], type: t };
+    S.cfg.scen = S.cfg.scen.concat([t === 'eau' ? Object.assign(base, { delta: 12, tau: 20 }) : Object.assign(base, { vitesse: t === 'derive' ? 2.5 : 2 })]); if (!S.lecture && !calme) S.lecture = true; resimuler();
+  }));
+  $('raz').addEventListener('click', () => { S.cfg.scen = demo(); S.cfg.cons = []; S.jour = 0; S.lecture = !calme; resimuler(); });
+  const HYP = [['prix', 'Prix du baril ($)', 1, 20, 200, 'h'], ['T_B', 'Essais sans le modèle : tous les (jours)', 1, 5, 90, 'd'], ['T_A', 'Essais avec le modèle : tous les (jours)', 1, 7, 180, 'h'], ['h_test', 'Production différée par essai (heures)', 0.5, 0, 24, 'h'], ['d_act', 'Délai d’intervention après diagnostic (jours)', 1, 1, 15, 'h'], ['t_trip', 'Durée d’un arrêt intempestif (jours)', 0.5, 0.5, 7, 'h']];
+  $('hyp').innerHTML = HYP.map(h => `<label for="h-${h[0]}"><span>${h[1]}<span class="source ${h[5]}">${h[5] === 'd' ? 'd’après les données' : 'hypothèse'}</span></span><input id="h-${h[0]}" type="number" inputmode="decimal" step="${h[2]}" min="${h[3]}" max="${h[4]}" value="${S.cfg[h[0]]}"></label>`).join('');
+  HYP.forEach(h => $('h-' + h[0]).addEventListener('change', e => { const v = Math.min(h[4], Math.max(h[3], +e.target.value || S.cfg[h[0]])); e.target.value = v; S.cfg[h[0]] = v; resimuler(); }));
+
+  /* ---------- preuves ---------- */
+  const virg = (v, n) => v.toFixed(n).replace('.', ',');
+  function tracePreuves() {
+    const Hh = 250;
+    { const Wd = larg('p1'), etroit = Wd < 440, pr = etroit ? ['au hasard', '30 j', '90 j', '180 j'] : P.fuite.protocoles.slice(0, 4), l = 42, r = 112, t = 16, b = 34, xs = pr.map((_, i) => X(i, 0, 3, l + 22, Wd - r - 6)), Y = v => X(v, 0.90, 1.0, Hh - b, t);
+      const ser = [['M6 mélange lisse', 'modèle retenu', C.modN, 2.6], ['M5 mélange flexible', 'arbres + réseau', C.huileN, 1.8], ['M1 ridge par puits', 'linéaire seul', C.eauN, 1.8]]; let g = '';
+      pas(0.90, 1.0, 5).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width=".7"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${virg(v, 2)}</text>`; });
+      pr.forEach((n, i) => { g += `<text x="${xs[i]}" y="${Hh - 12}" text-anchor="middle" font-size="11" fill="${C.craie2}">${n}</text>`; });
+      const fins = ser.map(s => ({ s, y: Y(P.fuite.R2[s[0]][3]) })).sort((a, b2) => a.y - b2.y); for (let i = 1; i < fins.length; i++) if (fins[i].y - fins[i - 1].y < 14) fins[i].y = fins[i - 1].y + 14;
+      ser.forEach(s => { const ys = P.fuite.R2[s[0]].slice(0, 4).map(Y); g += `<path d="${chemin(xs, ys)}" fill="none" stroke="${s[2]}" stroke-width="${s[3]}"/>` + xs.map((x, i) => `<circle cx="${x}" cy="${ys[i]}" r="4" fill="${s[2]}" stroke="#12191e" stroke-width="2"/>`).join(''); });
+      fins.forEach(f => { g += `<circle cx="${Wd - r + 6}" cy="${f.y}" r="4" fill="${f.s[2]}"/><text x="${Wd - r + 15}" y="${f.y + 4}" font-size="11.5" fill="${C.craie}">${f.s[1]}</text>`; });
+      $('p1').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="R² hors échantillon selon la longueur des blocs retirés">${g}</svg>`;
+      bulle($('p1'), 'svg', px => { let k = 0, bd = 1e9; xs.forEach((v, i) => { if (Math.abs(v - px * Wd) < bd) { bd = Math.abs(v - px * Wd); k = i; } }); return { html: `<b>${P.fuite.protocoles[k]}</b><br>` + ser.map(s => `${s[1]} : R² ${virg(P.fuite.R2[s[0]][k], 3)}`).join('<br>'), x: xs[k] / Wd, y: Y(P.fuite.R2['M6 mélange lisse'][k]) / Hh }; }); }
+    { const Wd = larg('p2'), pts = P.test.points, l = 42, r = 12, t = 14, b = 36, lo = 40, hi = 760, Xp = v => X(v, lo, hi, l, Wd - r), Y = v => X(v, lo, hi, Hh - b, t); let g = '';
+      pas(100, 700, 4).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width=".7"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${v}</text><text x="${Xp(v)}" y="${Hh - 19}" text-anchor="middle" font-size="11" fill="${C.craie2}">${v}</text>`; });
+      g += `<line x1="${Xp(lo)}" y1="${Y(lo)}" x2="${Xp(hi)}" y2="${Y(hi)}" stroke="${C.craie2}" stroke-width="1"/>` + pts.map(p => `<circle cx="${Xp(p[1]).toFixed(1)}" cy="${Y(Math.max(lo, Math.min(hi, p[2]))).toFixed(1)}" r="2.3" fill="${C.modN}" opacity=".62"/>`).join('');
+      g += `<text x="${Wd - r}" y="${Hh - 4}" text-anchor="end" font-size="11" fill="${C.craie2}">pression mesurée (psi)</text><text x="${l + 6}" y="${t + 4}" font-size="11" fill="${C.craie2}">prédite (psi)</text>`;
+      $('p2').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Pression prédite contre pression mesurée sur le jeu de test">${g}</svg>`;
+      bulle($('p2'), 'svg', (px, py) => { let k = -1, bd = 14; pts.forEach((p, i) => { const dd = Math.hypot(Xp(p[1]) - px * Wd, Y(p[2]) - py * Hh); if (dd < bd) { bd = dd; k = i; } }); if (k < 0) return null; const p = pts[k]; return { html: `<b>${NOM(p[0])}</b><br>mesurée ${f0(p[1])} psi<br>prédite ${f0(p[2])} psi`, x: Xp(p[1]) / Wd, y: Y(p[2]) / Hh }; }); }
+    { const Wd = larg('p3'), A = P.autonomie, l = 36, r = 116, t = 18, b = 34, hmax = Math.max(...A.persistance) * 1.08, xs = A.horizons.map(h => X(Math.log(h), 0, Math.log(90), l + 8, Wd - r - 6)), Y = v => X(v, 0, hmax, Hh - b, t); let g = '';
+      pas(0, hmax, 4).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width=".7"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${f0(v)}</text>`; });
+      A.horizons.forEach((h, i) => { g += `<text x="${xs[i]}" y="${Hh - 14}" text-anchor="middle" font-size="11" fill="${C.craie2}">${h} j</text>`; });
+      const ser = [['persistance', 'sans modèle', C.craie2, 1.8, '5 4'], ['flexible', 'arbres + réseau', C.huileN, 1.8, ''], ['modele', 'modèle retenu', C.modN, 2.6, '']];
+      const fins = ser.map(s => ({ s, y: Y(A[s[0]][6]) })).sort((a, b2) => a.y - b2.y); for (let i = 1; i < fins.length; i++) if (fins[i].y - fins[i - 1].y < 14) fins[i].y = fins[i - 1].y + 14;
+      ser.forEach(s => { const ys = A[s[0]].map(Y); g += `<path d="${chemin(xs, ys)}" fill="none" stroke="${s[2]}" stroke-width="${s[3]}" stroke-dasharray="${s[4]}"/>` + xs.map((x, i) => `<circle cx="${x}" cy="${ys[i]}" r="3.6" fill="${s[2]}" stroke="#12191e" stroke-width="1.6"/>`).join(''); });
+      fins.forEach(f => { g += `<text x="${Wd - r + 10}" y="${f.y + 4}" font-size="11.5" fill="${C.craie}">${f.s[1]}</text>`; });
+      g += `<text x="${l + 8}" y="${t - 5}" font-size="11" fill="${C.craie2}">erreur moyenne (psi)</text>`;
+      $('p3').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Erreur du capteur virtuel selon le nombre de jours depuis la perte du capteur">${g}</svg>`;
+      bulle($('p3'), 'svg', px => { let k = 0, bd = 1e9; xs.forEach((v, i) => { if (Math.abs(v - px * Wd) < bd) { bd = Math.abs(v - px * Wd); k = i; } }); return { html: `<b>${A.horizons[k]} jours sans capteur</b><br>modèle retenu ${f1(A.modele[k])} psi<br>arbres + réseau ${f1(A.flexible[k])} psi<br>sans modèle ${f1(A.persistance[k])} psi`, x: xs[k] / Wd, y: Y(A.modele[k]) / Hh }; }); }
+    { const Wd = larg('p4'), pts = P.manoeuvres.points, l = 42, r = 12, t = 14, b = 36, lo = -60, hi = 180, Xp = v => X(Math.max(lo, Math.min(hi, v)), lo, hi, l, Wd - r), Y = v => X(Math.max(lo, Math.min(hi, v)), lo, hi, Hh - b, t); let g = '';
+      pas(lo, hi, 4).forEach(v => { g += `<line x1="${l}" x2="${Wd - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C.filon}" stroke-width="${v === 0 ? 1.2 : 0.7}"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${C.craie2}">${v > 0 ? '+' : ''}${v}</text><text x="${Xp(v)}" y="${Hh - 19}" text-anchor="middle" font-size="11" fill="${C.craie2}">${v > 0 ? '+' : ''}${v}</text>`; });
+      g += `<line x1="${Xp(lo)}" y1="${Y(lo)}" x2="${Xp(hi)}" y2="${Y(hi)}" stroke="${C.craie2}" stroke-width="1"/>` + pts.map(p => `<circle cx="${Xp(p[2]).toFixed(1)}" cy="${Y(p[3]).toFixed(1)}" r="5" fill="${C.modN}" stroke="#12191e" stroke-width="1.6"/>`).join('');
+      g += `<text x="${Wd - r}" y="${Hh - 4}" text-anchor="end" font-size="11" fill="${C.craie2}">variation prévue (psi)</text><text x="${l + 6}" y="${t + 4}" font-size="11" fill="${C.craie2}">variation observée (psi)</text>`;
+      $('p4').innerHTML = `<svg viewBox="0 0 ${Wd} ${Hh}" role="img" aria-label="Variation de pression prévue contre variation observée lors des manœuvres réelles">${g}</svg>`;
+      bulle($('p4'), 'svg', (px, py) => { let k = -1, bd = 18; pts.forEach((p, i) => { const dd = Math.hypot(Xp(p[2]) - px * Wd, Y(p[3]) - py * Hh); if (dd < bd) { bd = dd; k = i; } }); if (k < 0) return null; const p = pts[k]; return { html: `<b>Manœuvre sur ${p[0]}</b><br>prévue ${sg(p[2])} psi<br>observée ${sg(p[3])} psi`, x: Xp(p[2]) / Wd, y: Y(p[3]) / Hh }; }); }
+  }
+  function preuves() {
+    const out = [], r6 = P.fuite.R2['M6 mélange lisse'], G = P.test.global, A = P.autonomie, B = P.manoeuvres.bilan, Q = P.manoeuvres.debit;
+    const kM = Object.keys(B).find(k => k.includes('M6')), kF = Object.keys(B).find(k => k.includes('M5')), kR = Object.keys(B).find(k => k.includes('rien')), kP = Object.keys(B).find(k => k.includes('physique') && !k.includes('M6'));
+    out.push(`<article class="preuve"><h3>Le score dépend de la sévérité du test</h3><p>Même modèle, mêmes données : R² de <b>${virg(r6[0], 3)}</b> si l’on tire les jours de test au hasard, <b>${virg(r6[3], 2)}</b> quand on retire des semestres entiers, et <b>${virg(r6[4], 2)}</b> sur le futur sans recalage. Un tirage au hasard mesure surtout la recopie entre jours voisins. <span class="source d">mesuré</span></p><div class="graphe" id="p1"></div><p class="petit">R² en validation croisée sur les données de développement, selon la longueur des blocs retirés. Les arbres apprennent presque par cœur : ${f1(P.fuite.mae_train['M2 gradient boosting'])} psi d’erreur à l’entraînement, ${f1(P.fuite.MAE['M2 gradient boosting'][1])} en validation.</p></article>`);
+    const rows = W.map(w => { const s = P.test.puits[w]; return `<tr><td>${NOM(w)} (${w})</td><td>${s.n}</td><td>${f1(s.MAE)}</td><td>${f1(s['erreur médiane'])}</td></tr>`; }).join('');
+    out.push(`<article class="preuve"><h3>Sur ${f0(P.test.n)} journées jamais vues</h3><p>Des mois entiers mis de côté avant tout apprentissage, dans tous les régimes de chaque puits. Erreur médiane <b>${f1(G['erreur médiane'])} psi</b>, erreur moyenne ${f1(G.MAE)} psi, R² ${virg(G['R²'], 3)}. <span class="source d">mesuré</span></p><div class="graphe" id="p2"></div><table class="t"><tr><th>Puits</th><th>jours de test</th><th>erreur moyenne (psi)</th><th>médiane (psi)</th></tr>${rows}</table></article>`);
+    out.push(`<article class="preuve"><h3>Le capteur tombe en panne : combien de temps tient-on ?</h3><p>Sur des mois futurs, on fige le modèle sur la dernière semaine valide du capteur. Sept jours après, il se trompe de <b>${f1(A.modele[2])} psi</b> en moyenne, contre ${f1(A.persistance[2])} si l’on suppose que rien n’a bougé. Le mélange à base d’arbres, meilleur au tirage au hasard, fait ici ${f1(A.flexible[2])} psi. C’est ce test qui a décidé du modèle retenu. <span class="source d">mesuré</span></p><div class="graphe" id="p3"></div></article>`);
+    out.push(`<article class="preuve"><h3>${P.manoeuvres.points.length} manœuvres réelles, rejouées à l’aveugle</h3><p>Dans l’historique, ${P.manoeuvres.points.length} changements francs de fréquence ou de duse. Pour chacun, le moteur physique prévoit le nouvel état du puits et un modèle qui n’a pas vu ce mois-là annonce la variation de pression. Erreur moyenne <b>${f1(B[kM]['MAE (psi)'])} psi</b>, bon sens de variation ${f0(B[kM]['bon sens de variation (%)'])} fois sur 100. En pariant que rien ne change : ${f1(B[kR]['MAE (psi)'])} psi. La physique seule : ${f1(B[kP]['MAE (psi)'])} psi. <span class="source d">mesuré</span></p><div class="graphe" id="p4"></div><p class="petit">Le mélange à base d’arbres fait ${f1(B[kF]['MAE (psi)'])} psi sur ce même test : jeu égal. Sur le débit, en revanche, le moteur physique ne fait pas mieux que « débit inchangé » (${f0(Q.physique)} % d’erreur médiane contre ${f0(Q.rien)} %) : les débits du site simulé sont des ordres de grandeur.</p></article>`);
+    const rb = Object.entries(P.banc).map(([n, v]) => `<tr><td>${n.replace('saut', 'Saut de').replace('dérive', 'Dérive de')}</td><td style="width:36%"><span class="barre" style="width:${Math.max(2, v['détectés (%)'])}%"></span></td><td>${f0(v['détectés (%)'])} %</td><td>${v['délai médian (j)'] === null ? '—' : f0(v['délai médian (j)']) + ' j'}</td></tr>`).join('');
+    out.push(`<article class="preuve"><h3>Ce que l’alerte voit, et en combien de temps</h3><p>On injecte des défauts dans la mesure réelle, sur des jours non vus, à 300 dates tirées au hasard. Sur les mêmes données sans défaut, le détecteur sonne <b>${f1(D.detecteur.alertes_par_an)} fois par puits et par an</b> : ces fausses alertes coûtent des essais, comptés dans le bilan. <span class="source d">mesuré</span></p><table class="t"><tr><th>Défaut injecté</th><th></th><th>détecté sous 30 j</th><th>délai médian</th></tr>${rb}</table></article>`);
+    const E = P.essais_espaces, Dm = P.domaine, dt = P.domaine_test;
+    out.push(`<article class="preuve"><h3>Savoir dire « je ne sais pas »</h3><p>Les quatre derniers mois de W03 sont une autre pompe, entre 75 et 99 Hz, écartée de l’apprentissage. Le garde-fou de domaine la classe « hors domaine » <b>${f0(Dm.w03_hors_pct)} jours sur 100</b> ; le modèle s’y trompe de ${f0(Dm.w03_mae)} psi, et le signale. Sur le test, l’erreur passe de ${f1(dt['dans le domaine'].mae)} psi dans le domaine à ${f0(dt['hors domaine'].mae)} psi en dehors. <span class="source d">mesuré</span></p><table class="t"><tr><th>Âge du dernier essai de puits</th>${E.ages.map(a => `<th>${a} j</th>`).join('')}</tr><tr><td>Erreur moyenne (psi)</td>${E.MAE.map(v => `<td>${f1(v)}</td>`).join('')}</tr></table><p class="petit" style="margin-top:8px">Le modèle lit le débit et la teneur en eau du dernier essai. Avec des valeurs vieilles de 60 jours au lieu de 15, il perd ${f1(E.MAE[3] - E.MAE[1])} psi : c’est ce qui autorise à espacer les essais.</p></article>`);
+    $('preuves').innerHTML = out.join('');
+    $('limites').innerHTML = [
+      '<b>Une nouvelle pompe, c’est un nouveau puits.</b> Après une intervention lourde, le niveau de pression change pour des raisons que les capteurs ne voient pas. Sans recalage, le modèle figé perd pied sur le futur lointain ; il faut le ré-ancrer, puis le réentraîner.',
+      '<b>Les dérives très lentes passent sous le radar.</b> Le recalage glissant suit une dérive trop lente au lieu de la signaler.',
+      '<b>Le débit vient des essais de puits.</b> Il n’est pas mesuré en continu, et le moteur physique ne le prévoit pas mieux que « rien ne change ». Les barils affichés sont des ordres de grandeur.',
+      '<b>Cinq puits, un seul champ.</b> Rien ne dit que le modèle se transporte tel quel ailleurs ; la méthode, oui.',
+      '<b>Le bilan en barils est une simulation.</b> Il dépend des hypothèses affichées, à commencer par la production différée à chaque essai de puits.'].map(t => `<li>${t}</li>`).join('');
+    let mx = 0; D.parite.x.forEach((row, i) => { const v = row.slice(1).map(z => (z === null ? NaN : z)); mx = Math.max(mx, Math.abs(Core.predict(row[0], { Freq: v[0], Choke: v[1], FLP_psig: v[2], Pi_psia: v[3], Pd_psia: v[4], DPp: v[5], Rate: v[6], BSW: v[7] }) - D.parite.y[i])); });
+    $('pied').textContent = `Modèle embarqué : moyenne d’une régression ridge par puits et d’un réseau de neurones (2 × 64), 9 variables, entraîné sur ${f0(P.test.n_dev)} journées. Vérification à l’ouverture de la page : ${D.parite.x.length} prédictions recalculées dans le navigateur, écart maximal avec Python ${virg(mx, 3)} psi.`;
+    tracePreuves();
+  }
+  let tr = null;
+  window.addEventListener('resize', () => { clearTimeout(tr); tr = setTimeout(() => { tracePreuves(); traceGain(); maj(true); }, 180); });
+
+  preuves(); resimuler(); choisir(S.sel); requestAnimationFrame(boucle);
+})();
+
+</script>
+</body>
+</html>
