@@ -9,6 +9,7 @@ Projet Machine Learning. Jeu de données : `DB_ESP_wells.csv` (5 puits, relevés
 | `1_data_exploration.ipynb` | Première exploration des données |
 | `2_prediction_WHP.ipynb` | Le projet complet, exécuté : diagnostics, sélection, découpage, modèles, choix, test, limites |
 | `jumeau_numerique/index.html` + `jumeau.json` | Jumeau numérique 3D : site simulé de 5 puits, modèle embarqué, comparaison avec / sans le modèle |
+| `presentation/ESM_WHP_explique.pptx` | Deck pédagogique de 74 diapositives : la physique du puits, la donnée, les corrélations, chaque étape et chaque décision, glossaire et questions du jury |
 | `jumeau_numerique/src/` | Sources du jumeau (`core.js` : modèle, moteur physique, simulation ; `scene3d.js` : rendu WebGL ; `ui.js` : interface) |
 
 ## Résultats
@@ -40,3 +41,4 @@ python jumeau_numerique/src/build.py jumeau_numerique jumeau_export.json
 - Les quatre derniers mois de W03 (autre pompe, 75 à 99 Hz) sont écartés de l'apprentissage ; le détecteur de domaine les classe hors domaine.
 - Le bilan en barils du jumeau est une simulation ; il dépend surtout de l'hypothèse « production différée par essai de puits », réglable dans la page.
 - Les débits simulés sont des ordres de grandeur : sur 35 manœuvres réelles, la pression est bien prévue, pas le débit.
+- Débit et BSW : sur W01, le débit reste sur des paliers (valeur du dernier essai de puits) ; sur W03 à W05, il change presque chaque jour et c'est le BSW qui reste sur des paliers.
