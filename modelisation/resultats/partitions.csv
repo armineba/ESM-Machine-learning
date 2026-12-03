@@ -1,0 +1,301 @@
+partition,modeles,retenu,sonde,jeu,puits,n,mae,ecart,ecart_bas,ecart_haut
+W02+W03+W04+W05,1,False,rigide,test,W02,40,4.797,-1.399,-1.715,-0.565
+W02+W03+W04+W05,1,False,rigide,test,W03,336,14.095,0.917,-4.29,5.918
+W02+W03+W04+W05,1,False,rigide,test,W04,380,23.606,9.748,4.993,14.986
+W02+W03+W04+W05,1,False,rigide,test,W05,365,11.951,7.119,4.566,9.771
+W02+W03+W04+W05,1,False,rigide,test,tous,1121,13.612,4.096,2.305,6.112
+W02+W03+W04+W05,1,False,rigide,avant,W02,75,3.68,0.164,0.164,0.164
+W02+W03+W04+W05,1,False,rigide,avant,W03,2196,18.641,-5.227,-9.964,-1.018
+W02+W03+W04+W05,1,False,rigide,avant,W04,2497,56.65,34.063,9.955,78.895
+W02+W03+W04+W05,1,False,rigide,avant,W05,2350,9.565,-0.703,-4.284,2.083
+W02+W03+W04+W05,1,False,rigide,avant,tous,7118,22.134,7.074,0.548,18.507
+W02 | W03+W04+W05,2,False,rigide,test,W02,40,4.515,-1.681,-2.228,-1.473
+W02 | W03+W04+W05,2,False,rigide,test,W03,336,14.098,0.919,-4.225,5.597
+W02 | W03+W04+W05,2,False,rigide,test,W04,380,23.597,9.739,4.706,15.16
+W02 | W03+W04+W05,2,False,rigide,test,W05,365,11.968,7.137,4.72,9.854
+W02 | W03+W04+W05,2,False,rigide,test,tous,1121,13.545,4.029,2.223,5.891
+W02 | W03+W04+W05,2,False,rigide,avant,W02,75,3.985,0.47,0.47,0.47
+W02 | W03+W04+W05,2,False,rigide,avant,W03,2196,18.641,-5.227,-9.705,-0.979
+W02 | W03+W04+W05,2,False,rigide,avant,W04,2497,56.65,34.063,10.863,76.946
+W02 | W03+W04+W05,2,False,rigide,avant,W05,2350,9.565,-0.703,-4.043,1.695
+W02 | W03+W04+W05,2,False,rigide,avant,tous,7118,22.21,7.151,0.958,18.314
+W02+W03 | W04+W05,2,False,rigide,test,W02,40,4.14,-2.055,-2.405,-1.922
+W02+W03 | W04+W05,2,False,rigide,test,W03,336,13.323,0.144,-0.873,1.199
+W02+W03 | W04+W05,2,False,rigide,test,W04,380,22.163,8.305,4.267,12.243
+W02+W03 | W04+W05,2,False,rigide,test,W05,365,13.696,8.865,5.716,12.531
+W02+W03 | W04+W05,2,False,rigide,test,tous,1121,13.331,3.815,2.435,5.107
+W02+W03 | W04+W05,2,False,rigide,avant,W02,75,1.971,-1.545,-1.545,-1.545
+W02+W03 | W04+W05,2,False,rigide,avant,W03,2196,28.849,4.982,-5.325,21.518
+W02+W03 | W04+W05,2,False,rigide,avant,W04,2497,52.941,30.354,6.735,74.287
+W02+W03 | W04+W05,2,False,rigide,avant,W05,2350,11.549,1.281,-4.884,5.892
+W02+W03 | W04+W05,2,False,rigide,avant,tous,7118,23.827,8.768,1.123,21.442
+W02+W04+W05 | W03,2,False,rigide,test,W02,40,5.119,-1.077,-1.961,-0.741
+W02+W04+W05 | W03,2,False,rigide,test,W03,336,13.274,0.095,-0.897,1.021
+W02+W04+W05 | W03,2,False,rigide,test,W04,380,22.167,8.309,4.149,12.481
+W02+W04+W05 | W03,2,False,rigide,test,W05,365,13.702,8.87,5.704,12.5
+W02+W04+W05 | W03,2,False,rigide,test,tous,1121,13.565,4.049,2.621,5.369
+W02+W04+W05 | W03,2,False,rigide,avant,W02,75,2.993,-0.523,-0.523,-0.523
+W02+W04+W05 | W03,2,False,rigide,avant,W03,2196,28.849,4.982,-4.881,22.273
+W02+W04+W05 | W03,2,False,rigide,avant,W04,2497,52.941,30.354,7.184,74.923
+W02+W04+W05 | W03,2,False,rigide,avant,W05,2350,11.549,1.281,-4.904,5.708
+W02+W04+W05 | W03,2,False,rigide,avant,tous,7118,24.083,9.023,1.378,21.036
+W02 | W03 | W04+W05,3,False,rigide,test,W02,40,4.515,-1.681,-2.228,-1.473
+W02 | W03 | W04+W05,3,False,rigide,test,W03,336,13.274,0.095,-0.964,1.115
+W02 | W03 | W04+W05,3,False,rigide,test,W04,380,22.163,8.305,4.628,12.423
+W02 | W03 | W04+W05,3,False,rigide,test,W05,365,13.696,8.865,5.693,12.564
+W02 | W03 | W04+W05,3,False,rigide,test,tous,1121,13.412,3.896,2.619,5.388
+W02 | W03 | W04+W05,3,False,rigide,avant,W02,75,3.985,0.47,0.47,0.47
+W02 | W03 | W04+W05,3,False,rigide,avant,W03,2196,28.849,4.982,-5.622,19.478
+W02 | W03 | W04+W05,3,False,rigide,avant,W04,2497,52.941,30.354,6.612,72.78
+W02 | W03 | W04+W05,3,False,rigide,avant,W05,2350,11.549,1.281,-4.536,5.924
+W02 | W03 | W04+W05,3,False,rigide,avant,tous,7118,24.331,9.272,1.455,19.879
+W02+W03+W04 | W05,2,False,rigide,test,W02,40,6.031,-0.165,-2.038,4.774
+W02+W03+W04 | W05,2,False,rigide,test,W03,336,15.968,2.789,-4.028,8.673
+W02+W03+W04 | W05,2,False,rigide,test,W04,380,21.405,7.547,3.725,12.147
+W02+W03+W04 | W05,2,False,rigide,test,W05,365,3.779,-1.053,-1.864,-0.343
+W02+W03+W04 | W05,2,False,rigide,test,tous,1121,11.796,2.28,0.296,4.876
+W02+W03+W04 | W05,2,False,rigide,avant,W02,75,7.488,3.972,3.972,3.972
+W02+W03+W04 | W05,2,False,rigide,avant,W03,2196,20.928,-2.939,-6.844,0.192
+W02+W03+W04 | W05,2,False,rigide,avant,W04,2497,46.352,23.765,6.943,52.303
+W02+W03+W04 | W05,2,False,rigide,avant,W05,2350,7.395,-2.872,-7.233,1.253
+W02+W03+W04 | W05,2,False,rigide,avant,tous,7118,20.541,5.481,0.805,13.019
+W02+W05 | W03+W04,2,False,rigide,test,W02,40,4.463,-1.733,-2.597,-1.405
+W02+W05 | W03+W04,2,False,rigide,test,W03,336,15.985,2.806,-3.624,8.606
+W02+W05 | W03+W04,2,False,rigide,test,W04,380,21.365,7.508,3.648,11.501
+W02+W05 | W03+W04,2,False,rigide,test,W05,365,3.772,-1.06,-1.907,-0.315
+W02+W05 | W03+W04,2,False,rigide,test,tous,1121,11.396,1.88,-0.072,3.608
+W02+W05 | W03+W04,2,False,rigide,avant,W02,75,1.837,-1.679,-1.679,-1.679
+W02+W05 | W03+W04,2,False,rigide,avant,W03,2196,20.928,-2.939,-6.742,0.158
+W02+W05 | W03+W04,2,False,rigide,avant,W04,2497,46.352,23.765,6.033,50.156
+W02+W05 | W03+W04,2,False,rigide,avant,W05,2350,7.395,-2.872,-7.571,1.575
+W02+W05 | W03+W04,2,False,rigide,avant,tous,7118,19.128,4.069,-0.455,11.308
+W02 | W03+W04 | W05,3,False,rigide,test,W02,40,4.515,-1.681,-2.228,-1.473
+W02 | W03+W04 | W05,3,False,rigide,test,W03,336,15.985,2.806,-4.195,8.646
+W02 | W03+W04 | W05,3,False,rigide,test,W04,380,21.365,7.508,3.361,12.286
+W02 | W03+W04 | W05,3,False,rigide,test,W05,365,3.779,-1.053,-1.915,-0.309
+W02 | W03+W04 | W05,3,False,rigide,test,tous,1121,11.411,1.895,-0.168,3.738
+W02 | W03+W04 | W05,3,False,rigide,avant,W02,75,3.985,0.47,0.47,0.47
+W02 | W03+W04 | W05,3,False,rigide,avant,W03,2196,20.928,-2.939,-7.032,0.136
+W02 | W03+W04 | W05,3,False,rigide,avant,W04,2497,46.352,23.765,6.391,50.67
+W02 | W03+W04 | W05,3,False,rigide,avant,W05,2350,7.395,-2.872,-7.61,1.296
+W02 | W03+W04 | W05,3,False,rigide,avant,tous,7118,19.665,4.606,-0.115,11.494
+W02+W04 | W03+W05,2,False,rigide,test,W02,40,10.845,4.65,1.195,13.757
+W02+W04 | W03+W05,2,False,rigide,test,W03,336,13.194,0.015,-0.038,0.07
+W02+W04 | W03+W05,2,False,rigide,test,W04,380,13.733,-0.125,-0.629,0.307
+W02+W04 | W03+W05,2,False,rigide,test,W05,365,4.798,-0.034,-0.087,0.02
+W02+W04 | W03+W05,2,False,rigide,test,tous,1121,10.642,1.127,0.187,3.476
+W02+W04 | W03+W05,2,False,rigide,avant,W02,75,14.303,10.788,10.788,10.788
+W02+W04 | W03+W05,2,False,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+W02+W04 | W03+W05,2,False,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02+W04 | W03+W05,2,False,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+W02+W04 | W03+W05,2,False,rigide,avant,tous,7118,17.756,2.697,2.697,2.697
+W02+W03+W05 | W04,2,True,rigide,test,W02,40,6.195,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,test,W03,336,13.179,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,test,W04,380,13.858,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,test,W05,365,4.832,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,test,tous,1121,9.516,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,rigide,avant,tous,7118,15.06,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,rigide,test,W02,40,4.515,-1.681,-2.228,-1.473
+W02 | W03+W05 | W04,3,False,rigide,test,W03,336,13.194,0.015,-0.039,0.07
+W02 | W03+W05 | W04,3,False,rigide,test,W04,380,13.858,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,rigide,test,W05,365,4.798,-0.034,-0.088,0.016
+W02 | W03+W05 | W04,3,False,rigide,test,tous,1121,9.091,-0.425,-0.574,-0.36
+W02 | W03+W05 | W04,3,False,rigide,avant,W02,75,3.985,0.47,0.47,0.47
+W02 | W03+W05 | W04,3,False,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,rigide,avant,tous,7118,15.177,0.117,0.117,0.117
+W02+W03 | W04 | W05,3,False,rigide,test,W02,40,4.14,-2.055,-2.405,-1.922
+W02+W03 | W04 | W05,3,False,rigide,test,W03,336,13.323,0.144,-1.029,1.277
+W02+W03 | W04 | W05,3,False,rigide,test,W04,380,13.858,0.0,0.0,0.0
+W02+W03 | W04 | W05,3,False,rigide,test,W05,365,3.779,-1.053,-1.875,-0.342
+W02+W03 | W04 | W05,3,False,rigide,test,tous,1121,8.775,-0.741,-1.117,-0.398
+W02+W03 | W04 | W05,3,False,rigide,avant,W02,75,1.971,-1.545,-1.545,-1.545
+W02+W03 | W04 | W05,3,False,rigide,avant,W03,2196,28.849,4.982,-5.365,20.534
+W02+W03 | W04 | W05,3,False,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02+W03 | W04 | W05,3,False,rigide,avant,W05,2350,7.395,-2.872,-7.844,1.576
+W02+W03 | W04 | W05,3,False,rigide,avant,tous,7118,15.201,0.141,-2.779,4.006
+W02+W04 | W03 | W05,3,False,rigide,test,W02,40,10.845,4.65,1.195,13.757
+W02+W04 | W03 | W05,3,False,rigide,test,W03,336,13.274,0.095,-0.98,1.188
+W02+W04 | W03 | W05,3,False,rigide,test,W04,380,13.733,-0.125,-0.585,0.291
+W02+W04 | W03 | W05,3,False,rigide,test,W05,365,3.779,-1.053,-1.873,-0.325
+W02+W04 | W03 | W05,3,False,rigide,test,tous,1121,10.408,0.892,-0.177,3.382
+W02+W04 | W03 | W05,3,False,rigide,avant,W02,75,14.303,10.788,10.788,10.788
+W02+W04 | W03 | W05,3,False,rigide,avant,W03,2196,28.849,4.982,-4.968,20.332
+W02+W04 | W03 | W05,3,False,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02+W04 | W03 | W05,3,False,rigide,avant,W05,2350,7.395,-2.872,-7.612,1.912
+W02+W04 | W03 | W05,3,False,rigide,avant,tous,7118,18.284,3.224,0.372,7.29
+W02+W05 | W03 | W04,3,False,rigide,test,W02,40,4.463,-1.733,-2.597,-1.405
+W02+W05 | W03 | W04,3,False,rigide,test,W03,336,13.274,0.095,-0.949,1.173
+W02+W05 | W03 | W04,3,False,rigide,test,W04,380,13.858,0.0,0.0,0.0
+W02+W05 | W03 | W04,3,False,rigide,test,W05,365,3.772,-1.06,-1.815,-0.291
+W02+W05 | W03 | W04,3,False,rigide,test,tous,1121,8.842,-0.674,-1.131,-0.328
+W02+W05 | W03 | W04,3,False,rigide,avant,W02,75,1.837,-1.679,-1.679,-1.679
+W02+W05 | W03 | W04,3,False,rigide,avant,W03,2196,28.849,4.982,-5.644,20.274
+W02+W05 | W03 | W04,3,False,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02+W05 | W03 | W04,3,False,rigide,avant,W05,2350,7.395,-2.872,-7.726,1.678
+W02+W05 | W03 | W04,3,False,rigide,avant,tous,7118,15.167,0.107,-2.886,4.128
+W02 | W03 | W04 | W05,4,False,rigide,test,W02,40,4.515,-1.681,-2.228,-1.473
+W02 | W03 | W04 | W05,4,False,rigide,test,W03,336,13.274,0.095,-0.921,1.11
+W02 | W03 | W04 | W05,4,False,rigide,test,W04,380,13.858,0.0,0.0,0.0
+W02 | W03 | W04 | W05,4,False,rigide,test,W05,365,3.779,-1.053,-1.853,-0.276
+W02 | W03 | W04 | W05,4,False,rigide,test,tous,1121,8.856,-0.66,-1.028,-0.359
+W02 | W03 | W04 | W05,4,False,rigide,avant,W02,75,3.985,0.47,0.47,0.47
+W02 | W03 | W04 | W05,4,False,rigide,avant,W03,2196,28.849,4.982,-5.072,21.277
+W02 | W03 | W04 | W05,4,False,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+W02 | W03 | W04 | W05,4,False,rigide,avant,W05,2350,7.395,-2.872,-7.567,1.451
+W02 | W03 | W04 | W05,4,False,rigide,avant,tous,7118,15.704,0.645,-2.277,4.726
+W02+W03+W04+W05,1,False,souple,test,W02,40,6.313,1.007,-0.719,5.557
+W02+W03+W04+W05,1,False,souple,test,W03,336,4.798,-0.169,-1.869,1.13
+W02+W03+W04+W05,1,False,souple,test,W04,380,10.869,-0.918,-2.542,0.592
+W02+W03+W04+W05,1,False,souple,test,W05,365,4.159,0.113,-0.522,0.848
+W02+W03+W04+W05,1,False,souple,test,tous,1121,6.535,0.008,-0.806,1.544
+W02+W03+W04+W05,1,False,souple,avant,W02,75,4.347,2.097,2.097,2.097
+W02+W03+W04+W05,1,False,souple,avant,W03,2196,28.824,0.54,-1.569,3.143
+W02+W03+W04+W05,1,False,souple,avant,W04,2497,50.874,14.324,-14.403,56.717
+W02+W03+W04+W05,1,False,souple,avant,W05,2350,9.194,-0.775,-6.475,3.519
+W02+W03+W04+W05,1,False,souple,avant,tous,7118,23.31,4.046,-3.436,14.902
+W02 | W03+W04+W05,2,False,souple,test,W02,40,4.649,-0.657,-2.94,0.209
+W02 | W03+W04+W05,2,False,souple,test,W03,336,4.838,-0.13,-1.716,0.972
+W02 | W03+W04+W05,2,False,souple,test,W04,380,10.941,-0.846,-2.9,0.98
+W02 | W03+W04+W05,2,False,souple,test,W05,365,3.92,-0.126,-0.802,0.72
+W02 | W03+W04+W05,2,False,souple,test,tous,1121,6.087,-0.44,-1.413,0.214
+W02 | W03+W04+W05,2,False,souple,avant,W02,75,4.567,2.317,2.317,2.317
+W02 | W03+W04+W05,2,False,souple,avant,W03,2196,28.824,0.54,-1.604,3.092
+W02 | W03+W04+W05,2,False,souple,avant,W04,2497,50.874,14.324,-14.756,58.217
+W02 | W03+W04+W05,2,False,souple,avant,W05,2350,9.194,-0.775,-6.191,3.407
+W02 | W03+W04+W05,2,False,souple,avant,tous,7118,23.365,4.101,-3.402,15.128
+W02+W03 | W04+W05,2,False,souple,test,W02,40,4.735,-0.571,-1.908,-0.064
+W02+W03 | W04+W05,2,False,souple,test,W03,336,5.017,0.05,-1.214,1.268
+W02+W03 | W04+W05,2,False,souple,test,W04,380,10.824,-0.963,-3.233,1.249
+W02+W03 | W04+W05,2,False,souple,test,W05,365,4.416,0.371,-0.474,1.469
+W02+W03 | W04+W05,2,False,souple,test,tous,1121,6.248,-0.278,-1.088,0.379
+W02+W03 | W04+W05,2,False,souple,avant,W02,75,2.387,0.137,0.137,0.137
+W02+W03 | W04+W05,2,False,souple,avant,W03,2196,27.977,-0.307,-2.622,1.994
+W02+W03 | W04+W05,2,False,souple,avant,W04,2497,46.294,9.744,-16.679,54.311
+W02+W03 | W04+W05,2,False,souple,avant,W05,2350,10.524,0.555,-1.758,4.013
+W02+W03 | W04+W05,2,False,souple,avant,tous,7118,21.796,2.532,-4.099,13.727
+W02+W04+W05 | W03,2,False,souple,test,W02,40,5.238,-0.068,-0.748,1.724
+W02+W04+W05 | W03,2,False,souple,test,W03,336,4.291,-0.677,-1.485,-0.001
+W02+W04+W05 | W03,2,False,souple,test,W04,380,11.077,-0.711,-2.835,1.671
+W02+W04+W05 | W03,2,False,souple,test,W05,365,4.344,0.299,-0.44,1.011
+W02+W04+W05 | W03,2,False,souple,test,tous,1121,6.237,-0.289,-0.957,0.538
+W02+W04+W05 | W03,2,False,souple,avant,W02,75,2.187,-0.063,-0.063,-0.063
+W02+W04+W05 | W03,2,False,souple,avant,W03,2196,27.977,-0.307,-2.598,1.922
+W02+W04+W05 | W03,2,False,souple,avant,W04,2497,46.294,9.744,-18.118,53.898
+W02+W04+W05 | W03,2,False,souple,avant,W05,2350,10.524,0.555,-2.173,3.707
+W02+W04+W05 | W03,2,False,souple,avant,tous,7118,21.746,2.482,-4.737,13.572
+W02 | W03 | W04+W05,3,False,souple,test,W02,40,4.649,-0.657,-2.94,0.209
+W02 | W03 | W04+W05,3,False,souple,test,W03,336,4.291,-0.677,-1.452,-0.002
+W02 | W03 | W04+W05,3,False,souple,test,W04,380,10.824,-0.963,-3.153,1.432
+W02 | W03 | W04+W05,3,False,souple,test,W05,365,4.416,0.371,-0.5,1.582
+W02 | W03 | W04+W05,3,False,souple,test,tous,1121,6.045,-0.482,-1.448,0.249
+W02 | W03 | W04+W05,3,False,souple,avant,W02,75,4.567,2.317,2.317,2.317
+W02 | W03 | W04+W05,3,False,souple,avant,W03,2196,27.977,-0.307,-2.576,2.001
+W02 | W03 | W04+W05,3,False,souple,avant,W04,2497,46.294,9.744,-17.814,58.073
+W02 | W03 | W04+W05,3,False,souple,avant,W05,2350,10.524,0.555,-2.157,4.038
+W02 | W03 | W04+W05,3,False,souple,avant,tous,7118,22.341,3.077,-3.996,15.262
+W02+W03+W04 | W05,2,False,souple,test,W02,40,5.903,0.597,0.154,1.764
+W02+W03+W04 | W05,2,False,souple,test,W03,336,4.48,-0.487,-1.271,0.322
+W02+W03+W04 | W05,2,False,souple,test,W04,380,11.223,-0.564,-2.231,1.072
+W02+W03+W04 | W05,2,False,souple,test,W05,365,4.476,0.431,-0.445,1.569
+W02+W03+W04 | W05,2,False,souple,test,tous,1121,6.521,-0.006,-0.537,0.668
+W02+W03+W04 | W05,2,False,souple,avant,W02,75,2.571,0.321,0.321,0.321
+W02+W03+W04 | W05,2,False,souple,avant,W03,2196,29.141,0.856,-1.145,2.834
+W02+W03+W04 | W05,2,False,souple,avant,W04,2497,41.742,5.192,-14.009,29.509
+W02+W03+W04 | W05,2,False,souple,avant,W05,2350,11.218,1.249,-0.779,4.052
+W02+W03+W04 | W05,2,False,souple,avant,tous,7118,21.168,1.905,-2.908,8.091
+W02+W05 | W03+W04,2,False,souple,test,W02,40,4.96,-0.346,-0.937,-0.122
+W02+W05 | W03+W04,2,False,souple,test,W03,336,4.414,-0.554,-1.533,0.316
+W02+W05 | W03+W04,2,False,souple,test,W04,380,11.582,-0.205,-1.617,1.148
+W02+W05 | W03+W04,2,False,souple,test,W05,365,4.096,0.05,-0.512,0.708
+W02+W05 | W03+W04,2,False,souple,test,tous,1121,6.263,-0.264,-0.763,0.164
+W02+W05 | W03+W04,2,False,souple,avant,W02,75,2.986,0.736,0.736,0.736
+W02+W05 | W03+W04,2,False,souple,avant,W03,2196,29.141,0.856,-1.304,2.827
+W02+W05 | W03+W04,2,False,souple,avant,W04,2497,41.742,5.192,-14.963,29.238
+W02+W05 | W03+W04,2,False,souple,avant,W05,2350,11.218,1.249,-0.727,3.809
+W02+W05 | W03+W04,2,False,souple,avant,tous,7118,21.272,2.009,-3.184,8.211
+W02 | W03+W04 | W05,3,False,souple,test,W02,40,4.649,-0.657,-2.94,0.209
+W02 | W03+W04 | W05,3,False,souple,test,W03,336,4.414,-0.554,-1.44,0.286
+W02 | W03+W04 | W05,3,False,souple,test,W04,380,11.582,-0.205,-1.789,1.118
+W02 | W03+W04 | W05,3,False,souple,test,W05,365,4.476,0.431,-0.445,1.69
+W02 | W03+W04 | W05,3,False,souple,test,tous,1121,6.28,-0.246,-1.128,0.365
+W02 | W03+W04 | W05,3,False,souple,avant,W02,75,4.567,2.317,2.317,2.317
+W02 | W03+W04 | W05,3,False,souple,avant,W03,2196,29.141,0.856,-1.146,2.81
+W02 | W03+W04 | W05,3,False,souple,avant,W04,2497,41.742,5.192,-13.232,28.84
+W02 | W03+W04 | W05,3,False,souple,avant,W05,2350,11.218,1.249,-0.7,4.307
+W02 | W03+W04 | W05,3,False,souple,avant,tous,7118,21.667,2.404,-2.271,8.495
+W02+W04 | W03+W05,2,False,souple,test,W02,40,4.729,-0.578,-2.822,0.274
+W02+W04 | W03+W05,2,False,souple,test,W03,336,4.826,-0.141,-0.521,0.202
+W02+W04 | W03+W05,2,False,souple,test,W04,380,9.793,-1.994,-3.965,-0.605
+W02+W04 | W03+W05,2,False,souple,test,W05,365,4.128,0.082,-0.223,0.394
+W02+W04 | W03+W05,2,False,souple,test,tous,1121,5.869,-0.657,-1.525,-0.187
+W02+W04 | W03+W05,2,False,souple,avant,W02,75,5.429,3.179,3.179,3.179
+W02+W04 | W03+W05,2,False,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+W02+W04 | W03+W05,2,False,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02+W04 | W03+W05,2,False,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+W02+W04 | W03+W05,2,False,souple,avant,tous,7118,20.058,0.795,0.795,0.795
+W02+W03+W05 | W04,2,True,souple,test,W02,40,5.306,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,test,W03,336,4.968,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,test,W04,380,11.787,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,test,W05,365,4.045,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,test,tous,1121,6.527,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,avant,W02,75,2.25,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+W02+W03+W05 | W04,2,True,souple,avant,tous,7118,19.263,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,souple,test,W02,40,4.649,-0.657,-2.94,0.209
+W02 | W03+W05 | W04,3,False,souple,test,W03,336,4.826,-0.141,-0.543,0.196
+W02 | W03+W05 | W04,3,False,souple,test,W04,380,11.787,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,souple,test,W05,365,4.128,0.082,-0.209,0.405
+W02 | W03+W05 | W04,3,False,souple,test,tous,1121,6.348,-0.179,-0.812,0.114
+W02 | W03+W05 | W04,3,False,souple,avant,W02,75,4.567,2.317,2.317,2.317
+W02 | W03+W05 | W04,3,False,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+W02 | W03+W05 | W04,3,False,souple,avant,tous,7118,19.843,0.579,0.579,0.579
+W02+W03 | W04 | W05,3,False,souple,test,W02,40,4.735,-0.571,-1.908,-0.064
+W02+W03 | W04 | W05,3,False,souple,test,W03,336,5.017,0.05,-1.232,1.367
+W02+W03 | W04 | W05,3,False,souple,test,W04,380,11.787,0.0,0.0,0.0
+W02+W03 | W04 | W05,3,False,souple,test,W05,365,4.476,0.431,-0.469,1.576
+W02+W03 | W04 | W05,3,False,souple,test,tous,1121,6.504,-0.023,-0.64,0.435
+W02+W03 | W04 | W05,3,False,souple,avant,W02,75,2.387,0.137,0.137,0.137
+W02+W03 | W04 | W05,3,False,souple,avant,W03,2196,27.977,-0.307,-2.56,1.974
+W02+W03 | W04 | W05,3,False,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02+W03 | W04 | W05,3,False,souple,avant,W05,2350,11.218,1.249,-0.742,4.131
+W02+W03 | W04 | W05,3,False,souple,avant,tous,7118,19.533,0.27,-0.552,1.114
+W02+W04 | W03 | W05,3,False,souple,test,W02,40,4.729,-0.578,-2.822,0.274
+W02+W04 | W03 | W05,3,False,souple,test,W03,336,4.291,-0.677,-1.409,-0.025
+W02+W04 | W03 | W05,3,False,souple,test,W04,380,9.793,-1.994,-3.62,-0.631
+W02+W04 | W03 | W05,3,False,souple,test,W05,365,4.476,0.431,-0.446,1.565
+W02+W04 | W03 | W05,3,False,souple,test,tous,1121,5.822,-0.704,-1.591,-0.16
+W02+W04 | W03 | W05,3,False,souple,avant,W02,75,5.429,3.179,3.179,3.179
+W02+W04 | W03 | W05,3,False,souple,avant,W03,2196,27.977,-0.307,-2.633,1.873
+W02+W04 | W03 | W05,3,False,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02+W04 | W03 | W05,3,False,souple,avant,W05,2350,11.218,1.249,-0.729,4.149
+W02+W04 | W03 | W05,3,False,souple,avant,tous,7118,20.294,1.03,0.282,1.929
+W02+W05 | W03 | W04,3,False,souple,test,W02,40,4.96,-0.346,-0.937,-0.122
+W02+W05 | W03 | W04,3,False,souple,test,W03,336,4.291,-0.677,-1.435,-0.037
+W02+W05 | W03 | W04,3,False,souple,test,W04,380,11.787,0.0,0.0,0.0
+W02+W05 | W03 | W04,3,False,souple,test,W05,365,4.096,0.05,-0.522,0.681
+W02+W05 | W03 | W04,3,False,souple,test,tous,1121,6.283,-0.243,-0.543,-0.005
+W02+W05 | W03 | W04,3,False,souple,avant,W02,75,2.986,0.736,0.736,0.736
+W02+W05 | W03 | W04,3,False,souple,avant,W03,2196,27.977,-0.307,-2.785,1.856
+W02+W05 | W03 | W04,3,False,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02+W05 | W03 | W04,3,False,souple,avant,W05,2350,11.218,1.249,-0.739,4.335
+W02+W05 | W03 | W04,3,False,souple,avant,tous,7118,19.683,0.42,-0.42,1.321
+W02 | W03 | W04 | W05,4,False,souple,test,W02,40,4.649,-0.657,-2.94,0.209
+W02 | W03 | W04 | W05,4,False,souple,test,W03,336,4.291,-0.677,-1.342,-0.004
+W02 | W03 | W04 | W05,4,False,souple,test,W04,380,11.787,0.0,0.0,0.0
+W02 | W03 | W04 | W05,4,False,souple,test,W05,365,4.476,0.431,-0.491,1.527
+W02 | W03 | W04 | W05,4,False,souple,test,tous,1121,6.301,-0.226,-0.996,0.167
+W02 | W03 | W04 | W05,4,False,souple,avant,W02,75,4.567,2.317,2.317,2.317
+W02 | W03 | W04 | W05,4,False,souple,avant,W03,2196,27.977,-0.307,-2.628,1.932
+W02 | W03 | W04 | W05,4,False,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+W02 | W03 | W04 | W05,4,False,souple,avant,W05,2350,11.218,1.249,-0.798,3.994
+W02 | W03 | W04 | W05,4,False,souple,avant,tous,7118,20.078,0.815,0.05,1.722

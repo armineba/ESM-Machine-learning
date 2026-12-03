@@ -1,0 +1,57 @@
+groupe,puits,sonde,regle,n,mae,mediane
+A,W01,rigide,journées gardées (test),169,12.676,6.974
+A,W01,rigide,E2,17,111.963,125.699
+A,W01,rigide,E5,3,42.902,49.753
+A,W01,rigide,E6,22,18.862,12.31
+A,W01,rigide,E7,45,20.657,12.653
+A,W01,rigide,E8,5,29.772,17.659
+A,W01,rigide,E9,1,722.076,722.076
+A,W01,souple,journées gardées (test),169,5.671,1.809
+A,W01,souple,E2,17,107.407,73.646
+A,W01,souple,E5,3,44.562,48.521
+A,W01,souple,E6,22,8.932,6.05
+A,W01,souple,E7,45,12.21,9.482
+A,W01,souple,E8,5,15.793,15.721
+A,W01,souple,E9,1,729.634,729.634
+B,W02,rigide,journées gardées (test),40,6.195,5.467
+B,W02,rigide,E7,5,45.043,29.675
+B,W02,rigide,E8,3,35.439,47.649
+B,W03,rigide,journées gardées (test),336,13.179,8.805
+B,W03,rigide,E2,11,332.465,462.151
+B,W03,rigide,E3,1,409.826,409.826
+B,W03,rigide,E4,260,373.521,491.868
+B,W03,rigide,E5,1,16.395,16.395
+B,W03,rigide,E6,23,60.01,22.331
+B,W03,rigide,E7,36,36.932,32.29
+B,W03,rigide,E8,65,48.364,33.163
+B,W05,rigide,journées gardées (test),365,4.832,3.765
+B,W05,rigide,E2,1,30.671,30.671
+B,W05,rigide,E6,17,37.009,12.771
+B,W05,rigide,E7,31,21.164,8.879
+B,W05,rigide,E8,55,24.317,5.766
+B,W02,souple,journées gardées (test),40,5.306,4.92
+B,W02,souple,E7,5,58.054,46.661
+B,W02,souple,E8,3,53.572,63.608
+B,W03,souple,journées gardées (test),336,4.968,2.206
+B,W03,souple,E2,11,391.877,543.455
+B,W03,souple,E3,1,512.049,512.049
+B,W03,souple,E4,260,475.129,586.885
+B,W03,souple,E5,1,58.857,58.857
+B,W03,souple,E6,23,71.897,24.498
+B,W03,souple,E7,36,45.873,34.188
+B,W03,souple,E8,65,50.608,19.043
+B,W05,souple,journées gardées (test),365,4.045,2.925
+B,W05,souple,E2,1,43.744,43.744
+B,W05,souple,E6,17,38.83,16.337
+B,W05,souple,E7,31,17.182,4.344
+B,W05,souple,E8,55,26.037,12.026
+C,W04,rigide,journées gardées (test),380,14.745,7.443
+C,W04,rigide,E2,24,62.813,45.471
+C,W04,rigide,E6,25,62.726,39.81
+C,W04,rigide,E7,31,44.506,36.106
+C,W04,rigide,E8,60,50.033,38.759
+C,W04,souple,journées gardées (test),380,11.882,6.398
+C,W04,souple,E2,24,282.45,325.43
+C,W04,souple,E6,25,64.971,26.634
+C,W04,souple,E7,31,51.544,34.246
+C,W04,souple,E8,60,46.228,36.085

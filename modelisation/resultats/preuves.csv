@@ -1,0 +1,1113 @@
+preuve,perimetre,option,retenu,sonde,jeu,puits,n,mae,ecart,ecart_bas,ecart_haut
+etapes,A,"1. WHP brute, variables brutes",False,rigide,test,W01,169,12.918,0.242,-0.212,0.849
+etapes,A,"1. WHP brute, variables brutes",False,rigide,test,tous,169,12.918,0.242,-0.212,0.849
+etapes,A,"1. WHP brute, variables brutes",False,rigide,avant,W01,932,27.984,5.459,0.04,15.629
+etapes,A,"1. WHP brute, variables brutes",False,rigide,avant,tous,932,27.984,5.459,0.04,15.629
+etapes,A,2. + cible physique,False,rigide,test,W01,169,12.847,0.171,-0.207,0.59
+etapes,A,2. + cible physique,False,rigide,test,tous,169,12.847,0.171,-0.207,0.59
+etapes,A,2. + cible physique,False,rigide,avant,W01,932,28.384,5.859,0.104,16.833
+etapes,A,2. + cible physique,False,rigide,avant,tous,932,28.384,5.859,0.104,16.833
+etapes,A,3. + entrées en différences,False,rigide,test,W01,169,12.676,0.0,0.0,0.0
+etapes,A,3. + entrées en différences,False,rigide,test,tous,169,12.676,0.0,0.0,0.0
+etapes,A,3. + entrées en différences,False,rigide,avant,W01,932,22.526,0.0,0.0,0.0
+etapes,A,3. + entrées en différences,False,rigide,avant,tous,932,22.526,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,rigide,test,W01,169,12.676,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,rigide,test,tous,169,12.676,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,rigide,avant,W01,932,22.526,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,rigide,avant,tous,932,22.526,0.0,0.0,0.0
+variables,A,retenu,True,rigide,test,W01,169,12.676,0.0,0.0,0.0
+variables,A,retenu,True,rigide,test,tous,169,12.676,0.0,0.0,0.0
+variables,A,retenu,True,rigide,avant,W01,932,22.526,0.0,0.0,0.0
+variables,A,retenu,True,rigide,avant,tous,932,22.526,0.0,0.0,0.0
+variables,A,sans BSW,False,rigide,test,W01,169,12.051,-0.624,-1.736,0.337
+variables,A,sans BSW,False,rigide,test,tous,169,12.051,-0.624,-1.736,0.337
+variables,A,sans BSW,False,rigide,avant,W01,932,18.301,-4.225,-12.257,0.001
+variables,A,sans BSW,False,rigide,avant,tous,932,18.301,-4.225,-12.257,0.001
+variables,A,sans Choke,False,rigide,test,W01,169,27.661,14.986,4.343,30.381
+variables,A,sans Choke,False,rigide,test,tous,169,27.661,14.986,4.343,30.381
+variables,A,sans Choke,False,rigide,avant,W01,932,41.729,19.203,1.91,44.266
+variables,A,sans Choke,False,rigide,avant,tous,932,41.729,19.203,1.91,44.266
+variables,A,sans Freq,False,rigide,test,W01,169,14.36,1.684,-1.054,4.534
+variables,A,sans Freq,False,rigide,test,tous,169,14.36,1.684,-1.054,4.534
+variables,A,sans Freq,False,rigide,avant,W01,932,24.176,1.651,-0.269,4.417
+variables,A,sans Freq,False,rigide,avant,tous,932,24.176,1.651,-0.269,4.417
+variables,A,sans Rate,False,rigide,test,W01,169,13.201,0.525,-0.831,2.144
+variables,A,sans Rate,False,rigide,test,tous,169,13.201,0.525,-0.831,2.144
+variables,A,sans Rate,False,rigide,avant,W01,932,24.725,2.2,-0.384,5.7
+variables,A,sans Rate,False,rigide,avant,tous,932,24.725,2.2,-0.384,5.7
+variables,A,sans Pi,False,rigide,test,W01,169,12.983,0.307,-2.029,2.814
+variables,A,sans Pi,False,rigide,test,tous,169,12.983,0.307,-2.029,2.814
+variables,A,sans Pi,False,rigide,avant,W01,932,20.332,-2.194,-5.276,-0.304
+variables,A,sans Pi,False,rigide,avant,tous,932,20.332,-2.194,-5.276,-0.304
+variables,A,avec Casing_Pr,False,rigide,test,W01,169,12.676,0.0,-0.0,0.0
+variables,A,avec Casing_Pr,False,rigide,test,tous,169,12.676,0.0,-0.0,0.0
+variables,A,avec Casing_Pr,False,rigide,avant,W01,932,22.651,0.125,-0.0,0.399
+variables,A,avec Casing_Pr,False,rigide,avant,tous,932,22.651,0.125,-0.0,0.399
+variables,A,avec WHT_degF,False,rigide,test,W01,169,12.571,-0.105,-0.603,0.521
+variables,A,avec WHT_degF,False,rigide,test,tous,169,12.571,-0.105,-0.603,0.521
+variables,A,avec WHT_degF,False,rigide,avant,W01,932,24.298,1.773,-0.151,3.575
+variables,A,avec WHT_degF,False,rigide,avant,tous,932,24.298,1.773,-0.151,3.575
+variables,A,avec VSD_amp,False,rigide,test,W01,169,10.663,-2.013,-5.776,1.272
+variables,A,avec VSD_amp,False,rigide,test,tous,169,10.663,-2.013,-5.776,1.272
+variables,A,avec VSD_amp,False,rigide,avant,W01,932,22.52,-0.005,-3.568,2.764
+variables,A,avec VSD_amp,False,rigide,avant,tous,932,22.52,-0.005,-3.568,2.764
+variables,A,avec DH_amp,False,rigide,test,W01,169,12.051,-0.625,-1.573,0.192
+variables,A,avec DH_amp,False,rigide,test,tous,169,12.051,-0.625,-1.573,0.192
+variables,A,avec DH_amp,False,rigide,avant,W01,932,22.41,-0.116,-0.492,0.123
+variables,A,avec DH_amp,False,rigide,avant,tous,932,22.41,-0.116,-0.492,0.123
+variables,A,avec Ti_degC,False,rigide,test,W01,169,12.181,-0.494,-1.695,0.663
+variables,A,avec Ti_degC,False,rigide,test,tous,169,12.181,-0.494,-1.695,0.663
+variables,A,avec Ti_degC,False,rigide,avant,W01,932,22.932,0.406,-1.665,2.013
+variables,A,avec Ti_degC,False,rigide,avant,tous,932,22.932,0.406,-1.665,2.013
+variables,A,avec Tm_degC,False,rigide,test,W01,169,12.898,0.222,-1.582,1.532
+variables,A,avec Tm_degC,False,rigide,test,tous,169,12.898,0.222,-1.582,1.532
+variables,A,avec Tm_degC,False,rigide,avant,W01,932,21.994,-0.531,-1.526,-0.006
+variables,A,avec Tm_degC,False,rigide,avant,tous,932,21.994,-0.531,-1.526,-0.006
+variables,A,avec Volt_entree,False,rigide,test,W01,169,12.35,-0.326,-0.857,0.236
+variables,A,avec Volt_entree,False,rigide,test,tous,169,12.35,-0.326,-0.857,0.236
+variables,A,avec Volt_entree,False,rigide,avant,W01,932,22.979,0.453,0.002,1.15
+variables,A,avec Volt_entree,False,rigide,avant,tous,932,22.979,0.453,0.002,1.15
+variables,A,avec DG_kW,False,rigide,test,W01,169,12.654,-0.022,-0.123,0.061
+variables,A,avec DG_kW,False,rigide,test,tous,169,12.654,-0.022,-0.123,0.061
+variables,A,avec DG_kW,False,rigide,avant,W01,932,22.073,-0.453,-1.381,0.284
+variables,A,avec DG_kW,False,rigide,avant,tous,932,22.073,-0.453,-1.381,0.284
+variables,A,avec Vx_G,False,rigide,test,W01,169,13.251,0.575,-0.156,1.389
+variables,A,avec Vx_G,False,rigide,test,tous,169,13.251,0.575,-0.156,1.389
+variables,A,avec Vx_G,False,rigide,avant,W01,932,22.829,0.303,-0.38,1.223
+variables,A,avec Vx_G,False,rigide,avant,tous,932,22.829,0.303,-0.38,1.223
+variables,A,avec Vy_G,False,rigide,test,W01,169,12.808,0.132,-0.247,0.608
+variables,A,avec Vy_G,False,rigide,test,tous,169,12.808,0.132,-0.247,0.608
+variables,A,avec Vy_G,False,rigide,avant,W01,932,23.091,0.566,0.011,1.328
+variables,A,avec Vy_G,False,rigide,avant,tous,932,23.091,0.566,0.011,1.328
+variables,A,avec Ct_mA,False,rigide,test,W01,169,13.454,0.778,-0.266,2.191
+variables,A,avec Ct_mA,False,rigide,test,tous,169,13.454,0.778,-0.266,2.191
+variables,A,avec Ct_mA,False,rigide,avant,W01,932,23.85,1.324,-0.02,3.877
+variables,A,avec Ct_mA,False,rigide,avant,tous,932,23.85,1.324,-0.02,3.877
+variables,A,toutes les variables,False,rigide,test,W01,169,11.072,-1.603,-3.669,0.437
+variables,A,toutes les variables,False,rigide,test,tous,169,11.072,-1.603,-3.669,0.437
+variables,A,toutes les variables,False,rigide,avant,W01,932,27.522,4.997,1.613,8.075
+variables,A,toutes les variables,False,rigide,avant,tous,932,27.522,4.997,1.613,8.075
+variables,A,essentiel (sans Freq ni Rate),False,rigide,test,W01,169,21.661,8.985,-1.837,25.135
+variables,A,essentiel (sans Freq ni Rate),False,rigide,test,tous,169,21.661,8.985,-1.837,25.135
+variables,A,essentiel (sans Freq ni Rate),False,rigide,avant,W01,932,28.615,6.089,-0.278,18.095
+variables,A,essentiel (sans Freq ni Rate),False,rigide,avant,tous,932,28.615,6.089,-0.278,18.095
+filtres,A,net (retenu),True,rigide,test,W01,169,12.676,0.0,0.0,0.0
+filtres,A,net (retenu),True,rigide,test,tous,169,12.676,0.0,0.0,0.0
+filtres,A,net (retenu),True,rigide,avant,W01,932,22.526,0.0,0.0,0.0
+filtres,A,net (retenu),True,rigide,avant,tous,932,22.526,0.0,0.0,0.0
+filtres,A,+ journées perturbées (E6 à E8),False,rigide,test,W01,169,13.591,0.915,-0.476,2.749
+filtres,A,+ journées perturbées (E6 à E8),False,rigide,test,tous,169,13.591,0.915,-0.476,2.749
+filtres,A,+ journées perturbées (E6 à E8),False,rigide,avant,W01,932,22.159,-0.367,-3.72,3.321
+filtres,A,+ journées perturbées (E6 à E8),False,rigide,avant,tous,932,22.159,-0.367,-3.72,3.321
+filtres,A,"+ lectures aberrantes (E5, E9)",False,rigide,test,W01,169,12.241,-0.435,-1.167,0.456
+filtres,A,"+ lectures aberrantes (E5, E9)",False,rigide,test,tous,169,12.241,-0.435,-1.167,0.456
+filtres,A,"+ lectures aberrantes (E5, E9)",False,rigide,avant,W01,932,25.302,2.777,-0.667,9.429
+filtres,A,"+ lectures aberrantes (E5, E9)",False,rigide,avant,tous,932,25.302,2.777,-0.667,9.429
+filtres,A,"+ arrêts et plancher (E2, E3)",False,rigide,test,W01,169,12.431,-0.245,-1.306,0.701
+filtres,A,"+ arrêts et plancher (E2, E3)",False,rigide,test,tous,169,12.431,-0.245,-1.306,0.701
+filtres,A,"+ arrêts et plancher (E2, E3)",False,rigide,avant,W01,932,23.304,0.779,-0.646,3.062
+filtres,A,"+ arrêts et plancher (E2, E3)",False,rigide,avant,tous,932,23.304,0.779,-0.646,3.062
+filtres,A,tout remettre,False,rigide,test,W01,169,13.433,0.757,-0.553,2.452
+filtres,A,tout remettre,False,rigide,test,tous,169,13.433,0.757,-0.553,2.452
+filtres,A,tout remettre,False,rigide,avant,W01,932,23.273,0.748,-0.734,2.996
+filtres,A,tout remettre,False,rigide,avant,tous,932,23.273,0.748,-0.734,2.996
+etapes,A,"1. WHP brute, variables brutes",False,souple,test,W01,169,7.829,2.157,-0.492,4.695
+etapes,A,"1. WHP brute, variables brutes",False,souple,test,tous,169,7.829,2.157,-0.492,4.695
+etapes,A,"1. WHP brute, variables brutes",False,souple,avant,W01,932,40.374,14.873,2.585,27.481
+etapes,A,"1. WHP brute, variables brutes",False,souple,avant,tous,932,40.374,14.873,2.585,27.481
+etapes,A,2. + cible physique,False,souple,test,W01,169,10.979,5.307,0.677,13.453
+etapes,A,2. + cible physique,False,souple,test,tous,169,10.979,5.307,0.677,13.453
+etapes,A,2. + cible physique,False,souple,avant,W01,932,27.163,1.662,-8.061,13.291
+etapes,A,2. + cible physique,False,souple,avant,tous,932,27.163,1.662,-8.061,13.291
+etapes,A,3. + entrées en différences,False,souple,test,W01,169,5.671,0.0,0.0,0.0
+etapes,A,3. + entrées en différences,False,souple,test,tous,169,5.671,0.0,0.0,0.0
+etapes,A,3. + entrées en différences,False,souple,avant,W01,932,25.502,0.0,0.0,0.0
+etapes,A,3. + entrées en différences,False,souple,avant,tous,932,25.502,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,souple,test,W01,169,5.671,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,souple,test,tous,169,5.671,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,souple,avant,W01,932,25.502,0.0,0.0,0.0
+etapes,A,4. + constante par installation (retenu),True,souple,avant,tous,932,25.502,0.0,0.0,0.0
+variables,A,retenu,True,souple,test,W01,169,5.671,0.0,0.0,0.0
+variables,A,retenu,True,souple,test,tous,169,5.671,0.0,0.0,0.0
+variables,A,retenu,True,souple,avant,W01,932,25.502,0.0,0.0,0.0
+variables,A,retenu,True,souple,avant,tous,932,25.502,0.0,0.0,0.0
+variables,A,sans BSW,False,souple,test,W01,169,5.131,-0.54,-1.408,0.163
+variables,A,sans BSW,False,souple,test,tous,169,5.131,-0.54,-1.408,0.163
+variables,A,sans BSW,False,souple,avant,W01,932,26.904,1.402,-0.341,3.698
+variables,A,sans BSW,False,souple,avant,tous,932,26.904,1.402,-0.341,3.698
+variables,A,sans Choke,False,souple,test,W01,169,5.975,0.303,-0.058,0.821
+variables,A,sans Choke,False,souple,test,tous,169,5.975,0.303,-0.058,0.821
+variables,A,sans Choke,False,souple,avant,W01,932,23.74,-1.761,-8.603,2.962
+variables,A,sans Choke,False,souple,avant,tous,932,23.74,-1.761,-8.603,2.962
+variables,A,sans Freq,False,souple,test,W01,169,5.685,0.013,-0.068,0.106
+variables,A,sans Freq,False,souple,test,tous,169,5.685,0.013,-0.068,0.106
+variables,A,sans Freq,False,souple,avant,W01,932,26.258,0.756,0.036,2.213
+variables,A,sans Freq,False,souple,avant,tous,932,26.258,0.756,0.036,2.213
+variables,A,sans Rate,False,souple,test,W01,169,5.932,0.261,-0.126,0.649
+variables,A,sans Rate,False,souple,test,tous,169,5.932,0.261,-0.126,0.649
+variables,A,sans Rate,False,souple,avant,W01,932,25.437,-0.065,-1.19,1.053
+variables,A,sans Rate,False,souple,avant,tous,932,25.437,-0.065,-1.19,1.053
+variables,A,sans Pi,False,souple,test,W01,169,6.514,0.843,-0.08,2.416
+variables,A,sans Pi,False,souple,test,tous,169,6.514,0.843,-0.08,2.416
+variables,A,sans Pi,False,souple,avant,W01,932,20.836,-4.666,-14.2,-0.187
+variables,A,sans Pi,False,souple,avant,tous,932,20.836,-4.666,-14.2,-0.187
+variables,A,avec Casing_Pr,False,souple,test,W01,169,5.671,0.0,0.0,0.0
+variables,A,avec Casing_Pr,False,souple,test,tous,169,5.671,0.0,0.0,0.0
+variables,A,avec Casing_Pr,False,souple,avant,W01,932,25.502,0.0,0.0,0.0
+variables,A,avec Casing_Pr,False,souple,avant,tous,932,25.502,0.0,0.0,0.0
+variables,A,avec WHT_degF,False,souple,test,W01,169,6.02,0.349,-0.33,1.176
+variables,A,avec WHT_degF,False,souple,test,tous,169,6.02,0.349,-0.33,1.176
+variables,A,avec WHT_degF,False,souple,avant,W01,932,26.203,0.701,-0.361,2.283
+variables,A,avec WHT_degF,False,souple,avant,tous,932,26.203,0.701,-0.361,2.283
+variables,A,avec VSD_amp,False,souple,test,W01,169,6.762,1.091,-0.054,3.081
+variables,A,avec VSD_amp,False,souple,test,tous,169,6.762,1.091,-0.054,3.081
+variables,A,avec VSD_amp,False,souple,avant,W01,932,27.547,2.045,-1.035,5.996
+variables,A,avec VSD_amp,False,souple,avant,tous,932,27.547,2.045,-1.035,5.996
+variables,A,avec DH_amp,False,souple,test,W01,169,5.872,0.201,0.066,0.376
+variables,A,avec DH_amp,False,souple,test,tous,169,5.872,0.201,0.066,0.376
+variables,A,avec DH_amp,False,souple,avant,W01,932,25.422,-0.079,-0.531,0.367
+variables,A,avec DH_amp,False,souple,avant,tous,932,25.422,-0.079,-0.531,0.367
+variables,A,avec Ti_degC,False,souple,test,W01,169,5.69,0.019,-0.061,0.149
+variables,A,avec Ti_degC,False,souple,test,tous,169,5.69,0.019,-0.061,0.149
+variables,A,avec Ti_degC,False,souple,avant,W01,932,26.159,0.657,0.101,1.191
+variables,A,avec Ti_degC,False,souple,avant,tous,932,26.159,0.657,0.101,1.191
+variables,A,avec Tm_degC,False,souple,test,W01,169,5.845,0.174,0.058,0.306
+variables,A,avec Tm_degC,False,souple,test,tous,169,5.845,0.174,0.058,0.306
+variables,A,avec Tm_degC,False,souple,avant,W01,932,25.399,-0.103,-0.71,0.341
+variables,A,avec Tm_degC,False,souple,avant,tous,932,25.399,-0.103,-0.71,0.341
+variables,A,avec Volt_entree,False,souple,test,W01,169,5.756,0.085,0.02,0.203
+variables,A,avec Volt_entree,False,souple,test,tous,169,5.756,0.085,0.02,0.203
+variables,A,avec Volt_entree,False,souple,avant,W01,932,25.514,0.012,-0.248,0.261
+variables,A,avec Volt_entree,False,souple,avant,tous,932,25.514,0.012,-0.248,0.261
+variables,A,avec DG_kW,False,souple,test,W01,169,5.858,0.187,-0.3,0.702
+variables,A,avec DG_kW,False,souple,test,tous,169,5.858,0.187,-0.3,0.702
+variables,A,avec DG_kW,False,souple,avant,W01,932,26.945,1.443,0.292,2.902
+variables,A,avec DG_kW,False,souple,avant,tous,932,26.945,1.443,0.292,2.902
+variables,A,avec Vx_G,False,souple,test,W01,169,5.765,0.094,-0.044,0.233
+variables,A,avec Vx_G,False,souple,test,tous,169,5.765,0.094,-0.044,0.233
+variables,A,avec Vx_G,False,souple,avant,W01,932,25.49,-0.012,-0.405,0.417
+variables,A,avec Vx_G,False,souple,avant,tous,932,25.49,-0.012,-0.405,0.417
+variables,A,avec Vy_G,False,souple,test,W01,169,5.766,0.095,-0.014,0.233
+variables,A,avec Vy_G,False,souple,test,tous,169,5.766,0.095,-0.014,0.233
+variables,A,avec Vy_G,False,souple,avant,W01,932,25.778,0.277,-0.026,0.632
+variables,A,avec Vy_G,False,souple,avant,tous,932,25.778,0.277,-0.026,0.632
+variables,A,avec Ct_mA,False,souple,test,W01,169,5.877,0.206,-0.052,0.573
+variables,A,avec Ct_mA,False,souple,test,tous,169,5.877,0.206,-0.052,0.573
+variables,A,avec Ct_mA,False,souple,avant,W01,932,25.342,-0.16,-0.401,0.07
+variables,A,avec Ct_mA,False,souple,avant,tous,932,25.342,-0.16,-0.401,0.07
+variables,A,toutes les variables,False,souple,test,W01,169,6.945,1.274,0.203,3.165
+variables,A,toutes les variables,False,souple,test,tous,169,6.945,1.274,0.203,3.165
+variables,A,toutes les variables,False,souple,avant,W01,932,26.753,1.251,-3.134,5.041
+variables,A,toutes les variables,False,souple,avant,tous,932,26.753,1.251,-3.134,5.041
+variables,A,essentiel (sans Freq ni Rate),False,souple,test,W01,169,6.375,0.704,0.299,1.34
+variables,A,essentiel (sans Freq ni Rate),False,souple,test,tous,169,6.375,0.704,0.299,1.34
+variables,A,essentiel (sans Freq ni Rate),False,souple,avant,W01,932,27.637,2.135,-0.787,6.335
+variables,A,essentiel (sans Freq ni Rate),False,souple,avant,tous,932,27.637,2.135,-0.787,6.335
+filtres,A,net (retenu),True,souple,test,W01,169,5.671,0.0,0.0,0.0
+filtres,A,net (retenu),True,souple,test,tous,169,5.671,0.0,0.0,0.0
+filtres,A,net (retenu),True,souple,avant,W01,932,25.502,0.0,0.0,0.0
+filtres,A,net (retenu),True,souple,avant,tous,932,25.502,0.0,0.0,0.0
+filtres,A,+ journées perturbées (E6 à E8),False,souple,test,W01,169,5.532,-0.139,-0.979,0.67
+filtres,A,+ journées perturbées (E6 à E8),False,souple,test,tous,169,5.532,-0.139,-0.979,0.67
+filtres,A,+ journées perturbées (E6 à E8),False,souple,avant,W01,932,18.959,-6.542,-17.211,0.271
+filtres,A,+ journées perturbées (E6 à E8),False,souple,avant,tous,932,18.959,-6.542,-17.211,0.271
+filtres,A,"+ lectures aberrantes (E5, E9)",False,souple,test,W01,169,5.355,-0.316,-0.715,0.004
+filtres,A,"+ lectures aberrantes (E5, E9)",False,souple,test,tous,169,5.355,-0.316,-0.715,0.004
+filtres,A,"+ lectures aberrantes (E5, E9)",False,souple,avant,W01,932,30.419,4.918,0.047,12.944
+filtres,A,"+ lectures aberrantes (E5, E9)",False,souple,avant,tous,932,30.419,4.918,0.047,12.944
+filtres,A,"+ arrêts et plancher (E2, E3)",False,souple,test,W01,169,6.673,1.002,0.097,1.833
+filtres,A,"+ arrêts et plancher (E2, E3)",False,souple,test,tous,169,6.673,1.002,0.097,1.833
+filtres,A,"+ arrêts et plancher (E2, E3)",False,souple,avant,W01,932,22.176,-3.326,-10.022,0.124
+filtres,A,"+ arrêts et plancher (E2, E3)",False,souple,avant,tous,932,22.176,-3.326,-10.022,0.124
+filtres,A,tout remettre,False,souple,test,W01,169,6.66,0.989,0.451,1.558
+filtres,A,tout remettre,False,souple,test,tous,169,6.66,0.989,0.451,1.558
+filtres,A,tout remettre,False,souple,avant,W01,932,19.735,-5.766,-17.741,1.944
+filtres,A,tout remettre,False,souple,avant,tous,932,19.735,-5.766,-17.741,1.944
+etapes,B,"1. WHP brute, variables brutes",False,rigide,test,W02,40,10.121,3.925,2.237,8.377
+etapes,B,"1. WHP brute, variables brutes",False,rigide,test,W03,336,13.145,-0.034,-0.638,0.685
+etapes,B,"1. WHP brute, variables brutes",False,rigide,test,W05,365,5.022,0.19,-0.248,0.722
+etapes,B,"1. WHP brute, variables brutes",False,rigide,test,tous,741,9.429,1.36,0.635,3.001
+etapes,B,"1. WHP brute, variables brutes",False,rigide,avant,W02,75,8.0,4.484,4.484,4.484
+etapes,B,"1. WHP brute, variables brutes",False,rigide,avant,W03,2196,25.246,1.379,-0.813,4.197
+etapes,B,"1. WHP brute, variables brutes",False,rigide,avant,W05,2350,10.625,0.357,-0.109,0.793
+etapes,B,"1. WHP brute, variables brutes",False,rigide,avant,tous,4621,14.624,2.073,1.353,3.055
+etapes,B,2. + cible physique,False,rigide,test,W02,40,10.121,3.925,2.237,8.378
+etapes,B,2. + cible physique,False,rigide,test,W03,336,13.145,-0.034,-0.63,0.742
+etapes,B,2. + cible physique,False,rigide,test,W05,365,5.022,0.19,-0.261,0.756
+etapes,B,2. + cible physique,False,rigide,test,tous,741,9.429,1.36,0.611,3.03
+etapes,B,2. + cible physique,False,rigide,avant,W02,75,8.0,4.485,4.485,4.485
+etapes,B,2. + cible physique,False,rigide,avant,W03,2196,22.832,-1.035,-4.697,2.188
+etapes,B,2. + cible physique,False,rigide,avant,W05,2350,10.625,0.358,-0.143,0.816
+etapes,B,2. + cible physique,False,rigide,avant,tous,4621,13.819,1.269,0.039,2.317
+etapes,B,3. + entrées en différences,False,rigide,test,W02,40,6.071,-0.124,-0.174,-0.105
+etapes,B,3. + entrées en différences,False,rigide,test,W03,336,13.174,-0.004,-0.017,0.009
+etapes,B,3. + entrées en différences,False,rigide,test,W05,365,4.848,0.016,-0.0,0.036
+etapes,B,3. + entrées en différences,False,rigide,test,tous,741,8.031,-0.037,-0.059,-0.026
+etapes,B,3. + entrées en différences,False,rigide,avant,W02,75,3.43,-0.085,-0.085,-0.085
+etapes,B,3. + entrées en différences,False,rigide,avant,W03,2196,23.864,-0.004,-0.092,0.108
+etapes,B,3. + entrées en différences,False,rigide,avant,W05,2350,10.282,0.014,-0.052,0.089
+etapes,B,3. + entrées en différences,False,rigide,avant,tous,4621,12.525,-0.025,-0.062,0.017
+etapes,B,4. + constante par installation (retenu),True,rigide,test,W02,40,6.195,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,test,W03,336,13.179,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,test,W05,365,4.832,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,test,tous,741,8.069,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,rigide,avant,tous,4621,12.55,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,test,W02,40,6.195,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,test,W03,336,13.179,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,test,W05,365,4.832,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,test,tous,741,8.069,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,rigide,avant,tous,4621,12.55,0.0,0.0,0.0
+cible,B,duse WHP − FLP,False,rigide,test,W02,40,6.07,-0.125,-0.176,-0.106
+cible,B,duse WHP − FLP,False,rigide,test,W03,336,13.174,-0.005,-0.016,0.009
+cible,B,duse WHP − FLP,False,rigide,test,W05,365,4.848,0.017,0.0,0.035
+cible,B,duse WHP − FLP,False,rigide,test,tous,741,8.031,-0.038,-0.059,-0.027
+cible,B,duse WHP − FLP,False,rigide,avant,W02,75,3.429,-0.086,-0.086,-0.086
+cible,B,duse WHP − FLP,False,rigide,avant,W03,2196,23.945,0.077,-0.056,0.255
+cible,B,duse WHP − FLP,False,rigide,avant,W05,2350,10.281,0.014,-0.051,0.088
+cible,B,duse WHP − FLP,False,rigide,avant,tous,4621,12.552,0.001,-0.048,0.065
+constante,B,par puits et par installation (retenu),True,rigide,test,W02,40,6.195,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,test,W03,336,13.179,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,test,W05,365,4.832,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,test,tous,741,8.069,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,rigide,avant,tous,4621,12.55,0.0,0.0,0.0
+constante,B,par puits,False,rigide,test,W02,40,6.195,0.0,0.0,0.0
+constante,B,par puits,False,rigide,test,W03,336,13.179,0.0,0.0,0.0
+constante,B,par puits,False,rigide,test,W05,365,4.832,0.0,0.0,0.0
+constante,B,par puits,False,rigide,test,tous,741,8.069,0.0,0.0,0.0
+constante,B,par puits,False,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+constante,B,par puits,False,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+constante,B,par puits,False,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+constante,B,par puits,False,rigide,avant,tous,4621,12.55,0.0,0.0,0.0
+constante,B,aucune,False,rigide,test,W02,40,184.467,178.271,160.653,224.719
+constante,B,aucune,False,rigide,test,W03,336,23.367,10.188,1.351,21.627
+constante,B,aucune,False,rigide,test,W05,365,35.942,31.11,18.274,44.711
+constante,B,aucune,False,rigide,test,tous,741,81.259,73.19,64.499,92.855
+constante,B,aucune,False,rigide,avant,W02,75,195.07,191.555,191.555,191.555
+constante,B,aucune,False,rigide,avant,W03,2196,50.838,26.971,5.759,53.742
+constante,B,aucune,False,rigide,avant,W05,2350,37.62,27.353,6.478,66.348
+constante,B,aucune,False,rigide,avant,tous,4621,94.51,81.959,71.219,96.426
+variables,B,retenu,True,rigide,test,W02,40,6.195,0.0,0.0,0.0
+variables,B,retenu,True,rigide,test,W03,336,13.179,0.0,0.0,0.0
+variables,B,retenu,True,rigide,test,W05,365,4.832,0.0,0.0,0.0
+variables,B,retenu,True,rigide,test,tous,741,8.069,0.0,0.0,0.0
+variables,B,retenu,True,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+variables,B,retenu,True,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+variables,B,retenu,True,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+variables,B,retenu,True,rigide,avant,tous,4621,12.55,0.0,0.0,0.0
+variables,B,sans BSW,False,rigide,test,W02,40,11.434,5.239,2.679,11.987
+variables,B,sans BSW,False,rigide,test,W03,336,27.461,14.282,3.686,25.972
+variables,B,sans BSW,False,rigide,test,W05,365,15.562,10.73,5.484,16.207
+variables,B,sans BSW,False,rigide,test,tous,741,18.152,10.084,5.969,15.314
+variables,B,sans BSW,False,rigide,avant,W02,75,13.461,9.945,9.945,9.945
+variables,B,sans BSW,False,rigide,avant,W03,2196,32.323,8.456,-3.521,21.88
+variables,B,sans BSW,False,rigide,avant,W05,2350,19.272,9.004,2.598,16.094
+variables,B,sans BSW,False,rigide,avant,tous,4621,21.685,9.135,4.375,13.79
+variables,B,sans Choke,False,rigide,test,W02,40,14.879,8.684,8.068,10.306
+variables,B,sans Choke,False,rigide,test,W03,336,13.999,0.82,-3.334,4.786
+variables,B,sans Choke,False,rigide,test,W05,365,10.958,6.126,0.249,16.123
+variables,B,sans Choke,False,rigide,test,tous,741,13.279,5.21,2.716,9.043
+variables,B,sans Choke,False,rigide,avant,W02,75,10.332,6.816,6.816,6.816
+variables,B,sans Choke,False,rigide,avant,W03,2196,42.582,18.714,-8.421,53.693
+variables,B,sans Choke,False,rigide,avant,W05,2350,12.856,2.588,-6.34,14.537
+variables,B,sans Choke,False,rigide,avant,tous,4621,21.923,9.373,-0.274,21.548
+variables,B,sans Pi,False,rigide,test,W02,40,4.254,-1.941,-2.253,-1.823
+variables,B,sans Pi,False,rigide,test,W03,336,13.014,-0.165,-0.893,0.663
+variables,B,sans Pi,False,rigide,test,W05,365,5.433,0.602,0.004,1.279
+variables,B,sans Pi,False,rigide,test,tous,741,7.567,-0.501,-0.86,-0.153
+variables,B,sans Pi,False,rigide,avant,W02,75,2.714,-0.802,-0.802,-0.802
+variables,B,sans Pi,False,rigide,avant,W03,2196,27.752,3.885,-1.0,11.462
+variables,B,sans Pi,False,rigide,avant,W05,2350,9.854,-0.413,-2.731,0.866
+variables,B,sans Pi,False,rigide,avant,tous,4621,13.44,0.89,-0.994,3.335
+variables,B,sans FLP,False,rigide,test,W02,40,18.523,12.327,9.35,20.177
+variables,B,sans FLP,False,rigide,test,W03,336,14.581,1.402,-1.163,3.952
+variables,B,sans FLP,False,rigide,test,W05,365,6.562,1.73,-0.622,4.622
+variables,B,sans FLP,False,rigide,test,tous,741,13.222,5.153,3.295,8.734
+variables,B,sans FLP,False,rigide,avant,W02,75,16.667,13.151,13.151,13.151
+variables,B,sans FLP,False,rigide,avant,W03,2196,45.062,21.195,-8.81,65.357
+variables,B,sans FLP,False,rigide,avant,W05,2350,11.875,1.607,-3.656,5.886
+variables,B,sans FLP,False,rigide,avant,tous,4621,24.535,11.984,1.54,26.744
+variables,B,avec Freq,False,rigide,test,W02,40,8.124,1.928,1.692,2.552
+variables,B,avec Freq,False,rigide,test,W03,336,10.662,-2.517,-4.25,-1.029
+variables,B,avec Freq,False,rigide,test,W05,365,4.409,-0.422,-1.369,0.458
+variables,B,avec Freq,False,rigide,test,tous,741,7.732,-0.337,-0.999,0.305
+variables,B,avec Freq,False,rigide,avant,W02,75,5.5,1.984,1.984,1.984
+variables,B,avec Freq,False,rigide,avant,W03,2196,19.33,-4.538,-13.413,3.15
+variables,B,avec Freq,False,rigide,avant,W05,2350,8.525,-1.742,-5.281,1.345
+variables,B,avec Freq,False,rigide,avant,tous,4621,11.118,-1.432,-4.725,1.456
+variables,B,avec Rate,False,rigide,test,W02,40,7.03,0.835,0.609,1.43
+variables,B,avec Rate,False,rigide,test,W03,336,13.28,0.101,-0.048,0.294
+variables,B,avec Rate,False,rigide,test,W05,365,4.924,0.092,-0.157,0.374
+variables,B,avec Rate,False,rigide,test,tous,741,8.411,0.342,0.2,0.611
+variables,B,avec Rate,False,rigide,avant,W02,75,4.013,0.497,0.497,0.497
+variables,B,avec Rate,False,rigide,avant,W03,2196,25.477,1.61,-0.403,4.718
+variables,B,avec Rate,False,rigide,avant,W05,2350,10.392,0.124,-0.358,0.632
+variables,B,avec Rate,False,rigide,avant,tous,4621,13.294,0.744,0.07,1.741
+variables,B,avec Casing_Pr,False,rigide,test,W02,40,4.376,-1.82,-1.833,-1.785
+variables,B,avec Casing_Pr,False,rigide,test,W03,336,12.825,-0.354,-0.983,0.313
+variables,B,avec Casing_Pr,False,rigide,test,W05,365,4.633,-0.199,-0.799,0.35
+variables,B,avec Casing_Pr,False,rigide,test,tous,741,7.278,-0.791,-1.095,-0.505
+variables,B,avec Casing_Pr,False,rigide,avant,W02,75,5.654,2.138,2.138,2.138
+variables,B,avec Casing_Pr,False,rigide,avant,W03,2196,21.355,-2.512,-5.014,-0.725
+variables,B,avec Casing_Pr,False,rigide,avant,W05,2350,9.243,-1.025,-1.976,-0.205
+variables,B,avec Casing_Pr,False,rigide,avant,tous,4621,12.084,-0.466,-1.329,0.207
+variables,B,avec WHT_degF,False,rigide,test,W02,40,7.003,0.808,0.54,0.909
+variables,B,avec WHT_degF,False,rigide,test,W03,336,12.903,-0.275,-0.761,0.133
+variables,B,avec WHT_degF,False,rigide,test,W05,365,5.021,0.19,-0.126,0.671
+variables,B,avec WHT_degF,False,rigide,test,tous,741,8.309,0.241,0.017,0.449
+variables,B,avec WHT_degF,False,rigide,avant,W02,75,4.439,0.923,0.923,0.923
+variables,B,avec WHT_degF,False,rigide,avant,W03,2196,27.029,3.162,-2.84,12.647
+variables,B,avec WHT_degF,False,rigide,avant,W05,2350,10.268,0.0,-0.48,0.365
+variables,B,avec WHT_degF,False,rigide,avant,tous,4621,13.912,1.362,-0.712,4.471
+variables,B,avec VSD_amp,False,rigide,test,W02,40,5.162,-1.033,-1.435,-0.88
+variables,B,avec VSD_amp,False,rigide,test,W03,336,13.078,-0.1,-0.497,0.236
+variables,B,avec VSD_amp,False,rigide,test,W05,365,4.977,0.146,-0.426,0.755
+variables,B,avec VSD_amp,False,rigide,test,tous,741,7.739,-0.329,-0.607,-0.093
+variables,B,avec VSD_amp,False,rigide,avant,W02,75,2.864,-0.652,-0.652,-0.652
+variables,B,avec VSD_amp,False,rigide,avant,W03,2196,15.375,-8.493,-19.122,-0.118
+variables,B,avec VSD_amp,False,rigide,avant,W05,2350,7.199,-3.069,-6.963,-0.303
+variables,B,avec VSD_amp,False,rigide,avant,tous,4621,8.479,-4.071,-7.883,-1.131
+variables,B,avec DH_amp,False,rigide,test,W02,40,5.628,-0.568,-1.069,-0.377
+variables,B,avec DH_amp,False,rigide,test,W03,336,13.093,-0.086,-0.321,0.119
+variables,B,avec DH_amp,False,rigide,test,W05,365,4.849,0.017,-0.354,0.336
+variables,B,avec DH_amp,False,rigide,test,tous,741,7.857,-0.212,-0.467,-0.053
+variables,B,avec DH_amp,False,rigide,avant,W02,75,2.954,-0.562,-0.562,-0.562
+variables,B,avec DH_amp,False,rigide,avant,W03,2196,19.603,-4.265,-9.738,0.287
+variables,B,avec DH_amp,False,rigide,avant,W05,2350,9.722,-0.546,-3.377,1.795
+variables,B,avec DH_amp,False,rigide,avant,tous,4621,10.759,-1.791,-3.965,-0.038
+variables,B,avec Ti_degC,False,rigide,test,W02,40,6.118,-0.077,-0.197,-0.032
+variables,B,avec Ti_degC,False,rigide,test,W03,336,13.015,-0.164,-0.297,-0.047
+variables,B,avec Ti_degC,False,rigide,test,W05,365,4.979,0.147,0.057,0.263
+variables,B,avec Ti_degC,False,rigide,test,tous,741,8.037,-0.031,-0.111,0.025
+variables,B,avec Ti_degC,False,rigide,avant,W02,75,3.37,-0.146,-0.146,-0.146
+variables,B,avec Ti_degC,False,rigide,avant,W03,2196,24.091,0.224,-2.365,3.139
+variables,B,avec Ti_degC,False,rigide,avant,W05,2350,11.067,0.8,0.165,1.536
+variables,B,avec Ti_degC,False,rigide,avant,tous,4621,12.843,0.293,-0.587,1.3
+variables,B,avec Tm_degC,False,rigide,test,W02,40,5.775,-0.421,-0.74,-0.299
+variables,B,avec Tm_degC,False,rigide,test,W03,336,12.746,-0.433,-1.061,0.052
+variables,B,avec Tm_degC,False,rigide,test,W05,365,4.949,0.117,-0.498,0.604
+variables,B,avec Tm_degC,False,rigide,test,tous,741,7.823,-0.245,-0.542,-0.008
+variables,B,avec Tm_degC,False,rigide,avant,W02,75,3.196,-0.319,-0.319,-0.319
+variables,B,avec Tm_degC,False,rigide,avant,W03,2196,15.999,-7.868,-20.049,0.248
+variables,B,avec Tm_degC,False,rigide,avant,W05,2350,10.028,-0.24,-2.97,1.96
+variables,B,avec Tm_degC,False,rigide,avant,tous,4621,9.741,-2.809,-6.823,0.136
+variables,B,avec Volt_entree,False,rigide,test,W02,40,6.794,0.598,0.5,0.858
+variables,B,avec Volt_entree,False,rigide,test,W03,336,13.212,0.033,-0.141,0.178
+variables,B,avec Volt_entree,False,rigide,test,W05,365,5.087,0.255,0.0,0.501
+variables,B,avec Volt_entree,False,rigide,test,tous,741,8.364,0.295,0.176,0.447
+variables,B,avec Volt_entree,False,rigide,avant,W02,75,4.068,0.552,0.552,0.552
+variables,B,avec Volt_entree,False,rigide,avant,W03,2196,24.047,0.179,-0.214,0.583
+variables,B,avec Volt_entree,False,rigide,avant,W05,2350,10.589,0.321,-0.111,0.881
+variables,B,avec Volt_entree,False,rigide,avant,tous,4621,12.901,0.351,0.157,0.58
+variables,B,avec DG_kW,False,rigide,test,W02,40,6.018,-0.178,-0.27,-0.143
+variables,B,avec DG_kW,False,rigide,test,W03,336,12.918,-0.261,-0.508,-0.03
+variables,B,avec DG_kW,False,rigide,test,W05,365,4.716,-0.116,-0.571,0.3
+variables,B,avec DG_kW,False,rigide,test,tous,741,7.884,-0.185,-0.378,-0.022
+variables,B,avec DG_kW,False,rigide,avant,W02,75,3.297,-0.219,-0.219,-0.219
+variables,B,avec DG_kW,False,rigide,avant,W03,2196,23.928,0.06,-0.76,1.483
+variables,B,avec DG_kW,False,rigide,avant,W05,2350,9.976,-0.291,-0.981,0.192
+variables,B,avec DG_kW,False,rigide,avant,tous,4621,12.4,-0.15,-0.503,0.368
+variables,B,avec Vx_G,False,rigide,test,W02,40,5.752,-0.443,-0.626,-0.374
+variables,B,avec Vx_G,False,rigide,test,W03,336,12.743,-0.435,-0.94,-0.049
+variables,B,avec Vx_G,False,rigide,test,W05,365,5.017,0.185,-0.015,0.359
+variables,B,avec Vx_G,False,rigide,test,tous,741,7.838,-0.231,-0.424,-0.087
+variables,B,avec Vx_G,False,rigide,avant,W02,75,3.086,-0.43,-0.43,-0.43
+variables,B,avec Vx_G,False,rigide,avant,W03,2196,21.196,-2.672,-7.079,0.351
+variables,B,avec Vx_G,False,rigide,avant,W05,2350,11.173,0.905,0.059,1.942
+variables,B,avec Vx_G,False,rigide,avant,tous,4621,11.818,-0.732,-2.209,0.345
+variables,B,avec Vy_G,False,rigide,test,W02,40,5.211,-0.985,-1.183,-0.91
+variables,B,avec Vy_G,False,rigide,test,W03,336,12.649,-0.53,-1.177,-0.033
+variables,B,avec Vy_G,False,rigide,test,W05,365,5.099,0.267,0.028,0.504
+variables,B,avec Vy_G,False,rigide,test,tous,741,7.653,-0.416,-0.686,-0.226
+variables,B,avec Vy_G,False,rigide,avant,W02,75,2.616,-0.9,-0.9,-0.9
+variables,B,avec Vy_G,False,rigide,avant,W03,2196,21.031,-2.837,-6.11,-0.403
+variables,B,avec Vy_G,False,rigide,avant,W05,2350,11.259,0.991,-0.075,2.491
+variables,B,avec Vy_G,False,rigide,avant,tous,4621,11.635,-0.915,-2.142,0.08
+variables,B,avec Ct_mA,False,rigide,test,W02,40,6.236,0.041,0.035,0.043
+variables,B,avec Ct_mA,False,rigide,test,W03,336,13.168,-0.011,-0.049,0.025
+variables,B,avec Ct_mA,False,rigide,test,W05,365,4.873,0.041,0.007,0.077
+variables,B,avec Ct_mA,False,rigide,test,tous,741,8.092,0.024,0.007,0.041
+variables,B,avec Ct_mA,False,rigide,avant,W02,75,3.524,0.009,0.009,0.009
+variables,B,avec Ct_mA,False,rigide,avant,W03,2196,24.797,0.93,-0.139,2.502
+variables,B,avec Ct_mA,False,rigide,avant,W05,2350,10.341,0.074,-0.737,0.921
+variables,B,avec Ct_mA,False,rigide,avant,tous,4621,12.888,0.337,-0.12,0.937
+variables,B,toutes les variables,False,rigide,test,W02,40,4.965,-1.23,-1.918,0.584
+variables,B,toutes les variables,False,rigide,test,W03,336,9.203,-3.975,-6.184,-1.72
+variables,B,toutes les variables,False,rigide,test,W05,365,4.368,-0.464,-1.923,0.847
+variables,B,toutes les variables,False,rigide,test,tous,741,6.179,-1.89,-2.84,-0.678
+variables,B,toutes les variables,False,rigide,avant,W02,75,2.999,-0.517,-0.517,-0.517
+variables,B,toutes les variables,False,rigide,avant,W03,2196,15.31,-8.558,-19.467,0.447
+variables,B,toutes les variables,False,rigide,avant,W05,2350,7.223,-3.045,-7.266,0.092
+variables,B,toutes les variables,False,rigide,avant,tous,4621,8.51,-4.04,-7.827,-0.805
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,test,W02,40,9.577,3.381,2.727,5.106
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,test,W03,336,10.875,-2.304,-4.256,-0.517
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,test,W05,365,4.095,-0.737,-1.957,0.467
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,test,tous,741,8.182,0.113,-0.69,1.215
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,avant,W02,75,7.184,3.668,3.668,3.668
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,avant,W03,2196,19.002,-4.866,-13.125,3.732
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,avant,W05,2350,8.351,-1.916,-4.838,0.896
+variables,B,chaîne hydraulique (avec Freq et Rate),False,rigide,avant,tous,4621,11.512,-1.038,-4.065,1.849
+filtres,B,net (retenu),True,rigide,test,W02,40,6.195,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,test,W03,336,13.179,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,test,W05,365,4.832,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,test,tous,741,8.069,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,avant,W02,75,3.516,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,avant,W05,2350,10.267,0.0,0.0,0.0
+filtres,B,net (retenu),True,rigide,avant,tous,4621,12.55,0.0,0.0,0.0
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,test,W02,40,7.421,1.226,0.549,3.009
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,test,W03,336,13.432,0.254,-0.634,1.215
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,test,W05,365,5.491,0.659,-0.419,1.933
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,test,tous,741,8.781,0.713,0.181,1.67
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,avant,W02,75,4.868,1.352,1.352,1.352
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,avant,W03,2196,28.489,4.621,-3.536,12.923
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,avant,W05,2350,10.068,-0.199,-3.298,2.734
+filtres,B,+ journées perturbées (E6 à E8),False,rigide,avant,tous,4621,14.475,1.925,-0.857,4.89
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,test,W02,40,6.195,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,test,W03,336,13.179,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,test,W05,365,4.832,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,test,tous,741,8.069,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,avant,W02,75,3.515,-0.001,-0.001,-0.001
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,avant,W03,2196,23.866,-0.001,-0.004,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,avant,W05,2350,10.265,-0.003,-0.008,0.002
+filtres,B,"+ lectures aberrantes (E5, E9)",False,rigide,avant,tous,4621,12.549,-0.002,-0.003,0.0
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,test,W02,40,6.581,0.386,0.222,0.816
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,test,W03,336,13.23,0.051,-0.173,0.281
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,test,W05,365,4.981,0.149,-0.126,0.433
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,test,tous,741,8.264,0.195,0.055,0.411
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,avant,W02,75,3.969,0.453,0.453,0.453
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,avant,W03,2196,23.964,0.096,-0.207,0.483
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,avant,W05,2350,10.414,0.147,-0.654,0.989
+filtres,B,"+ arrêts et plancher (E2, E3)",False,rigide,avant,tous,4621,12.782,0.232,-0.06,0.525
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,test,W02,40,6.195,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,test,W03,336,13.179,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,test,W05,365,4.832,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,test,tous,741,8.069,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,avant,W02,75,34.039,30.523,30.523,30.523
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,avant,W05,2350,31.497,21.23,0.0,64.375
+filtres,B,"+ W03 après août 1993, même constante",False,rigide,avant,tous,4621,29.801,17.251,10.174,31.633
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,test,W02,40,6.195,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,test,W03,336,13.179,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,test,W05,365,4.832,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,test,tous,741,8.069,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,avant,W02,75,33.625,30.109,30.109,30.109
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,avant,W03,2196,23.868,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,avant,W05,2350,11.033,0.766,-0.367,2.766
+filtres,B,"+ W03 après août 1993, constante à part",False,rigide,avant,tous,4621,22.842,10.292,9.914,10.959
+filtres,B,tout remettre,False,rigide,test,W02,40,7.61,1.415,0.659,3.409
+filtres,B,tout remettre,False,rigide,test,W03,336,13.506,0.327,-0.685,1.352
+filtres,B,tout remettre,False,rigide,test,W05,365,5.61,0.778,-0.429,2.155
+filtres,B,tout remettre,False,rigide,test,tous,741,8.909,0.84,0.216,1.898
+filtres,B,tout remettre,False,rigide,avant,W02,75,34.277,30.761,30.761,30.761
+filtres,B,tout remettre,False,rigide,avant,W03,2196,28.427,4.559,-3.39,12.931
+filtres,B,tout remettre,False,rigide,avant,W05,2350,29.783,19.516,-2.346,61.368
+filtres,B,tout remettre,False,rigide,avant,tous,4621,30.829,18.279,9.767,32.974
+etapes,B,"1. WHP brute, variables brutes",False,souple,test,W02,40,19.831,14.525,11.446,22.642
+etapes,B,"1. WHP brute, variables brutes",False,souple,test,W03,336,7.13,2.162,-1.914,6.067
+etapes,B,"1. WHP brute, variables brutes",False,souple,test,W05,365,5.684,1.638,-0.609,4.611
+etapes,B,"1. WHP brute, variables brutes",False,souple,test,tous,741,10.881,6.108,3.975,9.906
+etapes,B,"1. WHP brute, variables brutes",False,souple,avant,W02,75,22.231,19.981,19.981,19.981
+etapes,B,"1. WHP brute, variables brutes",False,souple,avant,W03,2196,47.59,19.306,1.523,50.8
+etapes,B,"1. WHP brute, variables brutes",False,souple,avant,W05,2350,44.843,34.874,2.24,88.984
+etapes,B,"1. WHP brute, variables brutes",False,souple,avant,tous,4621,38.221,24.72,10.167,45.302
+etapes,B,2. + cible physique,False,souple,test,W02,40,4.865,-0.441,-1.483,-0.046
+etapes,B,2. + cible physique,False,souple,test,W03,336,3.653,-1.314,-4.312,0.387
+etapes,B,2. + cible physique,False,souple,test,W05,365,3.697,-0.349,-1.179,0.442
+etapes,B,2. + cible physique,False,souple,test,tous,741,4.072,-0.701,-1.854,-0.025
+etapes,B,2. + cible physique,False,souple,avant,W02,75,3.114,0.864,0.864,0.864
+etapes,B,2. + cible physique,False,souple,avant,W03,2196,20.771,-7.513,-15.079,-1.553
+etapes,B,2. + cible physique,False,souple,avant,W05,2350,12.083,2.114,-0.551,5.571
+etapes,B,2. + cible physique,False,souple,avant,tous,4621,11.99,-1.512,-4.23,0.854
+etapes,B,3. + entrées en différences,False,souple,test,W02,40,4.61,-0.697,-2.08,-0.172
+etapes,B,3. + entrées en différences,False,souple,test,W03,336,4.631,-0.337,-1.411,0.497
+etapes,B,3. + entrées en différences,False,souple,test,W05,365,4.123,0.078,-0.254,0.396
+etapes,B,3. + entrées en différences,False,souple,test,tous,741,4.454,-0.319,-1.03,0.089
+etapes,B,3. + entrées en différences,False,souple,avant,W02,75,2.834,0.584,0.584,0.584
+etapes,B,3. + entrées en différences,False,souple,avant,W03,2196,23.723,-4.562,-10.196,-0.33
+etapes,B,3. + entrées en différences,False,souple,avant,W05,2350,11.185,1.216,-0.481,3.6
+etapes,B,3. + entrées en différences,False,souple,avant,tous,4621,12.581,-0.921,-2.883,0.727
+etapes,B,4. + constante par installation (retenu),True,souple,test,W02,40,5.306,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,test,W03,336,4.968,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,test,W05,365,4.045,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,test,tous,741,4.773,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,avant,W02,75,2.25,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+etapes,B,4. + constante par installation (retenu),True,souple,avant,tous,4621,13.501,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,test,W02,40,5.306,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,test,W03,336,4.968,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,test,W05,365,4.045,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,test,tous,741,4.773,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,avant,W02,75,2.25,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+cible,B,colonne Pd − WHP (retenu),True,souple,avant,tous,4621,13.501,0.0,0.0,0.0
+cible,B,duse WHP − FLP,False,souple,test,W02,40,85.565,80.259,16.587,248.12
+cible,B,duse WHP − FLP,False,souple,test,W03,336,6.263,1.296,-0.033,2.778
+cible,B,duse WHP − FLP,False,souple,test,W05,365,5.279,1.233,-0.906,4.021
+cible,B,duse WHP − FLP,False,souple,test,tous,741,32.369,27.596,5.743,84.248
+cible,B,duse WHP − FLP,False,souple,avant,W02,75,359.325,357.075,357.075,357.075
+cible,B,duse WHP − FLP,False,souple,avant,W03,2196,52.683,24.398,0.776,50.368
+cible,B,duse WHP − FLP,False,souple,avant,W05,2350,20.364,10.395,0.348,27.675
+cible,B,duse WHP − FLP,False,souple,avant,tous,4621,144.124,130.623,121.994,140.611
+constante,B,par puits et par installation (retenu),True,souple,test,W02,40,5.306,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,test,W03,336,4.968,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,test,W05,365,4.045,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,test,tous,741,4.773,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,avant,W02,75,2.25,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+constante,B,par puits et par installation (retenu),True,souple,avant,tous,4621,13.501,0.0,0.0,0.0
+constante,B,par puits,False,souple,test,W02,40,5.306,0.0,0.0,0.0
+constante,B,par puits,False,souple,test,W03,336,4.968,0.0,0.0,0.0
+constante,B,par puits,False,souple,test,W05,365,4.045,0.0,0.0,0.0
+constante,B,par puits,False,souple,test,tous,741,4.773,0.0,0.0,0.0
+constante,B,par puits,False,souple,avant,W02,75,2.25,0.0,0.0,0.0
+constante,B,par puits,False,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+constante,B,par puits,False,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+constante,B,par puits,False,souple,avant,tous,4621,13.501,0.0,0.0,0.0
+constante,B,aucune,False,souple,test,W02,40,50.545,45.239,7.782,143.988
+constante,B,aucune,False,souple,test,W03,336,8.694,3.727,0.393,9.856
+constante,B,aucune,False,souple,test,W05,365,3.931,-0.114,-0.791,0.499
+constante,B,aucune,False,souple,test,tous,741,21.057,16.284,2.805,50.526
+constante,B,aucune,False,souple,avant,W02,75,47.812,45.562,45.562,45.562
+constante,B,aucune,False,souple,avant,W03,2196,41.141,12.856,2.56,25.087
+constante,B,aucune,False,souple,avant,W05,2350,16.104,6.135,-1.491,19.386
+constante,B,aucune,False,souple,avant,tous,4621,35.019,21.518,16.676,27.069
+variables,B,retenu,True,souple,test,W02,40,5.306,0.0,0.0,0.0
+variables,B,retenu,True,souple,test,W03,336,4.968,0.0,0.0,0.0
+variables,B,retenu,True,souple,test,W05,365,4.045,0.0,0.0,0.0
+variables,B,retenu,True,souple,test,tous,741,4.773,0.0,0.0,0.0
+variables,B,retenu,True,souple,avant,W02,75,2.25,0.0,0.0,0.0
+variables,B,retenu,True,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+variables,B,retenu,True,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+variables,B,retenu,True,souple,avant,tous,4621,13.501,0.0,0.0,0.0
+variables,B,sans BSW,False,souple,test,W02,40,4.998,-0.308,-1.117,-0.002
+variables,B,sans BSW,False,souple,test,W03,336,5.676,0.709,-0.235,2.093
+variables,B,sans BSW,False,souple,test,W05,365,5.381,1.335,0.036,3.179
+variables,B,sans BSW,False,souple,test,tous,741,5.352,0.579,-0.128,1.346
+variables,B,sans BSW,False,souple,avant,W02,75,2.279,0.029,0.029,0.029
+variables,B,sans BSW,False,souple,avant,W03,2196,29.0,0.716,0.091,1.476
+variables,B,sans BSW,False,souple,avant,W05,2350,8.75,-1.219,-7.635,2.761
+variables,B,sans BSW,False,souple,avant,tous,4621,13.343,-0.158,-2.332,1.21
+variables,B,sans Choke,False,souple,test,W02,40,8.639,3.333,1.519,8.113
+variables,B,sans Choke,False,souple,test,W03,336,5.578,0.611,-0.433,1.561
+variables,B,sans Choke,False,souple,test,W05,365,6.626,2.581,0.009,7.508
+variables,B,sans Choke,False,souple,test,tous,741,6.948,2.175,0.792,4.661
+variables,B,sans Choke,False,souple,avant,W02,75,11.088,8.839,8.839,8.839
+variables,B,sans Choke,False,souple,avant,W03,2196,30.662,2.377,-0.214,5.116
+variables,B,sans Choke,False,souple,avant,W05,2350,13.381,3.412,-0.051,9.185
+variables,B,sans Choke,False,souple,avant,tous,4621,18.377,4.876,3.322,7.022
+variables,B,sans Pi,False,souple,test,W02,40,5.844,0.537,-0.035,0.754
+variables,B,sans Pi,False,souple,test,W03,336,5.858,0.891,0.016,2.197
+variables,B,sans Pi,False,souple,test,W05,365,3.211,-0.834,-1.88,0.015
+variables,B,sans Pi,False,souple,test,tous,741,4.971,0.198,-0.327,0.704
+variables,B,sans Pi,False,souple,avant,W02,75,1.842,-0.408,-0.408,-0.408
+variables,B,sans Pi,False,souple,avant,W03,2196,24.056,-4.229,-8.092,-0.784
+variables,B,sans Pi,False,souple,avant,W05,2350,12.128,2.158,-1.178,6.897
+variables,B,sans Pi,False,souple,avant,tous,4621,12.675,-0.826,-2.634,1.138
+variables,B,sans FLP,False,souple,test,W02,40,5.857,0.551,-2.567,1.734
+variables,B,sans FLP,False,souple,test,W03,336,6.739,1.771,0.257,3.914
+variables,B,sans FLP,False,souple,test,W05,365,3.777,-0.268,-1.055,0.47
+variables,B,sans FLP,False,souple,test,tous,741,5.458,0.685,-0.81,1.554
+variables,B,sans FLP,False,souple,avant,W02,75,2.082,-0.168,-0.168,-0.168
+variables,B,sans FLP,False,souple,avant,W03,2196,29.571,1.287,-4.49,6.667
+variables,B,sans FLP,False,souple,avant,W05,2350,10.873,0.904,-0.686,2.557
+variables,B,sans FLP,False,souple,avant,tous,4621,14.175,0.674,-1.265,2.608
+variables,B,avec Freq,False,souple,test,W02,40,3.538,-1.768,-2.79,-1.38
+variables,B,avec Freq,False,souple,test,W03,336,5.174,0.207,-0.63,1.134
+variables,B,avec Freq,False,souple,test,W05,365,3.819,-0.226,-0.806,0.265
+variables,B,avec Freq,False,souple,test,tous,741,4.177,-0.596,-1.161,-0.2
+variables,B,avec Freq,False,souple,avant,W02,75,6.314,4.064,4.064,4.064
+variables,B,avec Freq,False,souple,avant,W03,2196,27.926,-0.359,-1.357,0.51
+variables,B,avec Freq,False,souple,avant,W05,2350,9.669,-0.3,-1.224,0.625
+variables,B,avec Freq,False,souple,avant,tous,4621,14.636,1.135,0.682,1.546
+variables,B,avec Rate,False,souple,test,W02,40,4.837,-0.469,-1.073,-0.24
+variables,B,avec Rate,False,souple,test,W03,336,4.806,-0.162,-1.237,0.832
+variables,B,avec Rate,False,souple,test,W05,365,3.676,-0.369,-0.821,0.138
+variables,B,avec Rate,False,souple,test,tous,741,4.44,-0.333,-0.814,0.059
+variables,B,avec Rate,False,souple,avant,W02,75,2.108,-0.141,-0.141,-0.141
+variables,B,avec Rate,False,souple,avant,W03,2196,28.267,-0.017,-1.289,1.017
+variables,B,avec Rate,False,souple,avant,W05,2350,9.809,-0.161,-1.437,1.16
+variables,B,avec Rate,False,souple,avant,tous,4621,13.395,-0.106,-0.75,0.488
+variables,B,avec Casing_Pr,False,souple,test,W02,40,4.596,-0.71,-1.092,-0.566
+variables,B,avec Casing_Pr,False,souple,test,W03,336,4.651,-0.317,-1.379,0.362
+variables,B,avec Casing_Pr,False,souple,test,W05,365,3.976,-0.069,-0.327,0.155
+variables,B,avec Casing_Pr,False,souple,test,tous,741,4.408,-0.365,-0.783,-0.112
+variables,B,avec Casing_Pr,False,souple,avant,W02,75,3.42,1.17,1.17,1.17
+variables,B,avec Casing_Pr,False,souple,avant,W03,2196,28.359,0.075,-0.08,0.277
+variables,B,avec Casing_Pr,False,souple,avant,W05,2350,10.427,0.458,0.03,1.037
+variables,B,avec Casing_Pr,False,souple,avant,tous,4621,14.069,0.568,0.408,0.761
+variables,B,avec WHT_degF,False,souple,test,W02,40,4.411,-0.896,-0.926,-0.884
+variables,B,avec WHT_degF,False,souple,test,W03,336,4.654,-0.314,-0.902,0.116
+variables,B,avec WHT_degF,False,souple,test,W05,365,4.211,0.165,-0.088,0.394
+variables,B,avec WHT_degF,False,souple,test,tous,741,4.425,-0.348,-0.56,-0.185
+variables,B,avec WHT_degF,False,souple,avant,W02,75,2.16,-0.089,-0.089,-0.089
+variables,B,avec WHT_degF,False,souple,avant,W03,2196,28.703,0.418,-0.092,0.979
+variables,B,avec WHT_degF,False,souple,avant,W05,2350,9.975,0.006,-0.376,0.324
+variables,B,avec WHT_degF,False,souple,avant,tous,4621,13.613,0.112,-0.095,0.321
+variables,B,avec VSD_amp,False,souple,test,W02,40,4.725,-0.581,-2.828,0.271
+variables,B,avec VSD_amp,False,souple,test,W03,336,5.432,0.465,-0.759,1.834
+variables,B,avec VSD_amp,False,souple,test,W05,365,3.795,-0.251,-1.041,0.535
+variables,B,avec VSD_amp,False,souple,test,tous,741,4.651,-0.122,-1.187,0.545
+variables,B,avec VSD_amp,False,souple,avant,W02,75,2.493,0.243,0.243,0.243
+variables,B,avec VSD_amp,False,souple,avant,W03,2196,25.681,-2.604,-5.31,-0.288
+variables,B,avec VSD_amp,False,souple,avant,W05,2350,12.767,2.798,-0.771,9.195
+variables,B,avec VSD_amp,False,souple,avant,tous,4621,13.647,0.146,-1.463,2.462
+variables,B,avec DH_amp,False,souple,test,W02,40,3.876,-1.43,-2.167,-1.151
+variables,B,avec DH_amp,False,souple,test,W03,336,5.071,0.104,-0.34,0.581
+variables,B,avec DH_amp,False,souple,test,W05,365,3.684,-0.361,-0.706,-0.081
+variables,B,avec DH_amp,False,souple,test,tous,741,4.21,-0.563,-0.921,-0.323
+variables,B,avec DH_amp,False,souple,avant,W02,75,2.277,0.027,0.027,0.027
+variables,B,avec DH_amp,False,souple,avant,W03,2196,28.361,0.077,-1.278,1.456
+variables,B,avec DH_amp,False,souple,avant,W05,2350,9.834,-0.136,-0.889,0.847
+variables,B,avec DH_amp,False,souple,avant,tous,4621,13.49,-0.011,-0.517,0.529
+variables,B,avec Ti_degC,False,souple,test,W02,40,4.551,-0.755,-1.762,-0.373
+variables,B,avec Ti_degC,False,souple,test,W03,336,5.057,0.09,-0.421,0.496
+variables,B,avec Ti_degC,False,souple,test,W05,365,4.262,0.217,-0.258,0.869
+variables,B,avec Ti_degC,False,souple,test,tous,741,4.623,-0.15,-0.669,0.151
+variables,B,avec Ti_degC,False,souple,avant,W02,75,2.079,-0.171,-0.171,-0.171
+variables,B,avec Ti_degC,False,souple,avant,W03,2196,27.782,-0.503,-1.357,0.081
+variables,B,avec Ti_degC,False,souple,avant,W05,2350,10.025,0.056,-0.468,0.548
+variables,B,avec Ti_degC,False,souple,avant,tous,4621,13.295,-0.206,-0.52,0.057
+variables,B,avec Tm_degC,False,souple,test,W02,40,4.385,-0.921,-1.664,-0.64
+variables,B,avec Tm_degC,False,souple,test,W03,336,4.943,-0.025,-0.7,0.675
+variables,B,avec Tm_degC,False,souple,test,W05,365,3.894,-0.152,-0.698,0.264
+variables,B,avec Tm_degC,False,souple,test,tous,741,4.407,-0.366,-0.811,-0.068
+variables,B,avec Tm_degC,False,souple,avant,W02,75,2.486,0.236,0.236,0.236
+variables,B,avec Tm_degC,False,souple,avant,W03,2196,27.313,-0.971,-2.254,0.014
+variables,B,avec Tm_degC,False,souple,avant,W05,2350,10.535,0.566,-0.037,1.378
+variables,B,avec Tm_degC,False,souple,avant,tous,4621,13.445,-0.056,-0.554,0.381
+variables,B,avec Volt_entree,False,souple,test,W02,40,4.656,-0.651,-1.755,-0.232
+variables,B,avec Volt_entree,False,souple,test,W03,336,4.86,-0.108,-0.4,0.095
+variables,B,avec Volt_entree,False,souple,test,W05,365,3.947,-0.098,-0.295,0.072
+variables,B,avec Volt_entree,False,souple,test,tous,741,4.487,-0.286,-0.734,-0.08
+variables,B,avec Volt_entree,False,souple,avant,W02,75,2.141,-0.109,-0.109,-0.109
+variables,B,avec Volt_entree,False,souple,avant,W03,2196,28.203,-0.082,-0.438,0.274
+variables,B,avec Volt_entree,False,souple,avant,W05,2350,9.965,-0.005,-0.285,0.221
+variables,B,avec Volt_entree,False,souple,avant,tous,4621,13.436,-0.065,-0.216,0.078
+variables,B,avec DG_kW,False,souple,test,W02,40,4.907,-0.399,-0.795,-0.249
+variables,B,avec DG_kW,False,souple,test,W03,336,5.312,0.344,-0.278,0.952
+variables,B,avec DG_kW,False,souple,test,W05,365,4.146,0.101,-0.133,0.347
+variables,B,avec DG_kW,False,souple,test,tous,741,4.788,0.015,-0.253,0.24
+variables,B,avec DG_kW,False,souple,avant,W02,75,2.254,0.004,0.004,0.004
+variables,B,avec DG_kW,False,souple,avant,W03,2196,27.715,-0.57,-1.451,0.328
+variables,B,avec DG_kW,False,souple,avant,W05,2350,9.421,-0.548,-1.426,0.167
+variables,B,avec DG_kW,False,souple,avant,tous,4621,13.13,-0.371,-0.77,0.045
+variables,B,avec Vx_G,False,souple,test,W02,40,4.546,-0.76,-1.919,-0.32
+variables,B,avec Vx_G,False,souple,test,W03,336,5.249,0.281,0.026,0.548
+variables,B,avec Vx_G,False,souple,test,W05,365,4.007,-0.038,-0.275,0.153
+variables,B,avec Vx_G,False,souple,test,tous,741,4.601,-0.172,-0.642,0.039
+variables,B,avec Vx_G,False,souple,avant,W02,75,2.303,0.053,0.053,0.053
+variables,B,avec Vx_G,False,souple,avant,W03,2196,28.702,0.417,-0.228,1.243
+variables,B,avec Vx_G,False,souple,avant,W05,2350,9.978,0.008,-0.412,0.407
+variables,B,avec Vx_G,False,souple,avant,tous,4621,13.661,0.16,-0.095,0.463
+variables,B,avec Vy_G,False,souple,test,W02,40,4.654,-0.652,-1.46,-0.346
+variables,B,avec Vy_G,False,souple,test,W03,336,5.176,0.208,0.031,0.387
+variables,B,avec Vy_G,False,souple,test,W05,365,4.233,0.187,-0.035,0.514
+variables,B,avec Vy_G,False,souple,test,tous,741,4.688,-0.085,-0.429,0.096
+variables,B,avec Vy_G,False,souple,avant,W02,75,2.126,-0.124,-0.124,-0.124
+variables,B,avec Vy_G,False,souple,avant,W03,2196,27.782,-0.503,-1.598,0.228
+variables,B,avec Vy_G,False,souple,avant,W05,2350,9.856,-0.113,-0.336,0.077
+variables,B,avec Vy_G,False,souple,avant,tous,4621,13.255,-0.247,-0.611,0.006
+variables,B,avec Ct_mA,False,souple,test,W02,40,4.5,-0.806,-1.893,-0.394
+variables,B,avec Ct_mA,False,souple,test,W03,336,5.101,0.134,-0.064,0.372
+variables,B,avec Ct_mA,False,souple,test,W05,365,4.199,0.154,0.017,0.332
+variables,B,avec Ct_mA,False,souple,test,tous,741,4.6,-0.173,-0.596,0.022
+variables,B,avec Ct_mA,False,souple,avant,W02,75,2.181,-0.069,-0.069,-0.069
+variables,B,avec Ct_mA,False,souple,avant,W03,2196,28.162,-0.123,-0.482,0.182
+variables,B,avec Ct_mA,False,souple,avant,W05,2350,9.933,-0.037,-0.467,0.489
+variables,B,avec Ct_mA,False,souple,avant,tous,4621,13.425,-0.076,-0.253,0.132
+variables,B,toutes les variables,False,souple,test,W02,40,4.721,-0.585,-2.583,0.172
+variables,B,toutes les variables,False,souple,test,W03,336,4.654,-0.314,-3.203,1.866
+variables,B,toutes les variables,False,souple,test,W05,365,3.439,-0.606,-1.227,-0.148
+variables,B,toutes les variables,False,souple,test,tous,741,4.271,-0.502,-1.877,0.374
+variables,B,toutes les variables,False,souple,avant,W02,75,2.752,0.502,0.502,0.502
+variables,B,toutes les variables,False,souple,avant,W03,2196,26.049,-2.236,-5.871,0.739
+variables,B,toutes les variables,False,souple,avant,W05,2350,12.26,2.291,-2.197,10.221
+variables,B,toutes les variables,False,souple,avant,tous,4621,13.687,0.186,-1.802,3.171
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,test,W02,40,4.164,-1.142,-1.868,-0.867
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,test,W03,336,5.256,0.289,-1.484,2.368
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,test,W05,365,3.532,-0.514,-1.038,-0.033
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,test,tous,741,4.317,-0.456,-1.17,0.276
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,avant,W02,75,6.054,3.804,3.804,3.804
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,avant,W03,2196,27.732,-0.553,-1.696,0.485
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,avant,W05,2350,9.96,-0.009,-1.486,1.609
+variables,B,chaîne hydraulique (avec Freq et Rate),False,souple,avant,tous,4621,14.582,1.081,0.48,1.778
+filtres,B,net (retenu),True,souple,test,W02,40,5.306,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,test,W03,336,4.968,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,test,W05,365,4.045,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,test,tous,741,4.773,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,avant,W02,75,2.25,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,avant,W05,2350,9.969,0.0,0.0,0.0
+filtres,B,net (retenu),True,souple,avant,tous,4621,13.501,0.0,0.0,0.0
+filtres,B,+ journées perturbées (E6 à E8),False,souple,test,W02,40,6.85,1.543,1.004,2.964
+filtres,B,+ journées perturbées (E6 à E8),False,souple,test,W03,336,5.138,0.17,-1.443,1.423
+filtres,B,+ journées perturbées (E6 à E8),False,souple,test,W05,365,4.16,0.114,-0.629,0.937
+filtres,B,+ journées perturbées (E6 à E8),False,souple,test,tous,741,5.382,0.609,-0.045,1.416
+filtres,B,+ journées perturbées (E6 à E8),False,souple,avant,W02,75,2.567,0.317,0.317,0.317
+filtres,B,+ journées perturbées (E6 à E8),False,souple,avant,W03,2196,22.562,-5.722,-18.777,3.389
+filtres,B,+ journées perturbées (E6 à E8),False,souple,avant,W05,2350,16.598,6.629,-3.504,19.54
+filtres,B,+ journées perturbées (E6 à E8),False,souple,avant,tous,4621,13.909,0.408,-5.065,6.401
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,test,W02,40,5.306,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,test,W03,336,4.968,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,test,W05,365,4.045,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,test,tous,741,4.773,0.0,0.0,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,avant,W02,75,2.157,-0.093,-0.093,-0.093
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,avant,W03,2196,28.282,-0.002,-0.007,0.0
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,avant,W05,2350,10.193,0.223,0.0,0.597
+filtres,B,"+ lectures aberrantes (E5, E9)",False,souple,avant,tous,4621,13.544,0.043,-0.031,0.166
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,test,W02,40,5.2,-0.106,-0.417,0.012
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,test,W03,336,5.386,0.418,-0.156,0.925
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,test,W05,365,4.496,0.451,-0.004,1.062
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,test,tous,741,5.027,0.254,-0.038,0.516
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,avant,W02,75,6.581,4.332,4.332,4.332
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,avant,W03,2196,28.791,0.506,0.151,0.949
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,avant,W05,2350,13.717,3.748,-3.392,15.387
+filtres,B,"+ arrêts et plancher (E2, E3)",False,souple,avant,tous,4621,16.363,2.862,0.436,6.744
+filtres,B,"+ W03 après août 1993, même constante",False,souple,test,W02,40,5.306,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,souple,test,W03,336,4.968,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,souple,test,W05,365,4.045,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,souple,test,tous,741,4.773,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,souple,avant,W02,75,2.299,0.05,0.05,0.05
+filtres,B,"+ W03 après août 1993, même constante",False,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, même constante",False,souple,avant,W05,2350,9.226,-0.743,-2.903,0.594
+filtres,B,"+ W03 après août 1993, même constante",False,souple,avant,tous,4621,13.27,-0.231,-0.951,0.215
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,test,W02,40,5.306,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,test,W03,336,4.968,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,test,W05,365,4.045,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,test,tous,741,4.773,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,avant,W02,75,3.04,0.79,0.79,0.79
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,avant,W03,2196,28.284,0.0,0.0,0.0
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,avant,W05,2350,9.931,-0.039,-0.544,0.4
+filtres,B,"+ W03 après août 1993, constante à part",False,souple,avant,tous,4621,13.752,0.25,0.082,0.397
+filtres,B,tout remettre,False,souple,test,W02,40,6.724,1.417,0.49,3.863
+filtres,B,tout remettre,False,souple,test,W03,336,5.66,0.693,-0.785,1.976
+filtres,B,tout remettre,False,souple,test,W05,365,4.556,0.511,-0.638,1.743
+filtres,B,tout remettre,False,souple,test,tous,741,5.647,0.874,0.135,2.101
+filtres,B,tout remettre,False,souple,avant,W02,75,2.636,0.386,0.386,0.386
+filtres,B,tout remettre,False,souple,avant,W03,2196,22.67,-5.615,-20.242,3.295
+filtres,B,tout remettre,False,souple,avant,W05,2350,18.611,8.641,0.115,22.225
+filtres,B,tout remettre,False,souple,avant,tous,4621,14.639,1.138,-4.186,6.732
+etapes,C,"1. WHP brute, variables brutes",False,rigide,test,W04,380,17.811,3.066,-1.061,9.614
+etapes,C,"1. WHP brute, variables brutes",False,rigide,test,tous,380,17.811,3.066,-1.061,9.614
+etapes,C,"1. WHP brute, variables brutes",False,rigide,avant,W04,2497,28.189,4.065,-4.7,15.941
+etapes,C,"1. WHP brute, variables brutes",False,rigide,avant,tous,2497,28.189,4.065,-4.7,15.941
+etapes,C,2. + cible physique,False,rigide,test,W04,380,17.993,3.248,-0.968,10.243
+etapes,C,2. + cible physique,False,rigide,test,tous,380,17.993,3.248,-0.968,10.243
+etapes,C,2. + cible physique,False,rigide,avant,W04,2497,28.395,4.271,-4.492,14.92
+etapes,C,2. + cible physique,False,rigide,avant,tous,2497,28.395,4.271,-4.492,14.92
+etapes,C,3. + entrées en différences,False,rigide,test,W04,380,17.956,3.211,-1.072,10.342
+etapes,C,3. + entrées en différences,False,rigide,test,tous,380,17.956,3.211,-1.072,10.342
+etapes,C,3. + entrées en différences,False,rigide,avant,W04,2497,26.96,2.836,-5.506,12.656
+etapes,C,3. + entrées en différences,False,rigide,avant,tous,2497,26.96,2.836,-5.506,12.656
+etapes,C,4. + constante par installation (retenu),True,rigide,test,W04,380,14.745,0.0,0.0,0.0
+etapes,C,4. + constante par installation (retenu),True,rigide,test,tous,380,14.745,0.0,0.0,0.0
+etapes,C,4. + constante par installation (retenu),True,rigide,avant,W04,2497,24.124,0.0,0.0,0.0
+etapes,C,4. + constante par installation (retenu),True,rigide,avant,tous,2497,24.124,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,rigide,test,W04,380,14.745,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,rigide,test,tous,380,14.745,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,rigide,avant,W04,2497,24.124,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,rigide,avant,tous,2497,24.124,0.0,0.0,0.0
+cible,C,duse WHP − FLP,False,rigide,test,W04,380,14.838,0.093,-0.096,0.397
+cible,C,duse WHP − FLP,False,rigide,test,tous,380,14.838,0.093,-0.096,0.397
+cible,C,duse WHP − FLP,False,rigide,avant,W04,2497,25.487,1.362,-0.161,3.934
+cible,C,duse WHP − FLP,False,rigide,avant,tous,2497,25.487,1.362,-0.161,3.934
+constante,C,par puits et par installation (retenu),True,rigide,test,W04,380,14.745,0.0,0.0,0.0
+constante,C,par puits et par installation (retenu),True,rigide,test,tous,380,14.745,0.0,0.0,0.0
+constante,C,par puits et par installation (retenu),True,rigide,avant,W04,2497,24.124,0.0,0.0,0.0
+constante,C,par puits et par installation (retenu),True,rigide,avant,tous,2497,24.124,0.0,0.0,0.0
+constante,C,par puits,False,rigide,test,W04,380,17.956,3.211,-1.19,9.472
+constante,C,par puits,False,rigide,test,tous,380,17.956,3.211,-1.19,9.472
+constante,C,par puits,False,rigide,avant,W04,2497,26.96,2.836,-5.001,13.079
+constante,C,par puits,False,rigide,avant,tous,2497,26.96,2.836,-5.001,13.079
+constante,C,aucune,False,rigide,test,W04,380,17.956,3.211,-1.23,10.574
+constante,C,aucune,False,rigide,test,tous,380,17.956,3.211,-1.23,10.574
+constante,C,aucune,False,rigide,avant,W04,2497,26.96,2.836,-5.02,12.898
+constante,C,aucune,False,rigide,avant,tous,2497,26.96,2.836,-5.02,12.898
+variables,C,retenu,True,rigide,test,W04,380,14.745,0.0,0.0,0.0
+variables,C,retenu,True,rigide,test,tous,380,14.745,0.0,0.0,0.0
+variables,C,retenu,True,rigide,avant,W04,2497,24.124,0.0,0.0,0.0
+variables,C,retenu,True,rigide,avant,tous,2497,24.124,0.0,0.0,0.0
+variables,C,sans BSW,False,rigide,test,W04,380,32.327,17.582,2.438,36.884
+variables,C,sans BSW,False,rigide,test,tous,380,32.327,17.582,2.438,36.884
+variables,C,sans BSW,False,rigide,avant,W04,2497,47.364,23.24,10.007,39.707
+variables,C,sans BSW,False,rigide,avant,tous,2497,47.364,23.24,10.007,39.707
+variables,C,sans Choke,False,rigide,test,W04,380,16.165,1.42,-0.575,3.925
+variables,C,sans Choke,False,rigide,test,tous,380,16.165,1.42,-0.575,3.925
+variables,C,sans Choke,False,rigide,avant,W04,2497,18.869,-5.255,-15.32,1.166
+variables,C,sans Choke,False,rigide,avant,tous,2497,18.869,-5.255,-15.32,1.166
+variables,C,sans Freq,False,rigide,test,W04,380,13.966,-0.779,-10.183,5.133
+variables,C,sans Freq,False,rigide,test,tous,380,13.966,-0.779,-10.183,5.133
+variables,C,sans Freq,False,rigide,avant,W04,2497,22.011,-2.113,-6.545,1.513
+variables,C,sans Freq,False,rigide,avant,tous,2497,22.011,-2.113,-6.545,1.513
+variables,C,sans Rate,False,rigide,test,W04,380,15.11,0.365,-0.757,1.902
+variables,C,sans Rate,False,rigide,test,tous,380,15.11,0.365,-0.757,1.902
+variables,C,sans Rate,False,rigide,avant,W04,2497,25.43,1.306,-0.675,3.86
+variables,C,sans Rate,False,rigide,avant,tous,2497,25.43,1.306,-0.675,3.86
+variables,C,sans Pi,False,rigide,test,W04,380,12.528,-2.217,-9.474,2.019
+variables,C,sans Pi,False,rigide,test,tous,380,12.528,-2.217,-9.474,2.019
+variables,C,sans Pi,False,rigide,avant,W04,2497,20.119,-4.005,-9.466,1.136
+variables,C,sans Pi,False,rigide,avant,tous,2497,20.119,-4.005,-9.466,1.136
+variables,C,sans FLP,False,rigide,test,W04,380,18.054,3.309,-3.164,9.748
+variables,C,sans FLP,False,rigide,test,tous,380,18.054,3.309,-3.164,9.748
+variables,C,sans FLP,False,rigide,avant,W04,2497,23.296,-0.828,-7.464,3.551
+variables,C,sans FLP,False,rigide,avant,tous,2497,23.296,-0.828,-7.464,3.551
+variables,C,avec Casing_Pr,False,rigide,test,W04,380,14.534,-0.211,-1.027,0.597
+variables,C,avec Casing_Pr,False,rigide,test,tous,380,14.534,-0.211,-1.027,0.597
+variables,C,avec Casing_Pr,False,rigide,avant,W04,2497,54.217,30.092,-2.053,97.531
+variables,C,avec Casing_Pr,False,rigide,avant,tous,2497,54.217,30.092,-2.053,97.531
+variables,C,avec WHT_degF,False,rigide,test,W04,380,15.224,0.479,-0.406,1.796
+variables,C,avec WHT_degF,False,rigide,test,tous,380,15.224,0.479,-0.406,1.796
+variables,C,avec WHT_degF,False,rigide,avant,W04,2497,25.881,1.757,-0.579,4.21
+variables,C,avec WHT_degF,False,rigide,avant,tous,2497,25.881,1.757,-0.579,4.21
+variables,C,avec VSD_amp,False,rigide,test,W04,380,14.654,-0.091,-1.112,0.74
+variables,C,avec VSD_amp,False,rigide,test,tous,380,14.654,-0.091,-1.112,0.74
+variables,C,avec VSD_amp,False,rigide,avant,W04,2497,27.435,3.311,-1.556,11.106
+variables,C,avec VSD_amp,False,rigide,avant,tous,2497,27.435,3.311,-1.556,11.106
+variables,C,avec DH_amp,False,rigide,test,W04,380,14.761,0.016,-0.374,0.413
+variables,C,avec DH_amp,False,rigide,test,tous,380,14.761,0.016,-0.374,0.413
+variables,C,avec DH_amp,False,rigide,avant,W04,2497,24.38,0.256,-0.897,1.422
+variables,C,avec DH_amp,False,rigide,avant,tous,2497,24.38,0.256,-0.897,1.422
+variables,C,avec Ti_degC,False,rigide,test,W04,380,14.639,-0.106,-0.419,0.228
+variables,C,avec Ti_degC,False,rigide,test,tous,380,14.639,-0.106,-0.419,0.228
+variables,C,avec Ti_degC,False,rigide,avant,W04,2497,24.732,0.608,-0.651,2.189
+variables,C,avec Ti_degC,False,rigide,avant,tous,2497,24.732,0.608,-0.651,2.189
+variables,C,avec Tm_degC,False,rigide,test,W04,380,15.019,0.274,-0.602,1.479
+variables,C,avec Tm_degC,False,rigide,test,tous,380,15.019,0.274,-0.602,1.479
+variables,C,avec Tm_degC,False,rigide,avant,W04,2497,23.416,-0.709,-2.83,0.895
+variables,C,avec Tm_degC,False,rigide,avant,tous,2497,23.416,-0.709,-2.83,0.895
+variables,C,avec Volt_entree,False,rigide,test,W04,380,15.028,0.283,-0.39,1.247
+variables,C,avec Volt_entree,False,rigide,test,tous,380,15.028,0.283,-0.39,1.247
+variables,C,avec Volt_entree,False,rigide,avant,W04,2497,24.33,0.206,-0.751,1.104
+variables,C,avec Volt_entree,False,rigide,avant,tous,2497,24.33,0.206,-0.751,1.104
+variables,C,avec DG_kW,False,rigide,test,W04,380,15.558,0.813,-0.133,2.309
+variables,C,avec DG_kW,False,rigide,test,tous,380,15.558,0.813,-0.133,2.309
+variables,C,avec DG_kW,False,rigide,avant,W04,2497,28.428,4.304,-0.133,10.214
+variables,C,avec DG_kW,False,rigide,avant,tous,2497,28.428,4.304,-0.133,10.214
+variables,C,avec Vx_G,False,rigide,test,W04,380,15.337,0.592,-0.153,1.618
+variables,C,avec Vx_G,False,rigide,test,tous,380,15.337,0.592,-0.153,1.618
+variables,C,avec Vx_G,False,rigide,avant,W04,2497,24.721,0.597,-0.085,1.34
+variables,C,avec Vx_G,False,rigide,avant,tous,2497,24.721,0.597,-0.085,1.34
+variables,C,avec Vy_G,False,rigide,test,W04,380,15.085,0.34,-0.135,0.957
+variables,C,avec Vy_G,False,rigide,test,tous,380,15.085,0.34,-0.135,0.957
+variables,C,avec Vy_G,False,rigide,avant,W04,2497,24.636,0.512,-0.055,1.103
+variables,C,avec Vy_G,False,rigide,avant,tous,2497,24.636,0.512,-0.055,1.103
+variables,C,avec Ct_mA,False,rigide,test,W04,380,14.77,0.025,-0.381,0.469
+variables,C,avec Ct_mA,False,rigide,test,tous,380,14.77,0.025,-0.381,0.469
+variables,C,avec Ct_mA,False,rigide,avant,W04,2497,24.444,0.319,-1.65,2.204
+variables,C,avec Ct_mA,False,rigide,avant,tous,2497,24.444,0.319,-1.65,2.204
+variables,C,toutes les variables,False,rigide,test,W04,380,15.189,0.444,-1.337,2.8
+variables,C,toutes les variables,False,rigide,test,tous,380,15.189,0.444,-1.337,2.8
+variables,C,toutes les variables,False,rigide,avant,W04,2497,52.679,28.554,-4.895,92.315
+variables,C,toutes les variables,False,rigide,avant,tous,2497,52.679,28.554,-4.895,92.315
+variables,C,essentiel (sans Freq ni Rate),False,rigide,test,W04,380,13.858,-0.887,-11.023,5.179
+variables,C,essentiel (sans Freq ni Rate),False,rigide,test,tous,380,13.858,-0.887,-11.023,5.179
+variables,C,essentiel (sans Freq ni Rate),False,rigide,avant,W04,2497,22.587,-1.537,-5.27,1.816
+variables,C,essentiel (sans Freq ni Rate),False,rigide,avant,tous,2497,22.587,-1.537,-5.27,1.816
+filtres,C,net (retenu),True,rigide,test,W04,380,14.745,0.0,0.0,0.0
+filtres,C,net (retenu),True,rigide,test,tous,380,14.745,0.0,0.0,0.0
+filtres,C,net (retenu),True,rigide,avant,W04,2497,24.124,0.0,0.0,0.0
+filtres,C,net (retenu),True,rigide,avant,tous,2497,24.124,0.0,0.0,0.0
+filtres,C,+ journées perturbées (E6 à E8),False,rigide,test,W04,380,13.465,-1.28,-3.627,0.324
+filtres,C,+ journées perturbées (E6 à E8),False,rigide,test,tous,380,13.465,-1.28,-3.627,0.324
+filtres,C,+ journées perturbées (E6 à E8),False,rigide,avant,W04,2497,28.013,3.889,-0.966,8.922
+filtres,C,+ journées perturbées (E6 à E8),False,rigide,avant,tous,2497,28.013,3.889,-0.966,8.922
+filtres,C,"+ lectures aberrantes (E5, E9)",False,rigide,test,W04,380,14.745,0.0,0.0,0.0
+filtres,C,"+ lectures aberrantes (E5, E9)",False,rigide,test,tous,380,14.745,0.0,0.0,0.0
+filtres,C,"+ lectures aberrantes (E5, E9)",False,rigide,avant,W04,2497,24.124,0.0,0.0,0.0
+filtres,C,"+ lectures aberrantes (E5, E9)",False,rigide,avant,tous,2497,24.124,0.0,0.0,0.0
+filtres,C,"+ arrêts et plancher (E2, E3)",False,rigide,test,W04,380,14.292,-0.453,-1.535,0.628
+filtres,C,"+ arrêts et plancher (E2, E3)",False,rigide,test,tous,380,14.292,-0.453,-1.535,0.628
+filtres,C,"+ arrêts et plancher (E2, E3)",False,rigide,avant,W04,2497,25.522,1.398,-0.354,3.794
+filtres,C,"+ arrêts et plancher (E2, E3)",False,rigide,avant,tous,2497,25.522,1.398,-0.354,3.794
+filtres,C,tout remettre,False,rigide,test,W04,380,13.658,-1.087,-3.436,0.469
+filtres,C,tout remettre,False,rigide,test,tous,380,13.658,-1.087,-3.436,0.469
+filtres,C,tout remettre,False,rigide,avant,W04,2497,29.096,4.972,0.452,9.313
+filtres,C,tout remettre,False,rigide,avant,tous,2497,29.096,4.972,0.452,9.313
+etapes,C,"1. WHP brute, variables brutes",False,souple,test,W04,380,11.95,0.068,-1.81,2.152
+etapes,C,"1. WHP brute, variables brutes",False,souple,test,tous,380,11.95,0.068,-1.81,2.152
+etapes,C,"1. WHP brute, variables brutes",False,souple,avant,W04,2497,40.094,5.555,-13.073,23.814
+etapes,C,"1. WHP brute, variables brutes",False,souple,avant,tous,2497,40.094,5.555,-13.073,23.814
+etapes,C,2. + cible physique,False,souple,test,W04,380,10.84,-1.042,-4.589,1.371
+etapes,C,2. + cible physique,False,souple,test,tous,380,10.84,-1.042,-4.589,1.371
+etapes,C,2. + cible physique,False,souple,avant,W04,2497,36.079,1.54,-10.933,12.371
+etapes,C,2. + cible physique,False,souple,avant,tous,2497,36.079,1.54,-10.933,12.371
+etapes,C,3. + entrées en différences,False,souple,test,W04,380,13.677,1.795,-3.887,9.152
+etapes,C,3. + entrées en différences,False,souple,test,tous,380,13.677,1.795,-3.887,9.152
+etapes,C,3. + entrées en différences,False,souple,avant,W04,2497,38.716,4.177,-1.047,12.321
+etapes,C,3. + entrées en différences,False,souple,avant,tous,2497,38.716,4.177,-1.047,12.321
+etapes,C,4. + constante par installation (retenu),True,souple,test,W04,380,11.882,0.0,0.0,0.0
+etapes,C,4. + constante par installation (retenu),True,souple,test,tous,380,11.882,0.0,0.0,0.0
+etapes,C,4. + constante par installation (retenu),True,souple,avant,W04,2497,34.539,0.0,0.0,0.0
+etapes,C,4. + constante par installation (retenu),True,souple,avant,tous,2497,34.539,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,souple,test,W04,380,11.882,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,souple,test,tous,380,11.882,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,souple,avant,W04,2497,34.539,0.0,0.0,0.0
+cible,C,colonne Pd − WHP (retenu),True,souple,avant,tous,2497,34.539,0.0,0.0,0.0
+cible,C,duse WHP − FLP,False,souple,test,W04,380,13.573,1.691,-1.847,6.232
+cible,C,duse WHP − FLP,False,souple,test,tous,380,13.573,1.691,-1.847,6.232
+cible,C,duse WHP − FLP,False,souple,avant,W04,2497,41.224,6.685,-11.193,23.788
+cible,C,duse WHP − FLP,False,souple,avant,tous,2497,41.224,6.685,-11.193,23.788
+constante,C,par puits et par installation (retenu),True,souple,test,W04,380,11.882,0.0,0.0,0.0
+constante,C,par puits et par installation (retenu),True,souple,test,tous,380,11.882,0.0,0.0,0.0
+constante,C,par puits et par installation (retenu),True,souple,avant,W04,2497,34.539,0.0,0.0,0.0
+constante,C,par puits et par installation (retenu),True,souple,avant,tous,2497,34.539,0.0,0.0,0.0
+constante,C,par puits,False,souple,test,W04,380,13.677,1.795,-4.737,9.571
+constante,C,par puits,False,souple,test,tous,380,13.677,1.795,-4.737,9.571
+constante,C,par puits,False,souple,avant,W04,2497,38.716,4.177,-0.874,11.642
+constante,C,par puits,False,souple,avant,tous,2497,38.716,4.177,-0.874,11.642
+constante,C,aucune,False,souple,test,W04,380,13.677,1.795,-4.337,9.196
+constante,C,aucune,False,souple,test,tous,380,13.677,1.795,-4.337,9.196
+constante,C,aucune,False,souple,avant,W04,2497,38.716,4.177,-1.052,11.462
+constante,C,aucune,False,souple,avant,tous,2497,38.716,4.177,-1.052,11.462
+variables,C,retenu,True,souple,test,W04,380,11.882,0.0,0.0,0.0
+variables,C,retenu,True,souple,test,tous,380,11.882,0.0,0.0,0.0
+variables,C,retenu,True,souple,avant,W04,2497,34.539,0.0,0.0,0.0
+variables,C,retenu,True,souple,avant,tous,2497,34.539,0.0,0.0,0.0
+variables,C,sans BSW,False,souple,test,W04,380,15.319,3.437,-0.681,8.476
+variables,C,sans BSW,False,souple,test,tous,380,15.319,3.437,-0.681,8.476
+variables,C,sans BSW,False,souple,avant,W04,2497,48.568,14.029,3.111,31.17
+variables,C,sans BSW,False,souple,avant,tous,2497,48.568,14.029,3.111,31.17
+variables,C,sans Choke,False,souple,test,W04,380,11.913,0.031,-4.716,3.938
+variables,C,sans Choke,False,souple,test,tous,380,11.913,0.031,-4.716,3.938
+variables,C,sans Choke,False,souple,avant,W04,2497,34.431,-0.107,-2.046,1.434
+variables,C,sans Choke,False,souple,avant,tous,2497,34.431,-0.107,-2.046,1.434
+variables,C,sans Freq,False,souple,test,W04,380,11.676,-0.206,-2.355,1.266
+variables,C,sans Freq,False,souple,test,tous,380,11.676,-0.206,-2.355,1.266
+variables,C,sans Freq,False,souple,avant,W04,2497,35.379,0.841,-0.412,2.632
+variables,C,sans Freq,False,souple,avant,tous,2497,35.379,0.841,-0.412,2.632
+variables,C,sans Rate,False,souple,test,W04,380,12.621,0.739,-0.231,1.935
+variables,C,sans Rate,False,souple,test,tous,380,12.621,0.739,-0.231,1.935
+variables,C,sans Rate,False,souple,avant,W04,2497,35.583,1.044,-0.645,2.979
+variables,C,sans Rate,False,souple,avant,tous,2497,35.583,1.044,-0.645,2.979
+variables,C,sans Pi,False,souple,test,W04,380,11.777,-0.105,-1.265,0.957
+variables,C,sans Pi,False,souple,test,tous,380,11.777,-0.105,-1.265,0.957
+variables,C,sans Pi,False,souple,avant,W04,2497,32.071,-2.468,-13.189,5.74
+variables,C,sans Pi,False,souple,avant,tous,2497,32.071,-2.468,-13.189,5.74
+variables,C,sans FLP,False,souple,test,W04,380,13.692,1.81,-0.285,4.315
+variables,C,sans FLP,False,souple,test,tous,380,13.692,1.81,-0.285,4.315
+variables,C,sans FLP,False,souple,avant,W04,2497,40.812,6.273,0.893,13.497
+variables,C,sans FLP,False,souple,avant,tous,2497,40.812,6.273,0.893,13.497
+variables,C,avec Casing_Pr,False,souple,test,W04,380,11.195,-0.687,-1.92,0.261
+variables,C,avec Casing_Pr,False,souple,test,tous,380,11.195,-0.687,-1.92,0.261
+variables,C,avec Casing_Pr,False,souple,avant,W04,2497,35.311,0.772,-0.083,2.343
+variables,C,avec Casing_Pr,False,souple,avant,tous,2497,35.311,0.772,-0.083,2.343
+variables,C,avec WHT_degF,False,souple,test,W04,380,12.246,0.364,-0.41,1.452
+variables,C,avec WHT_degF,False,souple,test,tous,380,12.246,0.364,-0.41,1.452
+variables,C,avec WHT_degF,False,souple,avant,W04,2497,35.681,1.142,-1.006,4.185
+variables,C,avec WHT_degF,False,souple,avant,tous,2497,35.681,1.142,-1.006,4.185
+variables,C,avec VSD_amp,False,souple,test,W04,380,11.711,-0.171,-1.327,1.079
+variables,C,avec VSD_amp,False,souple,test,tous,380,11.711,-0.171,-1.327,1.079
+variables,C,avec VSD_amp,False,souple,avant,W04,2497,34.58,0.041,-0.77,1.101
+variables,C,avec VSD_amp,False,souple,avant,tous,2497,34.58,0.041,-0.77,1.101
+variables,C,avec DH_amp,False,souple,test,W04,380,12.098,0.216,-0.418,0.904
+variables,C,avec DH_amp,False,souple,test,tous,380,12.098,0.216,-0.418,0.904
+variables,C,avec DH_amp,False,souple,avant,W04,2497,34.387,-0.152,-0.51,0.13
+variables,C,avec DH_amp,False,souple,avant,tous,2497,34.387,-0.152,-0.51,0.13
+variables,C,avec Ti_degC,False,souple,test,W04,380,12.545,0.663,0.23,1.222
+variables,C,avec Ti_degC,False,souple,test,tous,380,12.545,0.663,0.23,1.222
+variables,C,avec Ti_degC,False,souple,avant,W04,2497,35.887,1.348,-0.168,3.485
+variables,C,avec Ti_degC,False,souple,avant,tous,2497,35.887,1.348,-0.168,3.485
+variables,C,avec Tm_degC,False,souple,test,W04,380,12.174,0.292,-0.284,1.009
+variables,C,avec Tm_degC,False,souple,test,tous,380,12.174,0.292,-0.284,1.009
+variables,C,avec Tm_degC,False,souple,avant,W04,2497,36.626,2.087,0.064,4.161
+variables,C,avec Tm_degC,False,souple,avant,tous,2497,36.626,2.087,0.064,4.161
+variables,C,avec Volt_entree,False,souple,test,W04,380,12.105,0.223,-0.044,0.535
+variables,C,avec Volt_entree,False,souple,test,tous,380,12.105,0.223,-0.044,0.535
+variables,C,avec Volt_entree,False,souple,avant,W04,2497,34.516,-0.023,-0.378,0.258
+variables,C,avec Volt_entree,False,souple,avant,tous,2497,34.516,-0.023,-0.378,0.258
+variables,C,avec DG_kW,False,souple,test,W04,380,12.113,0.231,-0.385,0.86
+variables,C,avec DG_kW,False,souple,test,tous,380,12.113,0.231,-0.385,0.86
+variables,C,avec DG_kW,False,souple,avant,W04,2497,34.776,0.238,-0.353,0.848
+variables,C,avec DG_kW,False,souple,avant,tous,2497,34.776,0.238,-0.353,0.848
+variables,C,avec Vx_G,False,souple,test,W04,380,12.319,0.437,-0.134,0.946
+variables,C,avec Vx_G,False,souple,test,tous,380,12.319,0.437,-0.134,0.946
+variables,C,avec Vx_G,False,souple,avant,W04,2497,34.946,0.407,-0.309,1.195
+variables,C,avec Vx_G,False,souple,avant,tous,2497,34.946,0.407,-0.309,1.195
+variables,C,avec Vy_G,False,souple,test,W04,380,12.248,0.366,-0.065,0.758
+variables,C,avec Vy_G,False,souple,test,tous,380,12.248,0.366,-0.065,0.758
+variables,C,avec Vy_G,False,souple,avant,W04,2497,35.317,0.778,0.075,1.793
+variables,C,avec Vy_G,False,souple,avant,tous,2497,35.317,0.778,0.075,1.793
+variables,C,avec Ct_mA,False,souple,test,W04,380,12.082,0.2,-0.656,1.042
+variables,C,avec Ct_mA,False,souple,test,tous,380,12.082,0.2,-0.656,1.042
+variables,C,avec Ct_mA,False,souple,avant,W04,2497,34.191,-0.348,-0.771,0.08
+variables,C,avec Ct_mA,False,souple,avant,tous,2497,34.191,-0.348,-0.771,0.08
+variables,C,toutes les variables,False,souple,test,W04,380,10.346,-1.535,-3.123,-0.272
+variables,C,toutes les variables,False,souple,test,tous,380,10.346,-1.535,-3.123,-0.272
+variables,C,toutes les variables,False,souple,avant,W04,2497,38.153,3.614,0.319,7.257
+variables,C,toutes les variables,False,souple,avant,tous,2497,38.153,3.614,0.319,7.257
+variables,C,essentiel (sans Freq ni Rate),False,souple,test,W04,380,11.787,-0.095,-2.599,1.691
+variables,C,essentiel (sans Freq ni Rate),False,souple,test,tous,380,11.787,-0.095,-2.599,1.691
+variables,C,essentiel (sans Freq ni Rate),False,souple,avant,W04,2497,36.55,2.011,-0.166,4.524
+variables,C,essentiel (sans Freq ni Rate),False,souple,avant,tous,2497,36.55,2.011,-0.166,4.524
+filtres,C,net (retenu),True,souple,test,W04,380,11.882,0.0,0.0,0.0
+filtres,C,net (retenu),True,souple,test,tous,380,11.882,0.0,0.0,0.0
+filtres,C,net (retenu),True,souple,avant,W04,2497,34.539,0.0,0.0,0.0
+filtres,C,net (retenu),True,souple,avant,tous,2497,34.539,0.0,0.0,0.0
+filtres,C,+ journées perturbées (E6 à E8),False,souple,test,W04,380,12.404,0.522,-1.98,2.601
+filtres,C,+ journées perturbées (E6 à E8),False,souple,test,tous,380,12.404,0.522,-1.98,2.601
+filtres,C,+ journées perturbées (E6 à E8),False,souple,avant,W04,2497,33.15,-1.389,-9.465,8.441
+filtres,C,+ journées perturbées (E6 à E8),False,souple,avant,tous,2497,33.15,-1.389,-9.465,8.441
+filtres,C,"+ lectures aberrantes (E5, E9)",False,souple,test,W04,380,11.882,0.0,0.0,0.0
+filtres,C,"+ lectures aberrantes (E5, E9)",False,souple,test,tous,380,11.882,0.0,0.0,0.0
+filtres,C,"+ lectures aberrantes (E5, E9)",False,souple,avant,W04,2497,34.539,0.0,0.0,0.0
+filtres,C,"+ lectures aberrantes (E5, E9)",False,souple,avant,tous,2497,34.539,0.0,0.0,0.0
+filtres,C,"+ arrêts et plancher (E2, E3)",False,souple,test,W04,380,11.014,-0.868,-3.425,1.105
+filtres,C,"+ arrêts et plancher (E2, E3)",False,souple,test,tous,380,11.014,-0.868,-3.425,1.105
+filtres,C,"+ arrêts et plancher (E2, E3)",False,souple,avant,W04,2497,34.403,-0.136,-1.272,0.97
+filtres,C,"+ arrêts et plancher (E2, E3)",False,souple,avant,tous,2497,34.403,-0.136,-1.272,0.97
+filtres,C,tout remettre,False,souple,test,W04,380,10.714,-1.168,-4.596,1.139
+filtres,C,tout remettre,False,souple,test,tous,380,10.714,-1.168,-4.596,1.139
+filtres,C,tout remettre,False,souple,avant,W04,2497,34.386,-0.153,-8.255,8.403
+filtres,C,tout remettre,False,souple,avant,tous,2497,34.386,-0.153,-8.255,8.403
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,test,W02,40,6.195,1.681,1.473,2.228
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,test,W03,336,13.179,-0.095,-1.082,0.978
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,test,W04,380,13.858,0.0,0.0,0.0
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,test,W05,365,4.832,1.053,0.294,1.832
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,test,tous,1121,9.516,0.66,0.324,1.042
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,avant,W02,75,3.516,-0.47,-0.47,-0.47
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,avant,W03,2196,23.868,-4.982,-23.462,4.961
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,avant,W04,2497,22.587,0.0,0.0,0.0
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,avant,W05,2350,10.267,2.872,-1.585,7.493
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,rigide,avant,tous,7118,15.06,-0.645,-5.245,2.307
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,test,W02,40,4.797,-1.399,-1.715,-0.565
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,test,W03,336,14.095,0.917,-4.309,5.885
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,test,W04,380,23.606,9.748,4.756,14.998
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,test,W05,365,11.951,7.119,4.674,9.733
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,test,tous,1121,13.612,4.096,2.119,6.171
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,avant,W02,75,3.68,0.164,0.164,0.164
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,avant,W03,2196,18.641,-5.227,-9.893,-1.204
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,avant,W04,2497,56.65,34.063,9.72,80.619
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,avant,W05,2350,9.565,-0.703,-4.163,1.781
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,rigide,avant,tous,7118,22.134,7.074,0.62,19.184
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,test,W02,40,5.306,0.657,-0.209,2.94
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,test,W03,336,4.968,0.677,0.065,1.4
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,test,W04,380,11.787,0.0,0.0,0.0
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,test,W05,365,4.045,-0.431,-1.652,0.46
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,test,tous,1121,6.527,0.226,-0.226,1.013
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,avant,W02,75,2.25,-2.317,-2.317,-2.317
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,avant,W03,2196,28.284,0.307,-1.872,2.587
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,avant,W04,2497,36.55,0.0,0.0,0.0
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,avant,W05,2350,9.969,-1.249,-4.261,0.688
+regroupement,W02 à W05,"retenu, contre un modèle par puits",True,souple,avant,tous,7118,19.263,-0.815,-1.693,-0.085
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,test,W02,40,6.313,1.007,-0.719,5.557
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,test,W03,336,4.798,-0.169,-2.026,1.125
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,test,W04,380,10.869,-0.918,-2.722,0.476
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,test,W05,365,4.159,0.113,-0.523,0.852
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,test,tous,1121,6.535,0.008,-0.853,1.524
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,avant,W02,75,4.347,2.097,2.097,2.097
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,avant,W03,2196,28.824,0.54,-1.619,2.772
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,avant,W04,2497,50.874,14.324,-13.137,55.931
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,avant,W05,2350,9.194,-0.775,-5.946,3.082
+regroupement,W02 à W05,"un seul modèle, contre le choix retenu",False,souple,avant,tous,7118,23.31,4.046,-2.998,14.521

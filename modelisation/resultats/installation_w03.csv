@@ -1,0 +1,9 @@
+sonde,lecture,journees,mae,mediane,biais
+rigide,sans recalage,236,364.367,489.494,344.862
+rigide,constante recalée sur les 30 premiers jours,236,159.038,14.402,-159.034
+rigide,"recalée, jours 30 à 150",120,8.825,8.858,-8.817
+rigide,"recalée, après 150 jours",116,314.431,287.728,-314.431
+souple,sans recalage,236,464.271,585.936,450.792
+souple,constante recalée sur les 30 premiers jours,236,180.954,45.783,-180.927
+souple,"recalée, jours 30 à 150",120,42.192,42.758,-42.14
+souple,"recalée, après 150 jours",116,324.501,274.385,-324.501
