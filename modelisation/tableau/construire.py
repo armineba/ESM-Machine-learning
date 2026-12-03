@@ -11,7 +11,7 @@ import csv, json, os, re
 ICI = os.path.dirname(os.path.abspath(__file__))
 PAGE, SOURCES = os.path.join(ICI, 'page'), os.path.join(ICI, 'sources')
 D3 = os.environ.get('D3_JS', '/opt/npm-tools/node_modules/d3/dist/d3.min.js')
-PARAMS = dict(g='B', m='', j='test', w='tous', s='rigide', v='')
+PARAMS = dict(g='B', m='', j='test', w='tous', s='rigide', v='', m2='')
 
 JETONS = """
 :root { color-scheme: light dark;

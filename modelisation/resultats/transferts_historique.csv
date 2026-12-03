@@ -1,0 +1,930 @@
+cible,donneur,methode,sonde,puits,fenetre,debut,historique,journees,mae_seul,mae_aide
+A,B,fusion,rigide,W01,2,1991-01-07,201,211,4.153,9.285
+A,B,fusion,rigide,W01,3,1991-08-27,412,83,5.601,15.68
+A,B,fusion,rigide,W01,4,1991-11-24,495,190,3.981,69.628
+A,B,fusion,rigide,W01,5,1992-06-11,685,172,4.92,146.814
+A,B,fusion,rigide,W01,6,1992-12-14,857,126,75.845,268.794
+A,B,fusion,rigide,W01,7,1993-05-03,983,150,56.624,86.813
+A,B,fusion,souple,W01,2,1991-01-07,201,211,2.76,2.432
+A,B,fusion,souple,W01,3,1991-08-27,412,83,5.88,4.304
+A,B,fusion,souple,W01,4,1991-11-24,495,190,5.191,4.149
+A,B,fusion,souple,W01,5,1992-06-11,685,172,4.212,8.376
+A,B,fusion,souple,W01,6,1992-12-14,857,126,96.871,98.71
+A,B,fusion,souple,W01,7,1993-05-03,983,150,58.538,31.665
+A,B,fusion légère,rigide,W01,2,1991-01-07,201,211,4.153,7.899
+A,B,fusion légère,rigide,W01,3,1991-08-27,412,83,5.601,21.702
+A,B,fusion légère,rigide,W01,4,1991-11-24,495,190,3.981,77.148
+A,B,fusion légère,rigide,W01,5,1992-06-11,685,172,4.92,116.86
+A,B,fusion légère,rigide,W01,6,1992-12-14,857,126,75.845,277.72
+A,B,fusion légère,rigide,W01,7,1993-05-03,983,150,56.624,8.818
+A,B,fusion légère,souple,W01,2,1991-01-07,201,211,2.76,3.24
+A,B,fusion légère,souple,W01,3,1991-08-27,412,83,5.88,5.396
+A,B,fusion légère,souple,W01,4,1991-11-24,495,190,5.191,4.026
+A,B,fusion légère,souple,W01,5,1992-06-11,685,172,4.212,5.377
+A,B,fusion légère,souple,W01,6,1992-12-14,857,126,96.871,112.512
+A,B,fusion légère,souple,W01,7,1993-05-03,983,150,58.538,48.53
+A,B,fusion à pentes propres,rigide,W01,2,1991-01-07,201,211,4.153,14.001
+A,B,fusion à pentes propres,rigide,W01,3,1991-08-27,412,83,5.601,9.315
+A,B,fusion à pentes propres,rigide,W01,4,1991-11-24,495,190,3.981,9.621
+A,B,fusion à pentes propres,rigide,W01,5,1992-06-11,685,172,4.92,4.051
+A,B,fusion à pentes propres,rigide,W01,6,1992-12-14,857,126,75.845,68.726
+A,B,fusion à pentes propres,rigide,W01,7,1993-05-03,983,150,56.624,54.498
+A,B,donneur seul,rigide,W01,2,1991-01-07,201,211,4.153,7.988
+A,B,donneur seul,rigide,W01,3,1991-08-27,412,83,5.601,19.304
+A,B,donneur seul,rigide,W01,4,1991-11-24,495,190,3.981,70.778
+A,B,donneur seul,rigide,W01,5,1992-06-11,685,172,4.92,172.438
+A,B,donneur seul,rigide,W01,6,1992-12-14,857,126,75.845,283.413
+A,B,donneur seul,rigide,W01,7,1993-05-03,983,150,56.624,185.845
+A,B,donneur seul,souple,W01,2,1991-01-07,201,211,2.76,3.616
+A,B,donneur seul,souple,W01,3,1991-08-27,412,83,5.88,4.037
+A,B,donneur seul,souple,W01,4,1991-11-24,495,190,5.191,4.182
+A,B,donneur seul,souple,W01,5,1992-06-11,685,172,4.212,4.327
+A,B,donneur seul,souple,W01,6,1992-12-14,857,126,96.871,329.308
+A,B,donneur seul,souple,W01,7,1993-05-03,983,150,58.538,263.992
+A,B,point de départ,rigide,W01,2,1991-01-07,201,211,4.153,7.457
+A,B,point de départ,rigide,W01,3,1991-08-27,412,83,5.601,5.67
+A,B,point de départ,rigide,W01,4,1991-11-24,495,190,3.981,3.992
+A,B,point de départ,rigide,W01,5,1992-06-11,685,172,4.92,5.071
+A,B,point de départ,rigide,W01,6,1992-12-14,857,126,75.845,75.098
+A,B,point de départ,rigide,W01,7,1993-05-03,983,150,56.624,54.211
+A,B,point de départ,souple,W01,2,1991-01-07,201,211,2.76,3.807
+A,B,point de départ,souple,W01,3,1991-08-27,412,83,5.88,12.153
+A,B,point de départ,souple,W01,4,1991-11-24,495,190,5.191,4.268
+A,B,point de départ,souple,W01,5,1992-06-11,685,172,4.212,4.586
+A,B,point de départ,souple,W01,6,1992-12-14,857,126,96.871,198.708
+A,B,point de départ,souple,W01,7,1993-05-03,983,150,58.538,24.446
+A,B,en entrée,rigide,W01,2,1991-01-07,201,211,4.153,4.167
+A,B,en entrée,rigide,W01,3,1991-08-27,412,83,5.601,5.6
+A,B,en entrée,rigide,W01,4,1991-11-24,495,190,3.981,3.979
+A,B,en entrée,rigide,W01,5,1992-06-11,685,172,4.92,5.082
+A,B,en entrée,rigide,W01,6,1992-12-14,857,126,75.845,75.843
+A,B,en entrée,rigide,W01,7,1993-05-03,983,150,56.624,56.627
+A,B,en entrée,souple,W01,2,1991-01-07,201,211,2.76,2.694
+A,B,en entrée,souple,W01,3,1991-08-27,412,83,5.88,5.75
+A,B,en entrée,souple,W01,4,1991-11-24,495,190,5.191,5.118
+A,B,en entrée,souple,W01,5,1992-06-11,685,172,4.212,4.007
+A,B,en entrée,souple,W01,6,1992-12-14,857,126,96.871,95.625
+A,B,en entrée,souple,W01,7,1993-05-03,983,150,58.538,58.964
+A,C,fusion,rigide,W01,2,1991-01-07,201,211,4.153,13.389
+A,C,fusion,rigide,W01,3,1991-08-27,412,83,5.601,19.417
+A,C,fusion,rigide,W01,4,1991-11-24,495,190,3.981,62.288
+A,C,fusion,rigide,W01,5,1992-06-11,685,172,4.92,95.299
+A,C,fusion,rigide,W01,6,1992-12-14,857,126,75.845,143.78
+A,C,fusion,rigide,W01,7,1993-05-03,983,150,56.624,48.187
+A,C,fusion,souple,W01,2,1991-01-07,201,211,2.76,2.535
+A,C,fusion,souple,W01,3,1991-08-27,412,83,5.88,3.419
+A,C,fusion,souple,W01,4,1991-11-24,495,190,5.191,4.319
+A,C,fusion,souple,W01,5,1992-06-11,685,172,4.212,4.923
+A,C,fusion,souple,W01,6,1992-12-14,857,126,96.871,204.89
+A,C,fusion,souple,W01,7,1993-05-03,983,150,58.538,55.14
+A,C,fusion légère,rigide,W01,2,1991-01-07,201,211,4.153,12.029
+A,C,fusion légère,rigide,W01,3,1991-08-27,412,83,5.601,18.955
+A,C,fusion légère,rigide,W01,4,1991-11-24,495,190,3.981,55.317
+A,C,fusion légère,rigide,W01,5,1992-06-11,685,172,4.92,39.122
+A,C,fusion légère,rigide,W01,6,1992-12-14,857,126,75.845,88.557
+A,C,fusion légère,rigide,W01,7,1993-05-03,983,150,56.624,13.646
+A,C,fusion légère,souple,W01,2,1991-01-07,201,211,2.76,4.936
+A,C,fusion légère,souple,W01,3,1991-08-27,412,83,5.88,3.96
+A,C,fusion légère,souple,W01,4,1991-11-24,495,190,5.191,4.695
+A,C,fusion légère,souple,W01,5,1992-06-11,685,172,4.212,4.504
+A,C,fusion légère,souple,W01,6,1992-12-14,857,126,96.871,180.587
+A,C,fusion légère,souple,W01,7,1993-05-03,983,150,58.538,53.146
+A,C,fusion à pentes propres,rigide,W01,2,1991-01-07,201,211,4.153,26.193
+A,C,fusion à pentes propres,rigide,W01,3,1991-08-27,412,83,5.601,12.128
+A,C,fusion à pentes propres,rigide,W01,4,1991-11-24,495,190,3.981,13.743
+A,C,fusion à pentes propres,rigide,W01,5,1992-06-11,685,172,4.92,3.633
+A,C,fusion à pentes propres,rigide,W01,6,1992-12-14,857,126,75.845,75.87
+A,C,fusion à pentes propres,rigide,W01,7,1993-05-03,983,150,56.624,52.943
+A,C,donneur seul,rigide,W01,2,1991-01-07,201,211,4.153,13.664
+A,C,donneur seul,rigide,W01,3,1991-08-27,412,83,5.601,19.593
+A,C,donneur seul,rigide,W01,4,1991-11-24,495,190,3.981,61.004
+A,C,donneur seul,rigide,W01,5,1992-06-11,685,172,4.92,171.203
+A,C,donneur seul,rigide,W01,6,1992-12-14,857,126,75.845,224.754
+A,C,donneur seul,rigide,W01,7,1993-05-03,983,150,56.624,250.612
+A,C,donneur seul,souple,W01,2,1991-01-07,201,211,2.76,3.568
+A,C,donneur seul,souple,W01,3,1991-08-27,412,83,5.88,3.271
+A,C,donneur seul,souple,W01,4,1991-11-24,495,190,5.191,4.217
+A,C,donneur seul,souple,W01,5,1992-06-11,685,172,4.212,6.207
+A,C,donneur seul,souple,W01,6,1992-12-14,857,126,96.871,106.369
+A,C,donneur seul,souple,W01,7,1993-05-03,983,150,58.538,37.09
+A,C,point de départ,rigide,W01,2,1991-01-07,201,211,4.153,6.873
+A,C,point de départ,rigide,W01,3,1991-08-27,412,83,5.601,5.711
+A,C,point de départ,rigide,W01,4,1991-11-24,495,190,3.981,3.992
+A,C,point de départ,rigide,W01,5,1992-06-11,685,172,4.92,5.043
+A,C,point de départ,rigide,W01,6,1992-12-14,857,126,75.845,75.172
+A,C,point de départ,rigide,W01,7,1993-05-03,983,150,56.624,53.873
+A,C,point de départ,souple,W01,2,1991-01-07,201,211,2.76,3.311
+A,C,point de départ,souple,W01,3,1991-08-27,412,83,5.88,5.853
+A,C,point de départ,souple,W01,4,1991-11-24,495,190,5.191,5.014
+A,C,point de départ,souple,W01,5,1992-06-11,685,172,4.212,4.651
+A,C,point de départ,souple,W01,6,1992-12-14,857,126,96.871,131.886
+A,C,point de départ,souple,W01,7,1993-05-03,983,150,58.538,68.028
+A,C,en entrée,rigide,W01,2,1991-01-07,201,211,4.153,4.49
+A,C,en entrée,rigide,W01,3,1991-08-27,412,83,5.601,5.632
+A,C,en entrée,rigide,W01,4,1991-11-24,495,190,3.981,3.987
+A,C,en entrée,rigide,W01,5,1992-06-11,685,172,4.92,4.714
+A,C,en entrée,rigide,W01,6,1992-12-14,857,126,75.845,77.626
+A,C,en entrée,rigide,W01,7,1993-05-03,983,150,56.624,56.361
+A,C,en entrée,souple,W01,2,1991-01-07,201,211,2.76,2.551
+A,C,en entrée,souple,W01,3,1991-08-27,412,83,5.88,5.826
+A,C,en entrée,souple,W01,4,1991-11-24,495,190,5.191,5.299
+A,C,en entrée,souple,W01,5,1992-06-11,685,172,4.212,4.058
+A,C,en entrée,souple,W01,6,1992-12-14,857,126,96.871,96.934
+A,C,en entrée,souple,W01,7,1993-05-03,983,150,58.538,57.273
+A,BC,fusion,rigide,W01,2,1991-01-07,201,211,4.153,8.95
+A,BC,fusion,rigide,W01,3,1991-08-27,412,83,5.601,23.68
+A,BC,fusion,rigide,W01,4,1991-11-24,495,190,3.981,76.363
+A,BC,fusion,rigide,W01,5,1992-06-11,685,172,4.92,151.28
+A,BC,fusion,rigide,W01,6,1992-12-14,857,126,75.845,273.035
+A,BC,fusion,rigide,W01,7,1993-05-03,983,150,56.624,101.02
+A,BC,fusion,souple,W01,2,1991-01-07,201,211,2.76,3.986
+A,BC,fusion,souple,W01,3,1991-08-27,412,83,5.88,4.213
+A,BC,fusion,souple,W01,4,1991-11-24,495,190,5.191,4.136
+A,BC,fusion,souple,W01,5,1992-06-11,685,172,4.212,3.783
+A,BC,fusion,souple,W01,6,1992-12-14,857,126,96.871,125.967
+A,BC,fusion,souple,W01,7,1993-05-03,983,150,58.538,25.002
+A,BC,fusion légère,rigide,W01,2,1991-01-07,201,211,4.153,13.275
+A,BC,fusion légère,rigide,W01,3,1991-08-27,412,83,5.601,25.15
+A,BC,fusion légère,rigide,W01,4,1991-11-24,495,190,3.981,78.359
+A,BC,fusion légère,rigide,W01,5,1992-06-11,685,172,4.92,118.17
+A,BC,fusion légère,rigide,W01,6,1992-12-14,857,126,75.845,280.954
+A,BC,fusion légère,rigide,W01,7,1993-05-03,983,150,56.624,21.934
+A,BC,fusion légère,souple,W01,2,1991-01-07,201,211,2.76,3.079
+A,BC,fusion légère,souple,W01,3,1991-08-27,412,83,5.88,3.36
+A,BC,fusion légère,souple,W01,4,1991-11-24,495,190,5.191,4.003
+A,BC,fusion légère,souple,W01,5,1992-06-11,685,172,4.212,5.331
+A,BC,fusion légère,souple,W01,6,1992-12-14,857,126,96.871,126.691
+A,BC,fusion légère,souple,W01,7,1993-05-03,983,150,58.538,11.806
+A,BC,fusion à pentes propres,rigide,W01,2,1991-01-07,201,211,4.153,19.905
+A,BC,fusion à pentes propres,rigide,W01,3,1991-08-27,412,83,5.601,11.475
+A,BC,fusion à pentes propres,rigide,W01,4,1991-11-24,495,190,3.981,15.695
+A,BC,fusion à pentes propres,rigide,W01,5,1992-06-11,685,172,4.92,3.603
+A,BC,fusion à pentes propres,rigide,W01,6,1992-12-14,857,126,75.845,68.406
+A,BC,fusion à pentes propres,rigide,W01,7,1993-05-03,983,150,56.624,53.979
+A,BC,donneur seul,rigide,W01,2,1991-01-07,201,211,4.153,12.278
+A,BC,donneur seul,rigide,W01,3,1991-08-27,412,83,5.601,26.053
+A,BC,donneur seul,rigide,W01,4,1991-11-24,495,190,3.981,79.193
+A,BC,donneur seul,rigide,W01,5,1992-06-11,685,172,4.92,179.753
+A,BC,donneur seul,rigide,W01,6,1992-12-14,857,126,75.845,287.624
+A,BC,donneur seul,rigide,W01,7,1993-05-03,983,150,56.624,192.61
+A,BC,donneur seul,souple,W01,2,1991-01-07,201,211,2.76,3.608
+A,BC,donneur seul,souple,W01,3,1991-08-27,412,83,5.88,25.85
+A,BC,donneur seul,souple,W01,4,1991-11-24,495,190,5.191,4.365
+A,BC,donneur seul,souple,W01,5,1992-06-11,685,172,4.212,3.411
+A,BC,donneur seul,souple,W01,6,1992-12-14,857,126,96.871,434.543
+A,BC,donneur seul,souple,W01,7,1993-05-03,983,150,58.538,380.539
+A,BC,point de départ,rigide,W01,2,1991-01-07,201,211,4.153,6.121
+A,BC,point de départ,rigide,W01,3,1991-08-27,412,83,5.601,5.674
+A,BC,point de départ,rigide,W01,4,1991-11-24,495,190,3.981,3.992
+A,BC,point de départ,rigide,W01,5,1992-06-11,685,172,4.92,5.065
+A,BC,point de départ,rigide,W01,6,1992-12-14,857,126,75.845,75.123
+A,BC,point de départ,rigide,W01,7,1993-05-03,983,150,56.624,54.44
+A,BC,point de départ,souple,W01,2,1991-01-07,201,211,2.76,25.409
+A,BC,point de départ,souple,W01,3,1991-08-27,412,83,5.88,11.518
+A,BC,point de départ,souple,W01,4,1991-11-24,495,190,5.191,4.617
+A,BC,point de départ,souple,W01,5,1992-06-11,685,172,4.212,3.608
+A,BC,point de départ,souple,W01,6,1992-12-14,857,126,96.871,151.175
+A,BC,point de départ,souple,W01,7,1993-05-03,983,150,58.538,21.523
+A,BC,en entrée,rigide,W01,2,1991-01-07,201,211,4.153,4.436
+A,BC,en entrée,rigide,W01,3,1991-08-27,412,83,5.601,5.501
+A,BC,en entrée,rigide,W01,4,1991-11-24,495,190,3.981,3.984
+A,BC,en entrée,rigide,W01,5,1992-06-11,685,172,4.92,4.835
+A,BC,en entrée,rigide,W01,6,1992-12-14,857,126,75.845,75.85
+A,BC,en entrée,rigide,W01,7,1993-05-03,983,150,56.624,56.612
+A,BC,en entrée,souple,W01,2,1991-01-07,201,211,2.76,2.534
+A,BC,en entrée,souple,W01,3,1991-08-27,412,83,5.88,5.502
+A,BC,en entrée,souple,W01,4,1991-11-24,495,190,5.191,5.132
+A,BC,en entrée,souple,W01,5,1992-06-11,685,172,4.212,4.241
+A,BC,en entrée,souple,W01,6,1992-12-14,857,126,96.871,96.785
+A,BC,en entrée,souple,W01,7,1993-05-03,983,150,58.538,58.158
+B,C,fusion,rigide,W02,2,1996-04-14,193,75,3.516,3.68
+B,C,fusion,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,C,fusion,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,C,fusion,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,C,fusion,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,C,fusion,rigide,W03,6,1988-09-30,563,189,48.653,23.337
+B,C,fusion,rigide,W03,7,1989-04-18,752,90,5.653,11.127
+B,C,fusion,rigide,W03,8,1989-08-08,842,192,73.774,58.728
+B,C,fusion,rigide,W03,9,1990-02-24,1034,100,6.166,8.557
+B,C,fusion,rigide,W03,10,1990-06-11,1134,193,4.071,3.419
+B,C,fusion,rigide,W03,11,1990-12-28,1327,195,9.026,6.002
+B,C,fusion,rigide,W03,12,1991-07-16,1522,192,9.207,4.061
+B,C,fusion,rigide,W03,13,1992-02-01,1714,226,25.232,16.68
+B,C,fusion,rigide,W03,14,1992-09-22,1940,193,37.164,30.736
+B,C,fusion,rigide,W03,15,1993-04-10,2133,104,17.616,20.892
+B,C,fusion,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,C,fusion,rigide,W05,3,1988-10-11,270,143,30.126,23.201
+B,C,fusion,rigide,W05,4,1989-03-25,413,186,9.952,9.083
+B,C,fusion,rigide,W05,5,1989-10-12,599,191,6.061,7.754
+B,C,fusion,rigide,W05,6,1990-04-29,790,196,3.095,3.612
+B,C,fusion,rigide,W05,7,1990-11-15,986,126,38.704,18.116
+B,C,fusion,rigide,W05,8,1991-03-26,1112,183,4.514,5.138
+B,C,fusion,rigide,W05,9,1991-10-12,1295,195,3.332,3.174
+B,C,fusion,rigide,W05,10,1992-04-29,1490,197,2.957,3.293
+B,C,fusion,rigide,W05,11,1992-11-15,1687,195,4.729,6.502
+B,C,fusion,rigide,W05,12,1993-06-03,1882,197,9.127,12.961
+B,C,fusion,rigide,W05,13,1993-12-20,2079,205,8.502,16.067
+B,C,fusion,rigide,W05,14,1994-09-12,2284,154,11.043,3.693
+B,C,fusion,souple,W02,2,1996-04-14,193,75,2.25,4.347
+B,C,fusion,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,C,fusion,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,C,fusion,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,C,fusion,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,C,fusion,souple,W03,6,1988-09-30,563,189,20.632,19.035
+B,C,fusion,souple,W03,7,1989-04-18,752,90,16.595,14.087
+B,C,fusion,souple,W03,8,1989-08-08,842,192,109.992,104.952
+B,C,fusion,souple,W03,9,1990-02-24,1034,100,8.851,8.04
+B,C,fusion,souple,W03,10,1990-06-11,1134,193,12.239,11.605
+B,C,fusion,souple,W03,11,1990-12-28,1327,195,4.343,5.125
+B,C,fusion,souple,W03,12,1991-07-16,1522,192,6.688,7.079
+B,C,fusion,souple,W03,13,1992-02-01,1714,226,24.277,34.98
+B,C,fusion,souple,W03,14,1992-09-22,1940,193,29.19,32.598
+B,C,fusion,souple,W03,15,1993-04-10,2133,104,45.82,41.78
+B,C,fusion,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,C,fusion,souple,W05,3,1988-10-11,270,143,3.351,3.509
+B,C,fusion,souple,W05,4,1989-03-25,413,186,9.822,10.63
+B,C,fusion,souple,W05,5,1989-10-12,599,191,4.745,5.256
+B,C,fusion,souple,W05,6,1990-04-29,790,196,3.222,3.12
+B,C,fusion,souple,W05,7,1990-11-15,986,126,4.523,23.903
+B,C,fusion,souple,W05,8,1991-03-26,1112,183,9.673,13.28
+B,C,fusion,souple,W05,9,1991-10-12,1295,195,8.262,6.898
+B,C,fusion,souple,W05,10,1992-04-29,1490,197,5.546,5.775
+B,C,fusion,souple,W05,11,1992-11-15,1687,195,9.639,10.369
+B,C,fusion,souple,W05,12,1993-06-03,1882,197,15.121,14.655
+B,C,fusion,souple,W05,13,1993-12-20,2079,205,7.739,8.795
+B,C,fusion,souple,W05,14,1994-09-12,2284,154,44.559,10.66
+B,C,fusion légère,rigide,W02,2,1996-04-14,193,75,3.516,2.177
+B,C,fusion légère,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,C,fusion légère,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,C,fusion légère,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,C,fusion légère,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,C,fusion légère,rigide,W03,6,1988-09-30,563,189,48.653,35.34
+B,C,fusion légère,rigide,W03,7,1989-04-18,752,90,5.653,8.378
+B,C,fusion légère,rigide,W03,8,1989-08-08,842,192,73.774,56.852
+B,C,fusion légère,rigide,W03,9,1990-02-24,1034,100,6.166,6.124
+B,C,fusion légère,rigide,W03,10,1990-06-11,1134,193,4.071,4.882
+B,C,fusion légère,rigide,W03,11,1990-12-28,1327,195,9.026,4.719
+B,C,fusion légère,rigide,W03,12,1991-07-16,1522,192,9.207,6.23
+B,C,fusion légère,rigide,W03,13,1992-02-01,1714,226,25.232,22.298
+B,C,fusion légère,rigide,W03,14,1992-09-22,1940,193,37.164,35.019
+B,C,fusion légère,rigide,W03,15,1993-04-10,2133,104,17.616,18.399
+B,C,fusion légère,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,C,fusion légère,rigide,W05,3,1988-10-11,270,143,30.126,26.922
+B,C,fusion légère,rigide,W05,4,1989-03-25,413,186,9.952,9.326
+B,C,fusion légère,rigide,W05,5,1989-10-12,599,191,6.061,6.675
+B,C,fusion légère,rigide,W05,6,1990-04-29,790,196,3.095,3.142
+B,C,fusion légère,rigide,W05,7,1990-11-15,986,126,38.704,31.317
+B,C,fusion légère,rigide,W05,8,1991-03-26,1112,183,4.514,4.507
+B,C,fusion légère,rigide,W05,9,1991-10-12,1295,195,3.332,2.449
+B,C,fusion légère,rigide,W05,10,1992-04-29,1490,197,2.957,2.656
+B,C,fusion légère,rigide,W05,11,1992-11-15,1687,195,4.729,5.131
+B,C,fusion légère,rigide,W05,12,1993-06-03,1882,197,9.127,9.982
+B,C,fusion légère,rigide,W05,13,1993-12-20,2079,205,8.502,10.312
+B,C,fusion légère,rigide,W05,14,1994-09-12,2284,154,11.043,8.111
+B,C,fusion légère,souple,W02,2,1996-04-14,193,75,2.25,2.007
+B,C,fusion légère,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,C,fusion légère,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,C,fusion légère,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,C,fusion légère,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,C,fusion légère,souple,W03,6,1988-09-30,563,189,20.632,11.08
+B,C,fusion légère,souple,W03,7,1989-04-18,752,90,16.595,15.913
+B,C,fusion légère,souple,W03,8,1989-08-08,842,192,109.992,109.592
+B,C,fusion légère,souple,W03,9,1990-02-24,1034,100,8.851,8.57
+B,C,fusion légère,souple,W03,10,1990-06-11,1134,193,12.239,12.593
+B,C,fusion légère,souple,W03,11,1990-12-28,1327,195,4.343,4.777
+B,C,fusion légère,souple,W03,12,1991-07-16,1522,192,6.688,5.873
+B,C,fusion légère,souple,W03,13,1992-02-01,1714,226,24.277,32.2
+B,C,fusion légère,souple,W03,14,1992-09-22,1940,193,29.19,28.921
+B,C,fusion légère,souple,W03,15,1993-04-10,2133,104,45.82,44.938
+B,C,fusion légère,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,C,fusion légère,souple,W05,3,1988-10-11,270,143,3.351,3.167
+B,C,fusion légère,souple,W05,4,1989-03-25,413,186,9.822,9.835
+B,C,fusion légère,souple,W05,5,1989-10-12,599,191,4.745,4.966
+B,C,fusion légère,souple,W05,6,1990-04-29,790,196,3.222,3.439
+B,C,fusion légère,souple,W05,7,1990-11-15,986,126,4.523,8.26
+B,C,fusion légère,souple,W05,8,1991-03-26,1112,183,9.673,12.169
+B,C,fusion légère,souple,W05,9,1991-10-12,1295,195,8.262,6.114
+B,C,fusion légère,souple,W05,10,1992-04-29,1490,197,5.546,5.106
+B,C,fusion légère,souple,W05,11,1992-11-15,1687,195,9.639,10.102
+B,C,fusion légère,souple,W05,12,1993-06-03,1882,197,15.121,15.466
+B,C,fusion légère,souple,W05,13,1993-12-20,2079,205,7.739,9.103
+B,C,fusion légère,souple,W05,14,1994-09-12,2284,154,44.559,37.92
+B,C,fusion à pentes propres,rigide,W02,2,1996-04-14,193,75,3.516,3.303
+B,C,fusion à pentes propres,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,C,fusion à pentes propres,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,C,fusion à pentes propres,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,C,fusion à pentes propres,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,C,fusion à pentes propres,rigide,W03,6,1988-09-30,563,189,48.653,48.473
+B,C,fusion à pentes propres,rigide,W03,7,1989-04-18,752,90,5.653,5.653
+B,C,fusion à pentes propres,rigide,W03,8,1989-08-08,842,192,73.774,73.819
+B,C,fusion à pentes propres,rigide,W03,9,1990-02-24,1034,100,6.166,6.356
+B,C,fusion à pentes propres,rigide,W03,10,1990-06-11,1134,193,4.071,3.801
+B,C,fusion à pentes propres,rigide,W03,11,1990-12-28,1327,195,9.026,8.962
+B,C,fusion à pentes propres,rigide,W03,12,1991-07-16,1522,192,9.207,9.221
+B,C,fusion à pentes propres,rigide,W03,13,1992-02-01,1714,226,25.232,25.285
+B,C,fusion à pentes propres,rigide,W03,14,1992-09-22,1940,193,37.164,37.405
+B,C,fusion à pentes propres,rigide,W03,15,1993-04-10,2133,104,17.616,17.451
+B,C,fusion à pentes propres,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,C,fusion à pentes propres,rigide,W05,3,1988-10-11,270,143,30.126,29.717
+B,C,fusion à pentes propres,rigide,W05,4,1989-03-25,413,186,9.952,9.938
+B,C,fusion à pentes propres,rigide,W05,5,1989-10-12,599,191,6.061,5.85
+B,C,fusion à pentes propres,rigide,W05,6,1990-04-29,790,196,3.095,3.099
+B,C,fusion à pentes propres,rigide,W05,7,1990-11-15,986,126,38.704,38.792
+B,C,fusion à pentes propres,rigide,W05,8,1991-03-26,1112,183,4.514,4.659
+B,C,fusion à pentes propres,rigide,W05,9,1991-10-12,1295,195,3.332,3.178
+B,C,fusion à pentes propres,rigide,W05,10,1992-04-29,1490,197,2.957,2.973
+B,C,fusion à pentes propres,rigide,W05,11,1992-11-15,1687,195,4.729,4.836
+B,C,fusion à pentes propres,rigide,W05,12,1993-06-03,1882,197,9.127,9.329
+B,C,fusion à pentes propres,rigide,W05,13,1993-12-20,2079,205,8.502,8.594
+B,C,fusion à pentes propres,rigide,W05,14,1994-09-12,2284,154,11.043,10.175
+B,C,donneur seul,rigide,W02,2,1996-04-14,193,75,3.516,15.236
+B,C,donneur seul,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,C,donneur seul,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,C,donneur seul,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,C,donneur seul,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,C,donneur seul,rigide,W03,6,1988-09-30,563,189,48.653,12.073
+B,C,donneur seul,rigide,W03,7,1989-04-18,752,90,5.653,3.013
+B,C,donneur seul,rigide,W03,8,1989-08-08,842,192,73.774,95.17
+B,C,donneur seul,rigide,W03,9,1990-02-24,1034,100,6.166,38.486
+B,C,donneur seul,rigide,W03,10,1990-06-11,1134,193,4.071,18.419
+B,C,donneur seul,rigide,W03,11,1990-12-28,1327,195,9.026,21.189
+B,C,donneur seul,rigide,W03,12,1991-07-16,1522,192,9.207,15.512
+B,C,donneur seul,rigide,W03,13,1992-02-01,1714,226,25.232,19.519
+B,C,donneur seul,rigide,W03,14,1992-09-22,1940,193,37.164,31.176
+B,C,donneur seul,rigide,W03,15,1993-04-10,2133,104,17.616,19.673
+B,C,donneur seul,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,C,donneur seul,rigide,W05,3,1988-10-11,270,143,30.126,22.445
+B,C,donneur seul,rigide,W05,4,1989-03-25,413,186,9.952,27.7
+B,C,donneur seul,rigide,W05,5,1989-10-12,599,191,6.061,13.327
+B,C,donneur seul,rigide,W05,6,1990-04-29,790,196,3.095,14.511
+B,C,donneur seul,rigide,W05,7,1990-11-15,986,126,38.704,12.334
+B,C,donneur seul,rigide,W05,8,1991-03-26,1112,183,4.514,13.141
+B,C,donneur seul,rigide,W05,9,1991-10-12,1295,195,3.332,9.973
+B,C,donneur seul,rigide,W05,10,1992-04-29,1490,197,2.957,25.334
+B,C,donneur seul,rigide,W05,11,1992-11-15,1687,195,4.729,46.279
+B,C,donneur seul,rigide,W05,12,1993-06-03,1882,197,9.127,59.309
+B,C,donneur seul,rigide,W05,13,1993-12-20,2079,205,8.502,42.669
+B,C,donneur seul,rigide,W05,14,1994-09-12,2284,154,11.043,32.366
+B,C,donneur seul,souple,W02,2,1996-04-14,193,75,2.25,4.339
+B,C,donneur seul,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,C,donneur seul,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,C,donneur seul,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,C,donneur seul,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,C,donneur seul,souple,W03,6,1988-09-30,563,189,20.632,30.452
+B,C,donneur seul,souple,W03,7,1989-04-18,752,90,16.595,10.114
+B,C,donneur seul,souple,W03,8,1989-08-08,842,192,109.992,74.275
+B,C,donneur seul,souple,W03,9,1990-02-24,1034,100,8.851,76.143
+B,C,donneur seul,souple,W03,10,1990-06-11,1134,193,12.239,68.293
+B,C,donneur seul,souple,W03,11,1990-12-28,1327,195,4.343,34.572
+B,C,donneur seul,souple,W03,12,1991-07-16,1522,192,6.688,6.679
+B,C,donneur seul,souple,W03,13,1992-02-01,1714,226,24.277,45.521
+B,C,donneur seul,souple,W03,14,1992-09-22,1940,193,29.19,100.778
+B,C,donneur seul,souple,W03,15,1993-04-10,2133,104,45.82,43.432
+B,C,donneur seul,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,C,donneur seul,souple,W05,3,1988-10-11,270,143,3.351,11.442
+B,C,donneur seul,souple,W05,4,1989-03-25,413,186,9.822,11.446
+B,C,donneur seul,souple,W05,5,1989-10-12,599,191,4.745,10.218
+B,C,donneur seul,souple,W05,6,1990-04-29,790,196,3.222,7.18
+B,C,donneur seul,souple,W05,7,1990-11-15,986,126,4.523,6.612
+B,C,donneur seul,souple,W05,8,1991-03-26,1112,183,9.673,9.443
+B,C,donneur seul,souple,W05,9,1991-10-12,1295,195,8.262,8.735
+B,C,donneur seul,souple,W05,10,1992-04-29,1490,197,5.546,62.665
+B,C,donneur seul,souple,W05,11,1992-11-15,1687,195,9.639,89.918
+B,C,donneur seul,souple,W05,12,1993-06-03,1882,197,15.121,82.541
+B,C,donneur seul,souple,W05,13,1993-12-20,2079,205,7.739,74.962
+B,C,donneur seul,souple,W05,14,1994-09-12,2284,154,44.559,40.905
+B,C,point de départ,rigide,W02,2,1996-04-14,193,75,3.516,3.361
+B,C,point de départ,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,C,point de départ,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,C,point de départ,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,C,point de départ,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,C,point de départ,rigide,W03,6,1988-09-30,563,189,48.653,48.633
+B,C,point de départ,rigide,W03,7,1989-04-18,752,90,5.653,5.652
+B,C,point de départ,rigide,W03,8,1989-08-08,842,192,73.774,73.743
+B,C,point de départ,rigide,W03,9,1990-02-24,1034,100,6.166,6.317
+B,C,point de départ,rigide,W03,10,1990-06-11,1134,193,4.071,3.791
+B,C,point de départ,rigide,W03,11,1990-12-28,1327,195,9.026,9.033
+B,C,point de départ,rigide,W03,12,1991-07-16,1522,192,9.207,9.213
+B,C,point de départ,rigide,W03,13,1992-02-01,1714,226,25.232,25.072
+B,C,point de départ,rigide,W03,14,1992-09-22,1940,193,37.164,36.962
+B,C,point de départ,rigide,W03,15,1993-04-10,2133,104,17.616,17.892
+B,C,point de départ,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,C,point de départ,rigide,W05,3,1988-10-11,270,143,30.126,30.29
+B,C,point de départ,rigide,W05,4,1989-03-25,413,186,9.952,9.982
+B,C,point de départ,rigide,W05,5,1989-10-12,599,191,6.061,5.993
+B,C,point de départ,rigide,W05,6,1990-04-29,790,196,3.095,3.099
+B,C,point de départ,rigide,W05,7,1990-11-15,986,126,38.704,40.715
+B,C,point de départ,rigide,W05,8,1991-03-26,1112,183,4.514,4.022
+B,C,point de départ,rigide,W05,9,1991-10-12,1295,195,3.332,3.352
+B,C,point de départ,rigide,W05,10,1992-04-29,1490,197,2.957,2.694
+B,C,point de départ,rigide,W05,11,1992-11-15,1687,195,4.729,4.674
+B,C,point de départ,rigide,W05,12,1993-06-03,1882,197,9.127,8.889
+B,C,point de départ,rigide,W05,13,1993-12-20,2079,205,8.502,8.448
+B,C,point de départ,rigide,W05,14,1994-09-12,2284,154,11.043,10.5
+B,C,point de départ,souple,W02,2,1996-04-14,193,75,2.25,12.536
+B,C,point de départ,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,C,point de départ,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,C,point de départ,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,C,point de départ,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,C,point de départ,souple,W03,6,1988-09-30,563,189,20.632,18.519
+B,C,point de départ,souple,W03,7,1989-04-18,752,90,16.595,3.743
+B,C,point de départ,souple,W03,8,1989-08-08,842,192,109.992,71.058
+B,C,point de départ,souple,W03,9,1990-02-24,1034,100,8.851,8.671
+B,C,point de départ,souple,W03,10,1990-06-11,1134,193,12.239,13.188
+B,C,point de départ,souple,W03,11,1990-12-28,1327,195,4.343,4.441
+B,C,point de départ,souple,W03,12,1991-07-16,1522,192,6.688,9.09
+B,C,point de départ,souple,W03,13,1992-02-01,1714,226,24.277,31.561
+B,C,point de départ,souple,W03,14,1992-09-22,1940,193,29.19,26.081
+B,C,point de départ,souple,W03,15,1993-04-10,2133,104,45.82,46.461
+B,C,point de départ,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,C,point de départ,souple,W05,3,1988-10-11,270,143,3.351,3.292
+B,C,point de départ,souple,W05,4,1989-03-25,413,186,9.822,9.24
+B,C,point de départ,souple,W05,5,1989-10-12,599,191,4.745,5.068
+B,C,point de départ,souple,W05,6,1990-04-29,790,196,3.222,2.919
+B,C,point de départ,souple,W05,7,1990-11-15,986,126,4.523,23.177
+B,C,point de départ,souple,W05,8,1991-03-26,1112,183,9.673,17.046
+B,C,point de départ,souple,W05,9,1991-10-12,1295,195,8.262,8.888
+B,C,point de départ,souple,W05,10,1992-04-29,1490,197,5.546,3.977
+B,C,point de départ,souple,W05,11,1992-11-15,1687,195,9.639,20.743
+B,C,point de départ,souple,W05,12,1993-06-03,1882,197,15.121,16.178
+B,C,point de départ,souple,W05,13,1993-12-20,2079,205,7.739,13.137
+B,C,point de départ,souple,W05,14,1994-09-12,2284,154,44.559,55.529
+B,C,en entrée,rigide,W02,2,1996-04-14,193,75,3.516,4.157
+B,C,en entrée,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,C,en entrée,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,C,en entrée,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,C,en entrée,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,C,en entrée,rigide,W03,6,1988-09-30,563,189,48.653,49.39
+B,C,en entrée,rigide,W03,7,1989-04-18,752,90,5.653,5.654
+B,C,en entrée,rigide,W03,8,1989-08-08,842,192,73.774,73.833
+B,C,en entrée,rigide,W03,9,1990-02-24,1034,100,6.166,6.195
+B,C,en entrée,rigide,W03,10,1990-06-11,1134,193,4.071,4.03
+B,C,en entrée,rigide,W03,11,1990-12-28,1327,195,9.026,9.089
+B,C,en entrée,rigide,W03,12,1991-07-16,1522,192,9.207,9.337
+B,C,en entrée,rigide,W03,13,1992-02-01,1714,226,25.232,25.347
+B,C,en entrée,rigide,W03,14,1992-09-22,1940,193,37.164,37.151
+B,C,en entrée,rigide,W03,15,1993-04-10,2133,104,17.616,17.697
+B,C,en entrée,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,C,en entrée,rigide,W05,3,1988-10-11,270,143,30.126,30.136
+B,C,en entrée,rigide,W05,4,1989-03-25,413,186,9.952,9.954
+B,C,en entrée,rigide,W05,5,1989-10-12,599,191,6.061,6.068
+B,C,en entrée,rigide,W05,6,1990-04-29,790,196,3.095,3.096
+B,C,en entrée,rigide,W05,7,1990-11-15,986,126,38.704,39.211
+B,C,en entrée,rigide,W05,8,1991-03-26,1112,183,4.514,4.466
+B,C,en entrée,rigide,W05,9,1991-10-12,1295,195,3.332,3.522
+B,C,en entrée,rigide,W05,10,1992-04-29,1490,197,2.957,3.048
+B,C,en entrée,rigide,W05,11,1992-11-15,1687,195,4.729,4.653
+B,C,en entrée,rigide,W05,12,1993-06-03,1882,197,9.127,8.875
+B,C,en entrée,rigide,W05,13,1993-12-20,2079,205,8.502,8.364
+B,C,en entrée,rigide,W05,14,1994-09-12,2284,154,11.043,9.778
+B,C,en entrée,souple,W02,2,1996-04-14,193,75,2.25,2.146
+B,C,en entrée,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,C,en entrée,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,C,en entrée,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,C,en entrée,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,C,en entrée,souple,W03,6,1988-09-30,563,189,20.632,19.081
+B,C,en entrée,souple,W03,7,1989-04-18,752,90,16.595,16.68
+B,C,en entrée,souple,W03,8,1989-08-08,842,192,109.992,106.046
+B,C,en entrée,souple,W03,9,1990-02-24,1034,100,8.851,9.028
+B,C,en entrée,souple,W03,10,1990-06-11,1134,193,12.239,12.653
+B,C,en entrée,souple,W03,11,1990-12-28,1327,195,4.343,4.495
+B,C,en entrée,souple,W03,12,1991-07-16,1522,192,6.688,6.605
+B,C,en entrée,souple,W03,13,1992-02-01,1714,226,24.277,27.443
+B,C,en entrée,souple,W03,14,1992-09-22,1940,193,29.19,29.724
+B,C,en entrée,souple,W03,15,1993-04-10,2133,104,45.82,46.073
+B,C,en entrée,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,C,en entrée,souple,W05,3,1988-10-11,270,143,3.351,3.606
+B,C,en entrée,souple,W05,4,1989-03-25,413,186,9.822,9.426
+B,C,en entrée,souple,W05,5,1989-10-12,599,191,4.745,4.635
+B,C,en entrée,souple,W05,6,1990-04-29,790,196,3.222,3.311
+B,C,en entrée,souple,W05,7,1990-11-15,986,126,4.523,3.997
+B,C,en entrée,souple,W05,8,1991-03-26,1112,183,9.673,9.318
+B,C,en entrée,souple,W05,9,1991-10-12,1295,195,8.262,7.389
+B,C,en entrée,souple,W05,10,1992-04-29,1490,197,5.546,6.011
+B,C,en entrée,souple,W05,11,1992-11-15,1687,195,9.639,9.888
+B,C,en entrée,souple,W05,12,1993-06-03,1882,197,15.121,16.664
+B,C,en entrée,souple,W05,13,1993-12-20,2079,205,7.739,9.126
+B,C,en entrée,souple,W05,14,1994-09-12,2284,154,44.559,38.857
+B,A,donneur seul,rigide,W02,2,1996-04-14,193,75,3.516,33.093
+B,A,donneur seul,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,A,donneur seul,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,A,donneur seul,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,A,donneur seul,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,A,donneur seul,rigide,W03,6,1988-09-30,563,189,48.653,48.653
+B,A,donneur seul,rigide,W03,7,1989-04-18,752,90,5.653,5.653
+B,A,donneur seul,rigide,W03,8,1989-08-08,842,192,73.774,73.774
+B,A,donneur seul,rigide,W03,9,1990-02-24,1034,100,6.166,6.166
+B,A,donneur seul,rigide,W03,10,1990-06-11,1134,193,4.071,4.071
+B,A,donneur seul,rigide,W03,11,1990-12-28,1327,195,9.026,1527.824
+B,A,donneur seul,rigide,W03,12,1991-07-16,1522,192,9.207,554.495
+B,A,donneur seul,rigide,W03,13,1992-02-01,1714,226,25.232,99.47
+B,A,donneur seul,rigide,W03,14,1992-09-22,1940,193,37.164,13.745
+B,A,donneur seul,rigide,W03,15,1993-04-10,2133,104,17.616,50.898
+B,A,donneur seul,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,A,donneur seul,rigide,W05,3,1988-10-11,270,143,30.126,30.126
+B,A,donneur seul,rigide,W05,4,1989-03-25,413,186,9.952,9.952
+B,A,donneur seul,rigide,W05,5,1989-10-12,599,191,6.061,6.061
+B,A,donneur seul,rigide,W05,6,1990-04-29,790,196,3.095,3.095
+B,A,donneur seul,rigide,W05,7,1990-11-15,986,126,38.704,1726.607
+B,A,donneur seul,rigide,W05,8,1991-03-26,1112,183,4.514,755.394
+B,A,donneur seul,rigide,W05,9,1991-10-12,1295,195,3.332,616.405
+B,A,donneur seul,rigide,W05,10,1992-04-29,1490,197,2.957,313.164
+B,A,donneur seul,rigide,W05,11,1992-11-15,1687,195,4.729,308.504
+B,A,donneur seul,rigide,W05,12,1993-06-03,1882,197,9.127,34.463
+B,A,donneur seul,rigide,W05,13,1993-12-20,2079,205,8.502,36.408
+B,A,donneur seul,rigide,W05,14,1994-09-12,2284,154,11.043,37.699
+B,A,donneur seul,souple,W02,2,1996-04-14,193,75,2.25,8.626
+B,A,donneur seul,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,A,donneur seul,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,A,donneur seul,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,A,donneur seul,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,A,donneur seul,souple,W03,6,1988-09-30,563,189,20.632,20.632
+B,A,donneur seul,souple,W03,7,1989-04-18,752,90,16.595,16.595
+B,A,donneur seul,souple,W03,8,1989-08-08,842,192,109.992,109.992
+B,A,donneur seul,souple,W03,9,1990-02-24,1034,100,8.851,8.851
+B,A,donneur seul,souple,W03,10,1990-06-11,1134,193,12.239,12.239
+B,A,donneur seul,souple,W03,11,1990-12-28,1327,195,4.343,367.161
+B,A,donneur seul,souple,W03,12,1991-07-16,1522,192,6.688,355.097
+B,A,donneur seul,souple,W03,13,1992-02-01,1714,226,24.277,65.569
+B,A,donneur seul,souple,W03,14,1992-09-22,1940,193,29.19,27.492
+B,A,donneur seul,souple,W03,15,1993-04-10,2133,104,45.82,45.438
+B,A,donneur seul,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,A,donneur seul,souple,W05,3,1988-10-11,270,143,3.351,3.351
+B,A,donneur seul,souple,W05,4,1989-03-25,413,186,9.822,9.822
+B,A,donneur seul,souple,W05,5,1989-10-12,599,191,4.745,4.745
+B,A,donneur seul,souple,W05,6,1990-04-29,790,196,3.222,3.222
+B,A,donneur seul,souple,W05,7,1990-11-15,986,126,4.523,165.841
+B,A,donneur seul,souple,W05,8,1991-03-26,1112,183,9.673,148.799
+B,A,donneur seul,souple,W05,9,1991-10-12,1295,195,8.262,147.265
+B,A,donneur seul,souple,W05,10,1992-04-29,1490,197,5.546,152.6
+B,A,donneur seul,souple,W05,11,1992-11-15,1687,195,9.639,150.504
+B,A,donneur seul,souple,W05,12,1993-06-03,1882,197,15.121,138.715
+B,A,donneur seul,souple,W05,13,1993-12-20,2079,205,7.739,32.169
+B,A,donneur seul,souple,W05,14,1994-09-12,2284,154,44.559,252.05
+B,A,point de départ,rigide,W02,2,1996-04-14,193,75,3.516,185.103
+B,A,point de départ,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,A,point de départ,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,A,point de départ,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,A,point de départ,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,A,point de départ,rigide,W03,6,1988-09-30,563,189,48.653,48.653
+B,A,point de départ,rigide,W03,7,1989-04-18,752,90,5.653,5.653
+B,A,point de départ,rigide,W03,8,1989-08-08,842,192,73.774,73.774
+B,A,point de départ,rigide,W03,9,1990-02-24,1034,100,6.166,6.166
+B,A,point de départ,rigide,W03,10,1990-06-11,1134,193,4.071,4.071
+B,A,point de départ,rigide,W03,11,1990-12-28,1327,195,9.026,25.083
+B,A,point de départ,rigide,W03,12,1991-07-16,1522,192,9.207,9.759
+B,A,point de départ,rigide,W03,13,1992-02-01,1714,226,25.232,28.477
+B,A,point de départ,rigide,W03,14,1992-09-22,1940,193,37.164,36.923
+B,A,point de départ,rigide,W03,15,1993-04-10,2133,104,17.616,112.504
+B,A,point de départ,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,A,point de départ,rigide,W05,3,1988-10-11,270,143,30.126,30.126
+B,A,point de départ,rigide,W05,4,1989-03-25,413,186,9.952,9.952
+B,A,point de départ,rigide,W05,5,1989-10-12,599,191,6.061,6.061
+B,A,point de départ,rigide,W05,6,1990-04-29,790,196,3.095,3.095
+B,A,point de départ,rigide,W05,7,1990-11-15,986,126,38.704,739.008
+B,A,point de départ,rigide,W05,8,1991-03-26,1112,183,4.514,226.442
+B,A,point de départ,rigide,W05,9,1991-10-12,1295,195,3.332,129.623
+B,A,point de départ,rigide,W05,10,1992-04-29,1490,197,2.957,24.543
+B,A,point de départ,rigide,W05,11,1992-11-15,1687,195,4.729,20.609
+B,A,point de départ,rigide,W05,12,1993-06-03,1882,197,9.127,118.753
+B,A,point de départ,rigide,W05,13,1993-12-20,2079,205,8.502,144.725
+B,A,point de départ,rigide,W05,14,1994-09-12,2284,154,11.043,450.575
+B,A,point de départ,souple,W02,2,1996-04-14,193,75,2.25,361.689
+B,A,point de départ,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,A,point de départ,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,A,point de départ,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,A,point de départ,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,A,point de départ,souple,W03,6,1988-09-30,563,189,20.632,20.632
+B,A,point de départ,souple,W03,7,1989-04-18,752,90,16.595,16.595
+B,A,point de départ,souple,W03,8,1989-08-08,842,192,109.992,109.992
+B,A,point de départ,souple,W03,9,1990-02-24,1034,100,8.851,8.851
+B,A,point de départ,souple,W03,10,1990-06-11,1134,193,12.239,12.239
+B,A,point de départ,souple,W03,11,1990-12-28,1327,195,4.343,3.757
+B,A,point de départ,souple,W03,12,1991-07-16,1522,192,6.688,44.881
+B,A,point de départ,souple,W03,13,1992-02-01,1714,226,24.277,95.101
+B,A,point de départ,souple,W03,14,1992-09-22,1940,193,29.19,3.45
+B,A,point de départ,souple,W03,15,1993-04-10,2133,104,45.82,45.079
+B,A,point de départ,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,A,point de départ,souple,W05,3,1988-10-11,270,143,3.351,3.351
+B,A,point de départ,souple,W05,4,1989-03-25,413,186,9.822,9.822
+B,A,point de départ,souple,W05,5,1989-10-12,599,191,4.745,4.745
+B,A,point de départ,souple,W05,6,1990-04-29,790,196,3.222,3.222
+B,A,point de départ,souple,W05,7,1990-11-15,986,126,4.523,142.81
+B,A,point de départ,souple,W05,8,1991-03-26,1112,183,9.673,11.432
+B,A,point de départ,souple,W05,9,1991-10-12,1295,195,8.262,5.348
+B,A,point de départ,souple,W05,10,1992-04-29,1490,197,5.546,5.417
+B,A,point de départ,souple,W05,11,1992-11-15,1687,195,9.639,9.767
+B,A,point de départ,souple,W05,12,1993-06-03,1882,197,15.121,13.09
+B,A,point de départ,souple,W05,13,1993-12-20,2079,205,7.739,7.617
+B,A,point de départ,souple,W05,14,1994-09-12,2284,154,44.559,41.969
+B,A,en entrée,rigide,W02,2,1996-04-14,193,75,3.516,3.95
+B,A,en entrée,rigide,W03,2,1987-01-06,41,171,43.659,43.659
+B,A,en entrée,rigide,W03,3,1987-07-25,212,60,1.378,1.378
+B,A,en entrée,rigide,W03,4,1987-11-07,272,75,3.656,3.656
+B,A,en entrée,rigide,W03,5,1988-02-06,347,216,5.023,5.023
+B,A,en entrée,rigide,W03,6,1988-09-30,563,189,48.653,48.653
+B,A,en entrée,rigide,W03,7,1989-04-18,752,90,5.653,5.653
+B,A,en entrée,rigide,W03,8,1989-08-08,842,192,73.774,73.774
+B,A,en entrée,rigide,W03,9,1990-02-24,1034,100,6.166,6.166
+B,A,en entrée,rigide,W03,10,1990-06-11,1134,193,4.071,4.071
+B,A,en entrée,rigide,W03,11,1990-12-28,1327,195,9.026,9.03
+B,A,en entrée,rigide,W03,12,1991-07-16,1522,192,9.207,9.228
+B,A,en entrée,rigide,W03,13,1992-02-01,1714,226,25.232,25.276
+B,A,en entrée,rigide,W03,14,1992-09-22,1940,193,37.164,37.315
+B,A,en entrée,rigide,W03,15,1993-04-10,2133,104,17.616,17.868
+B,A,en entrée,rigide,W05,2,1988-03-20,88,182,17.068,17.068
+B,A,en entrée,rigide,W05,3,1988-10-11,270,143,30.126,30.126
+B,A,en entrée,rigide,W05,4,1989-03-25,413,186,9.952,9.952
+B,A,en entrée,rigide,W05,5,1989-10-12,599,191,6.061,6.061
+B,A,en entrée,rigide,W05,6,1990-04-29,790,196,3.095,3.095
+B,A,en entrée,rigide,W05,7,1990-11-15,986,126,38.704,39.696
+B,A,en entrée,rigide,W05,8,1991-03-26,1112,183,4.514,4.2
+B,A,en entrée,rigide,W05,9,1991-10-12,1295,195,3.332,2.903
+B,A,en entrée,rigide,W05,10,1992-04-29,1490,197,2.957,2.734
+B,A,en entrée,rigide,W05,11,1992-11-15,1687,195,4.729,4.786
+B,A,en entrée,rigide,W05,12,1993-06-03,1882,197,9.127,8.873
+B,A,en entrée,rigide,W05,13,1993-12-20,2079,205,8.502,8.129
+B,A,en entrée,rigide,W05,14,1994-09-12,2284,154,11.043,12.548
+B,A,en entrée,souple,W02,2,1996-04-14,193,75,2.25,2.12
+B,A,en entrée,souple,W03,2,1987-01-06,41,171,52.239,52.239
+B,A,en entrée,souple,W03,3,1987-07-25,212,60,4.621,4.621
+B,A,en entrée,souple,W03,4,1987-11-07,272,75,18.472,18.472
+B,A,en entrée,souple,W03,5,1988-02-06,347,216,17.324,17.324
+B,A,en entrée,souple,W03,6,1988-09-30,563,189,20.632,20.632
+B,A,en entrée,souple,W03,7,1989-04-18,752,90,16.595,16.595
+B,A,en entrée,souple,W03,8,1989-08-08,842,192,109.992,109.992
+B,A,en entrée,souple,W03,9,1990-02-24,1034,100,8.851,8.851
+B,A,en entrée,souple,W03,10,1990-06-11,1134,193,12.239,12.239
+B,A,en entrée,souple,W03,11,1990-12-28,1327,195,4.343,4.493
+B,A,en entrée,souple,W03,12,1991-07-16,1522,192,6.688,6.678
+B,A,en entrée,souple,W03,13,1992-02-01,1714,226,24.277,24.532
+B,A,en entrée,souple,W03,14,1992-09-22,1940,193,29.19,29.895
+B,A,en entrée,souple,W03,15,1993-04-10,2133,104,45.82,45.478
+B,A,en entrée,souple,W05,2,1988-03-20,88,182,6.774,6.774
+B,A,en entrée,souple,W05,3,1988-10-11,270,143,3.351,3.351
+B,A,en entrée,souple,W05,4,1989-03-25,413,186,9.822,9.822
+B,A,en entrée,souple,W05,5,1989-10-12,599,191,4.745,4.745
+B,A,en entrée,souple,W05,6,1990-04-29,790,196,3.222,3.222
+B,A,en entrée,souple,W05,7,1990-11-15,986,126,4.523,4.26
+B,A,en entrée,souple,W05,8,1991-03-26,1112,183,9.673,9.776
+B,A,en entrée,souple,W05,9,1991-10-12,1295,195,8.262,7.84
+B,A,en entrée,souple,W05,10,1992-04-29,1490,197,5.546,5.475
+B,A,en entrée,souple,W05,11,1992-11-15,1687,195,9.639,9.645
+B,A,en entrée,souple,W05,12,1993-06-03,1882,197,15.121,14.357
+B,A,en entrée,souple,W05,13,1993-12-20,2079,205,7.739,8.032
+B,A,en entrée,souple,W05,14,1994-09-12,2284,154,44.559,47.452
+C,B,fusion,rigide,W04,2,1988-07-03,32,127,14.122,16.318
+C,B,fusion,rigide,W04,3,1988-11-25,159,190,6.464,41.162
+C,B,fusion,rigide,W04,4,1989-07-09,349,137,94.786,461.707
+C,B,fusion,rigide,W04,5,1989-11-30,486,191,36.848,35.892
+C,B,fusion,rigide,W04,6,1990-06-18,677,193,8.715,28.723
+C,B,fusion,rigide,W04,7,1991-01-04,870,122,6.432,14.318
+C,B,fusion,rigide,W04,8,1991-05-18,992,95,7.774,15.031
+C,B,fusion,rigide,W04,9,1991-09-01,1087,198,19.849,31.033
+C,B,fusion,rigide,W04,10,1992-03-19,1285,199,16.809,38.94
+C,B,fusion,rigide,W04,11,1992-10-05,1484,234,12.772,36.71
+C,B,fusion,rigide,W04,12,1993-06-06,1718,197,19.52,38.689
+C,B,fusion,rigide,W04,13,1993-12-23,1915,197,28.984,50.75
+C,B,fusion,rigide,W04,14,1994-07-11,2112,86,20.045,35.088
+C,B,fusion,rigide,W04,15,1994-10-29,2198,190,33.097,46.421
+C,B,fusion,rigide,W04,16,1995-05-17,2388,141,43.661,48.294
+C,B,fusion,souple,W04,2,1988-07-03,32,127,81.042,21.781
+C,B,fusion,souple,W04,3,1988-11-25,159,190,70.042,6.461
+C,B,fusion,souple,W04,4,1989-07-09,349,137,64.818,377.543
+C,B,fusion,souple,W04,5,1989-11-30,486,191,19.449,28.187
+C,B,fusion,souple,W04,6,1990-06-18,677,193,7.798,18.562
+C,B,fusion,souple,W04,7,1991-01-04,870,122,9.955,8.1
+C,B,fusion,souple,W04,8,1991-05-18,992,95,17.076,41.142
+C,B,fusion,souple,W04,9,1991-09-01,1087,198,12.738,13.978
+C,B,fusion,souple,W04,10,1992-03-19,1285,199,25.53,22.867
+C,B,fusion,souple,W04,11,1992-10-05,1484,234,16.631,16.503
+C,B,fusion,souple,W04,12,1993-06-06,1718,197,49.132,58.636
+C,B,fusion,souple,W04,13,1993-12-23,1915,197,42.484,70.65
+C,B,fusion,souple,W04,14,1994-07-11,2112,86,21.362,19.935
+C,B,fusion,souple,W04,15,1994-10-29,2198,190,38.407,49.039
+C,B,fusion,souple,W04,16,1995-05-17,2388,141,49.855,52.09
+C,B,fusion légère,rigide,W04,2,1988-07-03,32,127,14.122,15.993
+C,B,fusion légère,rigide,W04,3,1988-11-25,159,190,6.464,32.474
+C,B,fusion légère,rigide,W04,4,1989-07-09,349,137,94.786,498.522
+C,B,fusion légère,rigide,W04,5,1989-11-30,486,191,36.848,34.793
+C,B,fusion légère,rigide,W04,6,1990-06-18,677,193,8.715,13.26
+C,B,fusion légère,rigide,W04,7,1991-01-04,870,122,6.432,7.508
+C,B,fusion légère,rigide,W04,8,1991-05-18,992,95,7.774,15.065
+C,B,fusion légère,rigide,W04,9,1991-09-01,1087,198,19.849,34.947
+C,B,fusion légère,rigide,W04,10,1992-03-19,1285,199,16.809,31.392
+C,B,fusion légère,rigide,W04,11,1992-10-05,1484,234,12.772,25.038
+C,B,fusion légère,rigide,W04,12,1993-06-06,1718,197,19.52,25.148
+C,B,fusion légère,rigide,W04,13,1993-12-23,1915,197,28.984,34.335
+C,B,fusion légère,rigide,W04,14,1994-07-11,2112,86,20.045,23.497
+C,B,fusion légère,rigide,W04,15,1994-10-29,2198,190,33.097,39.994
+C,B,fusion légère,rigide,W04,16,1995-05-17,2388,141,43.661,48.1
+C,B,fusion légère,souple,W04,2,1988-07-03,32,127,81.042,25.139
+C,B,fusion légère,souple,W04,3,1988-11-25,159,190,70.042,5.862
+C,B,fusion légère,souple,W04,4,1989-07-09,349,137,64.818,388.432
+C,B,fusion légère,souple,W04,5,1989-11-30,486,191,19.449,20.261
+C,B,fusion légère,souple,W04,6,1990-06-18,677,193,7.798,10.864
+C,B,fusion légère,souple,W04,7,1991-01-04,870,122,9.955,10.433
+C,B,fusion légère,souple,W04,8,1991-05-18,992,95,17.076,31.471
+C,B,fusion légère,souple,W04,9,1991-09-01,1087,198,12.738,13.223
+C,B,fusion légère,souple,W04,10,1992-03-19,1285,199,25.53,24.03
+C,B,fusion légère,souple,W04,11,1992-10-05,1484,234,16.631,17.298
+C,B,fusion légère,souple,W04,12,1993-06-06,1718,197,49.132,64.044
+C,B,fusion légère,souple,W04,13,1993-12-23,1915,197,42.484,59.031
+C,B,fusion légère,souple,W04,14,1994-07-11,2112,86,21.362,19.756
+C,B,fusion légère,souple,W04,15,1994-10-29,2198,190,38.407,44.518
+C,B,fusion légère,souple,W04,16,1995-05-17,2388,141,49.855,50.213
+C,B,fusion à pentes propres,rigide,W04,2,1988-07-03,32,127,14.122,15.066
+C,B,fusion à pentes propres,rigide,W04,3,1988-11-25,159,190,6.464,3.37
+C,B,fusion à pentes propres,rigide,W04,4,1989-07-09,349,137,94.786,1462.734
+C,B,fusion à pentes propres,rigide,W04,5,1989-11-30,486,191,36.848,29.592
+C,B,fusion à pentes propres,rigide,W04,6,1990-06-18,677,193,8.715,9.435
+C,B,fusion à pentes propres,rigide,W04,7,1991-01-04,870,122,6.432,7.698
+C,B,fusion à pentes propres,rigide,W04,8,1991-05-18,992,95,7.774,10.414
+C,B,fusion à pentes propres,rigide,W04,9,1991-09-01,1087,198,19.849,18.801
+C,B,fusion à pentes propres,rigide,W04,10,1992-03-19,1285,199,16.809,19.329
+C,B,fusion à pentes propres,rigide,W04,11,1992-10-05,1484,234,12.772,14.817
+C,B,fusion à pentes propres,rigide,W04,12,1993-06-06,1718,197,19.52,21.679
+C,B,fusion à pentes propres,rigide,W04,13,1993-12-23,1915,197,28.984,32.993
+C,B,fusion à pentes propres,rigide,W04,14,1994-07-11,2112,86,20.045,22.657
+C,B,fusion à pentes propres,rigide,W04,15,1994-10-29,2198,190,33.097,24.217
+C,B,fusion à pentes propres,rigide,W04,16,1995-05-17,2388,141,43.661,44.965
+C,B,donneur seul,rigide,W04,2,1988-07-03,32,127,14.122,18.251
+C,B,donneur seul,rigide,W04,3,1988-11-25,159,190,6.464,59.359
+C,B,donneur seul,rigide,W04,4,1989-07-09,349,137,94.786,80.086
+C,B,donneur seul,rigide,W04,5,1989-11-30,486,191,36.848,23.09
+C,B,donneur seul,rigide,W04,6,1990-06-18,677,193,8.715,45.541
+C,B,donneur seul,rigide,W04,7,1991-01-04,870,122,6.432,15.707
+C,B,donneur seul,rigide,W04,8,1991-05-18,992,95,7.774,12.0
+C,B,donneur seul,rigide,W04,9,1991-09-01,1087,198,19.849,8.685
+C,B,donneur seul,rigide,W04,10,1992-03-19,1285,199,16.809,34.966
+C,B,donneur seul,rigide,W04,11,1992-10-05,1484,234,12.772,43.947
+C,B,donneur seul,rigide,W04,12,1993-06-06,1718,197,19.52,55.647
+C,B,donneur seul,rigide,W04,13,1993-12-23,1915,197,28.984,69.388
+C,B,donneur seul,rigide,W04,14,1994-07-11,2112,86,20.045,54.969
+C,B,donneur seul,rigide,W04,15,1994-10-29,2198,190,33.097,47.177
+C,B,donneur seul,rigide,W04,16,1995-05-17,2388,141,43.661,50.913
+C,B,donneur seul,souple,W04,2,1988-07-03,32,127,81.042,50.946
+C,B,donneur seul,souple,W04,3,1988-11-25,159,190,70.042,20.613
+C,B,donneur seul,souple,W04,4,1989-07-09,349,137,64.818,121.571
+C,B,donneur seul,souple,W04,5,1989-11-30,486,191,19.449,22.842
+C,B,donneur seul,souple,W04,6,1990-06-18,677,193,7.798,49.101
+C,B,donneur seul,souple,W04,7,1991-01-04,870,122,9.955,18.207
+C,B,donneur seul,souple,W04,8,1991-05-18,992,95,17.076,16.265
+C,B,donneur seul,souple,W04,9,1991-09-01,1087,198,12.738,15.26
+C,B,donneur seul,souple,W04,10,1992-03-19,1285,199,25.53,39.22
+C,B,donneur seul,souple,W04,11,1992-10-05,1484,234,16.631,47.003
+C,B,donneur seul,souple,W04,12,1993-06-06,1718,197,49.132,81.076
+C,B,donneur seul,souple,W04,13,1993-12-23,1915,197,42.484,109.799
+C,B,donneur seul,souple,W04,14,1994-07-11,2112,86,21.362,93.041
+C,B,donneur seul,souple,W04,15,1994-10-29,2198,190,38.407,77.636
+C,B,donneur seul,souple,W04,16,1995-05-17,2388,141,49.855,69.835
+C,B,point de départ,rigide,W04,2,1988-07-03,32,127,14.122,14.312
+C,B,point de départ,rigide,W04,3,1988-11-25,159,190,6.464,4.382
+C,B,point de départ,rigide,W04,4,1989-07-09,349,137,94.786,93.191
+C,B,point de départ,rigide,W04,5,1989-11-30,486,191,36.848,36.095
+C,B,point de départ,rigide,W04,6,1990-06-18,677,193,8.715,8.903
+C,B,point de départ,rigide,W04,7,1991-01-04,870,122,6.432,6.826
+C,B,point de départ,rigide,W04,8,1991-05-18,992,95,7.774,5.405
+C,B,point de départ,rigide,W04,9,1991-09-01,1087,198,19.849,18.983
+C,B,point de départ,rigide,W04,10,1992-03-19,1285,199,16.809,16.892
+C,B,point de départ,rigide,W04,11,1992-10-05,1484,234,12.772,12.639
+C,B,point de départ,rigide,W04,12,1993-06-06,1718,197,19.52,19.15
+C,B,point de départ,rigide,W04,13,1993-12-23,1915,197,28.984,28.83
+C,B,point de départ,rigide,W04,14,1994-07-11,2112,86,20.045,19.977
+C,B,point de départ,rigide,W04,15,1994-10-29,2198,190,33.097,32.795
+C,B,point de départ,rigide,W04,16,1995-05-17,2388,141,43.661,43.64
+C,B,point de départ,souple,W04,2,1988-07-03,32,127,81.042,54.749
+C,B,point de départ,souple,W04,3,1988-11-25,159,190,70.042,21.539
+C,B,point de départ,souple,W04,4,1989-07-09,349,137,64.818,98.274
+C,B,point de départ,souple,W04,5,1989-11-30,486,191,19.449,44.665
+C,B,point de départ,souple,W04,6,1990-06-18,677,193,7.798,6.983
+C,B,point de départ,souple,W04,7,1991-01-04,870,122,9.955,8.752
+C,B,point de départ,souple,W04,8,1991-05-18,992,95,17.076,12.86
+C,B,point de départ,souple,W04,9,1991-09-01,1087,198,12.738,14.169
+C,B,point de départ,souple,W04,10,1992-03-19,1285,199,25.53,22.991
+C,B,point de départ,souple,W04,11,1992-10-05,1484,234,16.631,16.557
+C,B,point de départ,souple,W04,12,1993-06-06,1718,197,49.132,41.456
+C,B,point de départ,souple,W04,13,1993-12-23,1915,197,42.484,38.691
+C,B,point de départ,souple,W04,14,1994-07-11,2112,86,21.362,22.453
+C,B,point de départ,souple,W04,15,1994-10-29,2198,190,38.407,45.4
+C,B,point de départ,souple,W04,16,1995-05-17,2388,141,49.855,47.213
+C,B,en entrée,rigide,W04,2,1988-07-03,32,127,14.122,14.18
+C,B,en entrée,rigide,W04,3,1988-11-25,159,190,6.464,5.874
+C,B,en entrée,rigide,W04,4,1989-07-09,349,137,94.786,94.839
+C,B,en entrée,rigide,W04,5,1989-11-30,486,191,36.848,37.452
+C,B,en entrée,rigide,W04,6,1990-06-18,677,193,8.715,8.898
+C,B,en entrée,rigide,W04,7,1991-01-04,870,122,6.432,6.718
+C,B,en entrée,rigide,W04,8,1991-05-18,992,95,7.774,7.534
+C,B,en entrée,rigide,W04,9,1991-09-01,1087,198,19.849,19.976
+C,B,en entrée,rigide,W04,10,1992-03-19,1285,199,16.809,16.761
+C,B,en entrée,rigide,W04,11,1992-10-05,1484,234,12.772,12.749
+C,B,en entrée,rigide,W04,12,1993-06-06,1718,197,19.52,19.478
+C,B,en entrée,rigide,W04,13,1993-12-23,1915,197,28.984,28.972
+C,B,en entrée,rigide,W04,14,1994-07-11,2112,86,20.045,20.043
+C,B,en entrée,rigide,W04,15,1994-10-29,2198,190,33.097,33.018
+C,B,en entrée,rigide,W04,16,1995-05-17,2388,141,43.661,43.689
+C,B,en entrée,souple,W04,2,1988-07-03,32,127,81.042,81.042
+C,B,en entrée,souple,W04,3,1988-11-25,159,190,70.042,68.143
+C,B,en entrée,souple,W04,4,1989-07-09,349,137,64.818,63.954
+C,B,en entrée,souple,W04,5,1989-11-30,486,191,19.449,20.646
+C,B,en entrée,souple,W04,6,1990-06-18,677,193,7.798,8.374
+C,B,en entrée,souple,W04,7,1991-01-04,870,122,9.955,10.004
+C,B,en entrée,souple,W04,8,1991-05-18,992,95,17.076,16.759
+C,B,en entrée,souple,W04,9,1991-09-01,1087,198,12.738,12.968
+C,B,en entrée,souple,W04,10,1992-03-19,1285,199,25.53,24.376
+C,B,en entrée,souple,W04,11,1992-10-05,1484,234,16.631,17.195
+C,B,en entrée,souple,W04,12,1993-06-06,1718,197,49.132,56.434
+C,B,en entrée,souple,W04,13,1993-12-23,1915,197,42.484,47.888
+C,B,en entrée,souple,W04,14,1994-07-11,2112,86,21.362,21.021
+C,B,en entrée,souple,W04,15,1994-10-29,2198,190,38.407,38.157
+C,B,en entrée,souple,W04,16,1995-05-17,2388,141,49.855,50.9
+C,A,donneur seul,rigide,W04,2,1988-07-03,32,127,14.122,14.122
+C,A,donneur seul,rigide,W04,3,1988-11-25,159,190,6.464,6.464
+C,A,donneur seul,rigide,W04,4,1989-07-09,349,137,94.786,94.786
+C,A,donneur seul,rigide,W04,5,1989-11-30,486,191,36.848,36.848
+C,A,donneur seul,rigide,W04,6,1990-06-18,677,193,8.715,8.715
+C,A,donneur seul,rigide,W04,7,1991-01-04,870,122,6.432,140.999
+C,A,donneur seul,rigide,W04,8,1991-05-18,992,95,7.774,139.104
+C,A,donneur seul,rigide,W04,9,1991-09-01,1087,198,19.849,259.546
+C,A,donneur seul,rigide,W04,10,1992-03-19,1285,199,16.809,183.206
+C,A,donneur seul,rigide,W04,11,1992-10-05,1484,234,12.772,194.689
+C,A,donneur seul,rigide,W04,12,1993-06-06,1718,197,19.52,12.003
+C,A,donneur seul,rigide,W04,13,1993-12-23,1915,197,28.984,92.22
+C,A,donneur seul,rigide,W04,14,1994-07-11,2112,86,20.045,94.83
+C,A,donneur seul,rigide,W04,15,1994-10-29,2198,190,33.097,31.745
+C,A,donneur seul,rigide,W04,16,1995-05-17,2388,141,43.661,53.063
+C,A,donneur seul,souple,W04,2,1988-07-03,32,127,81.042,81.042
+C,A,donneur seul,souple,W04,3,1988-11-25,159,190,70.042,70.042
+C,A,donneur seul,souple,W04,4,1989-07-09,349,137,64.818,64.818
+C,A,donneur seul,souple,W04,5,1989-11-30,486,191,19.449,19.449
+C,A,donneur seul,souple,W04,6,1990-06-18,677,193,7.798,7.798
+C,A,donneur seul,souple,W04,7,1991-01-04,870,122,9.955,30.539
+C,A,donneur seul,souple,W04,8,1991-05-18,992,95,17.076,45.043
+C,A,donneur seul,souple,W04,9,1991-09-01,1087,198,12.738,89.853
+C,A,donneur seul,souple,W04,10,1992-03-19,1285,199,25.53,126.418
+C,A,donneur seul,souple,W04,11,1992-10-05,1484,234,16.631,142.142
+C,A,donneur seul,souple,W04,12,1993-06-06,1718,197,49.132,141.293
+C,A,donneur seul,souple,W04,13,1993-12-23,1915,197,42.484,129.116
+C,A,donneur seul,souple,W04,14,1994-07-11,2112,86,21.362,105.634
+C,A,donneur seul,souple,W04,15,1994-10-29,2198,190,38.407,79.583
+C,A,donneur seul,souple,W04,16,1995-05-17,2388,141,49.855,32.912
+C,A,point de départ,rigide,W04,2,1988-07-03,32,127,14.122,14.122
+C,A,point de départ,rigide,W04,3,1988-11-25,159,190,6.464,6.464
+C,A,point de départ,rigide,W04,4,1989-07-09,349,137,94.786,94.786
+C,A,point de départ,rigide,W04,5,1989-11-30,486,191,36.848,36.848
+C,A,point de départ,rigide,W04,6,1990-06-18,677,193,8.715,8.715
+C,A,point de départ,rigide,W04,7,1991-01-04,870,122,6.432,7.377
+C,A,point de départ,rigide,W04,8,1991-05-18,992,95,7.774,5.321
+C,A,point de départ,rigide,W04,9,1991-09-01,1087,198,19.849,21.318
+C,A,point de départ,rigide,W04,10,1992-03-19,1285,199,16.809,16.502
+C,A,point de départ,rigide,W04,11,1992-10-05,1484,234,12.772,12.578
+C,A,point de départ,rigide,W04,12,1993-06-06,1718,197,19.52,19.205
+C,A,point de départ,rigide,W04,13,1993-12-23,1915,197,28.984,28.553
+C,A,point de départ,rigide,W04,14,1994-07-11,2112,86,20.045,19.822
+C,A,point de départ,rigide,W04,15,1994-10-29,2198,190,33.097,32.942
+C,A,point de départ,rigide,W04,16,1995-05-17,2388,141,43.661,43.574
+C,A,point de départ,souple,W04,2,1988-07-03,32,127,81.042,81.042
+C,A,point de départ,souple,W04,3,1988-11-25,159,190,70.042,70.042
+C,A,point de départ,souple,W04,4,1989-07-09,349,137,64.818,64.818
+C,A,point de départ,souple,W04,5,1989-11-30,486,191,19.449,19.449
+C,A,point de départ,souple,W04,6,1990-06-18,677,193,7.798,7.798
+C,A,point de départ,souple,W04,7,1991-01-04,870,122,9.955,3.855
+C,A,point de départ,souple,W04,8,1991-05-18,992,95,17.076,44.942
+C,A,point de départ,souple,W04,9,1991-09-01,1087,198,12.738,54.704
+C,A,point de départ,souple,W04,10,1992-03-19,1285,199,25.53,24.866
+C,A,point de départ,souple,W04,11,1992-10-05,1484,234,16.631,16.804
+C,A,point de départ,souple,W04,12,1993-06-06,1718,197,49.132,54.696
+C,A,point de départ,souple,W04,13,1993-12-23,1915,197,42.484,168.823
+C,A,point de départ,souple,W04,14,1994-07-11,2112,86,21.362,20.564
+C,A,point de départ,souple,W04,15,1994-10-29,2198,190,38.407,28.023
+C,A,point de départ,souple,W04,16,1995-05-17,2388,141,49.855,46.742
+C,A,en entrée,rigide,W04,2,1988-07-03,32,127,14.122,14.122
+C,A,en entrée,rigide,W04,3,1988-11-25,159,190,6.464,6.464
+C,A,en entrée,rigide,W04,4,1989-07-09,349,137,94.786,94.786
+C,A,en entrée,rigide,W04,5,1989-11-30,486,191,36.848,36.848
+C,A,en entrée,rigide,W04,6,1990-06-18,677,193,8.715,8.715
+C,A,en entrée,rigide,W04,7,1991-01-04,870,122,6.432,7.012
+C,A,en entrée,rigide,W04,8,1991-05-18,992,95,7.774,7.749
+C,A,en entrée,rigide,W04,9,1991-09-01,1087,198,19.849,19.847
+C,A,en entrée,rigide,W04,10,1992-03-19,1285,199,16.809,16.809
+C,A,en entrée,rigide,W04,11,1992-10-05,1484,234,12.772,12.769
+C,A,en entrée,rigide,W04,12,1993-06-06,1718,197,19.52,19.488
+C,A,en entrée,rigide,W04,13,1993-12-23,1915,197,28.984,28.98
+C,A,en entrée,rigide,W04,14,1994-07-11,2112,86,20.045,20.047
+C,A,en entrée,rigide,W04,15,1994-10-29,2198,190,33.097,33.122
+C,A,en entrée,rigide,W04,16,1995-05-17,2388,141,43.661,43.645
+C,A,en entrée,souple,W04,2,1988-07-03,32,127,81.042,81.042
+C,A,en entrée,souple,W04,3,1988-11-25,159,190,70.042,70.042
+C,A,en entrée,souple,W04,4,1989-07-09,349,137,64.818,64.818
+C,A,en entrée,souple,W04,5,1989-11-30,486,191,19.449,19.449
+C,A,en entrée,souple,W04,6,1990-06-18,677,193,7.798,7.798
+C,A,en entrée,souple,W04,7,1991-01-04,870,122,9.955,9.364
+C,A,en entrée,souple,W04,8,1991-05-18,992,95,17.076,16.963
+C,A,en entrée,souple,W04,9,1991-09-01,1087,198,12.738,12.564
+C,A,en entrée,souple,W04,10,1992-03-19,1285,199,25.53,25.953
+C,A,en entrée,souple,W04,11,1992-10-05,1484,234,16.631,16.514
+C,A,en entrée,souple,W04,12,1993-06-06,1718,197,49.132,46.023
+C,A,en entrée,souple,W04,13,1993-12-23,1915,197,42.484,47.978
+C,A,en entrée,souple,W04,14,1994-07-11,2112,86,21.362,21.679
+C,A,en entrée,souple,W04,15,1994-10-29,2198,190,38.407,41.627
+C,A,en entrée,souple,W04,16,1995-05-17,2388,141,49.855,51.998

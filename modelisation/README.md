@@ -23,6 +23,9 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 | `diagnostics.py` | loi des résidus, homoscédasticité, indépendance, biais, intervalles |
 | `variables.py` | importance par permutation, dépendances partielles, courbes d'apprentissage, corrélations |
 | `preuves.py` | étapes, cible, constante, 15 regroupements, variables, filtres, W03 après août 1993, recalage |
+| `comparaisons.py` | erreur par fenêtre, dix critères et leurs rangs, coût d'un mauvais réglage, capteurs bruités ou figés, éloignement du domaine d'apprentissage |
+| `renforts.py` | un modèle renforcé par un autre : assemblages, duos, hybrides sur les résidus, correction par le dernier résidu mesuré |
+| `transferts.py` | un regroupement renforcé par un autre : fusion, modèle donneur, puits jamais vu |
 | `resultats/` | toutes les sorties, en CSV |
 | `tableau/page/` | la page (structure, style, scripts) ; `tableau/construire.py` l'assemble |
 
@@ -63,6 +66,43 @@ Deux modèles de référence à réglages fixes (ridge, rigide ; boosting par hi
 | Filtres | Confirmé pour mesurer juste, peu d'effet pour apprendre | Le modèle se trompe plusieurs fois plus sur une journée écartée que sur une journée gardée |
 | W03 après août 1993 écarté | À nuancer | Avec une constante recalée sur 30 jours, le modèle rigide fait 8,8 psi sur les 120 jours suivants, puis décroche |
 | Découpage glissant | Confirmé | Chronologique : 13 psi d'écart entre validation et test ; glissant : 0,7 |
+
+## Renforts
+
+Tout ce qui se choisit (membres, poids, dosage) se choisit sur la validation ; la mesure se fait sur le test et en marche avant.
+La référence est le modèle seul retenu sur la validation. Un écart est dit établi quand son intervalle à 95 % exclut zéro.
+
+**Un modèle renforcé par un autre** (`renforts.py`)
+
+| Regroupement | Référence (connu / à venir) | Meilleur renfort | Connu | À venir | Établi ? |
+|---|---|---|---|---|---|
+| A · W01 | Polynomiale de degré 2, 6,6 / 22,2 | Moyenne des 3 meilleurs | 6,0 | 12,2 | Non : 6 ou 7 fenêtres ne départagent rien |
+| B · W02, W03, W05 | k plus proches voisins, 3,9 / 12,2 | Moyenne des 3 meilleurs (k voisins, réseau, Extra-Trees) | 3,1 | 9,0 | Oui, sur les deux mesures |
+| C · W04 | Extra-Trees, 7,7 / 27,8 | Empilement (linéaire, réseau, gradient boosting, Extra-Trees) | 8,5 | 19,8 | Oui en régime à venir, pas en régime connu |
+
+- Un modèle souple appris sur les résidus d'un modèle linéaire aide W04 en régime à venir (Huber + k voisins : 17,9 psi) mais coûte en régime connu.
+- Le renfort le plus fort est la dernière WHP mesurée : corriger la prédiction par le résidu constaté 1 à 7 jours plus tôt fait passer
+  Huber, sur B en régime à venir, de 11,3 à 4,0 psi (mesure de la veille) ou 4,7 psi (mesure de 7 jours) ; les splines, sur W01, de 15,0 à 6,4 ;
+  Huber, sur W04, de 20,6 à 14,9. Cela suppose une mesure récente de la WHP : c'est un modèle recalé, plus un capteur virtuel pur.
+
+**Un regroupement renforcé par un autre** (`transferts.py`)
+
+- Sur 134 comparaisons (cible, donneur, méthode, sonde, mesure), 49 nuisent, 78 ne changent rien d'établi, 7 aident, dont 5 de moins de 1 psi.
+- Fusionner W02, W03 et W05 avec W01 fait passer le modèle rigide de W01 de 12,7 à 83,9 psi. Le modèle d'un donneur appliqué tel quel échoue presque partout.
+- Seule aide utile : des journées de W04 pesant 0,2 dans le modèle rigide de B, de 12,6 à 10,7 psi en régime à venir.
+- Puits jamais vu, 30 journées d'historique, modèle rigide, formule de la colonne : le modèle des autres puits recalé sur le niveau du nouveau
+  fait mieux que son niveau seul sur W02, W03 et W04 (100 journées suivantes : 3,1 contre 6,3 ; 43,4 contre 56,0 ; 22,4 contre 45,9), pas sur W05 (11,5 contre 2,2).
+
+**Capteurs** (`comparaisons.py`) : un Pd figé coûte environ 90 psi sur B, un FLP figé environ 48 psi sur W01 ; avec 5 psi de bruit sur les pressions,
+k plus proches voisins passe de 3,9 à 6,1 psi sur B. L'erreur suit l'éloignement du domaine d'apprentissage.
+
+## Conclusion
+
+- **Sans mesure récente de la WHP** : splines additives seules sur W01 (7,3 / 15,0 psi), moyenne des 3 meilleurs sur B (3,1 / 9,0), empilement sur W04 (8,5 / 19,8).
+- **Avec une WHP mesurée dans les 7 derniers jours** : un modèle linéaire robuste corrigé par son dernier résidu (B : 4,0 à 4,7 psi en régime à venir).
+- **On garde** trois regroupements sans fusion, la cible physique, la constante par installation, et deux juges : test glissant et marche avant.
+- **On change** : assemblage sur B et W04 ; recalage dès qu'une mesure existe ; alarmes sur Pd ou FLP figé et sur l'éloignement du domaine ; variables à revoir (Pi, Freq ou Rate sur W01, courant du variateur sur B).
+- **Reste incertain** : W01 (trop peu de fenêtres), W04 en régime à venir (15 à 20 psi), un puits nouveau.
 
 ## Limites
 

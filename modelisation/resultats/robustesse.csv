@@ -1,0 +1,766 @@
+groupe,modele,nom,epreuve,capteur,niveau,mae,hausse
+A,lineaire,Régression linéaire,net,tous,0,12.262,0.0
+A,lineaire,Régression linéaire,bruit,tous,1,12.266,0.004
+A,lineaire,Régression linéaire,bruit,tous,2,12.374,0.113
+A,lineaire,Régression linéaire,bruit,tous,5,13.352,1.09
+A,lineaire,Régression linéaire,bruit,tous,10,16.506,4.245
+A,lineaire,Régression linéaire,bruit_capteur,FLP_psig,5,12.982,0.72
+A,lineaire,Régression linéaire,panne,FLP_psig,0,56.805,44.543
+A,lineaire,Régression linéaire,bruit_capteur,Pi_psia,5,12.257,-0.005
+A,lineaire,Régression linéaire,panne,Pi_psia,0,12.508,0.246
+A,lineaire,Régression linéaire,bruit_capteur,BSW,5,12.257,-0.005
+A,lineaire,Régression linéaire,panne,BSW,0,12.814,0.552
+A,lineaire,Régression linéaire,bruit_capteur,Choke,5,12.438,0.176
+A,lineaire,Régression linéaire,panne,Choke,0,45.576,33.314
+A,lineaire,Régression linéaire,bruit_capteur,Freq,5,12.363,0.101
+A,lineaire,Régression linéaire,panne,Freq,0,18.433,6.171
+A,lineaire,Régression linéaire,bruit_capteur,Rate,5,12.32,0.058
+A,lineaire,Régression linéaire,panne,Rate,0,15.574,3.313
+A,ridge,Ridge,net,tous,0,12.263,0.0
+A,ridge,Ridge,bruit,tous,1,12.267,0.004
+A,ridge,Ridge,bruit,tous,2,12.376,0.113
+A,ridge,Ridge,bruit,tous,5,13.353,1.09
+A,ridge,Ridge,bruit,tous,10,16.507,4.244
+A,ridge,Ridge,bruit_capteur,FLP_psig,5,12.983,0.72
+A,ridge,Ridge,panne,FLP_psig,0,56.805,44.542
+A,ridge,Ridge,bruit_capteur,Pi_psia,5,12.258,-0.005
+A,ridge,Ridge,panne,Pi_psia,0,12.51,0.246
+A,ridge,Ridge,bruit_capteur,BSW,5,12.258,-0.005
+A,ridge,Ridge,panne,BSW,0,12.815,0.552
+A,ridge,Ridge,bruit_capteur,Choke,5,12.44,0.176
+A,ridge,Ridge,panne,Choke,0,45.572,33.308
+A,ridge,Ridge,bruit_capteur,Freq,5,12.365,0.101
+A,ridge,Ridge,panne,Freq,0,18.434,6.171
+A,ridge,Ridge,bruit_capteur,Rate,5,12.322,0.058
+A,ridge,Ridge,panne,Rate,0,15.575,3.311
+A,elastic,Elastic Net,net,tous,0,12.502,0.0
+A,elastic,Elastic Net,bruit,tous,1,12.505,0.003
+A,elastic,Elastic Net,bruit,tous,2,12.615,0.113
+A,elastic,Elastic Net,bruit,tous,5,13.565,1.063
+A,elastic,Elastic Net,bruit,tous,10,16.661,4.159
+A,elastic,Elastic Net,bruit_capteur,FLP_psig,5,13.218,0.716
+A,elastic,Elastic Net,panne,FLP_psig,0,56.827,44.325
+A,elastic,Elastic Net,bruit_capteur,Pi_psia,5,12.497,-0.005
+A,elastic,Elastic Net,panne,Pi_psia,0,12.696,0.194
+A,elastic,Elastic Net,bruit_capteur,BSW,5,12.496,-0.006
+A,elastic,Elastic Net,panne,BSW,0,13.054,0.552
+A,elastic,Elastic Net,bruit_capteur,Choke,5,12.671,0.169
+A,elastic,Elastic Net,panne,Choke,0,44.803,32.301
+A,elastic,Elastic Net,bruit_capteur,Freq,5,12.597,0.095
+A,elastic,Elastic Net,panne,Freq,0,18.643,6.141
+A,elastic,Elastic Net,bruit_capteur,Rate,5,12.55,0.047
+A,elastic,Elastic Net,panne,Rate,0,15.613,3.111
+A,huber,Huber (robuste),net,tous,0,10.984,0.0
+A,huber,Huber (robuste),bruit,tous,1,10.975,-0.009
+A,huber,Huber (robuste),bruit,tous,2,11.031,0.047
+A,huber,Huber (robuste),bruit,tous,5,12.234,1.25
+A,huber,Huber (robuste),bruit,tous,10,15.678,4.695
+A,huber,Huber (robuste),bruit_capteur,FLP_psig,5,11.641,0.658
+A,huber,Huber (robuste),panne,FLP_psig,0,55.122,44.138
+A,huber,Huber (robuste),bruit_capteur,Pi_psia,5,10.981,-0.003
+A,huber,Huber (robuste),panne,Pi_psia,0,11.479,0.496
+A,huber,Huber (robuste),bruit_capteur,BSW,5,10.98,-0.004
+A,huber,Huber (robuste),panne,BSW,0,11.435,0.451
+A,huber,Huber (robuste),bruit_capteur,Choke,5,11.156,0.172
+A,huber,Huber (robuste),panne,Choke,0,51.654,40.671
+A,huber,Huber (robuste),bruit_capteur,Freq,5,11.056,0.072
+A,huber,Huber (robuste),panne,Freq,0,16.643,5.659
+A,huber,Huber (robuste),bruit_capteur,Rate,5,11.097,0.114
+A,huber,Huber (robuste),panne,Rate,0,16.975,5.992
+A,poly2,"Polynomiale, degré 2",net,tous,0,6.638,0.0
+A,poly2,"Polynomiale, degré 2",bruit,tous,1,6.803,0.165
+A,poly2,"Polynomiale, degré 2",bruit,tous,2,7.143,0.505
+A,poly2,"Polynomiale, degré 2",bruit,tous,5,9.039,2.402
+A,poly2,"Polynomiale, degré 2",bruit,tous,10,12.48,5.843
+A,poly2,"Polynomiale, degré 2",bruit_capteur,FLP_psig,5,8.663,2.026
+A,poly2,"Polynomiale, degré 2",panne,FLP_psig,0,58.699,52.061
+A,poly2,"Polynomiale, degré 2",bruit_capteur,Pi_psia,5,6.667,0.03
+A,poly2,"Polynomiale, degré 2",panne,Pi_psia,0,8.74,2.103
+A,poly2,"Polynomiale, degré 2",bruit_capteur,BSW,5,6.635,-0.002
+A,poly2,"Polynomiale, degré 2",panne,BSW,0,7.855,1.217
+A,poly2,"Polynomiale, degré 2",bruit_capteur,Choke,5,6.75,0.113
+A,poly2,"Polynomiale, degré 2",panne,Choke,0,25.815,19.178
+A,poly2,"Polynomiale, degré 2",bruit_capteur,Freq,5,6.845,0.207
+A,poly2,"Polynomiale, degré 2",panne,Freq,0,18.384,11.746
+A,poly2,"Polynomiale, degré 2",bruit_capteur,Rate,5,6.725,0.087
+A,poly2,"Polynomiale, degré 2",panne,Rate,0,9.903,3.265
+A,splines,Splines additives,net,tous,0,7.305,0.0
+A,splines,Splines additives,bruit,tous,1,7.821,0.516
+A,splines,Splines additives,bruit,tous,2,8.075,0.77
+A,splines,Splines additives,bruit,tous,5,9.283,1.978
+A,splines,Splines additives,bruit,tous,10,12.711,5.406
+A,splines,Splines additives,bruit_capteur,FLP_psig,5,8.767,1.462
+A,splines,Splines additives,panne,FLP_psig,0,55.022,47.717
+A,splines,Splines additives,bruit_capteur,Pi_psia,5,7.503,0.198
+A,splines,Splines additives,panne,Pi_psia,0,9.194,1.889
+A,splines,Splines additives,bruit_capteur,BSW,5,7.3,-0.005
+A,splines,Splines additives,panne,BSW,0,8.052,0.747
+A,splines,Splines additives,bruit_capteur,Choke,5,7.589,0.284
+A,splines,Splines additives,panne,Choke,0,27.432,20.127
+A,splines,Splines additives,bruit_capteur,Freq,5,7.82,0.515
+A,splines,Splines additives,panne,Freq,0,14.783,7.478
+A,splines,Splines additives,bruit_capteur,Rate,5,7.944,0.639
+A,splines,Splines additives,panne,Rate,0,14.205,6.899
+A,knn,k plus proches voisins,net,tous,0,6.164,0.0
+A,knn,k plus proches voisins,bruit,tous,1,6.39,0.225
+A,knn,k plus proches voisins,bruit,tous,2,6.688,0.524
+A,knn,k plus proches voisins,bruit,tous,5,8.103,1.939
+A,knn,k plus proches voisins,bruit,tous,10,11.599,5.435
+A,knn,k plus proches voisins,bruit_capteur,FLP_psig,5,8.316,2.151
+A,knn,k plus proches voisins,panne,FLP_psig,0,56.841,50.677
+A,knn,k plus proches voisins,bruit_capteur,Pi_psia,5,6.259,0.094
+A,knn,k plus proches voisins,panne,Pi_psia,0,6.648,0.483
+A,knn,k plus proches voisins,bruit_capteur,BSW,5,6.206,0.041
+A,knn,k plus proches voisins,panne,BSW,0,7.481,1.316
+A,knn,k plus proches voisins,bruit_capteur,Choke,5,6.163,-0.002
+A,knn,k plus proches voisins,panne,Choke,0,20.542,14.378
+A,knn,k plus proches voisins,bruit_capteur,Freq,5,6.17,0.006
+A,knn,k plus proches voisins,panne,Freq,0,20.518,14.354
+A,knn,k plus proches voisins,bruit_capteur,Rate,5,6.255,0.09
+A,knn,k plus proches voisins,panne,Rate,0,15.099,8.934
+A,svr,"SVR, noyau RBF",net,tous,0,5.836,0.0
+A,svr,"SVR, noyau RBF",bruit,tous,1,6.071,0.235
+A,svr,"SVR, noyau RBF",bruit,tous,2,6.465,0.63
+A,svr,"SVR, noyau RBF",bruit,tous,5,8.489,2.654
+A,svr,"SVR, noyau RBF",bruit,tous,10,12.252,6.417
+A,svr,"SVR, noyau RBF",bruit_capteur,FLP_psig,5,7.899,2.064
+A,svr,"SVR, noyau RBF",panne,FLP_psig,0,57.825,51.989
+A,svr,"SVR, noyau RBF",bruit_capteur,Pi_psia,5,5.951,0.116
+A,svr,"SVR, noyau RBF",panne,Pi_psia,0,6.884,1.049
+A,svr,"SVR, noyau RBF",bruit_capteur,BSW,5,5.833,-0.003
+A,svr,"SVR, noyau RBF",panne,BSW,0,7.347,1.511
+A,svr,"SVR, noyau RBF",bruit_capteur,Choke,5,6.171,0.335
+A,svr,"SVR, noyau RBF",panne,Choke,0,26.409,20.574
+A,svr,"SVR, noyau RBF",bruit_capteur,Freq,5,6.315,0.479
+A,svr,"SVR, noyau RBF",panne,Freq,0,14.904,9.068
+A,svr,"SVR, noyau RBF",bruit_capteur,Rate,5,6.098,0.262
+A,svr,"SVR, noyau RBF",panne,Rate,0,11.397,5.561
+A,gp,Processus gaussien,net,tous,0,6.769,0.0
+A,gp,Processus gaussien,bruit,tous,1,7.002,0.233
+A,gp,Processus gaussien,bruit,tous,2,7.468,0.699
+A,gp,Processus gaussien,bruit,tous,5,9.467,2.698
+A,gp,Processus gaussien,bruit,tous,10,13.354,6.585
+A,gp,Processus gaussien,bruit_capteur,FLP_psig,5,8.95,2.181
+A,gp,Processus gaussien,panne,FLP_psig,0,58.564,51.795
+A,gp,Processus gaussien,bruit_capteur,Pi_psia,5,6.949,0.18
+A,gp,Processus gaussien,panne,Pi_psia,0,8.163,1.394
+A,gp,Processus gaussien,bruit_capteur,BSW,5,6.79,0.02
+A,gp,Processus gaussien,panne,BSW,0,8.914,2.145
+A,gp,Processus gaussien,bruit_capteur,Choke,5,6.974,0.205
+A,gp,Processus gaussien,panne,Choke,0,21.127,14.358
+A,gp,Processus gaussien,bruit_capteur,Freq,5,7.16,0.391
+A,gp,Processus gaussien,panne,Freq,0,17.568,10.799
+A,gp,Processus gaussien,bruit_capteur,Rate,5,7.022,0.253
+A,gp,Processus gaussien,panne,Rate,0,18.987,12.217
+A,arbre,Arbre de décision,net,tous,0,4.644,0.0
+A,arbre,Arbre de décision,bruit,tous,1,5.217,0.573
+A,arbre,Arbre de décision,bruit,tous,2,5.536,0.892
+A,arbre,Arbre de décision,bruit,tous,5,10.359,5.716
+A,arbre,Arbre de décision,bruit,tous,10,15.267,10.623
+A,arbre,Arbre de décision,bruit_capteur,FLP_psig,5,6.847,2.203
+A,arbre,Arbre de décision,panne,FLP_psig,0,56.225,51.581
+A,arbre,Arbre de décision,bruit_capteur,Pi_psia,5,4.974,0.33
+A,arbre,Arbre de décision,panne,Pi_psia,0,6.804,2.16
+A,arbre,Arbre de décision,bruit_capteur,BSW,5,4.591,-0.053
+A,arbre,Arbre de décision,panne,BSW,0,7.993,3.349
+A,arbre,Arbre de décision,bruit_capteur,Choke,5,7.409,2.765
+A,arbre,Arbre de décision,panne,Choke,0,20.638,15.994
+A,arbre,Arbre de décision,bruit_capteur,Freq,5,4.644,0.0
+A,arbre,Arbre de décision,panne,Freq,0,4.644,0.0
+A,arbre,Arbre de décision,bruit_capteur,Rate,5,5.302,0.658
+A,arbre,Arbre de décision,panne,Rate,0,5.441,0.797
+A,foret,Forêt aléatoire,net,tous,0,5.141,0.0
+A,foret,Forêt aléatoire,bruit,tous,1,5.599,0.459
+A,foret,Forêt aléatoire,bruit,tous,2,5.955,0.814
+A,foret,Forêt aléatoire,bruit,tous,5,9.174,4.033
+A,foret,Forêt aléatoire,bruit,tous,10,13.766,8.626
+A,foret,Forêt aléatoire,bruit_capteur,FLP_psig,5,7.236,2.095
+A,foret,Forêt aléatoire,panne,FLP_psig,0,55.366,50.225
+A,foret,Forêt aléatoire,bruit_capteur,Pi_psia,5,5.387,0.246
+A,foret,Forêt aléatoire,panne,Pi_psia,0,6.772,1.632
+A,foret,Forêt aléatoire,bruit_capteur,BSW,5,5.141,0.001
+A,foret,Forêt aléatoire,panne,BSW,0,5.857,0.716
+A,foret,Forêt aléatoire,bruit_capteur,Choke,5,6.718,1.577
+A,foret,Forêt aléatoire,panne,Choke,0,20.047,14.907
+A,foret,Forêt aléatoire,bruit_capteur,Freq,5,5.156,0.015
+A,foret,Forêt aléatoire,panne,Freq,0,5.291,0.15
+A,foret,Forêt aléatoire,bruit_capteur,Rate,5,5.649,0.508
+A,foret,Forêt aléatoire,panne,Rate,0,6.193,1.052
+A,extra,Extra-Trees,net,tous,0,5.897,0.0
+A,extra,Extra-Trees,bruit,tous,1,6.711,0.813
+A,extra,Extra-Trees,bruit,tous,2,7.384,1.487
+A,extra,Extra-Trees,bruit,tous,5,9.636,3.738
+A,extra,Extra-Trees,bruit,tous,10,13.881,7.984
+A,extra,Extra-Trees,bruit_capteur,FLP_psig,5,7.787,1.89
+A,extra,Extra-Trees,panne,FLP_psig,0,55.528,49.631
+A,extra,Extra-Trees,bruit_capteur,Pi_psia,5,6.152,0.255
+A,extra,Extra-Trees,panne,Pi_psia,0,7.236,1.339
+A,extra,Extra-Trees,bruit_capteur,BSW,5,5.867,-0.03
+A,extra,Extra-Trees,panne,BSW,0,6.694,0.797
+A,extra,Extra-Trees,bruit_capteur,Choke,5,6.522,0.625
+A,extra,Extra-Trees,panne,Choke,0,16.802,10.905
+A,extra,Extra-Trees,bruit_capteur,Freq,5,6.563,0.666
+A,extra,Extra-Trees,panne,Freq,0,13.524,7.627
+A,extra,Extra-Trees,bruit_capteur,Rate,5,7.139,1.242
+A,extra,Extra-Trees,panne,Rate,0,14.332,8.435
+A,gbm,Gradient boosting,net,tous,0,5.86,0.0
+A,gbm,Gradient boosting,bruit,tous,1,6.233,0.372
+A,gbm,Gradient boosting,bruit,tous,2,6.469,0.608
+A,gbm,Gradient boosting,bruit,tous,5,8.213,2.352
+A,gbm,Gradient boosting,bruit,tous,10,12.242,6.381
+A,gbm,Gradient boosting,bruit_capteur,FLP_psig,5,7.791,1.93
+A,gbm,Gradient boosting,panne,FLP_psig,0,56.02,50.16
+A,gbm,Gradient boosting,bruit_capteur,Pi_psia,5,5.801,-0.059
+A,gbm,Gradient boosting,panne,Pi_psia,0,7.07,1.209
+A,gbm,Gradient boosting,bruit_capteur,BSW,5,5.921,0.06
+A,gbm,Gradient boosting,panne,BSW,0,5.795,-0.066
+A,gbm,Gradient boosting,bruit_capteur,Choke,5,6.38,0.52
+A,gbm,Gradient boosting,panne,Choke,0,19.867,14.007
+A,gbm,Gradient boosting,bruit_capteur,Freq,5,5.948,0.087
+A,gbm,Gradient boosting,panne,Freq,0,5.712,-0.149
+A,gbm,Gradient boosting,bruit_capteur,Rate,5,6.225,0.364
+A,gbm,Gradient boosting,panne,Rate,0,6.086,0.225
+A,hgb,Boosting par histogrammes,net,tous,0,6.146,0.0
+A,hgb,Boosting par histogrammes,bruit,tous,1,6.462,0.316
+A,hgb,Boosting par histogrammes,bruit,tous,2,6.781,0.635
+A,hgb,Boosting par histogrammes,bruit,tous,5,9.398,3.252
+A,hgb,Boosting par histogrammes,bruit,tous,10,13.563,7.417
+A,hgb,Boosting par histogrammes,bruit_capteur,FLP_psig,5,8.04,1.895
+A,hgb,Boosting par histogrammes,panne,FLP_psig,0,53.952,47.806
+A,hgb,Boosting par histogrammes,bruit_capteur,Pi_psia,5,6.179,0.033
+A,hgb,Boosting par histogrammes,panne,Pi_psia,0,7.314,1.168
+A,hgb,Boosting par histogrammes,bruit_capteur,BSW,5,6.195,0.049
+A,hgb,Boosting par histogrammes,panne,BSW,0,6.871,0.726
+A,hgb,Boosting par histogrammes,bruit_capteur,Choke,5,6.95,0.804
+A,hgb,Boosting par histogrammes,panne,Choke,0,20.183,14.037
+A,hgb,Boosting par histogrammes,bruit_capteur,Freq,5,6.312,0.167
+A,hgb,Boosting par histogrammes,panne,Freq,0,6.735,0.59
+A,hgb,Boosting par histogrammes,bruit_capteur,Rate,5,6.522,0.377
+A,hgb,Boosting par histogrammes,panne,Rate,0,7.096,0.95
+A,mlp,Réseau de neurones,net,tous,0,5.925,0.0
+A,mlp,Réseau de neurones,bruit,tous,1,6.074,0.148
+A,mlp,Réseau de neurones,bruit,tous,2,6.411,0.485
+A,mlp,Réseau de neurones,bruit,tous,5,8.218,2.293
+A,mlp,Réseau de neurones,bruit,tous,10,11.745,5.819
+A,mlp,Réseau de neurones,bruit_capteur,FLP_psig,5,8.0,2.075
+A,mlp,Réseau de neurones,panne,FLP_psig,0,57.726,51.8
+A,mlp,Réseau de neurones,bruit_capteur,Pi_psia,5,5.969,0.044
+A,mlp,Réseau de neurones,panne,Pi_psia,0,7.036,1.11
+A,mlp,Réseau de neurones,bruit_capteur,BSW,5,5.911,-0.014
+A,mlp,Réseau de neurones,panne,BSW,0,6.057,0.132
+A,mlp,Réseau de neurones,bruit_capteur,Choke,5,6.029,0.104
+A,mlp,Réseau de neurones,panne,Choke,0,25.899,19.974
+A,mlp,Réseau de neurones,bruit_capteur,Freq,5,6.112,0.186
+A,mlp,Réseau de neurones,panne,Freq,0,21.969,16.044
+A,mlp,Réseau de neurones,bruit_capteur,Rate,5,5.966,0.041
+A,mlp,Réseau de neurones,panne,Rate,0,11.873,5.948
+B,lineaire,Régression linéaire,net,tous,0,8.034,0.0
+B,lineaire,Régression linéaire,bruit,tous,1,8.084,0.05
+B,lineaire,Régression linéaire,bruit,tous,2,8.221,0.187
+B,lineaire,Régression linéaire,bruit,tous,5,8.782,0.748
+B,lineaire,Régression linéaire,bruit,tous,10,10.626,2.592
+B,lineaire,Régression linéaire,bruit_capteur,FLP_psig,5,8.116,0.082
+B,lineaire,Régression linéaire,panne,FLP_psig,0,11.629,3.595
+B,lineaire,Régression linéaire,bruit_capteur,Pd_psia,5,8.807,0.773
+B,lineaire,Régression linéaire,panne,Pd_psia,0,91.056,83.022
+B,lineaire,Régression linéaire,bruit_capteur,Pi_psia,5,8.033,-0.001
+B,lineaire,Régression linéaire,panne,Pi_psia,0,8.054,0.02
+B,lineaire,Régression linéaire,bruit_capteur,BSW,5,8.096,0.062
+B,lineaire,Régression linéaire,panne,BSW,0,22.631,14.596
+B,lineaire,Régression linéaire,bruit_capteur,Choke,5,8.067,0.033
+B,lineaire,Régression linéaire,panne,Choke,0,13.205,5.171
+B,ridge,Ridge,net,tous,0,8.038,0.0
+B,ridge,Ridge,bruit,tous,1,8.087,0.05
+B,ridge,Ridge,bruit,tous,2,8.225,0.187
+B,ridge,Ridge,bruit,tous,5,8.784,0.747
+B,ridge,Ridge,bruit,tous,10,10.627,2.59
+B,ridge,Ridge,bruit_capteur,FLP_psig,5,8.12,0.082
+B,ridge,Ridge,panne,FLP_psig,0,11.631,3.593
+B,ridge,Ridge,bruit_capteur,Pd_psia,5,8.809,0.772
+B,ridge,Ridge,panne,Pd_psia,0,91.06,83.023
+B,ridge,Ridge,bruit_capteur,Pi_psia,5,8.037,-0.001
+B,ridge,Ridge,panne,Pi_psia,0,8.058,0.02
+B,ridge,Ridge,bruit_capteur,BSW,5,8.1,0.062
+B,ridge,Ridge,panne,BSW,0,22.633,14.596
+B,ridge,Ridge,bruit_capteur,Choke,5,8.07,0.033
+B,ridge,Ridge,panne,Choke,0,13.209,5.171
+B,elastic,Elastic Net,net,tous,0,9.862,0.0
+B,elastic,Elastic Net,bruit,tous,1,9.918,0.056
+B,elastic,Elastic Net,bruit,tous,2,10.041,0.178
+B,elastic,Elastic Net,bruit,tous,5,10.542,0.68
+B,elastic,Elastic Net,bruit,tous,10,11.865,2.003
+B,elastic,Elastic Net,bruit_capteur,FLP_psig,5,9.914,0.051
+B,elastic,Elastic Net,panne,FLP_psig,0,12.602,2.739
+B,elastic,Elastic Net,bruit_capteur,Pd_psia,5,10.463,0.6
+B,elastic,Elastic Net,panne,Pd_psia,0,93.057,83.194
+B,elastic,Elastic Net,bruit_capteur,Pi_psia,5,9.865,0.003
+B,elastic,Elastic Net,panne,Pi_psia,0,9.766,-0.096
+B,elastic,Elastic Net,bruit_capteur,BSW,5,9.932,0.07
+B,elastic,Elastic Net,panne,BSW,0,23.895,14.032
+B,elastic,Elastic Net,bruit_capteur,Choke,5,9.899,0.037
+B,elastic,Elastic Net,panne,Choke,0,14.872,5.009
+B,huber,Huber (robuste),net,tous,0,7.326,0.0
+B,huber,Huber (robuste),bruit,tous,1,7.389,0.064
+B,huber,Huber (robuste),bruit,tous,2,7.557,0.232
+B,huber,Huber (robuste),bruit,tous,5,8.312,0.987
+B,huber,Huber (robuste),bruit,tous,10,10.448,3.122
+B,huber,Huber (robuste),bruit_capteur,FLP_psig,5,7.42,0.094
+B,huber,Huber (robuste),panne,FLP_psig,0,11.159,3.833
+B,huber,Huber (robuste),bruit_capteur,Pd_psia,5,8.342,1.016
+B,huber,Huber (robuste),panne,Pd_psia,0,91.875,84.549
+B,huber,Huber (robuste),bruit_capteur,Pi_psia,5,7.324,-0.002
+B,huber,Huber (robuste),panne,Pi_psia,0,7.343,0.018
+B,huber,Huber (robuste),bruit_capteur,BSW,5,7.393,0.067
+B,huber,Huber (robuste),panne,BSW,0,21.65,14.325
+B,huber,Huber (robuste),bruit_capteur,Choke,5,7.373,0.047
+B,huber,Huber (robuste),panne,Choke,0,13.005,5.68
+B,poly2,"Polynomiale, degré 2",net,tous,0,5.212,0.0
+B,poly2,"Polynomiale, degré 2",bruit,tous,1,5.3,0.088
+B,poly2,"Polynomiale, degré 2",bruit,tous,2,5.594,0.381
+B,poly2,"Polynomiale, degré 2",bruit,tous,5,6.759,1.547
+B,poly2,"Polynomiale, degré 2",bruit,tous,10,9.633,4.42
+B,poly2,"Polynomiale, degré 2",bruit_capteur,FLP_psig,5,5.265,0.052
+B,poly2,"Polynomiale, degré 2",panne,FLP_psig,0,7.482,2.269
+B,poly2,"Polynomiale, degré 2",bruit_capteur,Pd_psia,5,6.604,1.392
+B,poly2,"Polynomiale, degré 2",panne,Pd_psia,0,97.461,92.249
+B,poly2,"Polynomiale, degré 2",bruit_capteur,Pi_psia,5,5.327,0.114
+B,poly2,"Polynomiale, degré 2",panne,Pi_psia,0,7.476,2.263
+B,poly2,"Polynomiale, degré 2",bruit_capteur,BSW,5,5.313,0.101
+B,poly2,"Polynomiale, degré 2",panne,BSW,0,19.964,14.751
+B,poly2,"Polynomiale, degré 2",bruit_capteur,Choke,5,5.34,0.128
+B,poly2,"Polynomiale, degré 2",panne,Choke,0,22.436,17.224
+B,splines,Splines additives,net,tous,0,7.794,0.0
+B,splines,Splines additives,bruit,tous,1,7.944,0.15
+B,splines,Splines additives,bruit,tous,2,8.405,0.611
+B,splines,Splines additives,bruit,tous,5,10.33,2.536
+B,splines,Splines additives,bruit,tous,10,14.043,6.249
+B,splines,Splines additives,bruit_capteur,FLP_psig,5,7.91,0.116
+B,splines,Splines additives,panne,FLP_psig,0,10.509,2.715
+B,splines,Splines additives,bruit_capteur,Pd_psia,5,8.6,0.806
+B,splines,Splines additives,panne,Pd_psia,0,93.712,85.918
+B,splines,Splines additives,bruit_capteur,Pi_psia,5,7.806,0.012
+B,splines,Splines additives,panne,Pi_psia,0,9.036,1.242
+B,splines,Splines additives,bruit_capteur,BSW,5,9.653,1.859
+B,splines,Splines additives,panne,BSW,0,22.143,14.349
+B,splines,Splines additives,bruit_capteur,Choke,5,7.849,0.055
+B,splines,Splines additives,panne,Choke,0,12.755,4.961
+B,knn,k plus proches voisins,net,tous,0,3.887,0.0
+B,knn,k plus proches voisins,bruit,tous,1,4.067,0.18
+B,knn,k plus proches voisins,bruit,tous,2,4.362,0.475
+B,knn,k plus proches voisins,bruit,tous,5,6.07,2.183
+B,knn,k plus proches voisins,bruit,tous,10,9.18,5.293
+B,knn,k plus proches voisins,bruit_capteur,FLP_psig,5,3.949,0.062
+B,knn,k plus proches voisins,panne,FLP_psig,0,4.599,0.712
+B,knn,k plus proches voisins,bruit_capteur,Pd_psia,5,5.849,1.962
+B,knn,k plus proches voisins,panne,Pd_psia,0,93.961,90.074
+B,knn,k plus proches voisins,bruit_capteur,Pi_psia,5,4.164,0.277
+B,knn,k plus proches voisins,panne,Pi_psia,0,5.516,1.629
+B,knn,k plus proches voisins,bruit_capteur,BSW,5,3.984,0.097
+B,knn,k plus proches voisins,panne,BSW,0,20.126,16.239
+B,knn,k plus proches voisins,bruit_capteur,Choke,5,3.988,0.101
+B,knn,k plus proches voisins,panne,Choke,0,10.057,6.17
+B,svr,"SVR, noyau RBF",net,tous,0,3.734,0.0
+B,svr,"SVR, noyau RBF",bruit,tous,1,3.872,0.138
+B,svr,"SVR, noyau RBF",bruit,tous,2,4.155,0.422
+B,svr,"SVR, noyau RBF",bruit,tous,5,6.007,2.273
+B,svr,"SVR, noyau RBF",bruit,tous,10,9.239,5.505
+B,svr,"SVR, noyau RBF",bruit_capteur,FLP_psig,5,4.032,0.299
+B,svr,"SVR, noyau RBF",panne,FLP_psig,0,6.717,2.983
+B,svr,"SVR, noyau RBF",bruit_capteur,Pd_psia,5,5.106,1.372
+B,svr,"SVR, noyau RBF",panne,Pd_psia,0,87.112,83.379
+B,svr,"SVR, noyau RBF",bruit_capteur,Pi_psia,5,4.085,0.352
+B,svr,"SVR, noyau RBF",panne,Pi_psia,0,5.923,2.19
+B,svr,"SVR, noyau RBF",bruit_capteur,BSW,5,3.857,0.123
+B,svr,"SVR, noyau RBF",panne,BSW,0,15.531,11.798
+B,svr,"SVR, noyau RBF",bruit_capteur,Choke,5,4.145,0.412
+B,svr,"SVR, noyau RBF",panne,Choke,0,18.372,14.639
+B,gp,Processus gaussien,net,tous,0,6.789,0.0
+B,gp,Processus gaussien,bruit,tous,1,6.983,0.194
+B,gp,Processus gaussien,bruit,tous,2,7.391,0.602
+B,gp,Processus gaussien,bruit,tous,5,9.133,2.344
+B,gp,Processus gaussien,bruit,tous,10,12.067,5.278
+B,gp,Processus gaussien,bruit_capteur,FLP_psig,5,7.176,0.387
+B,gp,Processus gaussien,panne,FLP_psig,0,12.597,5.808
+B,gp,Processus gaussien,bruit_capteur,Pd_psia,5,7.658,0.869
+B,gp,Processus gaussien,panne,Pd_psia,0,94.371,87.583
+B,gp,Processus gaussien,bruit_capteur,Pi_psia,5,7.626,0.837
+B,gp,Processus gaussien,panne,Pi_psia,0,12.184,5.395
+B,gp,Processus gaussien,bruit_capteur,BSW,5,6.927,0.138
+B,gp,Processus gaussien,panne,BSW,0,15.57,8.781
+B,gp,Processus gaussien,bruit_capteur,Choke,5,7.278,0.49
+B,gp,Processus gaussien,panne,Choke,0,18.711,11.922
+B,arbre,Arbre de décision,net,tous,0,5.667,0.0
+B,arbre,Arbre de décision,bruit,tous,1,5.743,0.076
+B,arbre,Arbre de décision,bruit,tous,2,6.152,0.485
+B,arbre,Arbre de décision,bruit,tous,5,7.511,1.845
+B,arbre,Arbre de décision,bruit,tous,10,11.814,6.147
+B,arbre,Arbre de décision,bruit_capteur,FLP_psig,5,5.987,0.32
+B,arbre,Arbre de décision,panne,FLP_psig,0,5.735,0.069
+B,arbre,Arbre de décision,bruit_capteur,Pd_psia,5,7.064,1.397
+B,arbre,Arbre de décision,panne,Pd_psia,0,112.788,107.121
+B,arbre,Arbre de décision,bruit_capteur,Pi_psia,5,6.253,0.586
+B,arbre,Arbre de décision,panne,Pi_psia,0,6.068,0.401
+B,arbre,Arbre de décision,bruit_capteur,BSW,5,5.649,-0.018
+B,arbre,Arbre de décision,panne,BSW,0,9.821,4.155
+B,arbre,Arbre de décision,bruit_capteur,Choke,5,5.795,0.128
+B,arbre,Arbre de décision,panne,Choke,0,28.573,22.906
+B,foret,Forêt aléatoire,net,tous,0,4.4,0.0
+B,foret,Forêt aléatoire,bruit,tous,1,4.604,0.205
+B,foret,Forêt aléatoire,bruit,tous,2,5.016,0.616
+B,foret,Forêt aléatoire,bruit,tous,5,6.548,2.149
+B,foret,Forêt aléatoire,bruit,tous,10,10.239,5.84
+B,foret,Forêt aléatoire,bruit_capteur,FLP_psig,5,4.727,0.328
+B,foret,Forêt aléatoire,panne,FLP_psig,0,5.554,1.155
+B,foret,Forêt aléatoire,bruit_capteur,Pd_psia,5,5.86,1.461
+B,foret,Forêt aléatoire,panne,Pd_psia,0,107.321,102.921
+B,foret,Forêt aléatoire,bruit_capteur,Pi_psia,5,5.059,0.66
+B,foret,Forêt aléatoire,panne,Pi_psia,0,5.052,0.652
+B,foret,Forêt aléatoire,bruit_capteur,BSW,5,4.444,0.044
+B,foret,Forêt aléatoire,panne,BSW,0,8.873,4.473
+B,foret,Forêt aléatoire,bruit_capteur,Choke,5,4.57,0.17
+B,foret,Forêt aléatoire,panne,Choke,0,24.914,20.514
+B,extra,Extra-Trees,net,tous,0,3.889,0.0
+B,extra,Extra-Trees,bruit,tous,1,4.071,0.182
+B,extra,Extra-Trees,bruit,tous,2,4.414,0.526
+B,extra,Extra-Trees,bruit,tous,5,5.876,1.988
+B,extra,Extra-Trees,bruit,tous,10,8.683,4.794
+B,extra,Extra-Trees,bruit_capteur,FLP_psig,5,4.118,0.229
+B,extra,Extra-Trees,panne,FLP_psig,0,6.34,2.452
+B,extra,Extra-Trees,bruit_capteur,Pd_psia,5,5.201,1.312
+B,extra,Extra-Trees,panne,Pd_psia,0,95.044,91.155
+B,extra,Extra-Trees,bruit_capteur,Pi_psia,5,4.271,0.383
+B,extra,Extra-Trees,panne,Pi_psia,0,4.984,1.095
+B,extra,Extra-Trees,bruit_capteur,BSW,5,3.964,0.076
+B,extra,Extra-Trees,panne,BSW,0,10.179,6.29
+B,extra,Extra-Trees,bruit_capteur,Choke,5,4.273,0.384
+B,extra,Extra-Trees,panne,Choke,0,11.43,7.541
+B,gbm,Gradient boosting,net,tous,0,4.536,0.0
+B,gbm,Gradient boosting,bruit,tous,1,4.702,0.166
+B,gbm,Gradient boosting,bruit,tous,2,5.086,0.551
+B,gbm,Gradient boosting,bruit,tous,5,6.53,1.995
+B,gbm,Gradient boosting,bruit,tous,10,9.995,5.46
+B,gbm,Gradient boosting,bruit_capteur,FLP_psig,5,4.77,0.234
+B,gbm,Gradient boosting,panne,FLP_psig,0,6.508,1.972
+B,gbm,Gradient boosting,bruit_capteur,Pd_psia,5,5.856,1.321
+B,gbm,Gradient boosting,panne,Pd_psia,0,97.323,92.787
+B,gbm,Gradient boosting,bruit_capteur,Pi_psia,5,5.192,0.656
+B,gbm,Gradient boosting,panne,Pi_psia,0,4.967,0.431
+B,gbm,Gradient boosting,bruit_capteur,BSW,5,4.583,0.047
+B,gbm,Gradient boosting,panne,BSW,0,7.09,2.555
+B,gbm,Gradient boosting,bruit_capteur,Choke,5,4.694,0.159
+B,gbm,Gradient boosting,panne,Choke,0,23.657,19.122
+B,hgb,Boosting par histogrammes,net,tous,0,5.015,0.0
+B,hgb,Boosting par histogrammes,bruit,tous,1,5.273,0.259
+B,hgb,Boosting par histogrammes,bruit,tous,2,5.621,0.607
+B,hgb,Boosting par histogrammes,bruit,tous,5,7.105,2.091
+B,hgb,Boosting par histogrammes,bruit,tous,10,10.616,5.601
+B,hgb,Boosting par histogrammes,bruit_capteur,FLP_psig,5,5.252,0.238
+B,hgb,Boosting par histogrammes,panne,FLP_psig,0,5.416,0.402
+B,hgb,Boosting par histogrammes,bruit_capteur,Pd_psia,5,6.409,1.395
+B,hgb,Boosting par histogrammes,panne,Pd_psia,0,107.324,102.309
+B,hgb,Boosting par histogrammes,bruit_capteur,Pi_psia,5,5.63,0.616
+B,hgb,Boosting par histogrammes,panne,Pi_psia,0,5.234,0.219
+B,hgb,Boosting par histogrammes,bruit_capteur,BSW,5,5.184,0.169
+B,hgb,Boosting par histogrammes,panne,BSW,0,9.488,4.473
+B,hgb,Boosting par histogrammes,bruit_capteur,Choke,5,5.213,0.198
+B,hgb,Boosting par histogrammes,panne,Choke,0,24.555,19.541
+B,mlp,Réseau de neurones,net,tous,0,3.381,0.0
+B,mlp,Réseau de neurones,bruit,tous,1,3.533,0.152
+B,mlp,Réseau de neurones,bruit,tous,2,3.877,0.496
+B,mlp,Réseau de neurones,bruit,tous,5,5.775,2.394
+B,mlp,Réseau de neurones,bruit,tous,10,8.98,5.599
+B,mlp,Réseau de neurones,bruit_capteur,FLP_psig,5,3.782,0.4
+B,mlp,Réseau de neurones,panne,FLP_psig,0,7.666,4.285
+B,mlp,Réseau de neurones,bruit_capteur,Pd_psia,5,4.662,1.281
+B,mlp,Réseau de neurones,panne,Pd_psia,0,79.643,76.262
+B,mlp,Réseau de neurones,bruit_capteur,Pi_psia,5,3.844,0.462
+B,mlp,Réseau de neurones,panne,Pi_psia,0,5.706,2.325
+B,mlp,Réseau de neurones,bruit_capteur,BSW,5,3.486,0.105
+B,mlp,Réseau de neurones,panne,BSW,0,15.026,11.645
+B,mlp,Réseau de neurones,bruit_capteur,Choke,5,3.856,0.474
+B,mlp,Réseau de neurones,panne,Choke,0,20.823,17.442
+C,lineaire,Régression linéaire,net,tous,0,15.132,0.0
+C,lineaire,Régression linéaire,bruit,tous,1,15.169,0.037
+C,lineaire,Régression linéaire,bruit,tous,2,15.218,0.087
+C,lineaire,Régression linéaire,bruit,tous,5,15.94,0.809
+C,lineaire,Régression linéaire,bruit,tous,10,17.367,2.235
+C,lineaire,Régression linéaire,bruit_capteur,FLP_psig,5,15.202,0.071
+C,lineaire,Régression linéaire,panne,FLP_psig,0,21.845,6.713
+C,lineaire,Régression linéaire,bruit_capteur,Pd_psia,5,15.175,0.043
+C,lineaire,Régression linéaire,panne,Pd_psia,0,19.039,3.907
+C,lineaire,Régression linéaire,bruit_capteur,Pi_psia,5,15.36,0.228
+C,lineaire,Régression linéaire,panne,Pi_psia,0,17.273,2.142
+C,lineaire,Régression linéaire,bruit_capteur,BSW,5,15.315,0.183
+C,lineaire,Régression linéaire,panne,BSW,0,32.782,17.65
+C,lineaire,Régression linéaire,bruit_capteur,Choke,5,15.139,0.008
+C,lineaire,Régression linéaire,panne,Choke,0,17.362,2.23
+C,lineaire,Régression linéaire,bruit_capteur,Freq,5,15.238,0.106
+C,lineaire,Régression linéaire,panne,Freq,0,46.164,31.033
+C,lineaire,Régression linéaire,bruit_capteur,Rate,5,15.145,0.014
+C,lineaire,Régression linéaire,panne,Rate,0,18.929,3.797
+C,ridge,Ridge,net,tous,0,13.147,0.0
+C,ridge,Ridge,bruit,tous,1,13.198,0.051
+C,ridge,Ridge,bruit,tous,2,13.241,0.094
+C,ridge,Ridge,bruit,tous,5,13.977,0.83
+C,ridge,Ridge,bruit,tous,10,15.584,2.437
+C,ridge,Ridge,bruit_capteur,FLP_psig,5,13.212,0.065
+C,ridge,Ridge,panne,FLP_psig,0,18.375,5.228
+C,ridge,Ridge,bruit_capteur,Pd_psia,5,13.413,0.266
+C,ridge,Ridge,panne,Pd_psia,0,33.876,20.729
+C,ridge,Ridge,bruit_capteur,Pi_psia,5,13.198,0.051
+C,ridge,Ridge,panne,Pi_psia,0,13.97,0.823
+C,ridge,Ridge,bruit_capteur,BSW,5,13.47,0.323
+C,ridge,Ridge,panne,BSW,0,34.581,21.434
+C,ridge,Ridge,bruit_capteur,Choke,5,13.155,0.008
+C,ridge,Ridge,panne,Choke,0,14.758,1.611
+C,ridge,Ridge,bruit_capteur,Freq,5,13.149,0.002
+C,ridge,Ridge,panne,Freq,0,31.105,17.958
+C,ridge,Ridge,bruit_capteur,Rate,5,13.151,0.004
+C,ridge,Ridge,panne,Rate,0,17.284,4.137
+C,elastic,Elastic Net,net,tous,0,13.054,0.0
+C,elastic,Elastic Net,bruit,tous,1,13.101,0.046
+C,elastic,Elastic Net,bruit,tous,2,13.116,0.062
+C,elastic,Elastic Net,bruit,tous,5,13.815,0.761
+C,elastic,Elastic Net,bruit,tous,10,15.506,2.452
+C,elastic,Elastic Net,bruit_capteur,FLP_psig,5,13.097,0.043
+C,elastic,Elastic Net,panne,FLP_psig,0,17.966,4.912
+C,elastic,Elastic Net,bruit_capteur,Pd_psia,5,13.339,0.285
+C,elastic,Elastic Net,panne,Pd_psia,0,38.875,25.821
+C,elastic,Elastic Net,bruit_capteur,Pi_psia,5,13.075,0.021
+C,elastic,Elastic Net,panne,Pi_psia,0,13.543,0.489
+C,elastic,Elastic Net,bruit_capteur,BSW,5,13.345,0.291
+C,elastic,Elastic Net,panne,BSW,0,35.442,22.388
+C,elastic,Elastic Net,bruit_capteur,Choke,5,13.059,0.005
+C,elastic,Elastic Net,panne,Choke,0,14.239,1.185
+C,elastic,Elastic Net,bruit_capteur,Freq,5,13.032,-0.022
+C,elastic,Elastic Net,panne,Freq,0,28.213,15.159
+C,elastic,Elastic Net,bruit_capteur,Rate,5,13.047,-0.007
+C,elastic,Elastic Net,panne,Rate,0,16.928,3.874
+C,huber,Huber (robuste),net,tous,0,13.508,0.0
+C,huber,Huber (robuste),bruit,tous,1,13.588,0.081
+C,huber,Huber (robuste),bruit,tous,2,13.597,0.089
+C,huber,Huber (robuste),bruit,tous,5,14.617,1.109
+C,huber,Huber (robuste),bruit,tous,10,16.652,3.144
+C,huber,Huber (robuste),bruit_capteur,FLP_psig,5,13.544,0.036
+C,huber,Huber (robuste),panne,FLP_psig,0,16.803,3.295
+C,huber,Huber (robuste),bruit_capteur,Pd_psia,5,14.132,0.624
+C,huber,Huber (robuste),panne,Pd_psia,0,54.487,40.979
+C,huber,Huber (robuste),bruit_capteur,Pi_psia,5,13.502,-0.006
+C,huber,Huber (robuste),panne,Pi_psia,0,13.487,-0.021
+C,huber,Huber (robuste),bruit_capteur,BSW,5,13.846,0.338
+C,huber,Huber (robuste),panne,BSW,0,38.809,25.301
+C,huber,Huber (robuste),bruit_capteur,Choke,5,13.513,0.005
+C,huber,Huber (robuste),panne,Choke,0,14.44,0.933
+C,huber,Huber (robuste),bruit_capteur,Freq,5,13.496,-0.012
+C,huber,Huber (robuste),panne,Freq,0,17.773,4.265
+C,huber,Huber (robuste),bruit_capteur,Rate,5,13.499,-0.009
+C,huber,Huber (robuste),panne,Rate,0,16.344,2.836
+C,poly2,"Polynomiale, degré 2",net,tous,0,13.279,0.0
+C,poly2,"Polynomiale, degré 2",bruit,tous,1,13.35,0.072
+C,poly2,"Polynomiale, degré 2",bruit,tous,2,13.357,0.078
+C,poly2,"Polynomiale, degré 2",bruit,tous,5,14.202,0.923
+C,poly2,"Polynomiale, degré 2",bruit,tous,10,16.097,2.818
+C,poly2,"Polynomiale, degré 2",bruit_capteur,FLP_psig,5,13.327,0.048
+C,poly2,"Polynomiale, degré 2",panne,FLP_psig,0,16.684,3.406
+C,poly2,"Polynomiale, degré 2",bruit_capteur,Pd_psia,5,13.717,0.438
+C,poly2,"Polynomiale, degré 2",panne,Pd_psia,0,40.326,27.048
+C,poly2,"Polynomiale, degré 2",bruit_capteur,Pi_psia,5,13.333,0.055
+C,poly2,"Polynomiale, degré 2",panne,Pi_psia,0,12.787,-0.492
+C,poly2,"Polynomiale, degré 2",bruit_capteur,BSW,5,13.51,0.231
+C,poly2,"Polynomiale, degré 2",panne,BSW,0,39.022,25.743
+C,poly2,"Polynomiale, degré 2",bruit_capteur,Choke,5,13.278,-0.001
+C,poly2,"Polynomiale, degré 2",panne,Choke,0,14.283,1.004
+C,poly2,"Polynomiale, degré 2",bruit_capteur,Freq,5,13.272,-0.006
+C,poly2,"Polynomiale, degré 2",panne,Freq,0,13.97,0.691
+C,poly2,"Polynomiale, degré 2",bruit_capteur,Rate,5,13.273,-0.005
+C,poly2,"Polynomiale, degré 2",panne,Rate,0,14.96,1.681
+C,splines,Splines additives,net,tous,0,12.154,0.0
+C,splines,Splines additives,bruit,tous,1,12.18,0.025
+C,splines,Splines additives,bruit,tous,2,12.251,0.096
+C,splines,Splines additives,bruit,tous,5,12.97,0.816
+C,splines,Splines additives,bruit,tous,10,15.055,2.901
+C,splines,Splines additives,bruit_capteur,FLP_psig,5,12.21,0.056
+C,splines,Splines additives,panne,FLP_psig,0,17.138,4.984
+C,splines,Splines additives,bruit_capteur,Pd_psia,5,12.218,0.064
+C,splines,Splines additives,panne,Pd_psia,0,21.5,9.345
+C,splines,Splines additives,bruit_capteur,Pi_psia,5,12.525,0.371
+C,splines,Splines additives,panne,Pi_psia,0,18.826,6.671
+C,splines,Splines additives,bruit_capteur,BSW,5,12.31,0.156
+C,splines,Splines additives,panne,BSW,0,34.859,22.705
+C,splines,Splines additives,bruit_capteur,Choke,5,12.143,-0.011
+C,splines,Splines additives,panne,Choke,0,13.918,1.763
+C,splines,Splines additives,bruit_capteur,Freq,5,12.405,0.251
+C,splines,Splines additives,panne,Freq,0,40.548,28.393
+C,splines,Splines additives,bruit_capteur,Rate,5,12.173,0.019
+C,splines,Splines additives,panne,Rate,0,12.533,0.379
+C,knn,k plus proches voisins,net,tous,0,10.94,0.0
+C,knn,k plus proches voisins,bruit,tous,1,11.101,0.161
+C,knn,k plus proches voisins,bruit,tous,2,11.371,0.431
+C,knn,k plus proches voisins,bruit,tous,5,12.968,2.028
+C,knn,k plus proches voisins,bruit,tous,10,15.491,4.551
+C,knn,k plus proches voisins,bruit_capteur,FLP_psig,5,11.19,0.25
+C,knn,k plus proches voisins,panne,FLP_psig,0,16.793,5.853
+C,knn,k plus proches voisins,bruit_capteur,Pd_psia,5,11.654,0.714
+C,knn,k plus proches voisins,panne,Pd_psia,0,37.95,27.01
+C,knn,k plus proches voisins,bruit_capteur,Pi_psia,5,11.721,0.781
+C,knn,k plus proches voisins,panne,Pi_psia,0,17.056,6.116
+C,knn,k plus proches voisins,bruit_capteur,BSW,5,11.114,0.174
+C,knn,k plus proches voisins,panne,BSW,0,19.091,8.151
+C,knn,k plus proches voisins,bruit_capteur,Choke,5,10.968,0.028
+C,knn,k plus proches voisins,panne,Choke,0,14.161,3.221
+C,knn,k plus proches voisins,bruit_capteur,Freq,5,10.931,-0.009
+C,knn,k plus proches voisins,panne,Freq,0,16.063,5.123
+C,knn,k plus proches voisins,bruit_capteur,Rate,5,11.226,0.286
+C,knn,k plus proches voisins,panne,Rate,0,11.525,0.585
+C,svr,"SVR, noyau RBF",net,tous,0,10.22,0.0
+C,svr,"SVR, noyau RBF",bruit,tous,1,10.38,0.16
+C,svr,"SVR, noyau RBF",bruit,tous,2,10.863,0.642
+C,svr,"SVR, noyau RBF",bruit,tous,5,12.852,2.631
+C,svr,"SVR, noyau RBF",bruit,tous,10,16.317,6.096
+C,svr,"SVR, noyau RBF",bruit_capteur,FLP_psig,5,10.454,0.234
+C,svr,"SVR, noyau RBF",panne,FLP_psig,0,14.78,4.559
+C,svr,"SVR, noyau RBF",bruit_capteur,Pd_psia,5,10.972,0.751
+C,svr,"SVR, noyau RBF",panne,Pd_psia,0,29.456,19.235
+C,svr,"SVR, noyau RBF",bruit_capteur,Pi_psia,5,11.729,1.509
+C,svr,"SVR, noyau RBF",panne,Pi_psia,0,23.333,13.113
+C,svr,"SVR, noyau RBF",bruit_capteur,BSW,5,10.333,0.113
+C,svr,"SVR, noyau RBF",panne,BSW,0,21.386,11.165
+C,svr,"SVR, noyau RBF",bruit_capteur,Choke,5,10.464,0.244
+C,svr,"SVR, noyau RBF",panne,Choke,0,15.603,5.383
+C,svr,"SVR, noyau RBF",bruit_capteur,Freq,5,10.618,0.398
+C,svr,"SVR, noyau RBF",panne,Freq,0,49.58,39.36
+C,svr,"SVR, noyau RBF",bruit_capteur,Rate,5,10.557,0.337
+C,svr,"SVR, noyau RBF",panne,Rate,0,14.478,4.258
+C,gp,Processus gaussien,net,tous,0,13.689,0.0
+C,gp,Processus gaussien,bruit,tous,1,14.278,0.589
+C,gp,Processus gaussien,bruit,tous,2,15.163,1.473
+C,gp,Processus gaussien,bruit,tous,5,19.167,5.478
+C,gp,Processus gaussien,bruit,tous,10,25.335,11.646
+C,gp,Processus gaussien,bruit_capteur,FLP_psig,5,14.358,0.669
+C,gp,Processus gaussien,panne,FLP_psig,0,22.208,8.519
+C,gp,Processus gaussien,bruit_capteur,Pd_psia,5,15.676,1.987
+C,gp,Processus gaussien,panne,Pd_psia,0,40.275,26.585
+C,gp,Processus gaussien,bruit_capteur,Pi_psia,5,16.488,2.798
+C,gp,Processus gaussien,panne,Pi_psia,0,31.196,17.506
+C,gp,Processus gaussien,bruit_capteur,BSW,5,13.72,0.03
+C,gp,Processus gaussien,panne,BSW,0,17.333,3.643
+C,gp,Processus gaussien,bruit_capteur,Choke,5,14.048,0.359
+C,gp,Processus gaussien,panne,Choke,0,21.464,7.774
+C,gp,Processus gaussien,bruit_capteur,Freq,5,15.076,1.386
+C,gp,Processus gaussien,panne,Freq,0,63.399,49.71
+C,gp,Processus gaussien,bruit_capteur,Rate,5,14.961,1.271
+C,gp,Processus gaussien,panne,Rate,0,18.604,4.915
+C,arbre,Arbre de décision,net,tous,0,12.468,0.0
+C,arbre,Arbre de décision,bruit,tous,1,13.414,0.946
+C,arbre,Arbre de décision,bruit,tous,2,14.825,2.357
+C,arbre,Arbre de décision,bruit,tous,5,16.979,4.511
+C,arbre,Arbre de décision,bruit,tous,10,21.065,8.597
+C,arbre,Arbre de décision,bruit_capteur,FLP_psig,5,14.552,2.083
+C,arbre,Arbre de décision,panne,FLP_psig,0,15.693,3.225
+C,arbre,Arbre de décision,bruit_capteur,Pd_psia,5,15.235,2.767
+C,arbre,Arbre de décision,panne,Pd_psia,0,51.685,39.217
+C,arbre,Arbre de décision,bruit_capteur,Pi_psia,5,12.709,0.241
+C,arbre,Arbre de décision,panne,Pi_psia,0,13.861,1.393
+C,arbre,Arbre de décision,bruit_capteur,BSW,5,12.458,-0.01
+C,arbre,Arbre de décision,panne,BSW,0,33.835,21.367
+C,arbre,Arbre de décision,bruit_capteur,Choke,5,13.498,1.03
+C,arbre,Arbre de décision,panne,Choke,0,15.078,2.609
+C,arbre,Arbre de décision,bruit_capteur,Freq,5,12.468,0.0
+C,arbre,Arbre de décision,panne,Freq,0,12.468,0.0
+C,arbre,Arbre de décision,bruit_capteur,Rate,5,13.414,0.946
+C,arbre,Arbre de décision,panne,Rate,0,14.869,2.401
+C,foret,Forêt aléatoire,net,tous,0,8.427,0.0
+C,foret,Forêt aléatoire,bruit,tous,1,9.245,0.818
+C,foret,Forêt aléatoire,bruit,tous,2,10.05,1.623
+C,foret,Forêt aléatoire,bruit,tous,5,12.093,3.666
+C,foret,Forêt aléatoire,bruit,tous,10,15.505,7.078
+C,foret,Forêt aléatoire,bruit_capteur,FLP_psig,5,10.009,1.582
+C,foret,Forêt aléatoire,panne,FLP_psig,0,11.508,3.082
+C,foret,Forêt aléatoire,bruit_capteur,Pd_psia,5,10.003,1.576
+C,foret,Forêt aléatoire,panne,Pd_psia,0,47.957,39.53
+C,foret,Forêt aléatoire,bruit_capteur,Pi_psia,5,9.7,1.273
+C,foret,Forêt aléatoire,panne,Pi_psia,0,13.222,4.795
+C,foret,Forêt aléatoire,bruit_capteur,BSW,5,8.708,0.281
+C,foret,Forêt aléatoire,panne,BSW,0,23.27,14.843
+C,foret,Forêt aléatoire,bruit_capteur,Choke,5,8.552,0.126
+C,foret,Forêt aléatoire,panne,Choke,0,10.515,2.088
+C,foret,Forêt aléatoire,bruit_capteur,Freq,5,8.436,0.01
+C,foret,Forêt aléatoire,panne,Freq,0,10.295,1.868
+C,foret,Forêt aléatoire,bruit_capteur,Rate,5,8.925,0.498
+C,foret,Forêt aléatoire,panne,Rate,0,9.52,1.093
+C,extra,Extra-Trees,net,tous,0,7.719,0.0
+C,extra,Extra-Trees,bruit,tous,1,8.03,0.311
+C,extra,Extra-Trees,bruit,tous,2,8.587,0.868
+C,extra,Extra-Trees,bruit,tous,5,10.411,2.692
+C,extra,Extra-Trees,bruit,tous,10,12.943,5.224
+C,extra,Extra-Trees,bruit_capteur,FLP_psig,5,8.22,0.501
+C,extra,Extra-Trees,panne,FLP_psig,0,12.273,4.555
+C,extra,Extra-Trees,bruit_capteur,Pd_psia,5,8.784,1.065
+C,extra,Extra-Trees,panne,Pd_psia,0,44.177,36.458
+C,extra,Extra-Trees,bruit_capteur,Pi_psia,5,9.171,1.452
+C,extra,Extra-Trees,panne,Pi_psia,0,13.378,5.659
+C,extra,Extra-Trees,bruit_capteur,BSW,5,7.777,0.058
+C,extra,Extra-Trees,panne,BSW,0,19.427,11.709
+C,extra,Extra-Trees,bruit_capteur,Choke,5,7.921,0.202
+C,extra,Extra-Trees,panne,Choke,0,11.709,3.99
+C,extra,Extra-Trees,bruit_capteur,Freq,5,7.66,-0.059
+C,extra,Extra-Trees,panne,Freq,0,17.652,9.933
+C,extra,Extra-Trees,bruit_capteur,Rate,5,8.054,0.335
+C,extra,Extra-Trees,panne,Rate,0,8.691,0.972
+C,gbm,Gradient boosting,net,tous,0,8.637,0.0
+C,gbm,Gradient boosting,bruit,tous,1,9.514,0.876
+C,gbm,Gradient boosting,bruit,tous,2,10.124,1.486
+C,gbm,Gradient boosting,bruit,tous,5,11.431,2.793
+C,gbm,Gradient boosting,bruit,tous,10,14.532,5.894
+C,gbm,Gradient boosting,bruit_capteur,FLP_psig,5,9.939,1.302
+C,gbm,Gradient boosting,panne,FLP_psig,0,13.117,4.48
+C,gbm,Gradient boosting,bruit_capteur,Pd_psia,5,9.96,1.322
+C,gbm,Gradient boosting,panne,Pd_psia,0,48.757,40.119
+C,gbm,Gradient boosting,bruit_capteur,Pi_psia,5,9.19,0.552
+C,gbm,Gradient boosting,panne,Pi_psia,0,11.405,2.768
+C,gbm,Gradient boosting,bruit_capteur,BSW,5,9.255,0.618
+C,gbm,Gradient boosting,panne,BSW,0,30.841,22.204
+C,gbm,Gradient boosting,bruit_capteur,Choke,5,8.76,0.123
+C,gbm,Gradient boosting,panne,Choke,0,11.175,2.537
+C,gbm,Gradient boosting,bruit_capteur,Freq,5,8.726,0.089
+C,gbm,Gradient boosting,panne,Freq,0,9.452,0.815
+C,gbm,Gradient boosting,bruit_capteur,Rate,5,9.025,0.388
+C,gbm,Gradient boosting,panne,Rate,0,9.777,1.139
+C,hgb,Boosting par histogrammes,net,tous,0,11.298,0.0
+C,hgb,Boosting par histogrammes,bruit,tous,1,11.751,0.453
+C,hgb,Boosting par histogrammes,bruit,tous,2,11.871,0.573
+C,hgb,Boosting par histogrammes,bruit,tous,5,12.951,1.653
+C,hgb,Boosting par histogrammes,bruit,tous,10,15.112,3.814
+C,hgb,Boosting par histogrammes,bruit_capteur,FLP_psig,5,11.572,0.274
+C,hgb,Boosting par histogrammes,panne,FLP_psig,0,14.347,3.049
+C,hgb,Boosting par histogrammes,bruit_capteur,Pd_psia,5,11.857,0.559
+C,hgb,Boosting par histogrammes,panne,Pd_psia,0,57.617,46.319
+C,hgb,Boosting par histogrammes,bruit_capteur,Pi_psia,5,11.38,0.082
+C,hgb,Boosting par histogrammes,panne,Pi_psia,0,12.893,1.595
+C,hgb,Boosting par histogrammes,bruit_capteur,BSW,5,11.971,0.673
+C,hgb,Boosting par histogrammes,panne,BSW,0,40.272,28.974
+C,hgb,Boosting par histogrammes,bruit_capteur,Choke,5,11.438,0.14
+C,hgb,Boosting par histogrammes,panne,Choke,0,11.912,0.614
+C,hgb,Boosting par histogrammes,bruit_capteur,Freq,5,11.298,0.0
+C,hgb,Boosting par histogrammes,panne,Freq,0,11.298,0.0
+C,hgb,Boosting par histogrammes,bruit_capteur,Rate,5,11.315,0.017
+C,hgb,Boosting par histogrammes,panne,Rate,0,11.398,0.1
+C,mlp,Réseau de neurones,net,tous,0,10.881,0.0
+C,mlp,Réseau de neurones,bruit,tous,1,11.456,0.575
+C,mlp,Réseau de neurones,bruit,tous,2,12.556,1.676
+C,mlp,Réseau de neurones,bruit,tous,5,17.06,6.18
+C,mlp,Réseau de neurones,bruit,tous,10,24.808,13.927
+C,mlp,Réseau de neurones,bruit_capteur,FLP_psig,5,11.241,0.36
+C,mlp,Réseau de neurones,panne,FLP_psig,0,15.383,4.503
+C,mlp,Réseau de neurones,bruit_capteur,Pd_psia,5,13.132,2.252
+C,mlp,Réseau de neurones,panne,Pd_psia,0,68.925,58.045
+C,mlp,Réseau de neurones,bruit_capteur,Pi_psia,5,14.317,3.436
+C,mlp,Réseau de neurones,panne,Pi_psia,0,43.218,32.337
+C,mlp,Réseau de neurones,bruit_capteur,BSW,5,10.883,0.003
+C,mlp,Réseau de neurones,panne,BSW,0,16.226,5.345
+C,mlp,Réseau de neurones,bruit_capteur,Choke,5,11.224,0.343
+C,mlp,Réseau de neurones,panne,Choke,0,19.776,8.896
+C,mlp,Réseau de neurones,bruit_capteur,Freq,5,12.279,1.399
+C,mlp,Réseau de neurones,panne,Freq,0,84.128,73.247
+C,mlp,Réseau de neurones,bruit_capteur,Rate,5,12.062,1.181
+C,mlp,Réseau de neurones,panne,Rate,0,55.821,44.94

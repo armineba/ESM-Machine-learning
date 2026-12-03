@@ -201,6 +201,7 @@
     T.axeY(svg, y, m.g, w - m.d, { titre: o.yTitre, format: fmtAxe, ticks: o.ticksY });
     if (o.ordinal) svg.append('g').attr('class', 'tb-axe').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickSizeOuter(0).tickFormat(o.formatX || String));
     else T.axeX(svg, x, h - m.b, { titre: o.xTitre, format: o.formatX || fmtAxe, ticks: o.ticksX });
+    if (o.ordinal && o.xTitre) svg.append('text').attr('class', 'tb-axe-titre').attr('x', w - m.d).attr('y', h - 6).attr('text-anchor', 'end').text(o.xTitre);
     if (o.zero) svg.append('line').attr('class', 'tb-repere').attr('x1', m.g).attr('x2', w - m.d).attr('y1', y(0)).attr('y2', y(0));
     const tri = [...series].sort((a, b) => !!a.accent - !!b.accent), masque = 'tb-m' + Math.random().toString(36).slice(2, 9);
     svg.append('clipPath').attr('id', masque).append('rect').attr('x', m.g).attr('y', m.h - 4).attr('width', w - m.d - m.g + 6).attr('height', h - m.b - m.h + 8);

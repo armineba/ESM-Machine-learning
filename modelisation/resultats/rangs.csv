@@ -1,0 +1,529 @@
+groupe,modele,nom,ordre,critere,unite,valeur,rang
+A,lineaire,Régression linéaire,0,Erreur en régime connu,psi,12.262,14.0
+A,lineaire,Régression linéaire,1,Erreur en régime à venir,psi,23.229,11.0
+A,lineaire,Régression linéaire,2,Pire journée sur dix (test),psi,47.375,14.0
+A,lineaire,Régression linéaire,3,"Biais, en valeur absolue",psi,3.347,9.0
+A,lineaire,Régression linéaire,4,Surapprentissage : test moins apprentissage,psi,3.552,10.0
+A,lineaire,Régression linéaire,5,Perte en régime à venir,psi,10.967,5.0
+A,lineaire,Régression linéaire,6,Irrégularité entre fenêtres,psi,31.02,7.0
+A,lineaire,Régression linéaire,7,Intervalle à 90 % : points manquants,points,16.824,3.0
+A,lineaire,Régression linéaire,8,Mémoire des résidus,corrélation,0.942,14.0
+A,lineaire,Régression linéaire,9,Temps d’apprentissage,s,0.051,8.0
+A,ridge,Ridge,0,Erreur en régime connu,psi,12.263,15.0
+A,ridge,Ridge,1,Erreur en régime à venir,psi,23.032,10.0
+A,ridge,Ridge,2,Pire journée sur dix (test),psi,47.382,15.0
+A,ridge,Ridge,3,"Biais, en valeur absolue",psi,3.347,9.0
+A,ridge,Ridge,4,Surapprentissage : test moins apprentissage,psi,3.553,11.0
+A,ridge,Ridge,5,Perte en régime à venir,psi,10.769,4.0
+A,ridge,Ridge,6,Irrégularité entre fenêtres,psi,31.115,8.0
+A,ridge,Ridge,7,Intervalle à 90 % : points manquants,points,16.824,3.0
+A,ridge,Ridge,8,Mémoire des résidus,corrélation,0.942,14.0
+A,ridge,Ridge,9,Temps d’apprentissage,s,0.034,7.0
+A,elastic,Elastic Net,0,Erreur en régime connu,psi,12.502,16.0
+A,elastic,Elastic Net,1,Erreur en régime à venir,psi,22.087,6.0
+A,elastic,Elastic Net,2,Pire journée sur dix (test),psi,48.666,16.0
+A,elastic,Elastic Net,3,"Biais, en valeur absolue",psi,3.356,11.0
+A,elastic,Elastic Net,4,Surapprentissage : test moins apprentissage,psi,3.743,13.0
+A,elastic,Elastic Net,5,Perte en régime à venir,psi,9.585,3.0
+A,elastic,Elastic Net,6,Irrégularité entre fenêtres,psi,32.348,9.0
+A,elastic,Elastic Net,7,Intervalle à 90 % : points manquants,points,16.824,3.0
+A,elastic,Elastic Net,8,Mémoire des résidus,corrélation,0.944,16.0
+A,elastic,Elastic Net,9,Temps d’apprentissage,s,0.007,2.0
+A,huber,Huber (robuste),0,Erreur en régime connu,psi,10.984,13.0
+A,huber,Huber (robuste),1,Erreur en régime à venir,psi,19.542,4.0
+A,huber,Huber (robuste),2,Pire journée sur dix (test),psi,33.754,13.0
+A,huber,Huber (robuste),3,"Biais, en valeur absolue",psi,3.055,8.0
+A,huber,Huber (robuste),4,Surapprentissage : test moins apprentissage,psi,2.677,6.0
+A,huber,Huber (robuste),5,Perte en régime à venir,psi,8.558,2.0
+A,huber,Huber (robuste),6,Irrégularité entre fenêtres,psi,30.969,6.0
+A,huber,Huber (robuste),7,Intervalle à 90 % : points manquants,points,17.253,7.0
+A,huber,Huber (robuste),8,Mémoire des résidus,corrélation,0.847,12.0
+A,huber,Huber (robuste),9,Temps d’apprentissage,s,0.013,6.0
+A,poly2,"Polynomiale, degré 2",0,Erreur en régime connu,psi,6.638,10.0
+A,poly2,"Polynomiale, degré 2",1,Erreur en régime à venir,psi,22.159,7.0
+A,poly2,"Polynomiale, degré 2",2,Pire journée sur dix (test),psi,21.797,7.0
+A,poly2,"Polynomiale, degré 2",3,"Biais, en valeur absolue",psi,3.785,14.0
+A,poly2,"Polynomiale, degré 2",4,Surapprentissage : test moins apprentissage,psi,2.153,2.0
+A,poly2,"Polynomiale, degré 2",5,Perte en régime à venir,psi,15.521,8.0
+A,poly2,"Polynomiale, degré 2",6,Irrégularité entre fenêtres,psi,42.56,14.0
+A,poly2,"Polynomiale, degré 2",7,Intervalle à 90 % : points manquants,points,25.622,14.0
+A,poly2,"Polynomiale, degré 2",8,Mémoire des résidus,corrélation,0.845,11.0
+A,poly2,"Polynomiale, degré 2",9,Temps d’apprentissage,s,0.012,5.0
+A,splines,Splines additives,0,Erreur en régime connu,psi,7.305,12.0
+A,splines,Splines additives,1,Erreur en régime à venir,psi,14.97,1.0
+A,splines,Splines additives,2,Pire journée sur dix (test),psi,21.974,8.0
+A,splines,Splines additives,3,"Biais, en valeur absolue",psi,3.573,13.0
+A,splines,Splines additives,4,Surapprentissage : test moins apprentissage,psi,2.467,3.0
+A,splines,Splines additives,5,Perte en régime à venir,psi,7.665,1.0
+A,splines,Splines additives,6,Irrégularité entre fenêtres,psi,23.256,2.0
+A,splines,Splines additives,7,Intervalle à 90 % : points manquants,points,8.777,2.0
+A,splines,Splines additives,8,Mémoire des résidus,corrélation,0.868,13.0
+A,splines,Splines additives,9,Temps d’apprentissage,s,0.011,3.0
+A,knn,k plus proches voisins,0,Erreur en régime connu,psi,6.164,9.0
+A,knn,k plus proches voisins,1,Erreur en régime à venir,psi,23.989,13.0
+A,knn,k plus proches voisins,2,Pire journée sur dix (test),psi,21.577,6.0
+A,knn,k plus proches voisins,3,"Biais, en valeur absolue",psi,3.539,12.0
+A,knn,k plus proches voisins,4,Surapprentissage : test moins apprentissage,psi,3.138,7.0
+A,knn,k plus proches voisins,5,Perte en régime à venir,psi,17.825,13.0
+A,knn,k plus proches voisins,6,Irrégularité entre fenêtres,psi,37.923,12.0
+A,knn,k plus proches voisins,7,Intervalle à 90 % : points manquants,points,21.974,12.0
+A,knn,k plus proches voisins,8,Mémoire des résidus,corrélation,0.824,8.0
+A,knn,k plus proches voisins,9,Temps d’apprentissage,s,0.011,3.0
+A,svr,"SVR, noyau RBF",0,Erreur en régime connu,psi,5.836,3.0
+A,svr,"SVR, noyau RBF",1,Erreur en régime à venir,psi,26.383,15.0
+A,svr,"SVR, noyau RBF",2,Pire journée sur dix (test),psi,23.778,9.0
+A,svr,"SVR, noyau RBF",3,"Biais, en valeur absolue",psi,4.236,15.0
+A,svr,"SVR, noyau RBF",4,Surapprentissage : test moins apprentissage,psi,3.191,8.0
+A,svr,"SVR, noyau RBF",5,Perte en régime à venir,psi,20.547,15.0
+A,svr,"SVR, noyau RBF",6,Irrégularité entre fenêtres,psi,37.76,11.0
+A,svr,"SVR, noyau RBF",7,Intervalle à 90 % : points manquants,points,46.009,16.0
+A,svr,"SVR, noyau RBF",8,Mémoire des résidus,corrélation,0.808,5.0
+A,svr,"SVR, noyau RBF",9,Temps d’apprentissage,s,0.254,9.0
+A,gp,Processus gaussien,0,Erreur en régime connu,psi,6.769,11.0
+A,gp,Processus gaussien,1,Erreur en régime à venir,psi,23.538,12.0
+A,gp,Processus gaussien,2,Pire journée sur dix (test),psi,23.812,10.0
+A,gp,Processus gaussien,3,"Biais, en valeur absolue",psi,4.239,16.0
+A,gp,Processus gaussien,4,Surapprentissage : test moins apprentissage,psi,4.018,15.0
+A,gp,Processus gaussien,5,Perte en régime à venir,psi,16.769,11.0
+A,gp,Processus gaussien,6,Irrégularité entre fenêtres,psi,44.787,15.0
+A,gp,Processus gaussien,7,Intervalle à 90 % : points manquants,points,3.305,1.0
+A,gp,Processus gaussien,8,Mémoire des résidus,corrélation,0.8,4.0
+A,gp,Processus gaussien,9,Temps d’apprentissage,s,1.825,16.0
+A,arbre,Arbre de décision,0,Erreur en régime connu,psi,4.644,1.0
+A,arbre,Arbre de décision,1,Erreur en régime à venir,psi,20.619,5.0
+A,arbre,Arbre de décision,2,Pire journée sur dix (test),psi,12.553,1.0
+A,arbre,Arbre de décision,3,"Biais, en valeur absolue",psi,1.943,1.0
+A,arbre,Arbre de décision,4,Surapprentissage : test moins apprentissage,psi,1.672,1.0
+A,arbre,Arbre de décision,5,Perte en régime à venir,psi,15.975,9.0
+A,arbre,Arbre de décision,6,Irrégularité entre fenêtres,psi,30.787,5.0
+A,arbre,Arbre de décision,7,Intervalle à 90 % : points manquants,points,16.824,3.0
+A,arbre,Arbre de décision,8,Mémoire des résidus,corrélation,0.69,1.0
+A,arbre,Arbre de décision,9,Temps d’apprentissage,s,0.005,1.0
+A,foret,Forêt aléatoire,0,Erreur en régime connu,psi,5.141,2.0
+A,foret,Forêt aléatoire,1,Erreur en régime à venir,psi,22.189,8.0
+A,foret,Forêt aléatoire,2,Pire journée sur dix (test),psi,16.574,2.0
+A,foret,Forêt aléatoire,3,"Biais, en valeur absolue",psi,2.431,4.0
+A,foret,Forêt aléatoire,4,Surapprentissage : test moins apprentissage,psi,3.726,12.0
+A,foret,Forêt aléatoire,5,Perte en régime à venir,psi,17.048,12.0
+A,foret,Forêt aléatoire,6,Irrégularité entre fenêtres,psi,30.061,4.0
+A,foret,Forêt aléatoire,7,Intervalle à 90 % : points manquants,points,18.004,8.0
+A,foret,Forêt aléatoire,8,Mémoire des résidus,corrélation,0.781,3.0
+A,foret,Forêt aléatoire,9,Temps d’apprentissage,s,0.605,15.0
+A,extra,Extra-Trees,0,Erreur en régime connu,psi,5.897,5.0
+A,extra,Extra-Trees,1,Erreur en régime à venir,psi,22.397,9.0
+A,extra,Extra-Trees,2,Pire journée sur dix (test),psi,23.864,11.0
+A,extra,Extra-Trees,3,"Biais, en valeur absolue",psi,2.169,3.0
+A,extra,Extra-Trees,4,Surapprentissage : test moins apprentissage,psi,5.773,16.0
+A,extra,Extra-Trees,5,Perte en régime à venir,psi,16.5,10.0
+A,extra,Extra-Trees,6,Irrégularité entre fenêtres,psi,35.291,10.0
+A,extra,Extra-Trees,7,Intervalle à 90 % : points manquants,points,18.97,9.0
+A,extra,Extra-Trees,8,Mémoire des résidus,corrélation,0.815,7.0
+A,extra,Extra-Trees,9,Temps d’apprentissage,s,0.275,10.0
+A,gbm,Gradient boosting,0,Erreur en régime connu,psi,5.86,4.0
+A,gbm,Gradient boosting,1,Erreur en régime à venir,psi,18.319,3.0
+A,gbm,Gradient boosting,2,Pire journée sur dix (test),psi,17.276,3.0
+A,gbm,Gradient boosting,3,"Biais, en valeur absolue",psi,2.007,2.0
+A,gbm,Gradient boosting,4,Surapprentissage : test moins apprentissage,psi,3.34,9.0
+A,gbm,Gradient boosting,5,Perte en régime à venir,psi,12.459,7.0
+A,gbm,Gradient boosting,6,Irrégularité entre fenêtres,psi,22.691,1.0
+A,gbm,Gradient boosting,7,Intervalle à 90 % : points manquants,points,20.472,11.0
+A,gbm,Gradient boosting,8,Mémoire des résidus,corrélation,0.766,2.0
+A,gbm,Gradient boosting,9,Temps d’apprentissage,s,0.576,13.0
+A,hgb,Boosting par histogrammes,0,Erreur en régime connu,psi,6.146,8.0
+A,hgb,Boosting par histogrammes,1,Erreur en régime à venir,psi,25.759,14.0
+A,hgb,Boosting par histogrammes,2,Pire journée sur dix (test),psi,18.903,4.0
+A,hgb,Boosting par histogrammes,3,"Biais, en valeur absolue",psi,2.657,5.0
+A,hgb,Boosting par histogrammes,4,Surapprentissage : test moins apprentissage,psi,3.876,14.0
+A,hgb,Boosting par histogrammes,5,Perte en régime à venir,psi,19.613,14.0
+A,hgb,Boosting par histogrammes,6,Irrégularité entre fenêtres,psi,38.937,13.0
+A,hgb,Boosting par histogrammes,7,Intervalle à 90 % : points manquants,points,20.257,10.0
+A,hgb,Boosting par histogrammes,8,Mémoire des résidus,corrélation,0.815,6.0
+A,hgb,Boosting par histogrammes,9,Temps d’apprentissage,s,0.538,12.0
+A,mlp,Réseau de neurones,0,Erreur en régime connu,psi,5.925,7.0
+A,mlp,Réseau de neurones,1,Erreur en régime à venir,psi,41.396,16.0
+A,mlp,Réseau de neurones,2,Pire journée sur dix (test),psi,23.879,12.0
+A,mlp,Réseau de neurones,3,"Biais, en valeur absolue",psi,2.98,7.0
+A,mlp,Réseau de neurones,4,Surapprentissage : test moins apprentissage,psi,2.492,4.0
+A,mlp,Réseau de neurones,5,Perte en régime à venir,psi,35.471,16.0
+A,mlp,Réseau de neurones,6,Irrégularité entre fenêtres,psi,87.48,16.0
+A,mlp,Réseau de neurones,7,Intervalle à 90 % : points manquants,points,31.202,15.0
+A,mlp,Réseau de neurones,8,Mémoire des résidus,corrélation,0.831,10.0
+A,mlp,Réseau de neurones,9,Temps d’apprentissage,s,0.498,11.0
+A,melange,Mélange linéaire + arbres,0,Erreur en régime connu,psi,5.9,6.0
+A,melange,Mélange linéaire + arbres,1,Erreur en régime à venir,psi,18.02,2.0
+A,melange,Mélange linéaire + arbres,2,Pire journée sur dix (test),psi,21.153,5.0
+A,melange,Mélange linéaire + arbres,3,"Biais, en valeur absolue",psi,2.896,6.0
+A,melange,Mélange linéaire + arbres,4,Surapprentissage : test moins apprentissage,psi,2.602,5.0
+A,melange,Mélange linéaire + arbres,5,Perte en régime à venir,psi,12.12,6.0
+A,melange,Mélange linéaire + arbres,6,Irrégularité entre fenêtres,psi,25.402,3.0
+A,melange,Mélange linéaire + arbres,7,Intervalle à 90 % : points manquants,points,22.082,13.0
+A,melange,Mélange linéaire + arbres,8,Mémoire des résidus,corrélation,0.826,9.0
+A,melange,Mélange linéaire + arbres,9,Temps d’apprentissage,s,0.588,14.0
+B,lineaire,Régression linéaire,0,Erreur en régime connu,psi,8.034,14.0
+B,lineaire,Régression linéaire,1,Erreur en régime à venir,psi,12.613,4.0
+B,lineaire,Régression linéaire,2,Pire journée sur dix (test),psi,20.008,15.0
+B,lineaire,Régression linéaire,3,"Biais, en valeur absolue",psi,0.732,10.0
+B,lineaire,Régression linéaire,4,Surapprentissage : test moins apprentissage,psi,1.658,6.0
+B,lineaire,Régression linéaire,5,Perte en régime à venir,psi,4.579,3.0
+B,lineaire,Régression linéaire,6,Irrégularité entre fenêtres,psi,18.006,3.0
+B,lineaire,Régression linéaire,7,Intervalle à 90 % : points manquants,points,25.23,6.0
+B,lineaire,Régression linéaire,8,Mémoire des résidus,corrélation,0.848,13.0
+B,lineaire,Régression linéaire,9,Temps d’apprentissage,s,0.009,2.0
+B,ridge,Ridge,0,Erreur en régime connu,psi,8.038,15.0
+B,ridge,Ridge,1,Erreur en régime à venir,psi,12.618,5.0
+B,ridge,Ridge,2,Pire journée sur dix (test),psi,20.007,14.0
+B,ridge,Ridge,3,"Biais, en valeur absolue",psi,0.731,9.0
+B,ridge,Ridge,4,Surapprentissage : test moins apprentissage,psi,1.661,7.0
+B,ridge,Ridge,5,Perte en régime à venir,psi,4.58,4.0
+B,ridge,Ridge,6,Irrégularité entre fenêtres,psi,18.009,4.0
+B,ridge,Ridge,7,Intervalle à 90 % : points manquants,points,25.209,5.0
+B,ridge,Ridge,8,Mémoire des résidus,corrélation,0.848,13.0
+B,ridge,Ridge,9,Temps d’apprentissage,s,0.016,8.0
+B,elastic,Elastic Net,0,Erreur en régime connu,psi,9.862,16.0
+B,elastic,Elastic Net,1,Erreur en régime à venir,psi,14.866,12.0
+B,elastic,Elastic Net,2,Pire journée sur dix (test),psi,20.438,16.0
+B,elastic,Elastic Net,3,"Biais, en valeur absolue",psi,0.178,3.0
+B,elastic,Elastic Net,4,Surapprentissage : test moins apprentissage,psi,2.772,13.0
+B,elastic,Elastic Net,5,Perte en régime à venir,psi,5.004,5.0
+B,elastic,Elastic Net,6,Irrégularité entre fenêtres,psi,18.621,6.0
+B,elastic,Elastic Net,7,Intervalle à 90 % : points manquants,points,23.499,4.0
+B,elastic,Elastic Net,8,Mémoire des résidus,corrélation,0.862,15.0
+B,elastic,Elastic Net,9,Temps d’apprentissage,s,0.01,3.0
+B,huber,Huber (robuste),0,Erreur en régime connu,psi,7.326,12.0
+B,huber,Huber (robuste),1,Erreur en régime à venir,psi,11.311,1.0
+B,huber,Huber (robuste),2,Pire journée sur dix (test),psi,19.202,13.0
+B,huber,Huber (robuste),3,"Biais, en valeur absolue",psi,1.871,16.0
+B,huber,Huber (robuste),4,Surapprentissage : test moins apprentissage,psi,1.377,2.0
+B,huber,Huber (robuste),5,Perte en régime à venir,psi,3.985,2.0
+B,huber,Huber (robuste),6,Irrégularité entre fenêtres,psi,17.035,2.0
+B,huber,Huber (robuste),7,Intervalle à 90 % : points manquants,points,21.443,3.0
+B,huber,Huber (robuste),8,Mémoire des résidus,corrélation,0.874,16.0
+B,huber,Huber (robuste),9,Temps d’apprentissage,s,0.015,7.0
+B,poly2,"Polynomiale, degré 2",0,Erreur en régime connu,psi,5.212,9.0
+B,poly2,"Polynomiale, degré 2",1,Erreur en régime à venir,psi,33.264,16.0
+B,poly2,"Polynomiale, degré 2",2,Pire journée sur dix (test),psi,11.087,8.0
+B,poly2,"Polynomiale, degré 2",3,"Biais, en valeur absolue",psi,0.112,1.0
+B,poly2,"Polynomiale, degré 2",4,Surapprentissage : test moins apprentissage,psi,0.911,1.0
+B,poly2,"Polynomiale, degré 2",5,Perte en régime à venir,psi,28.052,16.0
+B,poly2,"Polynomiale, degré 2",6,Irrégularité entre fenêtres,psi,155.53,16.0
+B,poly2,"Polynomiale, degré 2",7,Intervalle à 90 % : points manquants,points,17.959,2.0
+B,poly2,"Polynomiale, degré 2",8,Mémoire des résidus,corrélation,0.674,7.0
+B,poly2,"Polynomiale, degré 2",9,Temps d’apprentissage,s,0.01,3.0
+B,splines,Splines additives,0,Erreur en régime connu,psi,7.794,13.0
+B,splines,Splines additives,1,Erreur en régime à venir,psi,11.633,2.0
+B,splines,Splines additives,2,Pire journée sur dix (test),psi,13.366,10.0
+B,splines,Splines additives,3,"Biais, en valeur absolue",psi,0.238,4.0
+B,splines,Splines additives,4,Surapprentissage : test moins apprentissage,psi,2.773,14.0
+B,splines,Splines additives,5,Perte en régime à venir,psi,3.839,1.0
+B,splines,Splines additives,6,Irrégularité entre fenêtres,psi,16.469,1.0
+B,splines,Splines additives,7,Intervalle à 90 % : points manquants,points,13.566,1.0
+B,splines,Splines additives,8,Mémoire des résidus,corrélation,0.657,6.0
+B,splines,Splines additives,9,Temps d’apprentissage,s,0.014,6.0
+B,knn,k plus proches voisins,0,Erreur en régime connu,psi,3.887,3.0
+B,knn,k plus proches voisins,1,Erreur en régime à venir,psi,12.25,3.0
+B,knn,k plus proches voisins,2,Pire journée sur dix (test),psi,8.449,4.0
+B,knn,k plus proches voisins,3,"Biais, en valeur absolue",psi,0.128,2.0
+B,knn,k plus proches voisins,4,Surapprentissage : test moins apprentissage,psi,3.874,15.0
+B,knn,k plus proches voisins,5,Perte en régime à venir,psi,8.363,7.0
+B,knn,k plus proches voisins,6,Irrégularité entre fenêtres,psi,18.379,5.0
+B,knn,k plus proches voisins,7,Intervalle à 90 % : points manquants,points,44.274,15.0
+B,knn,k plus proches voisins,8,Mémoire des résidus,corrélation,0.431,3.0
+B,knn,k plus proches voisins,9,Temps d’apprentissage,s,0.012,5.0
+B,svr,"SVR, noyau RBF",0,Erreur en régime connu,psi,3.734,2.0
+B,svr,"SVR, noyau RBF",1,Erreur en régime à venir,psi,15.727,13.0
+B,svr,"SVR, noyau RBF",2,Pire journée sur dix (test),psi,6.773,1.0
+B,svr,"SVR, noyau RBF",3,"Biais, en valeur absolue",psi,0.737,11.0
+B,svr,"SVR, noyau RBF",4,Surapprentissage : test moins apprentissage,psi,1.521,5.0
+B,svr,"SVR, noyau RBF",5,Perte en régime à venir,psi,11.993,13.0
+B,svr,"SVR, noyau RBF",6,Irrégularité entre fenêtres,psi,35.615,14.0
+B,svr,"SVR, noyau RBF",7,Intervalle à 90 % : points manquants,points,34.882,11.0
+B,svr,"SVR, noyau RBF",8,Mémoire des résidus,corrélation,0.245,1.0
+B,svr,"SVR, noyau RBF",9,Temps d’apprentissage,s,1.255,13.0
+B,gp,Processus gaussien,0,Erreur en régime connu,psi,6.789,11.0
+B,gp,Processus gaussien,1,Erreur en régime à venir,psi,20.414,14.0
+B,gp,Processus gaussien,2,Pire journée sur dix (test),psi,14.893,12.0
+B,gp,Processus gaussien,3,"Biais, en valeur absolue",psi,0.809,13.0
+B,gp,Processus gaussien,4,Surapprentissage : test moins apprentissage,psi,4.335,16.0
+B,gp,Processus gaussien,5,Perte en régime à venir,psi,13.625,14.0
+B,gp,Processus gaussien,6,Irrégularité entre fenêtres,psi,30.303,13.0
+B,gp,Processus gaussien,7,Intervalle à 90 % : points manquants,points,25.945,7.0
+B,gp,Processus gaussien,8,Mémoire des résidus,corrélation,0.727,11.0
+B,gp,Processus gaussien,9,Temps d’apprentissage,s,2.142,15.0
+B,arbre,Arbre de décision,0,Erreur en régime connu,psi,5.667,10.0
+B,arbre,Arbre de décision,1,Erreur en régime à venir,psi,14.731,11.0
+B,arbre,Arbre de décision,2,Pire journée sur dix (test),psi,13.406,11.0
+B,arbre,Arbre de décision,3,"Biais, en valeur absolue",psi,1.23,15.0
+B,arbre,Arbre de décision,4,Surapprentissage : test moins apprentissage,psi,1.9,8.0
+B,arbre,Arbre de décision,5,Perte en régime à venir,psi,9.064,9.0
+B,arbre,Arbre de décision,6,Irrégularité entre fenêtres,psi,25.761,11.0
+B,arbre,Arbre de décision,7,Intervalle à 90 % : points manquants,points,31.961,8.0
+B,arbre,Arbre de décision,8,Mémoire des résidus,corrélation,0.689,8.0
+B,arbre,Arbre de décision,9,Temps d’apprentissage,s,0.007,1.0
+B,foret,Forêt aléatoire,0,Erreur en régime connu,psi,4.4,6.0
+B,foret,Forêt aléatoire,1,Erreur en régime à venir,psi,13.735,9.0
+B,foret,Forêt aléatoire,2,Pire journée sur dix (test),psi,11.418,9.0
+B,foret,Forêt aléatoire,3,"Biais, en valeur absolue",psi,0.696,8.0
+B,foret,Forêt aléatoire,4,Surapprentissage : test moins apprentissage,psi,1.918,9.0
+B,foret,Forêt aléatoire,5,Perte en régime à venir,psi,9.335,10.0
+B,foret,Forêt aléatoire,6,Irrégularité entre fenêtres,psi,24.909,10.0
+B,foret,Forêt aléatoire,7,Intervalle à 90 % : points manquants,points,33.995,10.0
+B,foret,Forêt aléatoire,8,Mémoire des résidus,corrélation,0.699,10.0
+B,foret,Forêt aléatoire,9,Temps d’apprentissage,s,1.45,14.0
+B,extra,Extra-Trees,0,Erreur en régime connu,psi,3.889,4.0
+B,extra,Extra-Trees,1,Erreur en régime à venir,psi,13.336,7.0
+B,extra,Extra-Trees,2,Pire journée sur dix (test),psi,7.742,3.0
+B,extra,Extra-Trees,3,"Biais, en valeur absolue",psi,0.616,7.0
+B,extra,Extra-Trees,4,Surapprentissage : test moins apprentissage,psi,2.192,10.0
+B,extra,Extra-Trees,5,Perte en régime à venir,psi,9.447,11.0
+B,extra,Extra-Trees,6,Irrégularité entre fenêtres,psi,22.353,7.0
+B,extra,Extra-Trees,7,Intervalle à 90 % : points manquants,points,43.581,14.0
+B,extra,Extra-Trees,8,Mémoire des résidus,corrélation,0.636,5.0
+B,extra,Extra-Trees,9,Temps d’apprentissage,s,0.633,10.0
+B,gbm,Gradient boosting,0,Erreur en régime connu,psi,4.536,7.0
+B,gbm,Gradient boosting,1,Erreur en régime à venir,psi,12.938,6.0
+B,gbm,Gradient boosting,2,Pire journée sur dix (test),psi,8.768,6.0
+B,gbm,Gradient boosting,3,"Biais, en valeur absolue",psi,0.386,6.0
+B,gbm,Gradient boosting,4,Surapprentissage : test moins apprentissage,psi,2.6,12.0
+B,gbm,Gradient boosting,5,Perte en régime à venir,psi,8.402,8.0
+B,gbm,Gradient boosting,6,Irrégularité entre fenêtres,psi,22.64,8.0
+B,gbm,Gradient boosting,7,Intervalle à 90 % : points manquants,points,45.421,16.0
+B,gbm,Gradient boosting,8,Mémoire des résidus,corrélation,0.599,4.0
+B,gbm,Gradient boosting,9,Temps d’apprentissage,s,0.903,12.0
+B,hgb,Boosting par histogrammes,0,Erreur en régime connu,psi,5.015,8.0
+B,hgb,Boosting par histogrammes,1,Erreur en régime à venir,psi,13.367,8.0
+B,hgb,Boosting par histogrammes,2,Pire journée sur dix (test),psi,11.051,7.0
+B,hgb,Boosting par histogrammes,3,"Biais, en valeur absolue",psi,0.759,12.0
+B,hgb,Boosting par histogrammes,4,Surapprentissage : test moins apprentissage,psi,2.232,11.0
+B,hgb,Boosting par histogrammes,5,Perte en régime à venir,psi,8.352,6.0
+B,hgb,Boosting par histogrammes,6,Irrégularité entre fenêtres,psi,22.75,9.0
+B,hgb,Boosting par histogrammes,7,Intervalle à 90 % : points manquants,points,39.578,13.0
+B,hgb,Boosting par histogrammes,8,Mémoire des résidus,corrélation,0.736,12.0
+B,hgb,Boosting par histogrammes,9,Temps d’apprentissage,s,0.1,9.0
+B,mlp,Réseau de neurones,0,Erreur en régime connu,psi,3.381,1.0
+B,mlp,Réseau de neurones,1,Erreur en régime à venir,psi,13.941,10.0
+B,mlp,Réseau de neurones,2,Pire journée sur dix (test),psi,6.835,2.0
+B,mlp,Réseau de neurones,3,"Biais, en valeur absolue",psi,0.909,14.0
+B,mlp,Réseau de neurones,4,Surapprentissage : test moins apprentissage,psi,1.494,4.0
+B,mlp,Réseau de neurones,5,Perte en régime à venir,psi,10.56,12.0
+B,mlp,Réseau de neurones,6,Irrégularité entre fenêtres,psi,28.155,12.0
+B,mlp,Réseau de neurones,7,Intervalle à 90 % : points manquants,points,36.96,12.0
+B,mlp,Réseau de neurones,8,Mémoire des résidus,corrélation,0.375,2.0
+B,mlp,Réseau de neurones,9,Temps d’apprentissage,s,3.399,16.0
+B,melange,Mélange linéaire + arbres,0,Erreur en régime connu,psi,4.22,5.0
+B,melange,Mélange linéaire + arbres,1,Erreur en régime à venir,psi,20.765,15.0
+B,melange,Mélange linéaire + arbres,2,Pire journée sur dix (test),psi,8.584,5.0
+B,melange,Mélange linéaire + arbres,3,"Biais, en valeur absolue",psi,0.252,5.0
+B,melange,Mélange linéaire + arbres,4,Surapprentissage : test moins apprentissage,psi,1.45,3.0
+B,melange,Mélange linéaire + arbres,5,Perte en régime à venir,psi,16.545,15.0
+B,melange,Mélange linéaire + arbres,6,Irrégularité entre fenêtres,psi,77.368,15.0
+B,melange,Mélange linéaire + arbres,7,Intervalle à 90 % : points manquants,points,32.934,9.0
+B,melange,Mélange linéaire + arbres,8,Mémoire des résidus,corrélation,0.692,9.0
+B,melange,Mélange linéaire + arbres,9,Temps d’apprentissage,s,0.642,11.0
+C,lineaire,Régression linéaire,0,Erreur en régime connu,psi,15.132,16.0
+C,lineaire,Régression linéaire,1,Erreur en régime à venir,psi,25.25,4.0
+C,lineaire,Régression linéaire,2,Pire journée sur dix (test),psi,33.282,15.0
+C,lineaire,Régression linéaire,3,"Biais, en valeur absolue",psi,3.325,14.0
+C,lineaire,Régression linéaire,4,Surapprentissage : test moins apprentissage,psi,3.676,6.0
+C,lineaire,Régression linéaire,5,Perte en régime à venir,psi,10.118,3.0
+C,lineaire,Régression linéaire,6,Irrégularité entre fenêtres,psi,24.037,11.0
+C,lineaire,Régression linéaire,7,Intervalle à 90 % : points manquants,points,21.558,2.0
+C,lineaire,Régression linéaire,8,Mémoire des résidus,corrélation,0.887,16.0
+C,lineaire,Régression linéaire,9,Temps d’apprentissage,s,0.009,3.0
+C,ridge,Ridge,0,Erreur en régime connu,psi,13.147,12.0
+C,ridge,Ridge,1,Erreur en régime à venir,psi,22.204,2.0
+C,ridge,Ridge,2,Pire journée sur dix (test),psi,29.678,11.0
+C,ridge,Ridge,3,"Biais, en valeur absolue",psi,2.028,7.0
+C,ridge,Ridge,4,Surapprentissage : test moins apprentissage,psi,0.908,2.0
+C,ridge,Ridge,5,Perte en régime à venir,psi,9.057,2.0
+C,ridge,Ridge,6,Irrégularité entre fenêtres,psi,15.486,2.0
+C,ridge,Ridge,7,Intervalle à 90 % : points manquants,points,26.604,6.0
+C,ridge,Ridge,8,Mémoire des résidus,corrélation,0.801,8.0
+C,ridge,Ridge,9,Temps d’apprentissage,s,0.009,3.0
+C,elastic,Elastic Net,0,Erreur en régime connu,psi,13.054,11.0
+C,elastic,Elastic Net,1,Erreur en régime à venir,psi,23.765,3.0
+C,elastic,Elastic Net,2,Pire journée sur dix (test),psi,28.314,10.0
+C,elastic,Elastic Net,3,"Biais, en valeur absolue",psi,1.801,6.0
+C,elastic,Elastic Net,4,Surapprentissage : test moins apprentissage,psi,0.606,1.0
+C,elastic,Elastic Net,5,Perte en régime à venir,psi,10.711,4.0
+C,elastic,Elastic Net,6,Irrégularité entre fenêtres,psi,19.828,6.0
+C,elastic,Elastic Net,7,Intervalle à 90 % : points manquants,points,24.642,4.0
+C,elastic,Elastic Net,8,Mémoire des résidus,corrélation,0.785,6.0
+C,elastic,Elastic Net,9,Temps d’apprentissage,s,0.009,3.0
+C,huber,Huber (robuste),0,Erreur en régime connu,psi,13.508,14.0
+C,huber,Huber (robuste),1,Erreur en régime à venir,psi,20.945,1.0
+C,huber,Huber (robuste),2,Pire journée sur dix (test),psi,30.234,12.0
+C,huber,Huber (robuste),3,"Biais, en valeur absolue",psi,2.509,11.0
+C,huber,Huber (robuste),4,Surapprentissage : test moins apprentissage,psi,1.593,3.0
+C,huber,Huber (robuste),5,Perte en régime à venir,psi,7.437,1.0
+C,huber,Huber (robuste),6,Irrégularité entre fenêtres,psi,15.23,1.0
+C,huber,Huber (robuste),7,Intervalle à 90 % : points manquants,points,21.998,3.0
+C,huber,Huber (robuste),8,Mémoire des résidus,corrélation,0.795,7.0
+C,huber,Huber (robuste),9,Temps d’apprentissage,s,0.027,8.0
+C,poly2,"Polynomiale, degré 2",0,Erreur en régime connu,psi,13.279,13.0
+C,poly2,"Polynomiale, degré 2",1,Erreur en régime à venir,psi,34.756,15.0
+C,poly2,"Polynomiale, degré 2",2,Pire journée sur dix (test),psi,23.219,6.0
+C,poly2,"Polynomiale, degré 2",3,"Biais, en valeur absolue",psi,2.65,12.0
+C,poly2,"Polynomiale, degré 2",4,Surapprentissage : test moins apprentissage,psi,2.299,5.0
+C,poly2,"Polynomiale, degré 2",5,Perte en régime à venir,psi,21.477,14.0
+C,poly2,"Polynomiale, degré 2",6,Irrégularité entre fenêtres,psi,63.037,16.0
+C,poly2,"Polynomiale, degré 2",7,Intervalle à 90 % : points manquants,points,25.122,5.0
+C,poly2,"Polynomiale, degré 2",8,Mémoire des résidus,corrélation,0.812,9.0
+C,poly2,"Polynomiale, degré 2",9,Temps d’apprentissage,s,0.008,2.0
+C,splines,Splines additives,0,Erreur en régime connu,psi,12.154,9.0
+C,splines,Splines additives,1,Erreur en régime à venir,psi,27.029,8.0
+C,splines,Splines additives,2,Pire journée sur dix (test),psi,22.158,5.0
+C,splines,Splines additives,3,"Biais, en valeur absolue",psi,0.153,3.0
+C,splines,Splines additives,4,Surapprentissage : test moins apprentissage,psi,3.76,7.0
+C,splines,Splines additives,5,Perte en régime à venir,psi,14.875,6.0
+C,splines,Splines additives,6,Irrégularité entre fenêtres,psi,25.677,13.0
+C,splines,Splines additives,7,Intervalle à 90 % : points manquants,points,30.609,7.0
+C,splines,Splines additives,8,Mémoire des résidus,corrélation,0.825,11.0
+C,splines,Splines additives,9,Temps d’apprentissage,s,0.01,6.0
+C,knn,k plus proches voisins,0,Erreur en régime connu,psi,10.94,7.0
+C,knn,k plus proches voisins,1,Erreur en régime à venir,psi,27.521,9.0
+C,knn,k plus proches voisins,2,Pire journée sur dix (test),psi,30.995,13.0
+C,knn,k plus proches voisins,3,"Biais, en valeur absolue",psi,3.547,15.0
+C,knn,k plus proches voisins,4,Surapprentissage : test moins apprentissage,psi,10.94,15.0
+C,knn,k plus proches voisins,5,Perte en régime à venir,psi,16.581,8.0
+C,knn,k plus proches voisins,6,Irrégularité entre fenêtres,psi,23.971,10.0
+C,knn,k plus proches voisins,7,Intervalle à 90 % : points manquants,points,33.933,11.0
+C,knn,k plus proches voisins,8,Mémoire des résidus,corrélation,0.755,5.0
+C,knn,k plus proches voisins,9,Temps d’apprentissage,s,0.011,7.0
+C,svr,"SVR, noyau RBF",0,Erreur en régime connu,psi,10.22,5.0
+C,svr,"SVR, noyau RBF",1,Erreur en régime à venir,psi,29.328,11.0
+C,svr,"SVR, noyau RBF",2,Pire journée sur dix (test),psi,26.02,8.0
+C,svr,"SVR, noyau RBF",3,"Biais, en valeur absolue",psi,2.827,13.0
+C,svr,"SVR, noyau RBF",4,Surapprentissage : test moins apprentissage,psi,6.861,11.0
+C,svr,"SVR, noyau RBF",5,Perte en régime à venir,psi,19.108,11.0
+C,svr,"SVR, noyau RBF",6,Irrégularité entre fenêtres,psi,22.664,9.0
+C,svr,"SVR, noyau RBF",7,Intervalle à 90 % : points manquants,points,32.251,9.0
+C,svr,"SVR, noyau RBF",8,Mémoire des résidus,corrélation,0.87,15.0
+C,svr,"SVR, noyau RBF",9,Temps d’apprentissage,s,0.171,10.0
+C,gp,Processus gaussien,0,Erreur en régime connu,psi,13.689,15.0
+C,gp,Processus gaussien,1,Erreur en régime à venir,psi,29.697,12.0
+C,gp,Processus gaussien,2,Pire journée sur dix (test),psi,49.743,16.0
+C,gp,Processus gaussien,3,"Biais, en valeur absolue",psi,4.447,16.0
+C,gp,Processus gaussien,4,Surapprentissage : test moins apprentissage,psi,11.185,16.0
+C,gp,Processus gaussien,5,Perte en régime à venir,psi,16.008,7.0
+C,gp,Processus gaussien,6,Irrégularité entre fenêtres,psi,28.824,14.0
+C,gp,Processus gaussien,7,Intervalle à 90 % : points manquants,points,11.426,1.0
+C,gp,Processus gaussien,8,Mémoire des résidus,corrélation,0.867,14.0
+C,gp,Processus gaussien,9,Temps d’apprentissage,s,1.827,15.0
+C,arbre,Arbre de décision,0,Erreur en régime connu,psi,12.468,10.0
+C,arbre,Arbre de décision,1,Erreur en régime à venir,psi,32.202,14.0
+C,arbre,Arbre de décision,2,Pire journée sur dix (test),psi,28.159,9.0
+C,arbre,Arbre de décision,3,"Biais, en valeur absolue",psi,1.731,4.0
+C,arbre,Arbre de décision,4,Surapprentissage : test moins apprentissage,psi,4.979,9.0
+C,arbre,Arbre de décision,5,Perte en régime à venir,psi,19.734,12.0
+C,arbre,Arbre de décision,6,Irrégularité entre fenêtres,psi,29.041,15.0
+C,arbre,Arbre de décision,7,Intervalle à 90 % : points manquants,points,32.291,10.0
+C,arbre,Arbre de décision,8,Mémoire des résidus,corrélation,0.663,1.0
+C,arbre,Arbre de décision,9,Temps d’apprentissage,s,0.006,1.0
+C,foret,Forêt aléatoire,0,Erreur en régime connu,psi,8.427,2.0
+C,foret,Forêt aléatoire,1,Erreur en régime à venir,psi,30.88,13.0
+C,foret,Forêt aléatoire,2,Pire journée sur dix (test),psi,20.904,4.0
+C,foret,Forêt aléatoire,3,"Biais, en valeur absolue",psi,2.127,8.0
+C,foret,Forêt aléatoire,4,Surapprentissage : test moins apprentissage,psi,7.108,12.0
+C,foret,Forêt aléatoire,5,Perte en régime à venir,psi,22.453,15.0
+C,foret,Forêt aléatoire,6,Irrégularité entre fenêtres,psi,20.851,8.0
+C,foret,Forêt aléatoire,7,Intervalle à 90 % : points manquants,points,49.271,15.0
+C,foret,Forêt aléatoire,8,Mémoire des résidus,corrélation,0.667,3.0
+C,foret,Forêt aléatoire,9,Temps d’apprentissage,s,1.121,13.0
+C,extra,Extra-Trees,0,Erreur en régime connu,psi,7.719,1.0
+C,extra,Extra-Trees,1,Erreur en régime à venir,psi,27.845,10.0
+C,extra,Extra-Trees,2,Pire journée sur dix (test),psi,19.695,2.0
+C,extra,Extra-Trees,3,"Biais, en valeur absolue",psi,0.014,1.0
+C,extra,Extra-Trees,4,Surapprentissage : test moins apprentissage,psi,7.718,13.0
+C,extra,Extra-Trees,5,Perte en régime à venir,psi,20.126,13.0
+C,extra,Extra-Trees,6,Irrégularité entre fenêtres,psi,18.052,5.0
+C,extra,Extra-Trees,7,Intervalle à 90 % : points manquants,points,51.554,16.0
+C,extra,Extra-Trees,8,Mémoire des résidus,corrélation,0.834,12.0
+C,extra,Extra-Trees,9,Temps d’apprentissage,s,0.623,11.0
+C,gbm,Gradient boosting,0,Erreur en régime connu,psi,8.637,3.0
+C,gbm,Gradient boosting,1,Erreur en régime à venir,psi,25.487,6.0
+C,gbm,Gradient boosting,2,Pire journée sur dix (test),psi,19.292,1.0
+C,gbm,Gradient boosting,3,"Biais, en valeur absolue",psi,2.174,9.0
+C,gbm,Gradient boosting,4,Surapprentissage : test moins apprentissage,psi,6.608,10.0
+C,gbm,Gradient boosting,5,Perte en régime à venir,psi,16.85,9.0
+C,gbm,Gradient boosting,6,Irrégularité entre fenêtres,psi,16.941,3.0
+C,gbm,Gradient boosting,7,Intervalle à 90 % : points manquants,points,42.583,12.0
+C,gbm,Gradient boosting,8,Mémoire des résidus,corrélation,0.666,2.0
+C,gbm,Gradient boosting,9,Temps d’apprentissage,s,2.04,16.0
+C,hgb,Boosting par histogrammes,0,Erreur en régime connu,psi,11.298,8.0
+C,hgb,Boosting par histogrammes,1,Erreur en régime à venir,psi,38.977,16.0
+C,hgb,Boosting par histogrammes,2,Pire journée sur dix (test),psi,24.374,7.0
+C,hgb,Boosting par histogrammes,3,"Biais, en valeur absolue",psi,1.748,5.0
+C,hgb,Boosting par histogrammes,4,Surapprentissage : test moins apprentissage,psi,1.954,4.0
+C,hgb,Boosting par histogrammes,5,Perte en régime à venir,psi,27.679,16.0
+C,hgb,Boosting par histogrammes,6,Irrégularité entre fenêtres,psi,24.328,12.0
+C,hgb,Boosting par histogrammes,7,Intervalle à 90 % : points manquants,points,48.71,14.0
+C,hgb,Boosting par histogrammes,8,Mémoire des résidus,corrélation,0.722,4.0
+C,hgb,Boosting par histogrammes,9,Temps d’apprentissage,s,0.037,9.0
+C,mlp,Réseau de neurones,0,Erreur en régime connu,psi,10.881,6.0
+C,mlp,Réseau de neurones,1,Erreur en régime à venir,psi,25.331,5.0
+C,mlp,Réseau de neurones,2,Pire journée sur dix (test),psi,31.155,14.0
+C,mlp,Réseau de neurones,3,"Biais, en valeur absolue",psi,2.384,10.0
+C,mlp,Réseau de neurones,4,Surapprentissage : test moins apprentissage,psi,9.28,14.0
+C,mlp,Réseau de neurones,5,Perte en régime à venir,psi,14.45,5.0
+C,mlp,Réseau de neurones,6,Irrégularité entre fenêtres,psi,17.425,4.0
+C,mlp,Réseau de neurones,7,Intervalle à 90 % : points manquants,points,30.809,8.0
+C,mlp,Réseau de neurones,8,Mémoire des résidus,corrélation,0.838,13.0
+C,mlp,Réseau de neurones,9,Temps d’apprentissage,s,1.551,14.0
+C,melange,Mélange linéaire + arbres,0,Erreur en régime connu,psi,8.922,4.0
+C,melange,Mélange linéaire + arbres,1,Erreur en régime à venir,psi,26.653,7.0
+C,melange,Mélange linéaire + arbres,2,Pire journée sur dix (test),psi,19.834,3.0
+C,melange,Mélange linéaire + arbres,3,"Biais, en valeur absolue",psi,0.069,2.0
+C,melange,Mélange linéaire + arbres,4,Surapprentissage : test moins apprentissage,psi,4.725,8.0
+C,melange,Mélange linéaire + arbres,5,Perte en régime à venir,psi,17.731,10.0
+C,melange,Mélange linéaire + arbres,6,Irrégularité entre fenêtres,psi,19.84,7.0
+C,melange,Mélange linéaire + arbres,7,Intervalle à 90 % : points manquants,points,46.147,13.0
+C,melange,Mélange linéaire + arbres,8,Mémoire des résidus,corrélation,0.814,10.0
+C,melange,Mélange linéaire + arbres,9,Temps d’apprentissage,s,0.633,12.0
+A,arbre,Arbre de décision,10,Rang moyen,rang,2.8,1.0
+A,elastic,Elastic Net,10,Rang moyen,rang,9.5,9.0
+A,extra,Extra-Trees,10,Rang moyen,rang,9.0,7.0
+A,foret,Forêt aléatoire,10,Rang moyen,rang,7.0,5.0
+A,gbm,Gradient boosting,10,Rang moyen,rang,5.5,2.0
+A,gp,Processus gaussien,10,Rang moyen,rang,11.1,15.0
+A,hgb,Boosting par histogrammes,10,Rang moyen,rang,10.0,13.0
+A,huber,Huber (robuste),10,Rang moyen,rang,7.7,6.0
+A,knn,k plus proches voisins,10,Rang moyen,rang,9.5,9.0
+A,lineaire,Régression linéaire,10,Rang moyen,rang,9.5,9.0
+A,melange,Mélange linéaire + arbres,10,Rang moyen,rang,6.9,4.0
+A,mlp,Réseau de neurones,10,Rang moyen,rang,11.4,16.0
+A,poly2,"Polynomiale, degré 2",10,Rang moyen,rang,9.2,8.0
+A,ridge,Ridge,10,Rang moyen,rang,9.6,12.0
+A,splines,Splines additives,10,Rang moyen,rang,5.8,3.0
+A,svr,"SVR, noyau RBF",10,Rang moyen,rang,10.6,14.0
+B,arbre,Arbre de décision,10,Rang moyen,rang,9.2,11.0
+B,elastic,Elastic Net,10,Rang moyen,rang,9.3,13.0
+B,extra,Extra-Trees,10,Rang moyen,rang,7.8,5.0
+B,foret,Forêt aléatoire,10,Rang moyen,rang,9.5,14.0
+B,gbm,Gradient boosting,10,Rang moyen,rang,8.5,9.0
+B,gp,Processus gaussien,10,Rang moyen,rang,12.6,16.0
+B,hgb,Boosting par histogrammes,10,Rang moyen,rang,9.5,14.0
+B,huber,Huber (robuste),10,Rang moyen,rang,7.4,3.0
+B,knn,k plus proches voisins,10,Rang moyen,rang,6.2,2.0
+B,lineaire,Régression linéaire,10,Rang moyen,rang,7.6,4.0
+B,melange,Mélange linéaire + arbres,10,Rang moyen,rang,9.2,11.0
+B,mlp,Réseau de neurones,10,Rang moyen,rang,8.5,9.0
+B,poly2,"Polynomiale, degré 2",10,Rang moyen,rang,7.9,6.0
+B,ridge,Ridge,10,Rang moyen,rang,8.4,7.0
+B,splines,Splines additives,10,Rang moyen,rang,5.8,1.0
+B,svr,"SVR, noyau RBF",10,Rang moyen,rang,8.4,7.0
+C,arbre,Arbre de décision,10,Rang moyen,rang,8.5,8.0
+C,elastic,Elastic Net,10,Rang moyen,rang,5.4,1.0
+C,extra,Extra-Trees,10,Rang moyen,rang,8.4,7.0
+C,foret,Forêt aléatoire,10,Rang moyen,rang,9.3,10.0
+C,gbm,Gradient boosting,10,Rang moyen,rang,7.1,4.0
+C,gp,Processus gaussien,10,Rang moyen,rang,12.6,16.0
+C,hgb,Boosting par histogrammes,10,Rang moyen,rang,9.5,12.0
+C,huber,Huber (robuste),10,Rang moyen,rang,6.1,3.0
+C,knn,k plus proches voisins,10,Rang moyen,rang,10.0,14.0
+C,lineaire,Régression linéaire,10,Rang moyen,rang,9.0,9.0
+C,melange,Mélange linéaire + arbres,10,Rang moyen,rang,7.6,6.0
+C,mlp,Réseau de neurones,10,Rang moyen,rang,9.3,10.0
+C,poly2,"Polynomiale, degré 2",10,Rang moyen,rang,9.7,13.0
+C,ridge,Ridge,10,Rang moyen,rang,5.5,2.0
+C,splines,Splines additives,10,Rang moyen,rang,7.5,5.0
+C,svr,"SVR, noyau RBF",10,Rang moyen,rang,10.2,15.0

@@ -145,13 +145,15 @@ def main():
         p['distance'] = np.where(p.jeu == 'avant', (p.Date - debut).dt.days + 1, p.jours_frontiere)
         p = p.merge(k[k.groupe == g][['Well', 'Date'] + c['entrees']], on=['Well', 'Date'], how='left')
         out = pd.DataFrame(dict(groupe=g, puits=p.Well, date=p.Date.dt.strftime('%Y-%m-%d'), jeu=p.jeu, fenetre=p.fenetre, distance=p.distance.astype(int), whp=p.WHP_psig.round(1)))
+        el = lire('eloignement'); el = el[el.groupe == g].assign(Date=lambda d: pd.to_datetime(d.Date))
+        out['eloignement'] = p.merge(el, on=['Well', 'Date', 'jeu'], how='left').eloignement.round(2).to_numpy()
         for v in c['entrees']:
             out[v] = p[v].round(1)
         for i in idents:
             out[i] = p[i].round(1)
         blocs.append(out)
     pred = pd.concat(blocs, ignore_index=True)
-    pred = pred[['groupe', 'puits', 'date', 'jeu', 'fenetre', 'distance', 'whp', 'Pi_FLP', 'dP_ligne', 'DPp', 'BSW', 'Choke', 'Freq', 'Rate'] + idents]
+    pred = pred[['groupe', 'puits', 'date', 'jeu', 'fenetre', 'distance', 'eloignement', 'whp', 'Pi_FLP', 'dP_ligne', 'DPp', 'BSW', 'Choke', 'Freq', 'Rate'] + idents]
     pred.to_csv(os.path.join(DEST, 'pred.csv'), index=False)
     print(f"{'pred (csv)':18s} {len(pred):6d} lignes  {os.path.getsize(os.path.join(DEST, 'pred.csv')) / 1024:7.0f} Ko")
 
@@ -198,6 +200,43 @@ def main():
         code_dec = open(os.path.join(RACINE, 'data', 'dataset', 'analyse_decoupage.py'), encoding='utf-8').read()
         json.dump(dict(rows=rows, meta=[dict(label='analyse_decoupage.py', value=code_dec, type='code', lang='python'), dict(label='Entrée', value='DB_ESP_wells.csv')]), f, ensure_ascii=False, separators=(',', ':'))
     print('decoupage', len(dc))
+    suite()
+
+
+def arrondir(d, cols, n=1):
+    d[cols] = d[cols].round(n); return d
+
+
+def suite():
+    """Comparaisons, renforts entre modèles, renforts entre regroupements."""
+    pred = 'modelisation/resultats/predictions_<A|B|C>.csv'
+    # ------------------------------------------------------------------ comparaisons
+    fe = arrondir(lire('fenetres'), ['mae', 'biais'])
+    ecrire('fenetres', fe, ['comparaisons.py'], pred)
+    rg = lire('rangs'); rg['valeur'] = rg.valeur.round(2); rg['rang'] = rg.rang.astype(int); rg.insert(0, 'cle', rg.groupe + '-' + rg.modele + '-' + rg.ordre.astype(str))
+    ecrire('rangs', rg, ['comparaisons.py'], 'modelisation/resultats : metriques, residus, couverture, reglages')
+    es = arrondir(lire('essais'), ['mae_val']); es = es.groupby(['groupe', 'modele', 'nom'], as_index=False, sort=False).apply(lambda d: pd.Series(dict(
+        essais=int(len(d)), mae_retenu=d.mae_val[d.retenu == 'oui'].min(), reglage_retenu=d.reglages[d.retenu == 'oui'].iloc[0] or 'aucun réglage', mae_pire=d.mae_val.max(),
+        reglage_pire=d.reglages[d.mae_val.idxmax()] or 'aucun réglage', mae_mediane=round(d.mae_val.median(), 1))))
+    es['essais'] = es.essais.astype(int); es.insert(0, 'cle', es.groupe + '-' + es.modele); ecrire('essais', es, ['entrainer.py', 'comparaisons.py'], 'modelisation/resultats/reglages.csv')
+    ro = arrondir(lire('robustesse'), ['mae', 'hausse']); ro.insert(0, 'cle', ro.groupe + '-' + ro.modele + '-' + ro.epreuve + '-' + ro.capteur + '-' + ro.niveau.astype(str))
+    assert ro.cle.is_unique; ecrire('robustesse', ro, ['comparaisons.py'], 'data/dataset et modelisation/resultats/reglages.csv')
+    # ------------------------------------------------------------------ un modèle renforcé par un autre
+    re_ = arrondir(lire('renforts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); re_['detail'] = re_.detail.fillna('')
+    re_.insert(0, 'cle', re_.groupe + '-' + re_.renfort.str.replace('+', '_', regex=False) + '-' + re_.jeu + '-' + re_.puits); assert re_.cle.is_unique
+    ecrire('renforts', re_, ['renforts.py'], pred + ' ; data/dataset pour les hybrides')
+    po = lire('poids_empilement'); po['poids'] = (100 * po.poids).round(0).astype(int); po['mae_val_modele'] = po.mae_val_modele.round(1)
+    po.insert(0, 'cle', po.groupe + '-' + po.renfort + '-' + po.modele); ecrire('poids_empilement', po, ['renforts.py'], pred)
+    pa = arrondir(lire('paires'), ['mae_a', 'mae_b', 'ecart', 'ecart_bas', 'ecart_haut', 'mae_duo', 'gain_duo']); pa['part_a'] = pa.part_a.round(0).astype(int); pa['correlation'] = pa.correlation.round(2)
+    pa.insert(0, 'cle', pa.groupe + '-' + pa.jeu + '-' + pa.a + '-' + pa.b); ecrire('paires', pa, ['renforts.py'], pred)
+    me = arrondir(lire('memoire'), ['mae_sans', 'mae_avec']); me['coefficient'] = me.coefficient.round(2); me['part'] = me.part.round(0).astype(int)
+    me.insert(0, 'cle', me.groupe + '-' + me.modele + '-' + me.jeu + '-' + me.retard.astype(str)); ecrire('memoire', me, ['renforts.py'], pred)
+    # ------------------------------------------------------------------ un regroupement renforcé par un autre
+    tr = arrondir(lire('transferts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); tr['donneur'] = tr.donneur.fillna('')
+    tr.insert(0, 'cle', tr.cible + '.' + tr.donneur.replace('', 'seul') + '.' + tr.methode.map(slug) + '.' + tr.sonde + '.' + tr.jeu + '.' + tr.puits); assert tr.cle.is_unique
+    ecrire('transferts', tr, ['transferts.py', 'preuves.py'], 'DB_ESP_wells.csv, data/dataset, data/DB_ESP_clean.csv')
+    pi = arrondir(lire('puits_inconnu'), ['mae', 'mediane', 'mae_100_jours']); pi.insert(0, 'cle', pi.puits + '-' + pi.formule + '-' + pi.sonde + '-' + pi.methode.map(slug))
+    assert pi.cle.is_unique; ecrire('puits_inconnu', pi, ['transferts.py'], 'DB_ESP_wells.csv, data/dataset')
 
 
 if __name__ == '__main__':

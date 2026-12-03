@@ -95,6 +95,7 @@
 .tb-pinceau .selection { fill: var(--color-fg); fill-opacity: 0.12; stroke: none; }
 .tb-pinceau .overlay { cursor: crosshair; }
 .tb-case-texte { font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; fill: var(--color-fg); }
+.tb-gras { font-weight: var(--cds-font-weight-medium); fill: var(--color-fg); }
 
 @media print {
   .tb-barre { position: static; }

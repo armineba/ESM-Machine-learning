@@ -1,0 +1,73 @@
+puits,formule,sonde,methode,journees,mae,mediane,mae_100_jours
+W01,duse,rigide,niveau seul,1103,23.159,12.691,14.827
+W01,duse,rigide,"puits seul, 30 journées",1103,19.544,8.326,8.573
+W01,duse,rigide,autres puits + niveau,1103,103.157,51.781,24.488
+W01,duse,rigide,autres puits + 30 journées,1103,95.291,55.722,54.489
+W02,duse,rigide,niveau seul,238,15.364,13.583,12.152
+W02,duse,rigide,"puits seul, 30 journées",238,46.192,40.661,32.692
+W02,duse,rigide,autres puits + niveau,238,16.624,15.068,20.688
+W02,duse,rigide,autres puits + 30 journées,238,16.22,13.008,12.83
+W03,duse,rigide,niveau seul,2207,384.417,510.438,75.847
+W03,duse,rigide,"puits seul, 30 journées",2207,307.622,327.64,154.705
+W03,duse,rigide,autres puits + niveau,2207,239.959,320.332,29.291
+W03,duse,rigide,autres puits + 30 journées,2207,249.824,315.813,23.733
+W04,duse,rigide,niveau seul,2469,213.177,248.0,26.297
+W04,duse,rigide,"puits seul, 30 journées",2469,260.556,263.568,27.946
+W04,duse,rigide,autres puits + niveau,2469,90.312,87.499,67.141
+W04,duse,rigide,autres puits + 30 journées,2469,90.769,88.815,65.094
+W05,duse,rigide,niveau seul,2408,207.817,275.5,76.714
+W05,duse,rigide,"puits seul, 30 journées",2408,3438.403,687.353,21.092
+W05,duse,rigide,autres puits + niveau,2408,72.727,63.111,104.775
+W05,duse,rigide,autres puits + 30 journées,2408,84.194,68.867,101.857
+W02,colonne,rigide,niveau seul,238,7.259,7.333,6.266
+W02,colonne,rigide,"puits seul, 30 journées",238,13.172,13.762,7.883
+W02,colonne,rigide,autres puits + niveau,238,4.129,2.41,3.13
+W02,colonne,rigide,autres puits + 30 journées,238,4.183,2.817,3.426
+W03,colonne,rigide,niveau seul,2207,56.605,57.0,55.965
+W03,colonne,rigide,"puits seul, 30 journées",2207,56.976,57.421,55.983
+W03,colonne,rigide,autres puits + niveau,2207,31.374,30.499,43.43
+W03,colonne,rigide,autres puits + 30 journées,2207,32.209,31.265,44.425
+W04,colonne,rigide,niveau seul,2469,75.163,65.75,45.875
+W04,colonne,rigide,"puits seul, 30 journées",2469,188.74,178.488,17.03
+W04,colonne,rigide,autres puits + niveau,2469,52.41,44.485,22.429
+W04,colonne,rigide,autres puits + 30 journées,2469,47.754,39.363,26.277
+W05,colonne,rigide,niveau seul,2408,26.173,21.943,2.206
+W05,colonne,rigide,"puits seul, 30 journées",2408,311.422,61.123,9.716
+W05,colonne,rigide,autres puits + niveau,2408,14.997,14.019,11.517
+W05,colonne,rigide,autres puits + 30 journées,2408,15.378,13.972,11.3
+W01,duse,souple,niveau seul,1103,23.159,12.691,14.827
+W01,duse,souple,"puits seul, 30 journées",1103,25.11,15.468,17.782
+W01,duse,souple,autres puits + niveau,1103,63.901,19.708,27.277
+W01,duse,souple,autres puits + 30 journées,1103,32.852,28.581,35.509
+W02,duse,souple,niveau seul,238,15.364,13.583,12.152
+W02,duse,souple,"puits seul, 30 journées",238,14.336,12.208,10.658
+W02,duse,souple,autres puits + niveau,238,43.236,28.329,18.367
+W02,duse,souple,autres puits + 30 journées,238,43.825,25.042,14.508
+W03,duse,souple,niveau seul,2207,384.417,510.438,75.847
+W03,duse,souple,"puits seul, 30 journées",2207,390.029,516.239,77.471
+W03,duse,souple,autres puits + niveau,2207,224.467,271.784,46.858
+W03,duse,souple,autres puits + 30 journées,2207,393.385,471.418,124.095
+W04,duse,souple,niveau seul,2469,213.177,248.0,26.297
+W04,duse,souple,"puits seul, 30 journées",2469,204.502,237.582,24.487
+W04,duse,souple,autres puits + niveau,2469,131.522,157.709,95.521
+W04,duse,souple,autres puits + 30 journées,2469,262.852,289.575,28.271
+W05,duse,souple,niveau seul,2408,207.817,275.5,76.714
+W05,duse,souple,"puits seul, 30 journées",2408,199.444,266.755,67.969
+W05,duse,souple,autres puits + niveau,2408,182.378,225.988,80.586
+W05,duse,souple,autres puits + 30 journées,2408,199.532,265.433,61.381
+W02,colonne,souple,niveau seul,238,7.259,7.333,6.266
+W02,colonne,souple,"puits seul, 30 journées",238,10.449,10.645,9.445
+W02,colonne,souple,autres puits + niveau,238,15.373,9.219,7.553
+W02,colonne,souple,autres puits + 30 journées,238,8.406,5.993,4.829
+W03,colonne,souple,niveau seul,2207,56.605,57.0,55.965
+W03,colonne,souple,"puits seul, 30 journées",2207,56.605,57.016,55.949
+W03,colonne,souple,autres puits + niveau,2207,33.25,27.762,43.967
+W03,colonne,souple,autres puits + 30 journées,2207,24.446,16.286,37.87
+W04,colonne,souple,niveau seul,2469,75.163,65.75,45.875
+W04,colonne,souple,"puits seul, 30 journées",2469,74.856,64.79,47.738
+W04,colonne,souple,autres puits + niveau,2469,57.159,48.464,35.218
+W04,colonne,souple,autres puits + 30 journées,2469,62.542,50.627,18.83
+W05,colonne,souple,niveau seul,2408,26.173,21.943,2.206
+W05,colonne,souple,"puits seul, 30 journées",2408,25.817,21.463,2.269
+W05,colonne,souple,autres puits + niveau,2408,71.358,97.424,2.81
+W05,colonne,souple,autres puits + 30 journées,2408,46.405,52.746,4.341
