@@ -74,6 +74,8 @@ Les pressions entrent par leurs différences : la constante ajoutée aux pressio
 | E10 pression absente | FLP ou Pi manquante | 3 |
 | E11 Pd indisponible | modèles B et C : jauge Pd en défaut | 42 |
 
+Les graphiques du rapport (du brut au net, puits par puits) se retracent depuis `graphiques/` : `sources_graphiques.py` écrit `serie_gardee.csv` (la cible des journées gardées), `journees_reperees.csv` (chaque journée exclue, avec sa règle, son étape et les deux grandeurs que lisent E7 et E8) et `cascade.csv` (journées retirées et reste après chaque règle).
+
 Les règles E6 à E8 repèrent les journées perturbées sans regarder la cible. Six valeurs de BSW isolées sont remplacées par du vide (`valeurs_effacees.csv`). Aucun vide n'est rempli : BSW 1 à 2 %, Rate 0,4 à 1,3 %, Freq 19 % sur W04.
 
 ## Découpage

@@ -1,0 +1,12 @@
+code,nom,etape,journees,reste
+E1,pas de cible,1,72,9397
+E2,pompe à l’arrêt,1,54,9343
+E3,cible au plancher,1,2,9341
+E4,autre installation,2,261,9080
+E5,WHP sous la pression de ligne,3,4,9076
+E6,veille ou lendemain d’un arrêt,3,88,8988
+E7,marche partielle,3,149,8839
+E8,sortie de pompe hors norme,3,188,8651
+E9,cible aberrante,3,1,8650
+E10,pression de ligne ou d’entrée absente,4,3,8647
+E11,Pd indisponible,4,42,8605

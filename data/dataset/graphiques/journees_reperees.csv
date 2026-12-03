@@ -1,0 +1,980 @@
+puits,date,jour,t,code,nom,etape,whp,ratio_courant,ecart_pd,zoom
+W01,1990-05-14,14 mai 1990,1990.36339,E8,sortie de pompe hors norme,3,141.1,0.993,57.4,0
+W01,1990-05-15,15 mai 1990,1990.36612,E8,sortie de pompe hors norme,3,197.4,1.012,164.0,0
+W01,1990-05-24,24 mai 1990,1990.39071,E7,marche partielle,3,127.0,0.668,-110.8,0
+W01,1990-05-27,27 mai 1990,1990.39891,E7,marche partielle,3,143.5,0.81,-77.0,0
+W01,1990-06-09,9 juin 1990,1990.43443,E7,marche partielle,3,132.0,0.729,-119.4,0
+W01,1990-06-10,10 juin 1990,1990.43716,E7,marche partielle,3,163.0,0.864,-3.1,0
+W01,1990-06-15,15 juin 1990,1990.45082,E7,marche partielle,3,150.0,0.569,-131.6,0
+W01,1990-06-16,16 juin 1990,1990.45355,E6,veille ou lendemain d’un arrêt,3,141.1,0.868,-81.3,0
+W01,1990-06-19,19 juin 1990,1990.46175,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1990-06-20,20 juin 1990,1990.46448,E6,veille ou lendemain d’un arrêt,3,98.6,0.8,0.0,0
+W01,1990-06-21,21 juin 1990,1990.46721,E6,veille ou lendemain d’un arrêt,3,232.1,1.029,0.0,0
+W01,1990-06-22,22 juin 1990,1990.46995,E1,pas de cible,1,,,,0
+W01,1990-06-23,23 juin 1990,1990.47268,E6,veille ou lendemain d’un arrêt,3,217.4,1.0,73.8,0
+W01,1990-06-25,25 juin 1990,1990.47814,E6,veille ou lendemain d’un arrêt,3,191.5,1.0,-47.4,0
+W01,1990-06-26,26 juin 1990,1990.48087,E1,pas de cible,1,,,,0
+W01,1990-06-27,27 juin 1990,1990.48361,E6,veille ou lendemain d’un arrêt,3,225.8,0.879,32.8,0
+W01,1990-06-28,28 juin 1990,1990.48634,E8,sortie de pompe hors norme,3,210.6,1.005,47.4,0
+W01,1990-07-06,6 juillet 1990,1990.5082,E7,marche partielle,3,113.0,0.67,-127.4,0
+W01,1990-07-09,9 juillet 1990,1990.51639,E7,marche partielle,3,146.5,0.886,-18.8,0
+W01,1990-07-18,18 juillet 1990,1990.54098,E7,marche partielle,3,148.5,0.429,-149.4,0
+W01,1990-07-19,19 juillet 1990,1990.54372,E7,marche partielle,3,176.6,0.744,-36.4,0
+W01,1990-08-14,14 août 1990,1990.61475,E7,marche partielle,3,228.9,0.582,-16.4,0
+W01,1990-08-15,15 août 1990,1990.61749,E7,marche partielle,3,154.2,0.869,-20.9,0
+W01,1990-09-17,17 septembre 1990,1990.70765,E7,marche partielle,3,126.2,0.864,-81.6,0
+W01,1990-09-18,18 septembre 1990,1990.71038,E7,marche partielle,3,142.8,0.658,-82.1,0
+W01,1990-09-19,19 septembre 1990,1990.71311,E7,marche partielle,3,161.3,0.706,-58.3,0
+W01,1990-11-17,17 novembre 1990,1990.87432,E7,marche partielle,3,132.5,0.72,-95.9,0
+W01,1990-11-18,18 novembre 1990,1990.87705,E7,marche partielle,3,151.8,0.816,-17.2,0
+W01,1990-12-14,14 décembre 1990,1990.94809,E7,marche partielle,3,122.2,0.567,-138.2,0
+W01,1990-12-15,15 décembre 1990,1990.95082,E7,marche partielle,3,148.9,0.725,-47.1,0
+W01,1991-01-02,2 janvier 1991,1991.00273,E6,veille ou lendemain d’un arrêt,3,148.0,1.0,0.0,0
+W01,1991-01-03,3 janvier 1991,1991.00546,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-01-04,4 janvier 1991,1991.0082,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-01-05,5 janvier 1991,1991.01093,E6,veille ou lendemain d’un arrêt,3,160.9,0.586,-107.2,0
+W01,1991-01-06,6 janvier 1991,1991.01366,E7,marche partielle,3,142.0,0.881,-41.3,0
+W01,1991-01-27,27 janvier 1991,1991.07104,E7,marche partielle,3,134.1,0.654,-91.5,0
+W01,1991-01-28,28 janvier 1991,1991.07377,E7,marche partielle,3,156.1,0.888,-14.4,0
+W01,1991-02-07,7 février 1991,1991.10109,E6,veille ou lendemain d’un arrêt,3,149.5,1.003,0.0,0
+W01,1991-02-08,8 février 1991,1991.10383,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-02-09,9 février 1991,1991.10656,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-02-10,10 février 1991,1991.10929,E6,veille ou lendemain d’un arrêt,3,148.1,0.621,-105.7,0
+W01,1991-03-16,16 mars 1991,1991.20219,E8,sortie de pompe hors norme,3,138.3,0.934,-68.6,0
+W01,1991-03-17,17 mars 1991,1991.20492,E7,marche partielle,3,154.4,0.815,-34.0,0
+W01,1991-04-24,24 avril 1991,1991.30874,E7,marche partielle,3,145.6,0.784,-74.8,0
+W01,1991-04-25,25 avril 1991,1991.31148,E7,marche partielle,3,147.9,0.705,-69.7,0
+W01,1991-05-12,12 mai 1991,1991.35792,E7,marche partielle,3,151.6,0.662,-106.1,0
+W01,1991-05-13,13 mai 1991,1991.36066,E7,marche partielle,3,176.1,0.865,-17.0,0
+W01,1991-05-15,15 mai 1991,1991.36612,E6,veille ou lendemain d’un arrêt,3,150.0,0.998,0.0,0
+W01,1991-05-17,17 mai 1991,1991.37158,E6,veille ou lendemain d’un arrêt,3,148.0,1.0,-3.3,0
+W01,1991-06-01,1er juin 1991,1991.41257,E7,marche partielle,3,146.7,0.648,-68.1,0
+W01,1991-08-22,22 août 1991,1991.63661,E6,veille ou lendemain d’un arrêt,3,164.0,1.0,4.0,0
+W01,1991-08-23,23 août 1991,1991.63934,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-08-24,24 août 1991,1991.64208,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-08-25,25 août 1991,1991.64481,E6,veille ou lendemain d’un arrêt,3,165.8,0.618,-89.8,0
+W01,1991-08-26,26 août 1991,1991.64754,E8,sortie de pompe hors norme,3,154.3,0.984,-31.7,0
+W01,1991-10-05,5 octobre 1991,1991.75683,E7,marche partielle,3,150.3,0.659,-99.7,0
+W01,1991-10-06,6 octobre 1991,1991.75956,E7,marche partielle,3,157.6,0.64,,0
+W01,1991-11-20,20 novembre 1991,1991.88251,E6,veille ou lendemain d’un arrêt,3,178.0,1.005,,0
+W01,1991-11-22,22 novembre 1991,1991.88798,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1991-11-23,23 novembre 1991,1991.89071,E6,veille ou lendemain d’un arrêt,3,144.4,0.681,,0
+W01,1991-12-15,15 décembre 1991,1991.95082,E7,marche partielle,3,196.4,0.7,,0
+W01,1991-12-17,17 décembre 1991,1991.95628,E7,marche partielle,3,184.0,0.748,,0
+W01,1991-12-19,19 décembre 1991,1991.96175,E7,marche partielle,3,198.0,0.742,,0
+W01,1992-01-01,1er janvier 1992,1992.0,E7,marche partielle,3,274.0,0.627,,0
+W01,1992-01-05,5 janvier 1992,1992.01093,E7,marche partielle,3,172.4,0.735,,0
+W01,1992-03-08,8 mars 1992,1992.18306,E7,marche partielle,3,197.6,0.735,,0
+W01,1992-03-26,26 mars 1992,1992.23224,E5,WHP sous la pression de ligne,3,270.5,1.0,,0
+W01,1992-03-27,27 mars 1992,1992.23497,E5,WHP sous la pression de ligne,3,270.5,1.0,,0
+W01,1992-03-29,29 mars 1992,1992.24044,E7,marche partielle,3,264.0,0.682,,0
+W01,1992-04-06,6 avril 1992,1992.2623,E7,marche partielle,3,164.6,0.716,,0
+W01,1992-10-13,13 octobre 1992,1992.78142,E5,WHP sous la pression de ligne,3,353.0,1.0,,0
+W01,1992-10-29,29 octobre 1992,1992.82514,E7,marche partielle,3,292.0,0.717,,0
+W01,1992-12-01,1er décembre 1992,1992.9153,E7,marche partielle,3,280.5,0.816,,0
+W01,1992-12-02,2 décembre 1992,1992.91803,E7,marche partielle,3,151.5,0.889,,0
+W01,1992-12-03,3 décembre 1992,1992.92077,E7,marche partielle,3,189.5,0.861,,0
+W01,1992-12-05,5 décembre 1992,1992.92623,E6,veille ou lendemain d’un arrêt,3,208.7,1.198,,0
+W01,1992-12-06,6 décembre 1992,1992.92896,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-07,7 décembre 1992,1992.93169,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-08,8 décembre 1992,1992.93443,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-09,9 décembre 1992,1992.93716,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-10,10 décembre 1992,1992.93989,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-11,11 décembre 1992,1992.94262,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-12,12 décembre 1992,1992.94536,E2,pompe à l’arrêt,1,62.0,,,0
+W01,1992-12-13,13 décembre 1992,1992.94809,E6,veille ou lendemain d’un arrêt,3,239.0,0.463,,0
+W01,1992-12-22,22 décembre 1992,1992.97268,E9,cible aberrante,3,1106.0,1.0,,0
+W01,1992-12-29,29 décembre 1992,1992.9918,E7,marche partielle,3,361.1,0.834,,0
+W01,1992-12-30,30 décembre 1992,1992.99454,E6,veille ou lendemain d’un arrêt,3,465.8,1.0,,0
+W01,1992-12-31,31 décembre 1992,1992.99727,E2,pompe à l’arrêt,1,148.8,,,0
+W01,1993-01-01,1er janvier 1993,1993.0,E6,veille ou lendemain d’un arrêt,3,392.5,1.012,,0
+W01,1993-01-23,23 janvier 1993,1993.06011,E7,marche partielle,3,347.9,0.604,,0
+W01,1993-04-25,25 avril 1993,1993.31148,E6,veille ou lendemain d’un arrêt,3,331.7,1.0,,0
+W01,1993-05-01,1er mai 1993,1993.32787,E2,pompe à l’arrêt,1,54.0,,,0
+W01,1993-05-02,2 mai 1993,1993.3306,E6,veille ou lendemain d’un arrêt,3,211.5,0.754,,0
+W01,1993-07-09,9 juillet 1993,1993.51639,E7,marche partielle,3,234.6,0.795,,0
+W01,1993-07-31,31 juillet 1993,1993.5765,E7,marche partielle,3,205.5,0.821,,0
+W02,1995-09-26,26 septembre 1995,1995.73224,E8,sortie de pompe hors norme,3,328.5,,-90.2,0
+W02,1995-09-30,30 septembre 1995,1995.74317,E7,marche partielle,3,302.8,0.658,-94.5,0
+W02,1995-10-02,2 octobre 1995,1995.74863,E7,marche partielle,3,306.3,0.844,-87.4,0
+W02,1995-10-16,16 octobre 1995,1995.78689,E7,marche partielle,3,303.7,0.826,-103.8,0
+W02,1995-10-29,29 octobre 1995,1995.8224,E7,marche partielle,3,236.6,0.63,-243.7,0
+W02,1996-01-08,8 janvier 1996,1996.01913,E8,sortie de pompe hors norme,3,282.8,1.011,-104.7,0
+W02,1996-01-17,17 janvier 1996,1996.04372,E8,sortie de pompe hors norme,3,308.7,1.002,-65.7,0
+W02,1996-02-10,10 février 1996,1996.10929,E7,marche partielle,3,278.0,0.798,-107.3,0
+W03,1986-11-12,12 novembre 1986,1986.86066,E8,sortie de pompe hors norme,3,572.8,0.91,-31.1,0
+W03,1986-11-22,22 novembre 1986,1986.88798,E8,sortie de pompe hors norme,3,548.2,1.0,-92.9,0
+W03,1986-12-07,7 décembre 1986,1986.92896,E8,sortie de pompe hors norme,3,677.6,1.043,36.1,0
+W03,1986-12-08,8 décembre 1986,1986.93169,E8,sortie de pompe hors norme,3,678.2,1.0,36.6,0
+W03,1986-12-10,10 décembre 1986,1986.93716,E7,marche partielle,3,597.3,0.861,-92.9,0
+W03,1986-12-11,11 décembre 1986,1986.93989,E8,sortie de pompe hors norme,3,616.1,1.003,-81.0,0
+W03,1986-12-15,15 décembre 1986,1986.95082,E7,marche partielle,3,564.6,0.8,-135.2,0
+W03,1986-12-25,25 décembre 1986,1986.97814,E8,sortie de pompe hors norme,3,607.0,1.0,-79.9,0
+W03,1986-12-28,28 décembre 1986,1986.98634,E8,sortie de pompe hors norme,3,678.2,1.001,35.8,0
+W03,1986-12-31,31 décembre 1986,1986.99454,E8,sortie de pompe hors norme,3,613.0,1.001,-79.2,0
+W03,1987-01-02,2 janvier 1987,1987.00273,E8,sortie de pompe hors norme,3,483.3,0.996,-154.0,0
+W03,1987-01-03,3 janvier 1987,1987.00546,E8,sortie de pompe hors norme,3,680.4,0.994,81.9,0
+W03,1987-01-04,4 janvier 1987,1987.0082,E8,sortie de pompe hors norme,3,614.1,1.0,-79.4,0
+W03,1987-01-05,5 janvier 1987,1987.01093,E8,sortie de pompe hors norme,3,583.8,1.0,-115.2,0
+W03,1987-01-14,14 janvier 1987,1987.03552,E8,sortie de pompe hors norme,3,596.7,1.003,-92.0,0
+W03,1987-01-15,15 janvier 1987,1987.03825,E10,pression de ligne ou d’entrée absente,4,678.7,1.0,0.9,0
+W03,1987-01-16,16 janvier 1987,1987.04098,E10,pression de ligne ou d’entrée absente,4,677.6,1.0,1.0,0
+W03,1987-02-05,5 février 1987,1987.09563,E7,marche partielle,3,474.2,0.835,-98.8,0
+W03,1987-02-06,6 février 1987,1987.09836,E10,pression de ligne ou d’entrée absente,4,538.0,1.005,-0.7,0
+W03,1987-02-07,7 février 1987,1987.10109,E7,marche partielle,3,483.7,0.86,-77.1,0
+W03,1987-02-08,8 février 1987,1987.10383,E8,sortie de pompe hors norme,3,538.1,0.995,34.9,0
+W03,1987-02-09,9 février 1987,1987.10656,E8,sortie de pompe hors norme,3,538.0,1.022,34.5,0
+W03,1987-02-11,11 février 1987,1987.11202,E8,sortie de pompe hors norme,3,419.0,1.042,-44.9,0
+W03,1987-02-12,12 février 1987,1987.11475,E8,sortie de pompe hors norme,3,423.0,0.912,-64.5,0
+W03,1987-02-14,14 février 1987,1987.12022,E6,veille ou lendemain d’un arrêt,3,473.0,1.001,0.7,0
+W03,1987-02-16,16 février 1987,1987.12568,E1,pas de cible,1,,,,0
+W03,1987-02-17,17 février 1987,1987.12842,E1,pas de cible,1,,,,0
+W03,1987-02-18,18 février 1987,1987.13115,E1,pas de cible,1,,,,0
+W03,1987-02-19,19 février 1987,1987.13388,E6,veille ou lendemain d’un arrêt,3,474.6,0.896,-55.5,0
+W03,1987-03-01,1er mars 1987,1987.1612,E8,sortie de pompe hors norme,3,501.2,1.0,-69.4,0
+W03,1987-04-02,2 avril 1987,1987.24863,E8,sortie de pompe hors norme,3,497.4,1.0,-63.2,0
+W03,1987-04-08,8 avril 1987,1987.26503,E8,sortie de pompe hors norme,3,327.5,0.999,-392.8,0
+W03,1987-04-10,10 avril 1987,1987.27049,E8,sortie de pompe hors norme,3,485.8,0.995,-70.8,0
+W03,1987-04-12,12 avril 1987,1987.27596,E8,sortie de pompe hors norme,3,483.6,1.0,-72.0,0
+W03,1987-05-05,5 mai 1987,1987.3388,E8,sortie de pompe hors norme,3,613.7,1.0,31.3,0
+W03,1987-05-29,29 mai 1987,1987.40437,E8,sortie de pompe hors norme,3,472.6,1.0,-91.0,0
+W03,1987-06-15,15 juin 1987,1987.45082,E8,sortie de pompe hors norme,3,524.2,1.002,-86.1,0
+W03,1987-06-16,16 juin 1987,1987.45355,E8,sortie de pompe hors norme,3,523.8,1.002,-85.4,0
+W03,1987-07-10,10 juillet 1987,1987.51913,E6,veille ou lendemain d’un arrêt,3,519.0,1.0,-204.5,0
+W03,1987-07-11,11 juillet 1987,1987.52186,E1,pas de cible,1,,,,0
+W03,1987-07-12,12 juillet 1987,1987.52459,E6,veille ou lendemain d’un arrêt,3,372.3,1.006,-187.3,0
+W03,1987-07-19,19 juillet 1987,1987.54372,E8,sortie de pompe hors norme,3,525.5,1.004,-117.6,0
+W03,1987-08-02,2 août 1987,1987.58197,E8,sortie de pompe hors norme,3,403.8,1.0,-241.3,0
+W03,1987-08-14,14 août 1987,1987.61475,E8,sortie de pompe hors norme,3,423.2,1.0,-125.0,0
+W03,1987-09-10,10 septembre 1987,1987.68852,E8,sortie de pompe hors norme,3,447.6,1.0,-88.9,0
+W03,1987-09-26,26 septembre 1987,1987.73224,E11,Pd indisponible,4,504.4,1.001,,0
+W03,1987-09-27,27 septembre 1987,1987.73497,E11,Pd indisponible,4,504.4,1.0,,0
+W03,1987-09-28,28 septembre 1987,1987.7377,E11,Pd indisponible,4,504.4,1.0,,0
+W03,1987-09-29,29 septembre 1987,1987.74044,E11,Pd indisponible,4,504.4,1.0,,0
+W03,1987-09-30,30 septembre 1987,1987.74317,E11,Pd indisponible,4,504.4,1.0,,0
+W03,1987-10-01,1er octobre 1987,1987.7459,E11,Pd indisponible,4,501.4,1.0,,0
+W03,1987-10-02,2 octobre 1987,1987.74863,E11,Pd indisponible,4,501.6,1.0,,0
+W03,1987-10-03,3 octobre 1987,1987.75137,E11,Pd indisponible,4,502.0,1.0,,0
+W03,1987-10-04,4 octobre 1987,1987.7541,E11,Pd indisponible,4,501.6,1.0,,0
+W03,1987-10-05,5 octobre 1987,1987.75683,E11,Pd indisponible,4,501.2,0.999,,0
+W03,1987-10-06,6 octobre 1987,1987.75956,E11,Pd indisponible,4,500.0,1.0,,0
+W03,1987-10-07,7 octobre 1987,1987.7623,E11,Pd indisponible,4,500.0,1.0,,0
+W03,1987-10-08,8 octobre 1987,1987.76503,E11,Pd indisponible,4,500.0,1.001,,0
+W03,1987-10-09,9 octobre 1987,1987.76776,E11,Pd indisponible,4,425.8,0.995,,0
+W03,1987-10-10,10 octobre 1987,1987.77049,E11,Pd indisponible,4,500.6,1.0,,0
+W03,1987-10-11,11 octobre 1987,1987.77322,E11,Pd indisponible,4,499.6,1.002,,0
+W03,1987-10-12,12 octobre 1987,1987.77596,E11,Pd indisponible,4,499.2,1.0,,0
+W03,1987-10-13,13 octobre 1987,1987.77869,E11,Pd indisponible,4,499.2,0.999,,0
+W03,1987-10-14,14 octobre 1987,1987.78142,E11,Pd indisponible,4,498.2,1.0,,0
+W03,1987-10-15,15 octobre 1987,1987.78415,E11,Pd indisponible,4,498.6,1.002,,0
+W03,1987-10-16,16 octobre 1987,1987.78689,E11,Pd indisponible,4,497.8,1.0,,0
+W03,1987-10-17,17 octobre 1987,1987.78962,E11,Pd indisponible,4,497.6,1.0,,0
+W03,1987-10-18,18 octobre 1987,1987.79235,E11,Pd indisponible,4,497.6,1.0,,0
+W03,1987-10-19,19 octobre 1987,1987.79508,E11,Pd indisponible,4,496.6,1.0,,0
+W03,1987-10-20,20 octobre 1987,1987.79781,E11,Pd indisponible,4,497.0,1.0,,0
+W03,1987-10-21,21 octobre 1987,1987.80055,E11,Pd indisponible,4,496.6,1.0,,0
+W03,1987-10-22,22 octobre 1987,1987.80328,E11,Pd indisponible,4,497.0,0.999,,0
+W03,1987-10-23,23 octobre 1987,1987.80601,E11,Pd indisponible,4,497.0,0.998,,0
+W03,1987-10-24,24 octobre 1987,1987.80874,E11,Pd indisponible,4,496.6,1.0,,0
+W03,1987-10-25,25 octobre 1987,1987.81148,E11,Pd indisponible,4,420.8,1.002,,0
+W03,1987-10-26,26 octobre 1987,1987.81421,E11,Pd indisponible,4,495.0,1.001,,0
+W03,1987-10-27,27 octobre 1987,1987.81694,E11,Pd indisponible,4,495.0,0.998,,0
+W03,1987-10-28,28 octobre 1987,1987.81967,E11,Pd indisponible,4,495.0,0.992,,0
+W03,1987-10-29,29 octobre 1987,1987.8224,E11,Pd indisponible,4,495.0,1.0,,0
+W03,1987-10-30,30 octobre 1987,1987.82514,E11,Pd indisponible,4,495.6,1.0,,0
+W03,1987-10-31,31 octobre 1987,1987.82787,E11,Pd indisponible,4,495.6,1.0,,0
+W03,1987-11-01,1er novembre 1987,1987.8306,E11,Pd indisponible,4,495.4,1.001,,0
+W03,1987-11-02,2 novembre 1987,1987.83333,E11,Pd indisponible,4,495.4,1.0,,0
+W03,1987-11-03,3 novembre 1987,1987.83607,E11,Pd indisponible,4,495.4,1.0,,0
+W03,1987-11-04,4 novembre 1987,1987.8388,E11,Pd indisponible,4,495.4,0.999,,0
+W03,1987-11-05,5 novembre 1987,1987.84153,E11,Pd indisponible,4,495.4,0.999,,0
+W03,1987-11-06,6 novembre 1987,1987.84426,E11,Pd indisponible,4,420.0,1.003,,0
+W03,1987-11-10,10 novembre 1987,1987.85519,E8,sortie de pompe hors norme,3,493.7,1.0,-92.5,0
+W03,1987-12-04,4 décembre 1987,1987.92077,E8,sortie de pompe hors norme,3,431.7,0.996,-90.2,0
+W03,1987-12-06,6 décembre 1987,1987.92623,E8,sortie de pompe hors norme,3,417.7,1.001,-105.0,0
+W03,1987-12-11,11 décembre 1987,1987.93989,E8,sortie de pompe hors norme,3,487.0,1.001,-107.7,0
+W03,1988-01-22,22 janvier 1988,1988.05738,E8,sortie de pompe hors norme,3,453.3,1.001,-83.5,0
+W03,1988-01-26,26 janvier 1988,1988.06831,E6,veille ou lendemain d’un arrêt,3,451.0,0.998,1.0,0
+W03,1988-01-27,27 janvier 1988,1988.07104,E1,pas de cible,1,,,,0
+W03,1988-01-28,28 janvier 1988,1988.07377,E1,pas de cible,1,,,,0
+W03,1988-01-29,29 janvier 1988,1988.0765,E1,pas de cible,1,,,,0
+W03,1988-01-30,30 janvier 1988,1988.07923,E1,pas de cible,1,,,,0
+W03,1988-01-31,31 janvier 1988,1988.08197,E1,pas de cible,1,,,,0
+W03,1988-02-01,1er février 1988,1988.0847,E1,pas de cible,1,,,,0
+W03,1988-02-02,2 février 1988,1988.08743,E1,pas de cible,1,,,,0
+W03,1988-02-03,3 février 1988,1988.09016,E6,veille ou lendemain d’un arrêt,3,317.7,1.0,-331.0,0
+W03,1988-02-04,4 février 1988,1988.0929,E8,sortie de pompe hors norme,3,455.0,1.0,-133.7,0
+W03,1988-02-05,5 février 1988,1988.09563,E8,sortie de pompe hors norme,3,321.7,1.025,-175.0,0
+W03,1988-02-10,10 février 1988,1988.10929,E8,sortie de pompe hors norme,3,458.3,0.966,-134.7,0
+W03,1988-02-12,12 février 1988,1988.11475,E6,veille ou lendemain d’un arrêt,3,459.5,1.0,1.1,0
+W03,1988-02-13,13 février 1988,1988.11749,E1,pas de cible,1,,,,0
+W03,1988-02-14,14 février 1988,1988.12022,E1,pas de cible,1,,,,0
+W03,1988-02-15,15 février 1988,1988.12295,E1,pas de cible,1,,,,0
+W03,1988-02-17,17 février 1988,1988.12842,E6,veille ou lendemain d’un arrêt,3,459.5,0.966,-177.9,0
+W03,1988-02-20,20 février 1988,1988.13661,E8,sortie de pompe hors norme,3,458.8,1.002,-79.5,0
+W03,1988-03-19,19 mars 1988,1988.21311,E7,marche partielle,3,457.2,0.818,0.0,0
+W03,1988-05-18,18 mai 1988,1988.37705,E8,sortie de pompe hors norme,3,430.8,0.998,-79.0,0
+W03,1988-06-23,23 juin 1988,1988.47541,E8,sortie de pompe hors norme,3,476.5,1.0,-89.9,0
+W03,1988-07-14,14 juillet 1988,1988.53279,E8,sortie de pompe hors norme,3,485.0,1.014,-110.5,0
+W03,1988-07-15,15 juillet 1988,1988.53552,E8,sortie de pompe hors norme,3,341.5,0.971,-135.5,0
+W03,1988-07-25,25 juillet 1988,1988.56284,E8,sortie de pompe hors norme,3,483.0,1.0,-88.2,0
+W03,1988-07-30,30 juillet 1988,1988.5765,E8,sortie de pompe hors norme,3,485.0,1.0,-88.6,0
+W03,1988-08-25,25 août 1988,1988.64754,E8,sortie de pompe hors norme,3,487.6,1.0,-100.3,0
+W03,1988-09-25,25 septembre 1988,1988.73224,E6,veille ou lendemain d’un arrêt,3,474.6,1.0,0.2,0
+W03,1988-09-26,26 septembre 1988,1988.73497,E1,pas de cible,1,,,,0
+W03,1988-09-27,27 septembre 1988,1988.7377,E1,pas de cible,1,,,,0
+W03,1988-09-28,28 septembre 1988,1988.74044,E6,veille ou lendemain d’un arrêt,3,325.0,0.685,-340.7,0
+W03,1988-09-29,29 septembre 1988,1988.74317,E7,marche partielle,3,403.1,0.857,-101.0,0
+W03,1988-10-09,9 octobre 1988,1988.77049,E8,sortie de pompe hors norme,3,488.1,1.0,-65.2,0
+W03,1988-11-15,15 novembre 1988,1988.87158,E8,sortie de pompe hors norme,3,368.8,0.954,-133.3,0
+W03,1988-11-17,17 novembre 1988,1988.87705,E8,sortie de pompe hors norme,3,475.2,1.048,77.2,0
+W03,1988-11-18,18 novembre 1988,1988.87978,E7,marche partielle,3,241.2,0.821,-201.1,0
+W03,1988-11-20,20 novembre 1988,1988.88525,E8,sortie de pompe hors norme,3,475.0,1.098,77.8,0
+W03,1988-11-21,21 novembre 1988,1988.88798,E8,sortie de pompe hors norme,3,322.5,1.0,-123.3,0
+W03,1988-11-22,22 novembre 1988,1988.89071,E7,marche partielle,3,379.6,0.843,-114.6,0
+W03,1989-01-27,27 janvier 1989,1989.07104,E7,marche partielle,3,300.2,0.873,-203.6,0
+W03,1989-01-28,28 janvier 1989,1989.07377,E8,sortie de pompe hors norme,3,386.8,0.906,-78.6,0
+W03,1989-03-12,12 mars 1989,1989.19126,E8,sortie de pompe hors norme,3,375.8,1.0,-104.5,0
+W03,1989-04-02,2 avril 1989,1989.24863,E8,sortie de pompe hors norme,3,380.3,1.001,-90.7,0
+W03,1989-06-06,6 juin 1989,1989.42623,E8,sortie de pompe hors norme,3,418.0,1.017,-315.2,0
+W03,1989-06-07,7 juin 1989,1989.42896,E8,sortie de pompe hors norme,3,300.7,1.01,-307.4,0
+W03,1989-07-19,19 juillet 1989,1989.54372,E6,veille ou lendemain d’un arrêt,3,412.0,1.018,0.0,0
+W03,1989-08-05,5 août 1989,1989.59016,E6,veille ou lendemain d’un arrêt,3,150.3,0.986,-6.6,0
+W03,1989-08-06,6 août 1989,1989.5929,E8,sortie de pompe hors norme,3,102.5,1.014,-103.8,0
+W03,1989-08-07,7 août 1989,1989.59563,E8,sortie de pompe hors norme,3,103.3,0.96,-84.0,0
+W03,1989-09-07,7 septembre 1989,1989.68033,E8,sortie de pompe hors norme,3,173.4,0.939,-37.0,0
+W03,1989-10-14,14 octobre 1989,1989.78142,E6,veille ou lendemain d’un arrêt,3,60.4,1.002,-186.9,0
+W03,1989-10-15,15 octobre 1989,1989.78415,E2,pompe à l’arrêt,1,35.0,,,0
+W03,1989-10-16,16 octobre 1989,1989.78689,E6,veille ou lendemain d’un arrêt,3,73.5,0.945,-134.2,0
+W03,1990-01-04,4 janvier 1990,1990.0082,E8,sortie de pompe hors norme,3,112.4,1.001,-34.9,0
+W03,1990-01-09,9 janvier 1990,1990.02186,E6,veille ou lendemain d’un arrêt,3,64.3,1.002,-168.2,0
+W03,1990-01-10,10 janvier 1990,1990.02459,E2,pompe à l’arrêt,1,35.0,,,0
+W03,1990-01-11,11 janvier 1990,1990.02732,E6,veille ou lendemain d’un arrêt,3,61.3,1.0,-175.5,0
+W03,1990-04-08,8 avril 1990,1990.26503,E7,marche partielle,3,62.3,0.346,-148.2,0
+W03,1990-04-09,9 avril 1990,1990.26776,E7,marche partielle,3,65.0,0.4,-138.2,0
+W03,1990-04-17,17 avril 1990,1990.28962,E8,sortie de pompe hors norme,3,90.2,1.003,-40.9,0
+W03,1990-06-07,7 juin 1990,1990.42896,E6,veille ou lendemain d’un arrêt,3,100.9,1.0,0.6,0
+W03,1990-06-08,8 juin 1990,1990.43169,E2,pompe à l’arrêt,1,35.0,,,0
+W03,1990-06-09,9 juin 1990,1990.43443,E2,pompe à l’arrêt,1,35.0,,,0
+W03,1990-06-10,10 juin 1990,1990.43716,E6,veille ou lendemain d’un arrêt,3,97.4,0.875,-31.5,0
+W03,1990-07-24,24 juillet 1990,1990.55738,E7,marche partielle,3,90.2,0.867,-33.4,0
+W03,1990-07-26,26 juillet 1990,1990.56284,E8,sortie de pompe hors norme,3,51.0,1.013,-182.8,0
+W03,1990-07-27,27 juillet 1990,1990.56557,E7,marche partielle,3,67.5,0.658,-117.8,0
+W03,1990-08-18,18 août 1990,1990.62568,E7,marche partielle,3,92.2,0.873,-32.8,0
+W03,1990-11-05,5 novembre 1990,1990.84153,E7,marche partielle,3,64.5,0.5,-127.3,0
+W03,1990-11-06,6 novembre 1990,1990.84426,E7,marche partielle,3,76.0,0.666,-82.8,0
+W03,1990-12-08,8 décembre 1990,1990.93169,E7,marche partielle,3,85.6,0.858,-39.3,0
+W03,1991-01-26,26 janvier 1991,1991.06831,E8,sortie de pompe hors norme,3,95.0,1.0,40.6,0
+W03,1991-01-29,29 janvier 1991,1991.0765,E7,marche partielle,3,75.3,0.676,-81.0,0
+W03,1991-02-08,8 février 1991,1991.10383,E7,marche partielle,3,87.7,0.835,-45.1,0
+W03,1991-02-15,15 février 1991,1991.12295,E7,marche partielle,3,84.5,0.832,-45.0,0
+W03,1991-05-25,25 mai 1991,1991.39344,E7,marche partielle,3,86.0,0.84,-41.9,0
+W03,1991-08-21,21 août 1991,1991.63388,E7,marche partielle,3,80.8,0.755,-61.0,0
+W03,1991-09-10,10 septembre 1991,1991.68852,E7,marche partielle,3,82.4,0.871,-31.9,0
+W03,1991-09-12,12 septembre 1991,1991.69399,E7,marche partielle,3,84.8,0.804,-52.8,0
+W03,1991-11-19,19 novembre 1991,1991.87978,E7,marche partielle,3,74.1,0.752,-72.4,0
+W03,1992-01-17,17 janvier 1992,1992.04372,E7,marche partielle,3,77.2,0.822,-55.0,0
+W03,1992-01-20,20 janvier 1992,1992.05191,E6,veille ou lendemain d’un arrêt,3,96.0,1.0,1.0,0
+W03,1992-01-22,22 janvier 1992,1992.05738,E6,veille ou lendemain d’un arrêt,3,95.2,1.025,0.0,0
+W03,1992-05-25,25 mai 1992,1992.39617,E6,veille ou lendemain d’un arrêt,3,89.5,1.023,0.5,0
+W03,1992-05-26,26 mai 1992,1992.39891,E2,pompe à l’arrêt,1,35.0,,,0
+W03,1992-05-27,27 mai 1992,1992.40164,E6,veille ou lendemain d’un arrêt,3,93.3,0.652,-83.2,0
+W03,1992-09-08,8 septembre 1992,1992.68579,E7,marche partielle,3,166.0,0.834,-15.5,0
+W03,1992-09-18,18 septembre 1992,1992.71311,E7,marche partielle,3,78.3,0.644,-170.2,0
+W03,1992-09-19,19 septembre 1992,1992.71585,E7,marche partielle,3,72.0,0.838,-73.5,0
+W03,1992-09-20,20 septembre 1992,1992.71858,E7,marche partielle,3,84.8,0.759,-101.2,0
+W03,1992-09-21,21 septembre 1992,1992.72131,E8,sortie de pompe hors norme,3,96.0,1.024,41.0,0
+W03,1992-09-24,24 septembre 1992,1992.72951,E8,sortie de pompe hors norme,3,110.0,1.06,-37.5,0
+W03,1992-10-30,30 octobre 1992,1992.82787,E7,marche partielle,3,120.0,0.833,-18.0,0
+W03,1992-11-03,3 novembre 1992,1992.8388,E7,marche partielle,3,110.0,0.801,-2.5,0
+W03,1992-12-07,7 décembre 1992,1992.93169,E7,marche partielle,3,97.9,0.822,-98.8,0
+W03,1993-02-17,17 février 1993,1993.12842,E7,marche partielle,3,98.8,0.742,-119.0,0
+W03,1993-03-07,7 mars 1993,1993.1776,E7,marche partielle,3,108.4,0.802,-95.4,0
+W03,1993-04-04,4 avril 1993,1993.2541,E5,WHP sous la pression de ligne,3,86.2,0.761,-127.7,0
+W03,1993-04-27,27 avril 1993,1993.31694,E7,marche partielle,3,151.0,0.779,-95.2,0
+W03,1993-06-03,3 juin 1993,1993.41803,E7,marche partielle,3,186.8,0.8,-93.5,0
+W03,1993-07-25,25 juillet 1993,1993.56011,E6,veille ou lendemain d’un arrêt,3,262.0,0.998,0.3,0
+W03,1993-08-23,23 août 1993,1993.63934,E3,cible au plancher,1,35.0,,,0
+W03,1993-08-24,24 août 1993,1993.64208,E4,autre installation,2,186.6,,,0
+W03,1993-08-25,25 août 1993,1993.64481,E4,autre installation,2,377.0,,,0
+W03,1993-08-26,26 août 1993,1993.64754,E4,autre installation,2,365.7,,,0
+W03,1993-08-27,27 août 1993,1993.65027,E1,pas de cible,1,,,,0
+W03,1993-08-28,28 août 1993,1993.65301,E1,pas de cible,1,,,,0
+W03,1993-08-29,29 août 1993,1993.65574,E1,pas de cible,1,,,,0
+W03,1993-08-31,31 août 1993,1993.6612,E1,pas de cible,1,,,,0
+W03,1993-09-02,2 septembre 1993,1993.66667,E4,autre installation,2,285.5,,,0
+W03,1993-09-03,3 septembre 1993,1993.6694,E4,autre installation,2,364.2,,,0
+W03,1993-09-04,4 septembre 1993,1993.67213,E4,autre installation,2,213.0,,,0
+W03,1993-09-05,5 septembre 1993,1993.67486,E4,autre installation,2,211.3,,,0
+W03,1993-09-06,6 septembre 1993,1993.6776,E4,autre installation,2,210.7,,,0
+W03,1993-09-07,7 septembre 1993,1993.68033,E4,autre installation,2,208.7,,,0
+W03,1993-09-08,8 septembre 1993,1993.68306,E4,autre installation,2,208.7,,,0
+W03,1993-09-09,9 septembre 1993,1993.68579,E4,autre installation,2,208.5,,,0
+W03,1993-09-10,10 septembre 1993,1993.68852,E4,autre installation,2,205.3,,,0
+W03,1993-09-11,11 septembre 1993,1993.69126,E4,autre installation,2,201.0,,,0
+W03,1993-09-12,12 septembre 1993,1993.69399,E4,autre installation,2,200.7,,,0
+W03,1993-09-13,13 septembre 1993,1993.69672,E4,autre installation,2,200.7,,,0
+W03,1993-09-14,14 septembre 1993,1993.69945,E4,autre installation,2,199.0,,,0
+W03,1993-09-15,15 septembre 1993,1993.70219,E4,autre installation,2,199.3,,,0
+W03,1993-09-16,16 septembre 1993,1993.70492,E4,autre installation,2,197.5,,,0
+W03,1993-09-17,17 septembre 1993,1993.70765,E4,autre installation,2,198.3,,,0
+W03,1993-09-18,18 septembre 1993,1993.71038,E4,autre installation,2,201.0,,,0
+W03,1993-09-19,19 septembre 1993,1993.71311,E4,autre installation,2,199.7,,,0
+W03,1993-09-20,20 septembre 1993,1993.71585,E4,autre installation,2,198.3,,,0
+W03,1993-09-21,21 septembre 1993,1993.71858,E4,autre installation,2,197.3,,,0
+W03,1993-09-22,22 septembre 1993,1993.72131,E4,autre installation,2,199.2,,,0
+W03,1993-09-23,23 septembre 1993,1993.72404,E4,autre installation,2,199.3,,,0
+W03,1993-09-24,24 septembre 1993,1993.72678,E4,autre installation,2,216.3,,,0
+W03,1993-09-25,25 septembre 1993,1993.72951,E4,autre installation,2,268.0,,,0
+W03,1993-09-26,26 septembre 1993,1993.73224,E4,autre installation,2,334.0,,,0
+W03,1993-09-27,27 septembre 1993,1993.73497,E4,autre installation,2,357.3,,,0
+W03,1993-09-28,28 septembre 1993,1993.7377,E4,autre installation,2,380.7,,,0
+W03,1993-09-29,29 septembre 1993,1993.74044,E4,autre installation,2,400.2,,,0
+W03,1993-09-30,30 septembre 1993,1993.74317,E4,autre installation,2,405.3,,,0
+W03,1993-10-01,1er octobre 1993,1993.7459,E4,autre installation,2,251.2,,,0
+W03,1993-10-02,2 octobre 1993,1993.74863,E4,autre installation,2,281.0,,,0
+W03,1993-10-03,3 octobre 1993,1993.75137,E4,autre installation,2,193.0,,,0
+W03,1993-10-04,4 octobre 1993,1993.7541,E4,autre installation,2,194.0,,,0
+W03,1993-10-05,5 octobre 1993,1993.75683,E4,autre installation,2,196.0,,,0
+W03,1993-10-06,6 octobre 1993,1993.75956,E4,autre installation,2,196.2,,,0
+W03,1993-10-07,7 octobre 1993,1993.7623,E4,autre installation,2,196.3,,,0
+W03,1993-10-08,8 octobre 1993,1993.76503,E4,autre installation,2,195.3,,,0
+W03,1993-10-09,9 octobre 1993,1993.76776,E4,autre installation,2,194.7,,,0
+W03,1993-10-10,10 octobre 1993,1993.77049,E4,autre installation,2,201.0,,,0
+W03,1993-10-11,11 octobre 1993,1993.77322,E4,autre installation,2,198.8,,,0
+W03,1993-10-12,12 octobre 1993,1993.77596,E4,autre installation,2,207.3,,,0
+W03,1993-10-13,13 octobre 1993,1993.77869,E4,autre installation,2,201.7,,,0
+W03,1993-10-14,14 octobre 1993,1993.78142,E4,autre installation,2,201.2,,,0
+W03,1993-10-15,15 octobre 1993,1993.78415,E4,autre installation,2,202.7,,,0
+W03,1993-10-16,16 octobre 1993,1993.78689,E4,autre installation,2,203.2,,,0
+W03,1993-10-17,17 octobre 1993,1993.78962,E4,autre installation,2,203.0,,,0
+W03,1993-10-18,18 octobre 1993,1993.79235,E4,autre installation,2,203.3,,,0
+W03,1993-10-19,19 octobre 1993,1993.79508,E4,autre installation,2,203.3,,,0
+W03,1993-10-20,20 octobre 1993,1993.79781,E4,autre installation,2,202.5,,,0
+W03,1993-10-21,21 octobre 1993,1993.80055,E4,autre installation,2,202.0,,,0
+W03,1993-10-22,22 octobre 1993,1993.80328,E4,autre installation,2,202.3,,,0
+W03,1993-10-23,23 octobre 1993,1993.80601,E4,autre installation,2,201.7,,,0
+W03,1993-10-24,24 octobre 1993,1993.80874,E4,autre installation,2,201.7,,,0
+W03,1993-10-25,25 octobre 1993,1993.81148,E4,autre installation,2,201.7,,,0
+W03,1993-10-26,26 octobre 1993,1993.81421,E4,autre installation,2,201.7,,,0
+W03,1993-10-27,27 octobre 1993,1993.81694,E4,autre installation,2,201.3,,,0
+W03,1993-10-28,28 octobre 1993,1993.81967,E4,autre installation,2,201.2,,,0
+W03,1993-10-29,29 octobre 1993,1993.8224,E4,autre installation,2,201.7,,,0
+W03,1993-10-30,30 octobre 1993,1993.82514,E4,autre installation,2,202.3,,,0
+W03,1993-10-31,31 octobre 1993,1993.82787,E4,autre installation,2,202.3,,,0
+W03,1993-11-01,1er novembre 1993,1993.8306,E4,autre installation,2,203.0,,,0
+W03,1993-11-02,2 novembre 1993,1993.83333,E4,autre installation,2,199.3,,,0
+W03,1993-11-03,3 novembre 1993,1993.83607,E4,autre installation,2,199.0,,,0
+W03,1993-11-04,4 novembre 1993,1993.8388,E4,autre installation,2,202.0,,,0
+W03,1993-11-05,5 novembre 1993,1993.84153,E4,autre installation,2,197.3,,,0
+W03,1993-11-06,6 novembre 1993,1993.84426,E4,autre installation,2,199.3,,,0
+W03,1993-11-07,7 novembre 1993,1993.84699,E4,autre installation,2,199.0,,,0
+W03,1993-11-08,8 novembre 1993,1993.84973,E4,autre installation,2,199.3,,,0
+W03,1993-11-09,9 novembre 1993,1993.85246,E4,autre installation,2,199.0,,,0
+W03,1993-11-10,10 novembre 1993,1993.85519,E4,autre installation,2,199.0,,,0
+W03,1993-11-11,11 novembre 1993,1993.85792,E4,autre installation,2,199.0,,,0
+W03,1993-11-12,12 novembre 1993,1993.86066,E4,autre installation,2,199.3,,,0
+W03,1993-11-13,13 novembre 1993,1993.86339,E4,autre installation,2,198.7,,,0
+W03,1993-11-14,14 novembre 1993,1993.86612,E4,autre installation,2,198.7,,,0
+W03,1993-11-15,15 novembre 1993,1993.86885,E4,autre installation,2,199.0,,,0
+W03,1993-11-16,16 novembre 1993,1993.87158,E4,autre installation,2,202.0,,,0
+W03,1993-11-17,17 novembre 1993,1993.87432,E4,autre installation,2,203.7,,,0
+W03,1993-11-18,18 novembre 1993,1993.87705,E4,autre installation,2,202.0,,,0
+W03,1993-11-19,19 novembre 1993,1993.87978,E4,autre installation,2,199.3,,,0
+W03,1993-11-20,20 novembre 1993,1993.88251,E4,autre installation,2,199.2,,,0
+W03,1993-11-21,21 novembre 1993,1993.88525,E4,autre installation,2,199.7,,,0
+W03,1993-11-22,22 novembre 1993,1993.88798,E4,autre installation,2,198.7,,,0
+W03,1993-11-23,23 novembre 1993,1993.89071,E4,autre installation,2,200.3,,,0
+W03,1993-11-24,24 novembre 1993,1993.89344,E4,autre installation,2,199.8,,,0
+W03,1993-11-25,25 novembre 1993,1993.89617,E4,autre installation,2,197.3,,,0
+W03,1993-11-26,26 novembre 1993,1993.89891,E4,autre installation,2,200.1,,,0
+W03,1993-11-27,27 novembre 1993,1993.90164,E4,autre installation,2,218.7,,,0
+W03,1993-11-28,28 novembre 1993,1993.90437,E4,autre installation,2,215.7,,,0
+W03,1993-11-29,29 novembre 1993,1993.9071,E4,autre installation,2,214.7,,,0
+W03,1993-11-30,30 novembre 1993,1993.90984,E4,autre installation,2,217.3,,,0
+W03,1993-12-01,1er décembre 1993,1993.91257,E4,autre installation,2,216.7,,,0
+W03,1993-12-02,2 décembre 1993,1993.9153,E4,autre installation,2,215.8,,,0
+W03,1993-12-03,3 décembre 1993,1993.91803,E4,autre installation,2,215.3,,,0
+W03,1993-12-04,4 décembre 1993,1993.92077,E4,autre installation,2,215.8,,,0
+W03,1993-12-05,5 décembre 1993,1993.9235,E4,autre installation,2,214.0,,,0
+W03,1993-12-06,6 décembre 1993,1993.92623,E4,autre installation,2,211.7,,,0
+W03,1993-12-07,7 décembre 1993,1993.92896,E4,autre installation,2,212.0,,,0
+W03,1993-12-08,8 décembre 1993,1993.93169,E4,autre installation,2,212.0,,,0
+W03,1993-12-09,9 décembre 1993,1993.93443,E4,autre installation,2,212.3,,,0
+W03,1993-12-10,10 décembre 1993,1993.93716,E4,autre installation,2,211.7,,,0
+W03,1993-12-11,11 décembre 1993,1993.93989,E4,autre installation,2,214.3,,,0
+W03,1993-12-12,12 décembre 1993,1993.94262,E4,autre installation,2,216.7,,,0
+W03,1993-12-13,13 décembre 1993,1993.94536,E4,autre installation,2,218.7,,,0
+W03,1993-12-14,14 décembre 1993,1993.94809,E4,autre installation,2,219.3,,,0
+W03,1993-12-15,15 décembre 1993,1993.95082,E4,autre installation,2,218.3,,,0
+W03,1993-12-16,16 décembre 1993,1993.95355,E4,autre installation,2,220.0,,,0
+W03,1993-12-17,17 décembre 1993,1993.95628,E4,autre installation,2,220.2,,,0
+W03,1993-12-18,18 décembre 1993,1993.95902,E4,autre installation,2,220.7,,,0
+W03,1993-12-19,19 décembre 1993,1993.96175,E4,autre installation,2,219.7,,,0
+W03,1993-12-20,20 décembre 1993,1993.96448,E4,autre installation,2,217.0,,,0
+W03,1993-12-21,21 décembre 1993,1993.96721,E4,autre installation,2,218.0,,,0
+W03,1993-12-22,22 décembre 1993,1993.96995,E4,autre installation,2,217.7,,,0
+W03,1993-12-23,23 décembre 1993,1993.97268,E4,autre installation,2,217.0,,,0
+W03,1993-12-24,24 décembre 1993,1993.97541,E4,autre installation,2,217.3,,,0
+W03,1993-12-25,25 décembre 1993,1993.97814,E4,autre installation,2,220.5,,,0
+W03,1993-12-26,26 décembre 1993,1993.98087,E4,autre installation,2,218.3,,,0
+W03,1993-12-27,27 décembre 1993,1993.98361,E4,autre installation,2,219.0,,,0
+W03,1993-12-28,28 décembre 1993,1993.98634,E4,autre installation,2,218.7,,,0
+W03,1993-12-29,29 décembre 1993,1993.98907,E4,autre installation,2,224.3,,,0
+W03,1993-12-30,30 décembre 1993,1993.9918,E4,autre installation,2,223.0,,,0
+W03,1993-12-31,31 décembre 1993,1993.99454,E4,autre installation,2,221.0,,,0
+W03,1994-01-01,1er janvier 1994,1994.0,E4,autre installation,2,220.7,,,0
+W03,1994-01-02,2 janvier 1994,1994.00273,E4,autre installation,2,220.3,,,0
+W03,1994-01-03,3 janvier 1994,1994.00546,E4,autre installation,2,219.7,,,0
+W03,1994-01-04,4 janvier 1994,1994.0082,E4,autre installation,2,221.3,,,0
+W03,1994-01-05,5 janvier 1994,1994.01093,E4,autre installation,2,222.7,,,0
+W03,1994-01-06,6 janvier 1994,1994.01366,E4,autre installation,2,226.5,,,0
+W03,1994-01-07,7 janvier 1994,1994.01639,E4,autre installation,2,226.0,,,0
+W03,1994-01-08,8 janvier 1994,1994.01913,E4,autre installation,2,227.0,,,0
+W03,1994-01-09,9 janvier 1994,1994.02186,E4,autre installation,2,224.3,,,0
+W03,1994-01-10,10 janvier 1994,1994.02459,E4,autre installation,2,223.0,,,0
+W03,1994-01-11,11 janvier 1994,1994.02732,E4,autre installation,2,226.7,,,0
+W03,1994-01-12,12 janvier 1994,1994.03005,E4,autre installation,2,229.2,,,0
+W03,1994-01-13,13 janvier 1994,1994.03279,E4,autre installation,2,228.7,,,0
+W03,1994-01-14,14 janvier 1994,1994.03552,E4,autre installation,2,224.7,,,0
+W03,1994-01-15,15 janvier 1994,1994.03825,E4,autre installation,2,225.3,,,0
+W03,1994-01-16,16 janvier 1994,1994.04098,E4,autre installation,2,228.3,,,0
+W03,1994-01-17,17 janvier 1994,1994.04372,E4,autre installation,2,227.3,,,0
+W03,1994-01-18,18 janvier 1994,1994.04645,E4,autre installation,2,227.7,,,0
+W03,1994-01-19,19 janvier 1994,1994.04918,E4,autre installation,2,228.8,,,0
+W03,1994-01-20,20 janvier 1994,1994.05191,E4,autre installation,2,235.3,,,0
+W03,1994-01-21,21 janvier 1994,1994.05464,E4,autre installation,2,235.3,,,0
+W03,1994-01-22,22 janvier 1994,1994.05738,E4,autre installation,2,234.0,,,0
+W03,1994-01-23,23 janvier 1994,1994.06011,E4,autre installation,2,204.8,,,0
+W03,1994-01-24,24 janvier 1994,1994.06284,E4,autre installation,2,224.1,,,0
+W03,1994-01-25,25 janvier 1994,1994.06557,E4,autre installation,2,245.0,,,0
+W03,1994-01-26,26 janvier 1994,1994.06831,E4,autre installation,2,244.8,,,0
+W03,1994-01-27,27 janvier 1994,1994.07104,E4,autre installation,2,248.3,,,0
+W03,1994-01-30,30 janvier 1994,1994.07923,E4,autre installation,2,334.5,,,0
+W03,1994-01-31,31 janvier 1994,1994.08197,E4,autre installation,2,559.0,,,0
+W03,1994-02-01,1er février 1994,1994.0847,E4,autre installation,2,524.3,,,0
+W03,1994-02-02,2 février 1994,1994.08743,E4,autre installation,2,505.0,,,0
+W03,1994-02-03,3 février 1994,1994.09016,E4,autre installation,2,455.7,,,0
+W03,1994-02-04,4 février 1994,1994.0929,E4,autre installation,2,452.7,,,0
+W03,1994-02-05,5 février 1994,1994.09563,E4,autre installation,2,454.7,,,0
+W03,1994-02-06,6 février 1994,1994.09836,E4,autre installation,2,455.7,,,0
+W03,1994-02-07,7 février 1994,1994.10109,E4,autre installation,2,520.2,,,0
+W03,1994-02-08,8 février 1994,1994.10383,E4,autre installation,2,620.0,,,0
+W03,1994-02-09,9 février 1994,1994.10656,E4,autre installation,2,617.3,,,0
+W03,1994-02-10,10 février 1994,1994.10929,E4,autre installation,2,612.5,,,0
+W03,1994-02-11,11 février 1994,1994.11202,E4,autre installation,2,611.0,,,0
+W03,1994-02-12,12 février 1994,1994.11475,E4,autre installation,2,607.3,,,0
+W03,1994-02-13,13 février 1994,1994.11749,E4,autre installation,2,604.7,,,0
+W03,1994-02-14,14 février 1994,1994.12022,E4,autre installation,2,609.7,,,0
+W03,1994-02-15,15 février 1994,1994.12295,E4,autre installation,2,530.5,,,0
+W03,1994-02-16,16 février 1994,1994.12568,E4,autre installation,2,607.8,,,0
+W03,1994-02-17,17 février 1994,1994.12842,E4,autre installation,2,608.8,,,0
+W03,1994-02-18,18 février 1994,1994.13115,E4,autre installation,2,610.2,,,0
+W03,1994-02-19,19 février 1994,1994.13388,E4,autre installation,2,609.0,,,0
+W03,1994-02-20,20 février 1994,1994.13661,E4,autre installation,2,605.0,,,0
+W03,1994-02-21,21 février 1994,1994.13934,E4,autre installation,2,607.8,,,0
+W03,1994-02-22,22 février 1994,1994.14208,E4,autre installation,2,608.8,,,0
+W03,1994-02-23,23 février 1994,1994.14481,E4,autre installation,2,613.6,,,0
+W03,1994-02-24,24 février 1994,1994.14754,E4,autre installation,2,615.2,,,0
+W03,1994-02-25,25 février 1994,1994.15027,E4,autre installation,2,613.8,,,0
+W03,1994-02-26,26 février 1994,1994.15301,E4,autre installation,2,613.5,,,0
+W03,1994-02-27,27 février 1994,1994.15574,E4,autre installation,2,613.0,,,0
+W03,1994-02-28,28 février 1994,1994.15847,E4,autre installation,2,615.4,,,0
+W03,1994-03-01,1er mars 1994,1994.1612,E4,autre installation,2,611.2,,,0
+W03,1994-03-02,2 mars 1994,1994.16393,E4,autre installation,2,610.6,,,0
+W03,1994-03-03,3 mars 1994,1994.16667,E4,autre installation,2,533.8,,,0
+W03,1994-03-04,4 mars 1994,1994.1694,E4,autre installation,2,610.2,,,0
+W03,1994-03-05,5 mars 1994,1994.17213,E4,autre installation,2,603.2,,,0
+W03,1994-03-06,6 mars 1994,1994.17486,E4,autre installation,2,589.0,,,0
+W03,1994-03-07,7 mars 1994,1994.1776,E4,autre installation,2,590.2,,,0
+W03,1994-03-08,8 mars 1994,1994.18033,E4,autre installation,2,590.8,,,0
+W03,1994-03-09,9 mars 1994,1994.18306,E4,autre installation,2,590.0,,,0
+W03,1994-03-10,10 mars 1994,1994.18579,E4,autre installation,2,603.0,,,0
+W03,1994-03-11,11 mars 1994,1994.18852,E4,autre installation,2,609.8,,,0
+W03,1994-03-12,12 mars 1994,1994.19126,E4,autre installation,2,605.0,,,0
+W03,1994-03-13,13 mars 1994,1994.19399,E4,autre installation,2,665.8,,,0
+W03,1994-03-14,14 mars 1994,1994.19672,E4,autre installation,2,674.5,,,0
+W03,1994-03-15,15 mars 1994,1994.19945,E4,autre installation,2,675.5,,,0
+W03,1994-03-16,16 mars 1994,1994.20219,E4,autre installation,2,676.5,,,0
+W03,1994-03-17,17 mars 1994,1994.20492,E4,autre installation,2,672.5,,,0
+W03,1994-03-18,18 mars 1994,1994.20765,E4,autre installation,2,673.0,,,0
+W03,1994-03-19,19 mars 1994,1994.21038,E4,autre installation,2,678.2,,,0
+W03,1994-03-20,20 mars 1994,1994.21311,E4,autre installation,2,682.0,,,0
+W03,1994-03-21,21 mars 1994,1994.21585,E4,autre installation,2,685.2,,,0
+W03,1994-03-22,22 mars 1994,1994.21858,E4,autre installation,2,687.8,,,0
+W03,1994-03-23,23 mars 1994,1994.22131,E4,autre installation,2,684.0,,,0
+W03,1994-03-24,24 mars 1994,1994.22404,E4,autre installation,2,682.0,,,0
+W03,1994-03-25,25 mars 1994,1994.22678,E4,autre installation,2,682.5,,,0
+W03,1994-03-26,26 mars 1994,1994.22951,E4,autre installation,2,680.8,,,0
+W03,1994-03-27,27 mars 1994,1994.23224,E4,autre installation,2,688.4,,,0
+W03,1994-03-28,28 mars 1994,1994.23497,E4,autre installation,2,703.0,,,0
+W03,1994-03-29,29 mars 1994,1994.2377,E4,autre installation,2,699.5,,,0
+W03,1994-03-30,30 mars 1994,1994.24044,E4,autre installation,2,697.6,,,0
+W03,1994-03-31,31 mars 1994,1994.24317,E4,autre installation,2,695.8,,,0
+W03,1994-04-01,1er avril 1994,1994.2459,E4,autre installation,2,697.2,,,0
+W03,1994-04-02,2 avril 1994,1994.24863,E4,autre installation,2,700.5,,,0
+W03,1994-04-03,3 avril 1994,1994.25137,E4,autre installation,2,702.0,,,0
+W03,1994-04-04,4 avril 1994,1994.2541,E4,autre installation,2,701.5,,,0
+W03,1994-04-05,5 avril 1994,1994.25683,E4,autre installation,2,702.2,,,0
+W03,1994-04-06,6 avril 1994,1994.25956,E4,autre installation,2,699.2,,,0
+W03,1994-04-07,7 avril 1994,1994.2623,E4,autre installation,2,697.5,,,0
+W03,1994-04-08,8 avril 1994,1994.26503,E4,autre installation,2,700.8,,,0
+W03,1994-04-09,9 avril 1994,1994.26776,E4,autre installation,2,691.2,,,0
+W03,1994-04-10,10 avril 1994,1994.27049,E4,autre installation,2,346.5,,,0
+W03,1994-04-11,11 avril 1994,1994.27322,E4,autre installation,2,639.3,,,0
+W03,1994-04-13,13 avril 1994,1994.27869,E4,autre installation,2,488.2,,,0
+W03,1994-04-14,14 avril 1994,1994.28142,E4,autre installation,2,694.0,,,0
+W03,1994-04-15,15 avril 1994,1994.28415,E4,autre installation,2,381.9,,,0
+W03,1994-04-16,16 avril 1994,1994.28689,E4,autre installation,2,540.3,,,0
+W03,1994-04-17,17 avril 1994,1994.28962,E4,autre installation,2,519.2,,,0
+W03,1994-04-18,18 avril 1994,1994.29235,E4,autre installation,2,671.8,,,0
+W03,1994-04-19,19 avril 1994,1994.29508,E4,autre installation,2,585.2,,,0
+W03,1994-04-20,20 avril 1994,1994.29781,E4,autre installation,2,639.0,,,0
+W03,1994-04-21,21 avril 1994,1994.30055,E4,autre installation,2,654.0,,,0
+W03,1994-04-22,22 avril 1994,1994.30328,E4,autre installation,2,640.3,,,0
+W03,1994-04-23,23 avril 1994,1994.30601,E4,autre installation,2,656.2,,,0
+W03,1994-04-24,24 avril 1994,1994.30874,E4,autre installation,2,681.2,,,0
+W03,1994-04-25,25 avril 1994,1994.31148,E4,autre installation,2,690.6,,,0
+W03,1994-04-26,26 avril 1994,1994.31421,E4,autre installation,2,708.0,,,0
+W03,1994-04-27,27 avril 1994,1994.31694,E4,autre installation,2,678.0,,,0
+W03,1994-04-28,28 avril 1994,1994.31967,E4,autre installation,2,633.2,,,0
+W03,1994-04-29,29 avril 1994,1994.3224,E4,autre installation,2,643.0,,,0
+W03,1994-04-30,30 avril 1994,1994.32514,E4,autre installation,2,660.8,,,0
+W03,1994-05-01,1er mai 1994,1994.32787,E4,autre installation,2,674.5,,,0
+W03,1994-05-02,2 mai 1994,1994.3306,E4,autre installation,2,685.0,,,0
+W03,1994-05-03,3 mai 1994,1994.33333,E4,autre installation,2,691.2,,,0
+W03,1994-05-04,4 mai 1994,1994.33607,E4,autre installation,2,712.8,,,0
+W03,1994-05-05,5 mai 1994,1994.3388,E4,autre installation,2,720.5,,,0
+W03,1994-05-06,6 mai 1994,1994.34153,E4,autre installation,2,751.5,,,0
+W03,1994-05-07,7 mai 1994,1994.34426,E4,autre installation,2,760.0,,,0
+W03,1994-05-08,8 mai 1994,1994.34699,E4,autre installation,2,758.8,,,0
+W03,1994-05-09,9 mai 1994,1994.34973,E4,autre installation,2,764.4,,,0
+W03,1994-05-10,10 mai 1994,1994.35246,E4,autre installation,2,769.2,,,0
+W03,1994-05-11,11 mai 1994,1994.35519,E4,autre installation,2,780.5,,,0
+W03,1994-05-12,12 mai 1994,1994.35792,E4,autre installation,2,793.0,,,0
+W03,1994-05-13,13 mai 1994,1994.36066,E4,autre installation,2,803.5,,,0
+W03,1994-05-14,14 mai 1994,1994.36339,E4,autre installation,2,815.4,,,0
+W03,1994-05-15,15 mai 1994,1994.36612,E4,autre installation,2,830.2,,,0
+W03,1994-05-16,16 mai 1994,1994.36885,E4,autre installation,2,798.5,,,0
+W03,1994-05-17,17 mai 1994,1994.37158,E4,autre installation,2,803.2,,,0
+W03,1994-05-18,18 mai 1994,1994.37432,E4,autre installation,2,818.0,,,0
+W03,1994-05-19,19 mai 1994,1994.37705,E4,autre installation,2,831.5,,,0
+W03,1994-05-20,20 mai 1994,1994.37978,E4,autre installation,2,791.0,,,0
+W03,1994-05-22,22 mai 1994,1994.38525,E2,pompe à l’arrêt,1,893.0,,,0
+W03,1994-05-24,24 mai 1994,1994.39071,E2,pompe à l’arrêt,1,908.0,,,0
+W03,1994-05-25,25 mai 1994,1994.39344,E2,pompe à l’arrêt,1,916.0,,,0
+W03,1994-05-29,29 mai 1994,1994.40437,E1,pas de cible,1,,,,0
+W03,1994-06-05,5 juin 1994,1994.4235,E2,pompe à l’arrêt,1,813.0,,,0
+W03,1994-06-06,6 juin 1994,1994.42623,E2,pompe à l’arrêt,1,813.0,,,0
+W03,1994-06-07,7 juin 1994,1994.42896,E2,pompe à l’arrêt,1,820.0,,,0
+W04,1988-05-09,9 mai 1988,1988.35246,E7,marche partielle,3,342.2,0.616,-43.5,0
+W04,1988-05-13,13 mai 1988,1988.36339,E8,sortie de pompe hors norme,3,466.1,1.007,73.9,0
+W04,1988-05-16,16 mai 1988,1988.37158,E8,sortie de pompe hors norme,3,355.3,0.996,-154.4,0
+W04,1988-05-19,19 mai 1988,1988.37978,E8,sortie de pompe hors norme,3,419.9,1.003,-66.2,0
+W04,1988-05-20,20 mai 1988,1988.38251,E6,veille ou lendemain d’un arrêt,3,467.7,1.003,0.0,0
+W04,1988-05-24,24 mai 1988,1988.39344,E6,veille ou lendemain d’un arrêt,3,344.0,0.997,-139.5,0
+W04,1988-05-27,27 mai 1988,1988.40164,E8,sortie de pompe hors norme,3,461.0,1.001,97.5,0
+W04,1988-05-28,28 mai 1988,1988.40437,E8,sortie de pompe hors norme,3,431.5,0.999,-122.3,0
+W04,1988-06-11,11 juin 1988,1988.44262,E7,marche partielle,3,451.3,0.895,-30.1,0
+W04,1988-06-13,13 juin 1988,1988.44809,E6,veille ou lendemain d’un arrêt,3,481.4,1.007,-1.8,0
+W04,1988-06-14,14 juin 1988,1988.45082,E1,pas de cible,1,,,,0
+W04,1988-06-15,15 juin 1988,1988.45355,E1,pas de cible,1,,,,0
+W04,1988-06-16,16 juin 1988,1988.45628,E6,veille ou lendemain d’un arrêt,3,351.7,0.508,-171.6,0
+W04,1988-06-19,19 juin 1988,1988.46448,E7,marche partielle,3,429.6,0.881,-43.8,0
+W04,1988-06-26,26 juin 1988,1988.48361,E7,marche partielle,3,419.6,0.859,-47.0,0
+W04,1988-06-28,28 juin 1988,1988.48907,E6,veille ou lendemain d’un arrêt,3,469.0,0.999,-36.4,0
+W04,1988-06-30,30 juin 1988,1988.49454,E1,pas de cible,1,,,,0
+W04,1988-07-01,1er juillet 1988,1988.49727,E1,pas de cible,1,,,,0
+W04,1988-07-02,2 juillet 1988,1988.5,E6,veille ou lendemain d’un arrêt,3,276.5,0.336,-221.8,0
+W04,1988-07-06,6 juillet 1988,1988.51093,E7,marche partielle,3,471.0,0.876,-42.8,0
+W04,1988-08-14,14 août 1988,1988.61749,E8,sortie de pompe hors norme,3,416.3,1.001,-41.6,0
+W04,1988-08-20,20 août 1988,1988.63388,E8,sortie de pompe hors norme,3,450.0,0.999,-184.8,0
+W04,1988-08-21,21 août 1988,1988.63661,E8,sortie de pompe hors norme,3,441.8,1.004,-109.3,0
+W04,1988-08-30,30 août 1988,1988.6612,E8,sortie de pompe hors norme,3,390.4,0.999,-46.4,0
+W04,1988-09-03,3 septembre 1988,1988.67213,E8,sortie de pompe hors norme,3,319.0,1.004,-161.3,0
+W04,1988-10-15,15 octobre 1988,1988.78689,E8,sortie de pompe hors norme,3,418.8,1.0,-67.8,0
+W04,1988-10-16,16 octobre 1988,1988.78962,E8,sortie de pompe hors norme,3,415.3,1.0,-108.0,0
+W04,1988-10-23,23 octobre 1988,1988.80874,E8,sortie de pompe hors norme,3,419.5,1.0,-96.8,0
+W04,1988-10-27,27 octobre 1988,1988.81967,E8,sortie de pompe hors norme,3,418.8,1.001,-40.6,0
+W04,1988-11-01,1er novembre 1988,1988.83333,E8,sortie de pompe hors norme,3,368.3,1.0,-57.3,0
+W04,1988-11-16,16 novembre 1988,1988.87432,E8,sortie de pompe hors norme,3,363.8,0.997,-63.3,0
+W04,1988-11-17,17 novembre 1988,1988.87705,E8,sortie de pompe hors norme,3,414.0,1.0,-65.6,0
+W04,1988-11-20,20 novembre 1988,1988.88525,E6,veille ou lendemain d’un arrêt,3,408.8,1.0,0.0,0
+W04,1988-11-21,21 novembre 1988,1988.88798,E1,pas de cible,1,,,,0
+W04,1988-11-22,22 novembre 1988,1988.89071,E1,pas de cible,1,,,,0
+W04,1988-11-24,24 novembre 1988,1988.89617,E6,veille ou lendemain d’un arrêt,3,394.0,1.008,-100.4,0
+W04,1988-12-14,14 décembre 1988,1988.95082,E8,sortie de pompe hors norme,3,298.0,1.007,-180.4,0
+W04,1989-04-19,19 avril 1989,1989.29508,E8,sortie de pompe hors norme,3,357.7,1.006,-67.7,0
+W04,1989-04-24,24 avril 1989,1989.30874,E8,sortie de pompe hors norme,3,406.0,1.002,-81.4,0
+W04,1989-05-29,29 mai 1989,1989.40437,E8,sortie de pompe hors norme,3,404.0,1.002,-58.1,0
+W04,1989-05-31,31 mai 1989,1989.40984,E8,sortie de pompe hors norme,3,402.2,1.004,-79.6,0
+W04,1989-06-08,8 juin 1989,1989.43169,E6,veille ou lendemain d’un arrêt,3,402.4,1.002,-1.4,0
+W04,1989-06-09,9 juin 1989,1989.43443,E1,pas de cible,1,,,,0
+W04,1989-06-10,10 juin 1989,1989.43716,E1,pas de cible,1,,,,0
+W04,1989-06-11,11 juin 1989,1989.43989,E1,pas de cible,1,,,,0
+W04,1989-06-12,12 juin 1989,1989.44262,E1,pas de cible,1,,,,0
+W04,1989-06-13,13 juin 1989,1989.44536,E1,pas de cible,1,,,,0
+W04,1989-06-14,14 juin 1989,1989.44809,E1,pas de cible,1,,,,0
+W04,1989-06-15,15 juin 1989,1989.45082,E1,pas de cible,1,,,,0
+W04,1989-06-16,16 juin 1989,1989.45355,E1,pas de cible,1,,,,0
+W04,1989-06-17,17 juin 1989,1989.45628,E1,pas de cible,1,,,,0
+W04,1989-06-18,18 juin 1989,1989.45902,E1,pas de cible,1,,,,0
+W04,1989-06-19,19 juin 1989,1989.46175,E1,pas de cible,1,,,,0
+W04,1989-06-20,20 juin 1989,1989.46448,E1,pas de cible,1,,,,0
+W04,1989-06-21,21 juin 1989,1989.46721,E1,pas de cible,1,,,,0
+W04,1989-06-22,22 juin 1989,1989.46995,E1,pas de cible,1,,,,0
+W04,1989-06-23,23 juin 1989,1989.47268,E1,pas de cible,1,,,,0
+W04,1989-06-24,24 juin 1989,1989.47541,E6,veille ou lendemain d’un arrêt,3,394.0,1.03,-178.0,0
+W04,1989-07-07,7 juillet 1989,1989.51093,E1,pas de cible,1,,,,0
+W04,1989-07-08,8 juillet 1989,1989.51366,E6,veille ou lendemain d’un arrêt,3,530.3,1.0,22.2,0
+W04,1989-10-11,11 octobre 1989,1989.77322,E8,sortie de pompe hors norme,3,589.0,1.0,100.6,0
+W04,1989-10-12,12 octobre 1989,1989.77596,E8,sortie de pompe hors norme,3,587.8,1.003,-124.1,0
+W04,1989-10-24,24 octobre 1989,1989.80874,E8,sortie de pompe hors norme,3,458.0,0.912,-31.8,0
+W04,1989-11-26,26 novembre 1989,1989.89891,E6,veille ou lendemain d’un arrêt,3,473.0,1.0,-241.2,0
+W04,1989-11-29,29 novembre 1989,1989.9071,E6,veille ou lendemain d’un arrêt,3,474.0,0.983,-100.2,0
+W04,1990-02-09,9 février 1990,1990.10656,E8,sortie de pompe hors norme,3,481.5,0.932,-245.9,0
+W04,1990-03-08,8 mars 1990,1990.18033,E8,sortie de pompe hors norme,3,435.6,1.0,-84.3,0
+W04,1990-03-30,30 mars 1990,1990.24044,E7,marche partielle,3,357.8,0.802,-101.6,0
+W04,1990-04-02,2 avril 1990,1990.24863,E8,sortie de pompe hors norme,3,343.8,1.004,-126.5,0
+W04,1990-04-05,5 avril 1990,1990.25683,E8,sortie de pompe hors norme,3,341.0,0.998,-124.0,0
+W04,1990-04-10,10 avril 1990,1990.27049,E8,sortie de pompe hors norme,3,385.4,1.009,-69.9,0
+W04,1990-04-29,29 avril 1990,1990.3224,E8,sortie de pompe hors norme,3,380.0,1.0,-74.7,0
+W04,1990-05-20,20 mai 1990,1990.37978,E8,sortie de pompe hors norme,3,367.0,1.0,-87.4,0
+W04,1990-05-23,23 mai 1990,1990.38798,E8,sortie de pompe hors norme,3,356.6,1.003,-105.8,0
+W04,1990-07-25,25 juillet 1990,1990.56011,E8,sortie de pompe hors norme,3,366.7,1.0,-76.1,0
+W04,1990-08-15,15 août 1990,1990.61749,E8,sortie de pompe hors norme,3,365.7,0.999,-76.4,0
+W04,1990-10-05,5 octobre 1990,1990.75683,E8,sortie de pompe hors norme,3,310.7,0.997,-176.9,0
+W04,1990-10-06,6 octobre 1990,1990.75956,E8,sortie de pompe hors norme,3,352.2,0.999,-110.6,0
+W04,1990-10-19,19 octobre 1990,1990.79508,E8,sortie de pompe hors norme,3,406.0,1.002,-261.4,0
+W04,1990-10-20,20 octobre 1990,1990.79781,E8,sortie de pompe hors norme,3,306.7,1.0,-264.4,0
+W04,1990-11-09,9 novembre 1990,1990.85246,E8,sortie de pompe hors norme,3,360.0,0.999,-78.6,0
+W04,1991-03-29,29 mars 1991,1991.2377,E7,marche partielle,3,382.2,0.839,-78.8,0
+W04,1991-05-07,7 mai 1991,1991.34426,E6,veille ou lendemain d’un arrêt,3,401.0,1.004,-323.4,0
+W04,1991-05-08,8 mai 1991,1991.34699,E1,pas de cible,1,,,,0
+W04,1991-05-09,9 mai 1991,1991.34973,E1,pas de cible,1,,,,0
+W04,1991-05-10,10 mai 1991,1991.35246,E1,pas de cible,1,,,,0
+W04,1991-05-11,11 mai 1991,1991.35519,E1,pas de cible,1,,,,0
+W04,1991-05-12,12 mai 1991,1991.35792,E1,pas de cible,1,,,,0
+W04,1991-05-13,13 mai 1991,1991.36066,E1,pas de cible,1,,,,0
+W04,1991-05-14,14 mai 1991,1991.36339,E1,pas de cible,1,,,,0
+W04,1991-05-15,15 mai 1991,1991.36612,E1,pas de cible,1,,,,0
+W04,1991-05-16,16 mai 1991,1991.36885,E1,pas de cible,1,,,,0
+W04,1991-05-17,17 mai 1991,1991.37158,E6,veille ou lendemain d’un arrêt,3,270.0,0.933,-230.1,0
+W04,1991-08-12,12 août 1991,1991.60929,E8,sortie de pompe hors norme,3,338.6,0.95,-77.7,0
+W04,1991-08-22,22 août 1991,1991.63661,E8,sortie de pompe hors norme,3,234.0,1.008,-140.1,0
+W04,1991-08-23,23 août 1991,1991.63934,E8,sortie de pompe hors norme,3,124.0,0.922,-243.5,0
+W04,1991-08-24,24 août 1991,1991.64208,E6,veille ou lendemain d’un arrêt,3,140.7,1.069,-208.1,0
+W04,1991-08-25,25 août 1991,1991.64481,E2,pompe à l’arrêt,1,94.0,,,0
+W04,1991-08-26,26 août 1991,1991.64754,E2,pompe à l’arrêt,1,94.0,,,0
+W04,1991-08-27,27 août 1991,1991.65027,E2,pompe à l’arrêt,1,94.0,,,0
+W04,1991-08-28,28 août 1991,1991.65301,E2,pompe à l’arrêt,1,94.0,,,0
+W04,1991-08-29,29 août 1991,1991.65574,E2,pompe à l’arrêt,1,94.0,,,0
+W04,1991-08-30,30 août 1991,1991.65847,E2,pompe à l’arrêt,1,94.0,,,0
+W04,1991-08-31,31 août 1991,1991.6612,E6,veille ou lendemain d’un arrêt,3,308.9,0.998,0.0,0
+W04,1991-12-08,8 décembre 1991,1991.93169,E7,marche partielle,3,319.5,0.894,-24.0,0
+W04,1992-01-05,5 janvier 1992,1992.01093,E8,sortie de pompe hors norme,3,294.7,0.992,-62.0,0
+W04,1992-06-12,12 juin 1992,1992.44536,E7,marche partielle,3,236.0,0.656,-115.9,0
+W04,1992-10-06,6 octobre 1992,1992.7623,E7,marche partielle,3,245.3,0.831,-61.0,0
+W04,1993-01-02,2 janvier 1993,1993.00273,E7,marche partielle,3,207.8,0.838,-89.6,0
+W04,1993-01-24,24 janvier 1993,1993.06284,E7,marche partielle,3,220.1,0.852,-34.6,0
+W04,1993-05-04,4 mai 1993,1993.33607,E7,marche partielle,3,226.9,0.846,-53.6,0
+W04,1993-05-31,31 mai 1993,1993.40984,E7,marche partielle,3,187.4,0.85,-34.8,0
+W04,1993-06-01,1er juin 1993,1993.41257,E8,sortie de pompe hors norme,3,245.3,1.008,49.0,0
+W04,1993-06-02,2 juin 1993,1993.4153,E7,marche partielle,3,166.6,0.871,-32.0,0
+W04,1993-06-03,3 juin 1993,1993.41803,E6,veille ou lendemain d’un arrêt,3,266.8,1.003,-5.1,0
+W04,1993-06-05,5 juin 1993,1993.4235,E6,veille ou lendemain d’un arrêt,3,252.8,1.002,-1.5,0
+W04,1993-09-10,10 septembre 1993,1993.68852,E7,marche partielle,3,185.3,0.785,-51.0,0
+W04,1993-10-08,8 octobre 1993,1993.76503,E7,marche partielle,3,181.5,0.8,-78.2,0
+W04,1993-10-09,9 octobre 1993,1993.76776,E8,sortie de pompe hors norme,3,150.3,0.929,35.0,0
+W04,1994-01-20,20 janvier 1994,1994.05191,E8,sortie de pompe hors norme,3,274.0,0.98,35.0,0
+W04,1994-01-21,21 janvier 1994,1994.05464,E8,sortie de pompe hors norme,3,256.0,0.923,37.0,0
+W04,1994-04-15,15 avril 1994,1994.28415,E7,marche partielle,3,195.4,0.816,-49.9,0
+W04,1994-08-17,17 août 1994,1994.62295,E8,sortie de pompe hors norme,3,257.7,1.001,-68.7,0
+W04,1994-08-18,18 août 1994,1994.62568,E7,marche partielle,3,213.9,0.826,-82.3,0
+W04,1994-10-06,6 octobre 1994,1994.75956,E6,veille ou lendemain d’un arrêt,3,486.0,0.995,5.0,0
+W04,1994-10-07,7 octobre 1994,1994.7623,E2,pompe à l’arrêt,1,234.0,,,0
+W04,1994-10-08,8 octobre 1994,1994.76503,E6,veille ou lendemain d’un arrêt,3,361.2,0.587,-193.0,0
+W04,1994-10-10,10 octobre 1994,1994.77049,E6,veille ou lendemain d’un arrêt,3,480.4,1.016,10.2,0
+W04,1994-10-11,11 octobre 1994,1994.77322,E2,pompe à l’arrêt,1,335.0,,,0
+W04,1994-10-12,12 octobre 1994,1994.77596,E2,pompe à l’arrêt,1,335.0,,,0
+W04,1994-10-13,13 octobre 1994,1994.77869,E2,pompe à l’arrêt,1,331.0,,,0
+W04,1994-10-14,14 octobre 1994,1994.78142,E2,pompe à l’arrêt,1,328.0,,,0
+W04,1994-10-15,15 octobre 1994,1994.78415,E1,pas de cible,1,,,,0
+W04,1994-10-16,16 octobre 1994,1994.78689,E2,pompe à l’arrêt,1,324.0,,,0
+W04,1994-10-17,17 octobre 1994,1994.78962,E2,pompe à l’arrêt,1,334.0,,,0
+W04,1994-10-18,18 octobre 1994,1994.79235,E2,pompe à l’arrêt,1,336.0,,,0
+W04,1994-10-19,19 octobre 1994,1994.79508,E2,pompe à l’arrêt,1,334.0,,,0
+W04,1994-10-20,20 octobre 1994,1994.79781,E2,pompe à l’arrêt,1,334.0,,,0
+W04,1994-10-21,21 octobre 1994,1994.80055,E2,pompe à l’arrêt,1,335.0,,,0
+W04,1994-10-22,22 octobre 1994,1994.80328,E2,pompe à l’arrêt,1,334.0,,,0
+W04,1994-10-23,23 octobre 1994,1994.80601,E2,pompe à l’arrêt,1,330.0,,,0
+W04,1994-10-24,24 octobre 1994,1994.80874,E2,pompe à l’arrêt,1,331.0,,,0
+W04,1994-10-25,25 octobre 1994,1994.81148,E2,pompe à l’arrêt,1,331.0,,,0
+W04,1994-10-26,26 octobre 1994,1994.81421,E2,pompe à l’arrêt,1,322.0,,,0
+W04,1994-10-27,27 octobre 1994,1994.81694,E2,pompe à l’arrêt,1,322.0,,,0
+W04,1994-10-28,28 octobre 1994,1994.81967,E6,veille ou lendemain d’un arrêt,3,365.0,0.741,-131.0,0
+W04,1994-11-21,21 novembre 1994,1994.88525,E6,veille ou lendemain d’un arrêt,3,730.3,1.0,0.0,0
+W04,1994-11-22,22 novembre 1994,1994.88798,E2,pompe à l’arrêt,1,379.0,,,0
+W04,1994-11-23,23 novembre 1994,1994.89071,E2,pompe à l’arrêt,1,377.0,,,0
+W04,1994-11-24,24 novembre 1994,1994.89344,E6,veille ou lendemain d’un arrêt,3,487.7,0.89,-67.3,0
+W04,1994-11-25,25 novembre 1994,1994.89617,E8,sortie de pompe hors norme,3,455.8,0.913,-57.4,0
+W04,1994-11-26,26 novembre 1994,1994.89891,E8,sortie de pompe hors norme,3,198.7,0.982,-382.5,0
+W04,1995-03-19,19 mars 1995,1995.21038,E7,marche partielle,3,464.4,0.806,-98.9,0
+W04,1995-05-07,7 mai 1995,1995.34426,E7,marche partielle,3,403.2,0.867,-76.3,0
+W04,1995-05-09,9 mai 1995,1995.34973,E7,marche partielle,3,367.7,0.872,-59.6,0
+W04,1995-05-12,12 mai 1995,1995.35792,E7,marche partielle,3,300.8,0.59,-199.5,0
+W04,1995-05-31,31 mai 1995,1995.40984,E7,marche partielle,3,378.8,0.807,-188.7,0
+W04,1995-06-01,1er juin 1995,1995.41257,E8,sortie de pompe hors norme,3,490.4,0.964,-30.7,0
+W04,1995-06-10,10 juin 1995,1995.43716,E7,marche partielle,3,288.9,0.43,-262.7,0
+W04,1995-06-11,11 juin 1995,1995.43989,E7,marche partielle,3,424.4,0.838,-35.6,0
+W04,1995-06-27,27 juin 1995,1995.48361,E8,sortie de pompe hors norme,3,446.7,0.986,73.0,0
+W04,1995-06-30,30 juin 1995,1995.4918,E8,sortie de pompe hors norme,3,433.2,1.016,-39.1,0
+W04,1995-07-01,1er juillet 1995,1995.49454,E8,sortie de pompe hors norme,3,442.8,1.014,-35.9,0
+W04,1995-07-04,4 juillet 1995,1995.50273,E8,sortie de pompe hors norme,3,349.0,0.98,38.1,0
+W04,1995-07-05,5 juillet 1995,1995.50546,E8,sortie de pompe hors norme,3,335.3,0.98,35.1,0
+W04,1995-07-22,22 juillet 1995,1995.55191,E7,marche partielle,3,461.2,0.769,-131.8,0
+W04,1995-07-28,28 juillet 1995,1995.56831,E7,marche partielle,3,558.7,0.696,-95.7,0
+W04,1995-07-29,29 juillet 1995,1995.57104,E8,sortie de pompe hors norme,3,567.8,0.997,-38.1,0
+W04,1995-07-30,30 juillet 1995,1995.57377,E8,sortie de pompe hors norme,3,629.0,1.317,124.5,0
+W04,1995-08-01,1er août 1995,1995.57923,E7,marche partielle,3,519.3,0.694,-145.0,0
+W04,1995-08-02,2 août 1995,1995.58197,E7,marche partielle,3,501.3,0.696,-161.7,0
+W04,1995-08-06,6 août 1995,1995.5929,E8,sortie de pompe hors norme,3,630.5,1.311,125.0,0
+W04,1995-08-07,7 août 1995,1995.59563,E7,marche partielle,3,554.2,0.759,-122.0,0
+W05,1987-12-06,6 décembre 1987,1987.92623,E1,pas de cible,1,,,,0
+W05,1987-12-07,7 décembre 1987,1987.92896,E6,veille ou lendemain d’un arrêt,3,498.8,0.787,-103.3,0
+W05,1987-12-09,9 décembre 1987,1987.93443,E6,veille ou lendemain d’un arrêt,3,536.1,0.896,-36.9,0
+W05,1987-12-11,11 décembre 1987,1987.93989,E8,sortie de pompe hors norme,3,595.7,1.0,44.3,0
+W05,1987-12-12,12 décembre 1987,1987.94262,E8,sortie de pompe hors norme,3,596.3,1.002,44.4,0
+W05,1987-12-14,14 décembre 1987,1987.94809,E8,sortie de pompe hors norme,3,498.3,1.011,-180.6,0
+W05,1987-12-15,15 décembre 1987,1987.95082,E8,sortie de pompe hors norme,3,601.2,0.984,-65.1,0
+W05,1987-12-24,24 décembre 1987,1987.97541,E8,sortie de pompe hors norme,3,605.0,0.954,-104.0,0
+W05,1988-01-03,3 janvier 1988,1988.00546,E8,sortie de pompe hors norme,3,563.0,0.943,-199.7,0
+W05,1988-02-24,24 février 1988,1988.14754,E8,sortie de pompe hors norme,3,475.9,1.0,-51.8,0
+W05,1988-03-14,14 mars 1988,1988.19945,E6,veille ou lendemain d’un arrêt,3,508.5,1.003,-2.6,0
+W05,1988-03-15,15 mars 1988,1988.20219,E1,pas de cible,1,,,,0
+W05,1988-03-16,16 mars 1988,1988.20492,E1,pas de cible,1,,,,0
+W05,1988-03-19,19 mars 1988,1988.21311,E6,veille ou lendemain d’un arrêt,3,525.7,1.0,-67.3,0
+W05,1988-03-25,25 mars 1988,1988.22951,E8,sortie de pompe hors norme,3,433.8,1.008,-84.8,0
+W05,1988-07-18,18 juillet 1988,1988.54372,E8,sortie de pompe hors norme,3,491.6,1.0,-49.8,0
+W05,1988-07-19,19 juillet 1988,1988.54645,E8,sortie de pompe hors norme,3,510.6,1.001,35.2,0
+W05,1988-07-20,20 juillet 1988,1988.54918,E8,sortie de pompe hors norme,3,501.0,1.0,35.6,0
+W05,1988-07-23,23 juillet 1988,1988.55738,E8,sortie de pompe hors norme,3,463.8,1.0,-49.2,0
+W05,1988-07-25,25 juillet 1988,1988.56284,E8,sortie de pompe hors norme,3,461.3,1.0,-49.9,0
+W05,1988-08-12,12 août 1988,1988.61202,E8,sortie de pompe hors norme,3,418.3,1.0,-56.3,0
+W05,1988-08-17,17 août 1988,1988.62568,E8,sortie de pompe hors norme,3,460.5,0.996,-67.4,0
+W05,1988-09-04,4 septembre 1988,1988.67486,E6,veille ou lendemain d’un arrêt,3,452.0,1.002,-89.7,0
+W05,1988-09-05,5 septembre 1988,1988.6776,E1,pas de cible,1,,,,0
+W05,1988-09-06,6 septembre 1988,1988.68033,E6,veille ou lendemain d’un arrêt,3,391.2,1.0,-125.2,0
+W05,1988-09-16,16 septembre 1988,1988.70765,E6,veille ou lendemain d’un arrêt,3,450.4,1.0,-1.2,0
+W05,1988-09-18,18 septembre 1988,1988.71311,E6,veille ou lendemain d’un arrêt,3,464.2,1.0,0.0,0
+W05,1988-10-02,2 octobre 1988,1988.75137,E6,veille ou lendemain d’un arrêt,3,475.7,1.0,-0.3,0
+W05,1988-10-03,3 octobre 1988,1988.7541,E1,pas de cible,1,,,,0
+W05,1988-10-04,4 octobre 1988,1988.75683,E1,pas de cible,1,,,,0
+W05,1988-10-05,5 octobre 1988,1988.75956,E1,pas de cible,1,,,,0
+W05,1988-10-06,6 octobre 1988,1988.7623,E1,pas de cible,1,,,,0
+W05,1988-10-07,7 octobre 1988,1988.76503,E1,pas de cible,1,,,,0
+W05,1988-10-08,8 octobre 1988,1988.76776,E1,pas de cible,1,,,,0
+W05,1988-10-09,9 octobre 1988,1988.77049,E1,pas de cible,1,,,,0
+W05,1988-10-10,10 octobre 1988,1988.77322,E6,veille ou lendemain d’un arrêt,3,345.0,1.016,-244.3,0
+W05,1988-10-12,12 octobre 1988,1988.77869,E8,sortie de pompe hors norme,3,417.0,1.007,-79.5,0
+W05,1988-10-15,15 octobre 1988,1988.78689,E6,veille ou lendemain d’un arrêt,3,485.0,0.992,0.9,0
+W05,1988-10-16,16 octobre 1988,1988.78962,E1,pas de cible,1,,,,0
+W05,1988-10-17,17 octobre 1988,1988.79235,E1,pas de cible,1,,,,0
+W05,1988-10-18,18 octobre 1988,1988.79508,E1,pas de cible,1,,,,0
+W05,1988-10-20,20 octobre 1988,1988.80055,E1,pas de cible,1,,,,0
+W05,1988-10-22,22 octobre 1988,1988.80601,E1,pas de cible,1,,,,0
+W05,1988-10-24,24 octobre 1988,1988.81148,E6,veille ou lendemain d’un arrêt,3,495.0,1.02,-154.6,0
+W05,1988-10-25,25 octobre 1988,1988.81421,E8,sortie de pompe hors norme,3,490.2,0.998,-53.3,0
+W05,1988-10-27,27 octobre 1988,1988.81967,E8,sortie de pompe hors norme,3,491.4,1.003,-50.8,0
+W05,1989-02-03,3 février 1989,1989.09016,E8,sortie de pompe hors norme,3,477.2,1.001,-70.8,0
+W05,1989-02-04,4 février 1989,1989.0929,E8,sortie de pompe hors norme,3,490.0,1.01,-167.0,0
+W05,1989-02-10,10 février 1989,1989.10929,E8,sortie de pompe hors norme,3,482.6,1.0,-57.9,0
+W05,1989-03-01,1er mars 1989,1989.1612,E8,sortie de pompe hors norme,3,439.7,1.0,-50.2,0
+W05,1989-03-10,10 mars 1989,1989.18579,E8,sortie de pompe hors norme,3,473.0,1.0,-47.7,0
+W05,1989-03-21,21 mars 1989,1989.21585,E6,veille ou lendemain d’un arrêt,3,465.0,1.001,-176.1,0
+W05,1989-03-24,24 mars 1989,1989.22404,E6,veille ou lendemain d’un arrêt,3,527.0,0.917,-55.0,0
+W05,1989-03-29,29 mars 1989,1989.2377,E8,sortie de pompe hors norme,3,433.7,1.001,-58.5,0
+W05,1989-04-01,1er avril 1989,1989.2459,E8,sortie de pompe hors norme,3,486.4,1.0,38.0,0
+W05,1989-05-22,22 mai 1989,1989.38525,E8,sortie de pompe hors norme,3,464.0,1.001,-50.2,0
+W05,1989-06-03,3 juin 1989,1989.41803,E8,sortie de pompe hors norme,3,462.0,1.0,-177.7,0
+W05,1989-06-04,4 juin 1989,1989.42077,E7,marche partielle,3,485.0,0.887,-227.5,0
+W05,1989-06-21,21 juin 1989,1989.46721,E7,marche partielle,3,435.8,0.836,-60.8,0
+W05,1989-07-08,8 juillet 1989,1989.51366,E7,marche partielle,3,414.4,0.756,-92.3,0
+W05,1989-07-13,13 juillet 1989,1989.52732,E8,sortie de pompe hors norme,3,441.2,1.0,-64.3,0
+W05,1989-07-23,23 juillet 1989,1989.55464,E8,sortie de pompe hors norme,3,427.3,0.963,-57.5,0
+W05,1989-07-26,26 juillet 1989,1989.56284,E8,sortie de pompe hors norme,3,408.4,0.926,-78.4,0
+W05,1989-07-29,29 juillet 1989,1989.57104,E8,sortie de pompe hors norme,3,408.2,0.99,-74.4,0
+W05,1989-08-05,5 août 1989,1989.59016,E8,sortie de pompe hors norme,3,424.9,0.964,-56.6,0
+W05,1989-08-22,22 août 1989,1989.63661,E8,sortie de pompe hors norme,3,430.4,1.003,-50.6,0
+W05,1989-10-04,4 octobre 1989,1989.7541,E8,sortie de pompe hors norme,3,420.0,0.95,-68.0,0
+W05,1989-10-11,11 octobre 1989,1989.77322,E8,sortie de pompe hors norme,3,424.7,0.935,-59.7,0
+W05,1989-11-17,17 novembre 1989,1989.87432,E8,sortie de pompe hors norme,3,383.0,1.002,-107.0,0
+W05,1989-12-09,9 décembre 1989,1989.93443,E8,sortie de pompe hors norme,3,403.8,1.003,-73.2,0
+W05,1989-12-16,16 décembre 1989,1989.95355,E8,sortie de pompe hors norme,3,414.8,1.0,-63.0,0
+W05,1989-12-17,17 décembre 1989,1989.95628,E8,sortie de pompe hors norme,3,412.2,1.001,-65.7,0
+W05,1990-01-17,17 janvier 1990,1990.04372,E8,sortie de pompe hors norme,3,403.5,1.004,-57.1,0
+W05,1990-02-11,11 février 1990,1990.11202,E8,sortie de pompe hors norme,3,411.8,1.0,-58.1,0
+W05,1990-03-18,18 mars 1990,1990.20765,E8,sortie de pompe hors norme,3,400.5,1.003,-61.1,0
+W05,1990-04-02,2 avril 1990,1990.24863,E8,sortie de pompe hors norme,3,407.0,1.0,-54.7,0
+W05,1990-06-14,14 juin 1990,1990.44809,E8,sortie de pompe hors norme,3,393.2,1.0,-72.2,0
+W05,1990-07-07,7 juillet 1990,1990.51093,E8,sortie de pompe hors norme,3,406.2,0.944,-70.2,0
+W05,1990-09-27,27 septembre 1990,1990.73497,E8,sortie de pompe hors norme,3,400.6,0.985,-55.3,0
+W05,1990-11-09,9 novembre 1990,1990.85246,E8,sortie de pompe hors norme,3,405.4,0.958,-53.2,0
+W05,1990-12-28,28 décembre 1990,1990.98634,E8,sortie de pompe hors norme,3,251.0,0.95,-39.6,0
+W05,1991-03-01,1er mars 1991,1991.1612,,gardée,0,291.8,1.001,0.0,1
+W05,1991-03-02,2 mars 1991,1991.16393,,gardée,0,290.8,1.001,-0.4,1
+W05,1991-03-03,3 mars 1991,1991.16667,,gardée,0,290.4,0.999,0.0,1
+W05,1991-03-04,4 mars 1991,1991.1694,,gardée,0,291.4,0.999,0.0,1
+W05,1991-03-05,5 mars 1991,1991.17213,,gardée,0,291.0,1.0,0.6,1
+W05,1991-03-06,6 mars 1991,1991.17486,,gardée,0,291.0,1.0,-0.2,1
+W05,1991-03-07,7 mars 1991,1991.1776,,gardée,0,291.0,1.003,0.0,1
+W05,1991-03-08,8 mars 1991,1991.18033,,gardée,0,291.4,1.001,-0.4,1
+W05,1991-03-09,9 mars 1991,1991.18306,,gardée,0,292.0,1.0,0.4,1
+W05,1991-03-10,10 mars 1991,1991.18579,,gardée,0,291.4,0.997,-0.2,1
+W05,1991-03-11,11 mars 1991,1991.18852,,gardée,0,291.4,0.998,0.0,1
+W05,1991-03-12,12 mars 1991,1991.19126,,gardée,0,292.4,1.0,0.4,1
+W05,1991-03-13,13 mars 1991,1991.19399,,gardée,0,292.4,1.001,0.2,1
+W05,1991-03-14,14 mars 1991,1991.19672,,gardée,0,291.2,1.001,-1.2,1
+W05,1991-03-15,15 mars 1991,1991.19945,,gardée,0,291.2,0.999,-0.2,1
+W05,1991-03-16,16 mars 1991,1991.20219,,gardée,0,292.2,1.0,0.4,1
+W05,1991-03-17,17 mars 1991,1991.20492,,gardée,0,292.0,0.998,0.2,1
+W05,1991-03-18,18 mars 1991,1991.20765,,gardée,0,290.8,1.002,-0.6,1
+W05,1991-03-19,19 mars 1991,1991.21038,,gardée,0,290.8,0.999,-0.4,1
+W05,1991-03-20,20 mars 1991,1991.21311,,gardée,0,291.6,1.001,0.8,1
+W05,1991-03-21,21 mars 1991,1991.21585,,gardée,0,291.6,1.001,0.6,1
+W05,1991-03-22,22 mars 1991,1991.21858,E6,veille ou lendemain d’un arrêt,3,291.8,1.0,-36.8,1
+W05,1991-03-23,23 mars 1991,1991.22131,E1,pas de cible,1,,,,1
+W05,1991-03-24,24 mars 1991,1991.22404,E2,pompe à l’arrêt,1,135.0,,,1
+W05,1991-03-25,25 mars 1991,1991.22678,E6,veille ou lendemain d’un arrêt,3,250.9,0.938,-53.0,1
+W05,1991-03-26,26 mars 1991,1991.22951,,gardée,0,289.8,1.0,0.2,1
+W05,1991-03-27,27 mars 1991,1991.23224,,gardée,0,289.8,1.001,0.4,1
+W05,1991-03-28,28 mars 1991,1991.23497,,gardée,0,289.8,1.004,0.6,1
+W05,1991-03-29,29 mars 1991,1991.2377,,gardée,0,290.0,1.0,0.0,1
+W05,1991-03-30,30 mars 1991,1991.24044,E7,marche partielle,3,254.3,0.873,-46.8,1
+W05,1991-03-31,31 mars 1991,1991.24317,E7,marche partielle,3,253.0,0.758,-48.9,1
+W05,1991-04-01,1er avril 1991,1991.2459,E7,marche partielle,3,242.2,0.764,-64.7,1
+W05,1991-04-02,2 avril 1991,1991.24863,,gardée,0,287.3,1.0,0.0,1
+W05,1991-04-03,3 avril 1991,1991.25137,,gardée,0,292.6,1.0,2.4,1
+W05,1991-04-04,4 avril 1991,1991.2541,,gardée,0,292.2,1.01,0.2,1
+W05,1991-04-05,5 avril 1991,1991.25683,,gardée,0,290.2,1.002,-0.2,1
+W05,1991-04-06,6 avril 1991,1991.25956,,gardée,0,290.0,1.0,0.3,1
+W05,1991-04-07,7 avril 1991,1991.2623,E7,marche partielle,3,264.2,0.831,-34.3,1
+W05,1991-04-08,8 avril 1991,1991.26503,,gardée,0,285.2,1.004,-0.3,1
+W05,1991-04-09,9 avril 1991,1991.26776,,gardée,0,286.2,1.001,0.2,1
+W05,1991-04-10,10 avril 1991,1991.27049,,gardée,0,286.0,1.0,0.2,1
+W05,1991-04-11,11 avril 1991,1991.27322,,gardée,0,286.6,0.997,-0.2,1
+W05,1991-04-12,12 avril 1991,1991.27596,,gardée,0,288.6,0.997,0.4,1
+W05,1991-04-13,13 avril 1991,1991.27869,,gardée,0,288.0,1.0,1.0,1
+W05,1991-04-14,14 avril 1991,1991.28142,,gardée,0,287.2,1.001,-0.2,1
+W05,1991-04-15,15 avril 1991,1991.28415,,gardée,0,287.4,1.0,0.2,1
+W05,1991-04-16,16 avril 1991,1991.28689,,gardée,0,287.0,0.999,0.2,1
+W05,1991-04-17,17 avril 1991,1991.28962,E8,sortie de pompe hors norme,3,260.3,1.0,-42.3,1
+W05,1991-04-18,18 avril 1991,1991.29235,,gardée,0,284.5,1.0,-5.7,1
+W05,1991-04-19,19 avril 1991,1991.29508,,gardée,0,286.6,1.016,0.0,1
+W05,1991-04-20,20 avril 1991,1991.29781,,gardée,0,286.2,1.004,2.8,1
+W05,1991-04-21,21 avril 1991,1991.30055,,gardée,0,287.0,1.012,2.4,1
+W05,1991-04-22,22 avril 1991,1991.30328,E8,sortie de pompe hors norme,3,265.2,0.964,-36.8,1
+W05,1991-04-23,23 avril 1991,1991.30601,,gardée,0,286.6,0.999,0.2,1
+W05,1991-04-24,24 avril 1991,1991.30874,E8,sortie de pompe hors norme,3,268.2,0.988,-34.6,1
+W05,1991-04-25,25 avril 1991,1991.31148,,gardée,0,287.0,1.001,0.0,1
+W05,1991-04-26,26 avril 1991,1991.31421,,gardée,0,286.8,0.999,0.4,1
+W05,1991-04-27,27 avril 1991,1991.31694,,gardée,0,286.6,1.001,0.2,1
+W05,1991-04-28,28 avril 1991,1991.31967,,gardée,0,286.2,1.0,0.4,1
+W05,1991-04-29,29 avril 1991,1991.3224,,gardée,0,286.0,1.002,-0.2,1
+W05,1991-04-30,30 avril 1991,1991.32514,,gardée,0,286.0,1.0,0.2,1
+W05,1991-05-01,1er mai 1991,1991.32787,,gardée,0,285.6,0.999,0.0,1
+W05,1991-05-02,2 mai 1991,1991.3306,,gardée,0,285.8,1.001,-0.2,1
+W05,1991-05-03,3 mai 1991,1991.33333,,gardée,0,285.4,0.995,-0.2,1
+W05,1991-05-04,4 mai 1991,1991.33607,,gardée,0,286.2,1.002,-1.0,1
+W05,1991-05-05,5 mai 1991,1991.3388,,gardée,0,285.6,1.0,0.4,1
+W05,1991-05-06,6 mai 1991,1991.34153,,gardée,0,285.2,1.0,0.8,1
+W05,1991-05-07,7 mai 1991,1991.34426,,gardée,0,285.0,1.001,0.0,1
+W05,1991-05-08,8 mai 1991,1991.34699,,gardée,0,284.8,1.0,0.0,1
+W05,1991-05-09,9 mai 1991,1991.34973,,gardée,0,284.8,1.0,0.2,1
+W05,1991-05-10,10 mai 1991,1991.35246,,gardée,0,285.0,0.999,-0.2,1
+W05,1991-05-11,11 mai 1991,1991.35519,,gardée,0,285.0,0.997,-0.4,1
+W05,1991-05-12,12 mai 1991,1991.35792,,gardée,0,284.6,1.004,-0.2,1
+W05,1991-05-13,13 mai 1991,1991.36066,,gardée,0,285.2,1.002,0.2,1
+W05,1991-05-14,14 mai 1991,1991.36339,,gardée,0,284.8,1.0,0.2,1
+W05,1991-05-15,15 mai 1991,1991.36612,,gardée,0,284.2,1.0,-0.2,1
+W05,1991-05-16,16 mai 1991,1991.36885,,gardée,0,284.4,1.0,0.0,1
+W05,1991-05-17,17 mai 1991,1991.37158,,gardée,0,284.0,0.999,-0.2,1
+W05,1991-05-18,18 mai 1991,1991.37432,,gardée,0,284.6,0.999,0.4,1
+W05,1991-05-19,19 mai 1991,1991.37705,,gardée,0,284.4,1.0,0.2,1
+W05,1991-05-20,20 mai 1991,1991.37978,,gardée,0,284.2,1.0,0.0,1
+W05,1991-05-21,21 mai 1991,1991.38251,,gardée,0,285.0,1.002,-0.2,1
+W05,1991-05-22,22 mai 1991,1991.38525,,gardée,0,284.4,1.003,-0.6,1
+W05,1991-05-23,23 mai 1991,1991.38798,,gardée,0,285.6,0.998,0.0,1
+W05,1991-05-24,24 mai 1991,1991.39071,,gardée,0,292.0,0.996,3.0,1
+W05,1991-05-25,25 mai 1991,1991.39344,,gardée,0,291.0,0.999,2.6,1
+W05,1991-05-26,26 mai 1991,1991.39617,,gardée,0,289.0,1.002,0.6,1
+W05,1991-05-27,27 mai 1991,1991.39891,,gardée,0,287.6,1.002,-1.0,1
+W05,1991-05-28,28 mai 1991,1991.40164,,gardée,0,288.0,0.999,0.0,1
+W05,1991-05-29,29 mai 1991,1991.40437,,gardée,0,287.0,0.997,0.2,1
+W05,1991-05-30,30 mai 1991,1991.4071,,gardée,0,285.6,1.0,0.0,1
+W05,1991-05-31,31 mai 1991,1991.40984,,gardée,0,286.2,1.004,-0.2,1
+W05,1991-06-01,1er juin 1991,1991.41257,,gardée,0,285.8,1.004,0.6,1
+W05,1991-06-02,2 juin 1991,1991.4153,E7,marche partielle,3,261.3,0.867,-26.9,1
+W05,1991-06-03,3 juin 1991,1991.41803,,gardée,0,280.0,1.0,0.0,1
+W05,1991-06-04,4 juin 1991,1991.42077,E7,marche partielle,3,285.1,0.825,-17.3,1
+W05,1991-06-05,5 juin 1991,1991.4235,E7,marche partielle,3,300.2,0.835,-123.3,1
+W05,1991-06-06,6 juin 1991,1991.42623,,gardée,0,325.3,1.011,0.0,1
+W05,1991-06-07,7 juin 1991,1991.42896,,gardée,0,328.3,1.054,0.0,1
+W05,1991-06-08,8 juin 1991,1991.43169,,gardée,0,336.5,1.0,6.1,1
+W05,1991-06-09,9 juin 1991,1991.43443,,gardée,0,334.8,0.965,0.0,1
+W05,1991-06-10,10 juin 1991,1991.43716,,gardée,0,341.0,0.936,0.0,1
+W05,1991-06-11,11 juin 1991,1991.43989,E8,sortie de pompe hors norme,3,309.3,1.0,-37.8,1
+W05,1991-06-12,12 juin 1991,1991.44262,,gardée,0,353.5,1.0,26.2,1
+W05,1991-06-13,13 juin 1991,1991.44536,,gardée,0,320.2,1.006,2.4,1
+W05,1991-06-14,14 juin 1991,1991.44809,,gardée,0,319.6,0.999,1.6,1
+W05,1991-06-15,15 juin 1991,1991.45082,,gardée,0,319.2,0.999,0.0,1
+W05,1991-06-16,16 juin 1991,1991.45355,,gardée,0,317.8,1.003,0.0,1
+W05,1991-06-17,17 juin 1991,1991.45628,,gardée,0,313.0,1.001,-0.4,1
+W05,1991-06-18,18 juin 1991,1991.45902,,gardée,0,311.4,1.001,0.0,1
+W05,1991-06-19,19 juin 1991,1991.46175,,gardée,0,310.4,0.996,0.4,1
+W05,1991-06-20,20 juin 1991,1991.46448,,gardée,0,310.6,0.996,0.0,1
+W05,1991-06-21,21 juin 1991,1991.46721,,gardée,0,308.2,1.004,0.0,1
+W05,1991-06-22,22 juin 1991,1991.46995,,gardée,0,307.2,1.003,0.0,1
+W05,1991-06-23,23 juin 1991,1991.47268,,gardée,0,307.0,0.999,0.0,1
+W05,1991-06-24,24 juin 1991,1991.47541,,gardée,0,306.5,1.0,-0.2,1
+W05,1991-06-25,25 juin 1991,1991.47814,,gardée,0,306.0,1.002,0.0,1
+W05,1991-06-26,26 juin 1991,1991.48087,,gardée,0,306.6,0.995,-0.2,1
+W05,1991-06-27,27 juin 1991,1991.48361,,gardée,0,306.6,0.995,0.0,1
+W05,1991-06-28,28 juin 1991,1991.48634,,gardée,0,306.8,0.995,0.4,1
+W05,1991-06-29,29 juin 1991,1991.48907,,gardée,0,305.8,1.0,0.0,1
+W05,1991-06-30,30 juin 1991,1991.4918,,gardée,0,304.8,1.005,-0.1,1
+W05,1991-07-01,1er juillet 1991,1991.49454,,gardée,0,304.8,1.001,-0.8,1
+W05,1991-07-02,2 juillet 1991,1991.49727,,gardée,0,304.6,0.999,-0.3,1
+W05,1991-07-03,3 juillet 1991,1991.5,,gardée,0,304.6,0.998,0.0,1
+W05,1991-07-04,4 juillet 1991,1991.50273,,gardée,0,304.4,1.01,0.0,1
+W05,1991-07-05,5 juillet 1991,1991.50546,,gardée,0,304.0,1.003,0.0,1
+W05,1991-07-06,6 juillet 1991,1991.5082,,gardée,0,304.4,1.001,0.2,1
+W05,1991-07-07,7 juillet 1991,1991.51093,,gardée,0,304.8,1.0,-0.2,1
+W05,1991-07-08,8 juillet 1991,1991.51366,,gardée,0,304.6,1.0,0.4,1
+W05,1991-07-12,12 juillet 1991,1991.52459,E7,marche partielle,3,220.0,0.502,-117.8,0
+W05,1991-07-13,13 juillet 1991,1991.52732,E7,marche partielle,3,311.4,0.813,-13.0,0
+W05,1991-08-15,15 août 1991,1991.61749,E8,sortie de pompe hors norme,3,337.0,1.198,44.2,0
+W05,1991-08-20,20 août 1991,1991.63115,E7,marche partielle,3,303.2,0.882,-0.2,0
+W05,1991-10-03,3 octobre 1991,1991.75137,E7,marche partielle,3,313.0,0.896,-6.6,0
+W05,1991-10-06,6 octobre 1991,1991.75956,E7,marche partielle,3,294.3,0.702,23.4,0
+W05,1991-10-25,25 octobre 1991,1991.81148,E8,sortie de pompe hors norme,3,293.4,1.106,31.0,0
+W05,1991-10-27,27 octobre 1991,1991.81694,E7,marche partielle,3,308.7,0.827,-6.5,0
+W05,1991-11-30,30 novembre 1991,1991.90984,E7,marche partielle,3,292.4,0.857,-23.6,0
+W05,1992-01-30,30 janvier 1992,1992.07923,E7,marche partielle,3,310.5,0.862,-8.6,0
+W05,1992-04-27,27 avril 1992,1992.31967,E7,marche partielle,3,322.1,0.852,-4.1,0
+W05,1992-05-19,19 mai 1992,1992.37978,E7,marche partielle,3,330.5,0.866,1.0,0
+W05,1992-09-03,3 septembre 1992,1992.67213,E7,marche partielle,3,294.1,0.89,-9.0,0
+W05,1992-10-30,30 octobre 1992,1992.82787,E7,marche partielle,3,279.0,0.841,-27.5,0
+W05,1992-12-30,30 décembre 1992,1992.99454,E7,marche partielle,3,256.7,0.678,-57.2,0
+W05,1993-02-11,11 février 1993,1993.11202,E8,sortie de pompe hors norme,3,281.0,1.002,89.8,0
+W05,1993-03-16,16 mars 1993,1993.20219,E7,marche partielle,3,273.0,0.744,-56.2,0
+W05,1993-04-02,2 avril 1993,1993.24863,E7,marche partielle,3,305.8,0.801,-31.2,0
+W05,1993-05-11,11 mai 1993,1993.35519,E7,marche partielle,3,298.6,0.829,-23.1,0
+W05,1993-08-17,17 août 1993,1993.62295,E7,marche partielle,3,315.4,0.763,-21.9,0
+W05,1993-10-25,25 octobre 1993,1993.81148,E7,marche partielle,3,285.3,0.846,-0.7,0
+W05,1993-11-16,16 novembre 1993,1993.87158,E7,marche partielle,3,286.0,0.853,-1.1,0
+W05,1994-01-08,8 janvier 1994,1994.01913,E7,marche partielle,3,296.6,0.722,-39.5,0
+W05,1994-07-14,14 juillet 1994,1994.53005,E6,veille ou lendemain d’un arrêt,3,145.0,0.437,,0
+W05,1994-07-15,15 juillet 1994,1994.53279,E3,cible au plancher,1,135.0,,,0
+W05,1994-09-11,11 septembre 1994,1994.69126,E6,veille ou lendemain d’un arrêt,3,482.7,0.835,-38.3,0
+W05,1994-11-23,23 novembre 1994,1994.89071,E7,marche partielle,3,548.2,0.876,-54.1,0
