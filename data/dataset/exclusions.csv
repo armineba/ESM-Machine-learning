@@ -1,0 +1,865 @@
+Well,Date,modele,regle,WHP_psig,FLP_psig,Pi_psia,Pd_psia,courant
+W01,1990-05-14,A,E8 sortie de pompe hors norme,141.105,124.615,2093.474,2595.526,67.053
+W01,1990-05-15,A,E8 sortie de pompe hors norme,197.444,137.667,2114.889,2644.778,68.444
+W01,1990-05-24,A,E7 marche partielle (courant en retrait),127.0,106.667,2106.667,2341.0,45.0
+W01,1990-05-27,A,E7 marche partielle (courant en retrait),143.5,118.7,2097.1,2374.8,54.6
+W01,1990-06-09,A,E7 marche partielle (courant en retrait),132.0,103.667,2102.0,2335.667,70.5
+W01,1990-06-10,A,E7 marche partielle (courant en retrait),163.0,126.0,2092.667,2451.889,83.556
+W01,1990-06-15,A,E7 marche partielle (courant en retrait),150.0,127.0,2091.0,2351.0,54.0
+W01,1990-06-16,A,E6 veille ou lendemain d’un arrêt,141.133,120.357,2110.625,2403.938,80.067
+W01,1990-06-19,A,E2 pompe à l’arrêt,62.0,62.0,3396.0,3392.0,
+W01,1990-06-20,A,E6 veille ou lendemain d’un arrêt,98.571,92.571,2159.857,2535.429,73.8
+W01,1990-06-21,A,E6 veille ou lendemain d’un arrêt,232.083,197.667,2050.417,2542.875,94.958
+W01,1990-06-22,A,E1 pas de cible,,,2093.0,2087.0,
+W01,1990-06-23,A,E6 veille ou lendemain d’un arrêt,217.368,192.632,2076.25,2624.8,92.263
+W01,1990-06-25,A,E6 veille ou lendemain d’un arrêt,191.5,168.75,2058.75,2551.0,102.125
+W01,1990-06-26,A,E1 pas de cible,,,2077.0,2073.0,
+W01,1990-06-27,A,E6 veille ou lendemain d’un arrêt,225.818,200.5,2081.304,2631.174,89.727
+W01,1990-06-28,A,E8 sortie de pompe hors norme,210.615,205.231,2058.0,2598.385,102.615
+W01,1990-07-06,A,E7 marche partielle (courant en retrait),113.0,107.667,2065.667,2349.0,68.0
+W01,1990-07-09,A,E7 marche partielle (courant en retrait),146.5,131.571,2093.571,2456.0,89.0
+W01,1990-07-18,A,E7 marche partielle (courant en retrait),148.5,111.0,2108.4,2334.2,43.4
+W01,1990-07-19,A,E7 marche partielle (courant en retrait),176.625,141.875,2096.25,2449.375,75.25
+W01,1990-08-14,A,E7 marche partielle (courant en retrait),228.857,216.0,2115.0,2479.0,60.286
+W01,1990-08-15,A,E7 marche partielle (courant en retrait),154.25,133.625,2089.0,2475.25,90.0
+W01,1990-09-17,A,E7 marche partielle (courant en retrait),126.167,113.667,2084.667,2417.167,75.167
+W01,1990-09-18,A,E7 marche partielle (courant en retrait),142.778,119.778,2090.778,2416.667,57.222
+W01,1990-09-19,A,E7 marche partielle (courant en retrait),161.333,123.444,2089.333,2440.444,61.444
+W01,1990-11-17,A,E7 marche partielle (courant en retrait),132.5,114.667,2080.167,2411.667,76.333
+W01,1990-11-18,A,E7 marche partielle (courant en retrait),151.8,129.6,2081.6,2494.2,86.5
+W01,1990-12-14,A,E7 marche partielle (courant en retrait),122.25,105.75,2091.0,2377.75,60.25
+W01,1990-12-15,A,E7 marche partielle (courant en retrait),148.875,126.375,2086.875,2468.875,77.0
+W01,1991-01-02,A,E6 veille ou lendemain d’un arrêt,148.0,140.0,2076.0,2514.0,107.0
+W01,1991-01-03,A,E2 pompe à l’arrêt,62.0,62.0,2103.0,2102.0,0.0
+W01,1991-01-04,A,E2 pompe à l’arrêt,62.0,62.0,2108.0,2106.0,0.0
+W01,1991-01-05,A,E6 veille ou lendemain d’un arrêt,160.875,131.0,2113.375,2405.625,61.875
+W01,1991-01-06,A,E7 marche partielle (courant en retrait),142.0,127.0,2090.143,2469.714,93.0
+W01,1991-01-27,A,E7 marche partielle (courant en retrait),134.143,117.286,2090.429,2422.143,70.0
+W01,1991-01-28,A,E7 marche partielle (courant en retrait),156.125,137.875,2080.0,2500.75,95.0
+W01,1991-02-07,A,E6 veille ou lendemain d’un arrêt,149.5,135.5,2078.5,2514.0,107.5
+W01,1991-02-08,A,E2 pompe à l’arrêt,62.0,62.0,2108.0,2106.0,0.0
+W01,1991-02-09,A,E2 pompe à l’arrêt,62.0,62.0,2109.0,2107.0,0.0
+W01,1991-02-10,A,E6 veille ou lendemain d’un arrêt,148.1,110.7,2110.2,2405.5,66.1
+W01,1991-03-16,A,E8 sortie de pompe hors norme,138.333,120.333,2085.333,2452.0,99.4
+W01,1991-03-17,A,E7 marche partielle (courant en retrait),154.4,133.3,2083.5,2486.2,86.7
+W01,1991-04-24,A,E7 marche partielle (courant en retrait),145.556,123.889,2082.889,2449.0,83.111
+W01,1991-04-25,A,E7 marche partielle (courant en retrait),147.917,129.25,2085.5,2454.333,74.75
+W01,1991-05-12,A,E7 marche partielle (courant en retrait),151.625,116.375,2088.25,2420.125,70.875
+W01,1991-05-13,A,E7 marche partielle (courant en retrait),176.143,134.714,2080.857,2507.0,92.571
+W01,1991-05-15,A,E6 veille ou lendemain d’un arrêt,150.0,137.6,2076.6,2524.0,106.8
+W01,1991-05-17,A,E6 veille ou lendemain d’un arrêt,148.0,138.0,2077.0,2520.667,107.333
+W01,1991-06-01,A,E7 marche partielle (courant en retrait),146.7,123.5,2088.5,2455.3,69.3
+W01,1991-08-22,A,E6 veille ou lendemain d’un arrêt,164.0,146.5,2081.0,2545.0,108.5
+W01,1991-08-23,A,E2 pompe à l’arrêt,62.0,62.0,2104.0,2102.0,0.0
+W01,1991-08-24,A,E2 pompe à l’arrêt,62.0,62.0,2110.0,2108.0,0.0
+W01,1991-08-25,A,E6 veille ou lendemain d’un arrêt,165.75,136.5,2108.125,2447.25,66.125
+W01,1991-08-26,A,E8 sortie de pompe hors norme,154.333,137.0,2088.667,2505.333,105.333
+W01,1991-10-05,A,E7 marche partielle (courant en retrait),150.333,131.333,2087.0,2452.833,72.167
+W01,1991-10-06,A,E7 marche partielle (courant en retrait),157.6,127.6,2087.8,,69.8
+W01,1991-11-20,A,E6 veille ou lendemain d’un arrêt,178.0,165.0,2077.0,,111.0
+W01,1991-11-22,A,E2 pompe à l’arrêt,62.0,62.0,2108.0,2105.0,0.0
+W01,1991-11-23,A,E6 veille ou lendemain d’un arrêt,144.4,106.0,2101.6,,75.2
+W01,1991-12-15,A,E7 marche partielle (courant en retrait),196.4,176.0,2089.4,,77.0
+W01,1991-12-17,A,E7 marche partielle (courant en retrait),184.0,165.75,2087.25,,78.5
+W01,1991-12-19,A,E7 marche partielle (courant en retrait),198.0,181.6,2090.8,,81.6
+W01,1992-01-01,A,E7 marche partielle (courant en retrait),274.0,253.4,2091.6,,69.6
+W01,1992-01-05,A,E7 marche partielle (courant en retrait),172.4,147.0,2089.2,,81.6
+W01,1992-03-08,A,E7 marche partielle (courant en retrait),197.6,179.2,2085.4,,82.0
+W01,1992-03-26,A,E5 WHP sous la pression de ligne,270.5,310.0,2081.5,,112.0
+W01,1992-03-27,A,E5 WHP sous la pression de ligne,270.5,310.5,2082.0,,112.0
+W01,1992-03-29,A,E7 marche partielle (courant en retrait),264.0,249.0,2089.8,,76.4
+W01,1992-04-06,A,E7 marche partielle (courant en retrait),164.6,147.2,2084.4,,80.2
+W01,1992-10-13,A,E5 WHP sous la pression de ligne,353.0,371.333,2097.0,,108.333
+W01,1992-10-29,A,E7 marche partielle (courant en retrait),292.0,276.0,2106.5,,74.25
+W01,1992-12-01,A,E7 marche partielle (courant en retrait),280.5,259.0,2106.667,,79.167
+W01,1992-12-02,A,E7 marche partielle (courant en retrait),151.519,78.556,2102.111,,86.185
+W01,1992-12-03,A,E7 marche partielle (courant en retrait),189.455,136.818,2106.636,,74.182
+W01,1992-12-05,A,E6 veille ou lendemain d’un arrêt,208.667,137.667,2107.0,,97.0
+W01,1992-12-06,A,E2 pompe à l’arrêt,62.0,99.0,2121.0,2109.0,
+W01,1992-12-07,A,E2 pompe à l’arrêt,62.0,143.0,2122.0,2111.0,
+W01,1992-12-08,A,E2 pompe à l’arrêt,62.0,269.0,2123.0,2111.0,
+W01,1992-12-09,A,E2 pompe à l’arrêt,62.0,274.0,2124.0,2112.0,
+W01,1992-12-10,A,E2 pompe à l’arrêt,62.0,230.0,2124.0,2112.0,
+W01,1992-12-11,A,E2 pompe à l’arrêt,62.0,263.0,2124.0,2112.0,
+W01,1992-12-12,A,E2 pompe à l’arrêt,62.0,276.0,2124.0,2112.0,0.0
+W01,1992-12-13,A,E6 veille ou lendemain d’un arrêt,239.0,188.0,2127.5,,37.5
+W01,1992-12-22,A,E9 cible aberrante,1106.0,313.5,2115.0,,85.25
+W01,1992-12-29,A,E7 marche partielle (courant en retrait),361.143,301.571,2114.143,,71.286
+W01,1992-12-30,A,E6 veille ou lendemain d’un arrêt,465.75,415.75,2112.25,,85.5
+W01,1992-12-31,A,E2 pompe à l’arrêt,148.833,202.0,2119.167,2106.333,12.167
+W01,1993-01-01,A,E6 veille ou lendemain d’un arrêt,392.5,300.75,2115.25,,86.5
+W01,1993-01-23,A,E7 marche partielle (courant en retrait),347.938,310.125,2117.25,,53.375
+W01,1993-04-25,A,E6 veille ou lendemain d’un arrêt,331.667,153.667,2116.667,,83.667
+W01,1993-05-01,A,E2 pompe à l’arrêt,54.0,164.0,2133.0,2113.0,0.0
+W01,1993-05-02,A,E6 veille ou lendemain d’un arrêt,211.5,147.25,2132.5,,53.25
+W01,1993-07-09,A,E7 marche partielle (courant en retrait),234.6,212.4,2132.0,,58.2
+W01,1993-07-31,A,E7 marche partielle (courant en retrait),205.5,174.5,2130.167,,60.167
+W02,1995-09-26,B,E8 sortie de pompe hors norme,328.517,218.828,2049.414,2424.621,205.63
+W02,1995-09-30,B,E7 marche partielle (courant en retrait),302.833,211.0,1997.333,2411.833,150.667
+W02,1995-10-02,B,E7 marche partielle (courant en retrait),306.267,189.733,1967.733,2413.133,197.0
+W02,1995-10-16,B,E7 marche partielle (courant en retrait),303.667,218.167,1947.5,2387.5,191.667
+W02,1995-10-29,B,E7 marche partielle (courant en retrait),236.6,185.7,1943.0,2215.3,117.1
+W02,1996-01-08,B,E8 sortie de pompe hors norme,282.8,199.6,1915.0,2346.0,189.0
+W02,1996-01-17,B,E8 sortie de pompe hors norme,308.667,206.0,1892.333,2377.667,188.0
+W02,1996-02-10,B,E7 marche partielle (courant en retrait),278.0,198.2,1893.6,2340.0,148.4
+W03,1986-11-12,B,E8 sortie de pompe hors norme,572.833,85.5,1798.933,2315.267,274.0
+W03,1986-11-22,B,E8 sortie de pompe hors norme,548.167,93.167,1776.333,2288.0,320.2
+W03,1986-12-07,B,E8 sortie de pompe hors norme,677.625,98.5,1756.25,2426.0,343.125
+W03,1986-12-08,B,E8 sortie de pompe hors norme,678.25,98.5,1756.5,2426.5,343.125
+W03,1986-12-10,B,E7 marche partielle (courant en retrait),597.286,93.571,1757.833,2332.429,295.571
+W03,1986-12-11,B,E8 sortie de pompe hors norme,616.125,93.75,1757.714,2344.25,346.0
+W03,1986-12-15,B,E7 marche partielle (courant en retrait),564.6,90.8,1756.75,2290.2,276.4
+W03,1986-12-25,B,E8 sortie de pompe hors norme,607.0,93.875,1753.857,2344.875,363.25
+W03,1986-12-28,B,E8 sortie de pompe hors norme,678.25,113.125,1730.875,2471.75,458.125
+W03,1986-12-31,B,E8 sortie de pompe hors norme,613.0,105.222,1737.556,2391.0,458.25
+W03,1987-01-02,B,E8 sortie de pompe hors norme,483.333,95.0,1757.333,2237.0,455.5
+W03,1987-01-03,B,E8 sortie de pompe hors norme,680.375,116.375,1730.125,2472.875,454.5
+W03,1987-01-04,B,E8 sortie de pompe hors norme,614.111,108.667,1736.889,2390.778,457.125
+W03,1987-01-05,B,E8 sortie de pompe hors norme,583.833,99.667,1745.167,2355.333,458.6
+W03,1987-01-14,B,E8 sortie de pompe hors norme,596.714,104.75,1731.667,2377.571,459.167
+W03,1987-01-15,B,E10 pression de ligne ou d’entrée absente,678.714,,1729.143,2470.286,457.714
+W03,1987-01-16,B,E10 pression de ligne ou d’entrée absente,677.571,,1727.286,2469.714,457.571
+W03,1987-02-05,B,E7 marche partielle (courant en retrait),474.167,74.5,,2250.5,375.5
+W03,1987-02-06,B,E10 pression de ligne ou d’entrée absente,538.0,91.857,,2348.429,452.0
+W03,1987-02-07,B,E7 marche partielle (courant en retrait),483.714,88.714,1728.8,2271.286,386.571
+W03,1987-02-08,B,E8 sortie de pompe hors norme,538.143,90.571,1710.5,2349.571,449.571
+W03,1987-02-09,B,E8 sortie de pompe hors norme,538.0,90.857,1707.667,2349.143,462.143
+W03,1987-02-11,B,E8 sortie de pompe hors norme,419.0,94.286,1689.0,2269.714,481.714
+W03,1987-02-12,B,E8 sortie de pompe hors norme,423.0,89.25,1707.0,2249.75,421.5
+W03,1987-02-14,B,E6 veille ou lendemain d’un arrêt,473.0,93.0,1695.0,2315.0,482.0
+W03,1987-02-16,B,E1 pas de cible,,,1801.0,1801.0,0.0
+W03,1987-02-17,B,E1 pas de cible,,,1803.0,1804.0,0.0
+W03,1987-02-18,B,E1 pas de cible,,,1805.0,1806.0,0.0
+W03,1987-02-19,B,E6 veille ou lendemain d’un arrêt,474.571,92.857,1722.0,2259.5,422.125
+W03,1987-03-01,B,E8 sortie de pompe hors norme,501.222,108.222,1708.889,2294.778,459.75
+W03,1987-04-02,B,E8 sortie de pompe hors norme,497.444,103.889,1676.857,2286.444,468.5
+W03,1987-04-08,B,E8 sortie de pompe hors norme,327.5,70.0,1672.0,1955.333,468.0
+W03,1987-04-10,B,E8 sortie de pompe hors norme,485.75,87.875,1674.167,2276.25,466.429
+W03,1987-04-12,B,E8 sortie de pompe hors norme,483.625,88.143,1671.667,2274.75,470.429
+W03,1987-05-05,B,E8 sortie de pompe hors norme,613.714,87.0,1662.143,2407.0,484.571
+W03,1987-05-29,B,E8 sortie de pompe hors norme,472.571,100.714,1631.167,2253.571,487.0
+W03,1987-06-15,B,E8 sortie de pompe hors norme,524.167,92.0,1619.5,2238.143,487.5
+W03,1987-06-16,B,E8 sortie de pompe hors norme,523.833,90.5,1618.833,2237.0,487.333
+W03,1987-07-10,B,E6 veille ou lendemain d’un arrêt,519.0,95.5,1642.333,2114.333,487.0
+W03,1987-07-11,B,E1 pas de cible,,,1704.0,1705.0,
+W03,1987-07-12,B,E6 veille ou lendemain d’un arrêt,372.333,82.0,1659.333,2133.333,493.5
+W03,1987-07-19,B,E8 sortie de pompe hors norme,525.5,98.5,1611.667,2202.4,491.0
+W03,1987-08-02,B,E8 sortie de pompe hors norme,403.75,85.75,1644.6,2072.4,489.0
+W03,1987-08-14,B,E8 sortie de pompe hors norme,423.2,85.6,1610.6,2183.8,487.25
+W03,1987-09-10,B,E8 sortie de pompe hors norme,447.571,92.833,1591.857,2210.714,485.667
+W03,1987-09-26,B,E11 Pd indisponible (modèles B et C),504.4,92.8,1571.6,,485.4
+W03,1987-09-27,B,E11 Pd indisponible (modèles B et C),504.4,95.4,1571.2,,485.0
+W03,1987-09-28,B,E11 Pd indisponible (modèles B et C),504.4,92.2,1570.8,,485.0
+W03,1987-09-29,B,E11 Pd indisponible (modèles B et C),504.4,92.2,1570.2,,485.0
+W03,1987-09-30,B,E11 Pd indisponible (modèles B et C),504.4,92.2,1570.2,,485.0
+W03,1987-10-01,B,E11 Pd indisponible (modèles B et C),501.4,92.0,1569.4,,484.8
+W03,1987-10-02,B,E11 Pd indisponible (modèles B et C),501.6,92.4,1569.4,,484.8
+W03,1987-10-03,B,E11 Pd indisponible (modèles B et C),502.0,92.4,1569.4,,484.6
+W03,1987-10-04,B,E11 Pd indisponible (modèles B et C),501.6,92.6,1569.0,,484.4
+W03,1987-10-05,B,E11 Pd indisponible (modèles B et C),501.2,92.4,1568.4,,484.0
+W03,1987-10-06,B,E11 Pd indisponible (modèles B et C),500.0,92.6,1568.2,,484.2
+W03,1987-10-07,B,E11 Pd indisponible (modèles B et C),500.0,92.4,1568.0,,484.2
+W03,1987-10-08,B,E11 Pd indisponible (modèles B et C),500.0,92.8,1567.4,,484.4
+W03,1987-10-09,B,E11 Pd indisponible (modèles B et C),425.833,84.5,1567.4,,481.4
+W03,1987-10-10,B,E11 Pd indisponible (modèles B et C),500.6,92.0,1567.8,,483.0
+W03,1987-10-11,B,E11 Pd indisponible (modèles B et C),499.6,92.4,1566.6,,483.8
+W03,1987-10-12,B,E11 Pd indisponible (modèles B et C),499.2,92.2,1565.8,,482.6
+W03,1987-10-13,B,E11 Pd indisponible (modèles B et C),499.2,92.2,1565.0,,482.6
+W03,1987-10-14,B,E11 Pd indisponible (modèles B et C),498.2,92.2,1564.6,,482.8
+W03,1987-10-15,B,E11 Pd indisponible (modèles B et C),498.6,92.2,1564.6,,484.0
+W03,1987-10-16,B,E11 Pd indisponible (modèles B et C),497.8,92.4,1564.2,,483.2
+W03,1987-10-17,B,E11 Pd indisponible (modèles B et C),497.6,92.2,1564.2,,483.0
+W03,1987-10-18,B,E11 Pd indisponible (modèles B et C),497.6,91.4,1563.2,,482.8
+W03,1987-10-19,B,E11 Pd indisponible (modèles B et C),496.6,92.2,1563.4,,483.0
+W03,1987-10-20,B,E11 Pd indisponible (modèles B et C),497.0,92.4,1562.8,,482.8
+W03,1987-10-21,B,E11 Pd indisponible (modèles B et C),496.6,93.8,1562.8,,482.6
+W03,1987-10-22,B,E11 Pd indisponible (modèles B et C),497.0,92.8,1563.0,,482.2
+W03,1987-10-23,B,E11 Pd indisponible (modèles B et C),497.0,92.8,1562.4,,482.0
+W03,1987-10-24,B,E11 Pd indisponible (modèles B et C),496.6,128.6,1562.0,,482.8
+W03,1987-10-25,B,E11 Pd indisponible (modèles B et C),420.833,84.833,1563.2,,483.2
+W03,1987-10-26,B,E11 Pd indisponible (modèles B et C),495.0,92.2,1561.4,,482.8
+W03,1987-10-27,B,E11 Pd indisponible (modèles B et C),495.0,92.4,1561.0,,481.2
+W03,1987-10-28,B,E11 Pd indisponible (modèles B et C),495.0,92.2,1560.4,,478.6
+W03,1987-10-29,B,E11 Pd indisponible (modèles B et C),495.0,91.8,1560.4,,482.2
+W03,1987-10-30,B,E11 Pd indisponible (modèles B et C),495.6,92.2,1560.0,,482.4
+W03,1987-10-31,B,E11 Pd indisponible (modèles B et C),495.6,92.0,1560.4,,482.8
+W03,1987-11-01,B,E11 Pd indisponible (modèles B et C),495.4,92.0,1560.0,,483.4
+W03,1987-11-02,B,E11 Pd indisponible (modèles B et C),495.4,91.8,1559.4,,483.0
+W03,1987-11-03,B,E11 Pd indisponible (modèles B et C),495.4,91.8,1559.8,,482.8
+W03,1987-11-04,B,E11 Pd indisponible (modèles B et C),495.4,91.8,1559.2,,482.6
+W03,1987-11-05,B,E11 Pd indisponible (modèles B et C),495.4,91.8,1558.8,,482.2
+W03,1987-11-06,B,E11 Pd indisponible (modèles B et C),420.0,83.333,1559.4,,484.2
+W03,1987-11-10,B,E8 sortie de pompe hors norme,493.667,91.333,1557.167,2191.143,482.167
+W03,1987-12-04,B,E8 sortie de pompe hors norme,431.714,85.143,1552.0,2185.0,478.833
+W03,1987-12-06,B,E8 sortie de pompe hors norme,417.667,84.0,1553.6,2168.833,480.8
+W03,1987-12-11,B,E8 sortie de pompe hors norme,487.0,90.8,1550.4,2165.5,481.0
+W03,1988-01-22,B,E8 sortie de pompe hors norme,453.333,88.667,1553.0,2136.857,444.0
+W03,1988-01-26,B,E6 veille ou lendemain d’un arrêt,451.0,83.0,1552.667,2221.0,444.0
+W03,1988-01-27,B,E1 pas de cible,,,1634.0,1633.0,
+W03,1988-01-28,B,E1 pas de cible,,,1637.0,1638.0,
+W03,1988-01-29,B,E1 pas de cible,,,1641.0,1641.0,
+W03,1988-01-30,B,E1 pas de cible,,,1644.0,1644.0,
+W03,1988-01-31,B,E1 pas de cible,,,1646.0,1647.0,
+W03,1988-02-01,B,E1 pas de cible,,,1649.0,1649.5,
+W03,1988-02-02,B,E1 pas de cible,,,1650.0,1651.5,
+W03,1988-02-03,B,E6 veille ou lendemain d’un arrêt,317.667,86.0,1625.4,1889.4,445.0
+W03,1988-02-04,B,E8 sortie de pompe hors norme,455.0,94.0,1594.0,2086.75,446.667
+W03,1988-02-05,B,E8 sortie de pompe hors norme,321.667,73.333,1609.0,2046.0,459.0
+W03,1988-02-10,B,E8 sortie de pompe hors norme,458.333,91.333,1610.0,2100.5,431.0
+W03,1988-02-12,B,E6 veille ou lendemain d’un arrêt,459.5,92.0,1586.5,2238.25,446.0
+W03,1988-02-13,B,E1 pas de cible,,,1662.0,,401.0
+W03,1988-02-14,B,E1 pas de cible,,,1666.0,,401.5
+W03,1988-02-15,B,E1 pas de cible,,,1667.0,,400.5
+W03,1988-02-17,B,E6 veille ou lendemain d’un arrêt,459.5,91.5,1624.667,2059.333,431.0
+W03,1988-02-20,B,E8 sortie de pompe hors norme,458.833,87.667,1585.6,2157.143,447.667
+W03,1988-03-19,B,E7 marche partielle (courant en retrait),457.2,91.8,1572.0,2226.4,364.4
+W03,1988-05-18,B,E8 sortie de pompe hors norme,430.833,86.833,1559.5,2109.571,443.667
+W03,1988-06-23,B,E8 sortie de pompe hors norme,476.5,95.167,1543.4,2158.571,458.0
+W03,1988-07-14,B,E8 sortie de pompe hors norme,485.0,94.0,1579.0,1929.0,449.0
+W03,1988-07-15,B,E8 sortie de pompe hors norme,341.5,85.5,1599.667,1903.333,284.5
+W03,1988-07-25,B,E8 sortie de pompe hors norme,483.0,90.5,1550.4,2156.571,443.333
+W03,1988-07-30,B,E8 sortie de pompe hors norme,485.0,89.167,1549.0,2156.571,442.167
+W03,1988-08-25,B,E8 sortie de pompe hors norme,487.6,94.0,1544.0,2142.333,442.2
+W03,1988-09-25,B,E6 veille ou lendemain d’un arrêt,474.6,94.6,1532.6,2232.6,433.6
+W03,1988-09-26,B,E1 pas de cible,,,1604.0,1604.0,
+W03,1988-09-27,B,E1 pas de cible,,,1610.0,1610.0,
+W03,1988-09-28,B,E6 veille ou lendemain d’un arrêt,325.0,86.0,1587.667,1891.667,287.0
+W03,1988-09-29,B,E7 marche partielle (courant en retrait),403.125,93.0,1556.75,2131.625,358.75
+W03,1988-10-09,B,E8 sortie de pompe hors norme,488.143,97.0,1549.0,2146.25,398.286
+W03,1988-11-15,B,E8 sortie de pompe hors norme,368.833,80.5,1550.167,2071.667,364.0
+W03,1988-11-17,B,E8 sortie de pompe hors norme,475.2,90.8,1538.6,2205.0,381.4
+W03,1988-11-18,B,E7 marche partielle (courant en retrait),241.25,73.25,1565.75,1906.75,285.0
+W03,1988-11-20,B,E8 sortie de pompe hors norme,475.0,91.6,1537.8,2205.6,381.2
+W03,1988-11-21,B,E8 sortie de pompe hors norme,322.5,72.25,1557.25,2004.5,347.333
+W03,1988-11-22,B,E7 marche partielle (courant en retrait),379.6,89.2,1549.2,2090.6,316.6
+W03,1989-01-27,B,E7 marche partielle (courant en retrait),300.2,75.4,1537.6,1995.0,328.25
+W03,1989-01-28,B,E8 sortie de pompe hors norme,386.8,86.8,1529.0,2120.0,340.8
+W03,1989-03-12,B,E8 sortie de pompe hors norme,375.833,78.667,1524.5,2091.5,377.0
+W03,1989-04-02,B,E8 sortie de pompe hors norme,380.286,83.714,1511.0,2102.143,378.333
+W03,1989-06-06,B,E8 sortie de pompe hors norme,418.0,91.0,1525.0,1856.0,352.0
+W03,1989-06-07,B,E8 sortie de pompe hors norme,300.667,81.333,1532.25,1863.75,349.0
+W03,1989-07-19,B,E6 veille ou lendemain d’un arrêt,412.0,91.0,1517.0,1849.5,349.0
+W03,1989-08-05,B,E6 veille ou lendemain d’un arrêt,150.333,82.708,1501.885,1749.654,164.667
+W03,1989-08-06,B,E8 sortie de pompe hors norme,102.5,61.5,1505.5,1652.5,167.0
+W03,1989-08-07,B,E8 sortie de pompe hors norme,103.333,69.667,1506.0,1672.333,158.0
+W03,1989-09-07,B,E8 sortie de pompe hors norme,173.4,71.6,1501.6,1748.6,156.75
+W03,1989-10-14,B,E6 veille ou lendemain d’un arrêt,60.4,44.6,1498.8,1559.8,174.0
+W03,1989-10-15,B,E2 pompe à l’arrêt,35.0,35.0,1502.8,1503.4,
+W03,1989-10-16,B,E6 veille ou lendemain d’un arrêt,73.5,61.5,1502.25,1612.5,156.0
+W03,1990-01-04,B,E8 sortie de pompe hors norme,112.429,79.714,1487.429,1714.286,164.0
+W03,1990-01-09,B,E6 veille ou lendemain d’un arrêt,64.333,52.667,1493.0,1581.0,164.0
+W03,1990-01-10,B,E2 pompe à l’arrêt,35.0,35.0,1498.2,1499.2,
+W03,1990-01-11,B,E6 veille ou lendemain d’un arrêt,61.286,49.857,1497.143,1573.714,162.0
+W03,1990-04-08,B,E7 marche partielle (courant en retrait),62.333,52.0,1489.0,1579.333,54.0
+W03,1990-04-09,B,E7 marche partielle (courant en retrait),65.0,58.0,1493.6,1589.4,62.4
+W03,1990-04-17,B,E8 sortie de pompe hors norme,90.167,76.833,1487.167,1693.5,158.2
+W03,1990-06-07,B,E6 veille ou lendemain d’un arrêt,100.889,89.222,1482.222,1738.0,159.0
+W03,1990-06-08,B,E2 pompe à l’arrêt,35.0,35.0,1496.0,1496.333,0.0
+W03,1990-06-09,B,E2 pompe à l’arrêt,35.0,35.0,1500.0,1500.0,0.0
+W03,1990-06-10,B,E6 veille ou lendemain d’un arrêt,97.375,84.375,1491.625,1705.875,139.125
+W03,1990-07-24,B,E7 marche partielle (courant en retrait),90.25,83.875,1485.25,1708.625,137.5
+W03,1990-07-26,B,E8 sortie de pompe hors norme,51.0,48.0,1490.75,1555.5,160.0
+W03,1990-07-27,B,E7 marche partielle (courant en retrait),67.5,64.25,1495.25,1620.5,104.0
+W03,1990-08-18,B,E7 marche partielle (courant en retrait),92.25,80.875,1483.75,1710.625,138.25
+W03,1990-11-05,B,E7 marche partielle (courant en retrait),64.5,59.5,1487.0,1622.5,79.5
+W03,1990-11-06,B,E7 marche partielle (courant en retrait),76.0,67.167,1492.0,1667.0,105.833
+W03,1990-12-08,B,E7 marche partielle (courant en retrait),85.571,75.429,1481.571,1713.286,136.571
+W03,1991-01-26,B,E8 sortie de pompe hors norme,95.0,83.8,1480.4,1795.4,158.8
+W03,1991-01-29,B,E7 marche partielle (courant en retrait),75.333,71.333,1500.0,1675.0,107.333
+W03,1991-02-08,B,E7 marche partielle (courant en retrait),87.667,78.167,1482.5,1710.5,132.833
+W03,1991-02-15,B,E7 marche partielle (courant en retrait),84.5,76.833,1482.333,1711.167,132.333
+W03,1991-05-25,B,E7 marche partielle (courant en retrait),86.0,78.333,1486.833,1715.667,131.5
+W03,1991-08-21,B,E7 marche partielle (courant en retrait),80.75,79.75,1492.75,1697.75,118.0
+W03,1991-09-10,B,E7 marche partielle (courant en retrait),82.375,79.5,1484.375,1727.125,138.125
+W03,1991-09-12,B,E7 marche partielle (courant en retrait),84.8,78.0,1485.2,1707.0,126.8
+W03,1991-11-19,B,E7 marche partielle (courant en retrait),74.125,71.75,1482.375,1686.625,119.5
+W03,1992-01-17,B,E7 marche partielle (courant en retrait),77.167,71.833,1478.167,1723.0,133.5
+W03,1992-01-20,B,E6 veille ou lendemain d’un arrêt,96.0,88.4,1474.4,1779.2,162.6
+W03,1992-01-22,B,E6 veille ou lendemain d’un arrêt,95.25,87.75,1474.0,1778.25,167.75
+W03,1992-05-25,B,E6 veille ou lendemain d’un arrêt,89.5,86.5,1522.0,1788.0,152.5
+W03,1992-05-26,B,E2 pompe à l’arrêt,35.0,35.0,1516.0,1517.0,0.0
+W03,1992-05-27,B,E6 veille ou lendemain d’un arrêt,93.333,88.0,1507.0,1704.333,90.667
+W03,1992-09-08,B,E7 marche partielle (courant en retrait),166.0,165.0,1527.0,1858.0,124.0
+W03,1992-09-18,B,E7 marche partielle (courant en retrait),78.333,75.667,1468.333,1691.333,95.333
+W03,1992-09-19,B,E7 marche partielle (courant en retrait),72.0,71.0,1474.0,1798.0,124.0
+W03,1992-09-20,B,E7 marche partielle (courant en retrait),84.8,80.2,1501.4,1775.8,112.4
+W03,1992-09-21,B,E8 sortie de pompe hors norme,96.0,89.0,1475.5,1878.0,151.5
+W03,1992-09-24,B,E8 sortie de pompe hors norme,110.0,103.0,1466.0,1837.0,159.0
+W03,1992-10-30,B,E7 marche partielle (courant en retrait),120.0,119.0,1481.0,1863.0,125.0
+W03,1992-11-03,B,E7 marche partielle (courant en retrait),110.0,109.0,1515.0,1885.0,125.0
+W03,1992-12-07,B,E7 marche partielle (courant en retrait),97.857,80.857,1479.857,1801.714,128.286
+W03,1993-02-17,B,E7 marche partielle (courant en retrait),98.75,85.25,1471.25,1803.0,118.75
+W03,1993-03-07,B,E7 marche partielle (courant en retrait),108.4,94.2,1477.2,1830.6,128.4
+W03,1993-04-04,B,E5 WHP sous la pression de ligne,86.25,113.75,1480.25,1811.0,120.5
+W03,1993-04-27,B,E7 marche partielle (courant en retrait),151.0,110.571,1500.0,1850.429,122.857
+W03,1993-06-03,B,E7 marche partielle (courant en retrait),186.8,118.0,1493.2,1864.0,124.4
+W03,1993-07-25,B,E6 veille ou lendemain d’un arrêt,262.0,214.0,1499.0,1990.0,156.0
+W03,1993-08-23,B,E3 cible au plancher,35.0,35.0,1552.077,2204.462,82.769
+W03,1993-08-24,B,E4 autre installation (W03),186.55,59.865,1950.15,2297.35,48.067
+W03,1993-08-25,B,E4 autre installation (W03),377.0,79.538,1948.385,2439.538,58.077
+W03,1993-08-26,B,E4 autre installation (W03),365.667,80.833,1951.833,2401.667,45.5
+W03,1993-08-27,B,E1 pas de cible,,,1964.0,1963.0,
+W03,1993-08-28,B,E1 pas de cible,,,1964.0,1963.0,
+W03,1993-08-29,B,E1 pas de cible,,,1965.0,1965.0,
+W03,1993-08-31,B,E1 pas de cible,,,1965.0,1965.0,
+W03,1993-09-02,B,E4 autre installation (W03),285.5,86.75,1962.5,2315.25,39.75
+W03,1993-09-03,B,E4 autre installation (W03),364.167,136.0,1772.667,2518.833,72.833
+W03,1993-09-04,B,E4 autre installation (W03),213.0,151.667,1590.0,2489.667,95.667
+W03,1993-09-05,B,E4 autre installation (W03),211.333,149.667,1588.0,2488.667,95.0
+W03,1993-09-06,B,E4 autre installation (W03),210.667,149.333,1586.0,2488.0,93.333
+W03,1993-09-07,B,E4 autre installation (W03),208.667,147.667,1585.0,2486.333,93.333
+W03,1993-09-08,B,E4 autre installation (W03),208.667,147.333,1582.667,2486.0,93.667
+W03,1993-09-09,B,E4 autre installation (W03),208.5,146.0,1580.25,2485.75,93.5
+W03,1993-09-10,B,E4 autre installation (W03),205.333,145.0,1578.0,2483.333,95.0
+W03,1993-09-11,B,E4 autre installation (W03),201.0,144.333,1574.667,2479.0,94.0
+W03,1993-09-12,B,E4 autre installation (W03),200.667,143.0,1571.667,2478.0,95.667
+W03,1993-09-13,B,E4 autre installation (W03),200.667,142.667,1571.0,2478.0,93.667
+W03,1993-09-14,B,E4 autre installation (W03),199.0,143.0,1569.333,2478.0,94.667
+W03,1993-09-15,B,E4 autre installation (W03),199.333,142.333,1568.0,2477.333,93.333
+W03,1993-09-16,B,E4 autre installation (W03),197.5,138.5,1566.5,2476.5,94.0
+W03,1993-09-17,B,E4 autre installation (W03),198.333,139.333,1565.333,2477.667,93.0
+W03,1993-09-18,B,E4 autre installation (W03),201.0,140.0,1565.333,2480.333,93.0
+W03,1993-09-19,B,E4 autre installation (W03),199.667,139.333,1563.0,2479.667,93.0
+W03,1993-09-20,B,E4 autre installation (W03),198.333,139.333,1561.667,2478.667,93.0
+W03,1993-09-21,B,E4 autre installation (W03),197.333,135.0,1560.667,2478.0,93.0
+W03,1993-09-22,B,E4 autre installation (W03),199.25,137.5,1559.75,2478.25,93.5
+W03,1993-09-23,B,E4 autre installation (W03),199.333,137.667,1558.667,2478.667,93.333
+W03,1993-09-24,B,E4 autre installation (W03),216.333,158.0,1564.0,2496.0,93.0
+W03,1993-09-25,B,E4 autre installation (W03),268.0,217.4,1574.2,2550.4,94.0
+W03,1993-09-26,B,E4 autre installation (W03),334.0,280.667,1561.667,2616.333,97.0
+W03,1993-09-27,B,E4 autre installation (W03),357.333,298.667,1567.0,2633.0,97.0
+W03,1993-09-28,B,E4 autre installation (W03),380.667,328.333,1578.667,2660.667,97.333
+W03,1993-09-29,B,E4 autre installation (W03),400.25,344.25,1582.25,2675.0,97.75
+W03,1993-09-30,B,E4 autre installation (W03),405.333,354.0,1584.667,2682.667,97.667
+W03,1993-10-01,B,E4 autre installation (W03),251.25,195.75,1525.25,2530.75,101.0
+W03,1993-10-02,B,E4 autre installation (W03),281.0,220.0,1536.0,2557.667,99.333
+W03,1993-10-03,B,E4 autre installation (W03),193.0,129.0,1503.333,2472.333,100.333
+W03,1993-10-04,B,E4 autre installation (W03),194.0,131.667,1501.667,2472.333,101.0
+W03,1993-10-05,B,E4 autre installation (W03),196.0,133.333,1492.0,2475.333,101.0
+W03,1993-10-06,B,E4 autre installation (W03),196.25,134.0,1495.5,2476.0,101.0
+W03,1993-10-07,B,E4 autre installation (W03),196.333,134.667,1494.0,2476.0,101.0
+W03,1993-10-08,B,E4 autre installation (W03),195.333,133.333,1492.0,2475.667,101.0
+W03,1993-10-09,B,E4 autre installation (W03),194.667,133.0,1488.667,2475.667,100.667
+W03,1993-10-10,B,E4 autre installation (W03),201.0,135.333,1487.333,2480.0,99.333
+W03,1993-10-11,B,E4 autre installation (W03),198.75,135.5,1485.0,2482.0,98.0
+W03,1993-10-12,B,E4 autre installation (W03),207.333,135.333,1483.0,2478.0,100.667
+W03,1993-10-13,B,E4 autre installation (W03),201.667,135.667,1482.333,2481.333,100.0
+W03,1993-10-14,B,E4 autre installation (W03),201.25,136.25,1480.75,2482.25,99.75
+W03,1993-10-15,B,E4 autre installation (W03),202.667,138.0,1479.667,2482.0,98.333
+W03,1993-10-16,B,E4 autre installation (W03),203.25,138.5,1478.75,2482.75,97.75
+W03,1993-10-17,B,E4 autre installation (W03),203.0,138.333,1477.0,2483.333,98.0
+W03,1993-10-18,B,E4 autre installation (W03),203.333,138.667,1474.333,2483.0,97.667
+W03,1993-10-19,B,E4 autre installation (W03),203.333,139.0,1473.0,2483.333,99.0
+W03,1993-10-20,B,E4 autre installation (W03),202.5,138.25,1470.0,2483.25,98.75
+W03,1993-10-21,B,E4 autre installation (W03),202.0,138.0,1468.333,2483.333,98.0
+W03,1993-10-22,B,E4 autre installation (W03),202.333,138.333,1466.0,2484.0,97.667
+W03,1993-10-23,B,E4 autre installation (W03),201.667,137.333,1464.0,2484.0,97.333
+W03,1993-10-24,B,E4 autre installation (W03),201.667,140.333,1460.667,2482.0,97.333
+W03,1993-10-25,B,E4 autre installation (W03),201.667,138.0,1458.0,2484.333,97.667
+W03,1993-10-26,B,E4 autre installation (W03),201.667,138.333,1454.667,2484.667,97.333
+W03,1993-10-27,B,E4 autre installation (W03),201.333,138.667,1452.333,2484.0,98.0
+W03,1993-10-28,B,E4 autre installation (W03),201.25,139.75,1449.5,2483.75,97.75
+W03,1993-10-29,B,E4 autre installation (W03),201.667,139.333,1447.667,2484.667,97.333
+W03,1993-10-30,B,E4 autre installation (W03),202.333,140.0,1446.333,2484.0,97.667
+W03,1993-10-31,B,E4 autre installation (W03),202.333,139.667,1445.0,2483.333,97.333
+W03,1993-11-01,B,E4 autre installation (W03),203.0,141.333,1444.667,2484.333,97.0
+W03,1993-11-02,B,E4 autre installation (W03),199.333,141.333,1442.667,2480.333,98.0
+W03,1993-11-03,B,E4 autre installation (W03),199.0,141.25,1440.75,2480.75,97.25
+W03,1993-11-04,B,E4 autre installation (W03),202.0,141.667,1439.333,2482.667,97.0
+W03,1993-11-05,B,E4 autre installation (W03),197.333,144.333,1437.667,2482.0,97.0
+W03,1993-11-06,B,E4 autre installation (W03),199.333,142.0,1436.0,2481.667,97.333
+W03,1993-11-07,B,E4 autre installation (W03),199.0,143.0,1434.0,2482.333,97.333
+W03,1993-11-08,B,E4 autre installation (W03),199.333,144.0,1431.667,2482.333,98.0
+W03,1993-11-09,B,E4 autre installation (W03),199.0,143.0,1429.333,2481.667,97.333
+W03,1993-11-10,B,E4 autre installation (W03),199.0,143.0,1428.0,2482.333,97.0
+W03,1993-11-11,B,E4 autre installation (W03),199.0,143.5,1427.0,2482.5,97.25
+W03,1993-11-12,B,E4 autre installation (W03),199.333,140.0,1425.667,2482.0,97.0
+W03,1993-11-13,B,E4 autre installation (W03),198.667,142.667,1423.0,2481.667,97.333
+W03,1993-11-14,B,E4 autre installation (W03),198.667,140.667,1421.0,2482.0,97.0
+W03,1993-11-15,B,E4 autre installation (W03),199.0,143.0,1420.667,2481.333,97.0
+W03,1993-11-16,B,E4 autre installation (W03),202.0,143.0,1421.333,2486.333,97.333
+W03,1993-11-17,B,E4 autre installation (W03),203.667,143.667,1420.667,2488.0,97.667
+W03,1993-11-18,B,E4 autre installation (W03),202.0,142.667,1416.333,2486.667,97.0
+W03,1993-11-19,B,E4 autre installation (W03),199.333,142.667,1416.0,2483.667,97.0
+W03,1993-11-20,B,E4 autre installation (W03),199.25,143.0,1415.5,2483.25,97.25
+W03,1993-11-21,B,E4 autre installation (W03),199.667,143.667,1413.333,2483.0,97.667
+W03,1993-11-22,B,E4 autre installation (W03),198.667,145.0,1412.0,2482.667,97.667
+W03,1993-11-23,B,E4 autre installation (W03),200.333,144.667,1411.333,2483.0,97.0
+W03,1993-11-24,B,E4 autre installation (W03),199.75,144.0,1410.5,2483.25,97.5
+W03,1993-11-25,B,E4 autre installation (W03),197.333,145.0,1409.333,2483.0,97.333
+W03,1993-11-26,B,E4 autre installation (W03),200.111,139.111,1599.444,2433.111,82.333
+W03,1993-11-27,B,E4 autre installation (W03),218.667,145.0,1456.667,2500.667,97.333
+W03,1993-11-28,B,E4 autre installation (W03),215.667,147.333,1451.333,2493.667,90.667
+W03,1993-11-29,B,E4 autre installation (W03),214.667,147.333,1445.667,2498.667,98.667
+W03,1993-11-30,B,E4 autre installation (W03),217.333,147.333,1444.0,2501.667,98.333
+W03,1993-12-01,B,E4 autre installation (W03),216.667,147.333,1442.0,2501.0,97.333
+W03,1993-12-02,B,E4 autre installation (W03),215.75,147.25,1438.0,2500.25,100.0
+W03,1993-12-03,B,E4 autre installation (W03),215.333,145.667,1435.0,2500.0,99.333
+W03,1993-12-04,B,E4 autre installation (W03),215.75,147.5,1433.5,2500.0,97.25
+W03,1993-12-05,B,E4 autre installation (W03),214.0,147.75,1430.75,2497.25,97.5
+W03,1993-12-06,B,E4 autre installation (W03),211.667,148.333,1427.0,2494.0,97.333
+W03,1993-12-07,B,E4 autre installation (W03),212.0,147.75,1425.5,2494.5,97.75
+W03,1993-12-08,B,E4 autre installation (W03),212.0,149.75,1422.75,2494.25,98.25
+W03,1993-12-09,B,E4 autre installation (W03),212.333,150.0,1421.0,2495.333,98.667
+W03,1993-12-10,B,E4 autre installation (W03),211.667,151.0,1420.667,2495.0,98.667
+W03,1993-12-11,B,E4 autre installation (W03),214.333,151.0,1420.333,2497.0,98.667
+W03,1993-12-12,B,E4 autre installation (W03),216.667,150.667,1419.667,2500.333,97.667
+W03,1993-12-13,B,E4 autre installation (W03),218.667,151.667,1419.333,2500.0,97.0
+W03,1993-12-14,B,E4 autre installation (W03),219.333,152.333,1417.333,2499.667,97.0
+W03,1993-12-15,B,E4 autre installation (W03),218.333,153.333,1415.667,2497.667,97.0
+W03,1993-12-16,B,E4 autre installation (W03),220.0,154.333,1415.0,2501.0,97.0
+W03,1993-12-17,B,E4 autre installation (W03),220.25,155.75,1415.0,2500.75,97.25
+W03,1993-12-18,B,E4 autre installation (W03),220.667,155.333,1413.0,2501.0,97.333
+W03,1993-12-19,B,E4 autre installation (W03),219.667,154.0,1411.667,2499.667,97.0
+W03,1993-12-20,B,E4 autre installation (W03),217.0,155.0,1410.333,2498.333,97.667
+W03,1993-12-21,B,E4 autre installation (W03),218.0,155.333,1408.0,2497.333,97.0
+W03,1993-12-22,B,E4 autre installation (W03),217.667,155.333,1406.667,2497.333,97.0
+W03,1993-12-23,B,E4 autre installation (W03),217.0,155.667,1405.667,2497.0,97.0
+W03,1993-12-24,B,E4 autre installation (W03),217.333,156.333,1404.333,2497.667,98.333
+W03,1993-12-25,B,E4 autre installation (W03),220.5,157.5,1404.25,2500.0,98.75
+W03,1993-12-26,B,E4 autre installation (W03),218.333,156.667,1403.0,2498.0,100.333
+W03,1993-12-27,B,E4 autre installation (W03),219.0,156.5,1402.0,2499.0,100.0
+W03,1993-12-28,B,E4 autre installation (W03),218.667,155.333,1399.333,2498.0,101.0
+W03,1993-12-29,B,E4 autre installation (W03),224.333,154.0,1400.333,2502.0,
+W03,1993-12-30,B,E4 autre installation (W03),223.0,156.25,1401.5,2501.0,100.667
+W03,1993-12-31,B,E4 autre installation (W03),221.0,160.667,1398.667,2500.0,99.0
+W03,1994-01-01,B,E4 autre installation (W03),220.667,160.667,1395.667,2500.667,97.667
+W03,1994-01-02,B,E4 autre installation (W03),220.333,160.667,1393.667,2500.667,97.0
+W03,1994-01-03,B,E4 autre installation (W03),219.667,162.0,1393.0,2500.333,97.0
+W03,1994-01-04,B,E4 autre installation (W03),221.333,162.667,1392.333,2501.0,99.0
+W03,1994-01-05,B,E4 autre installation (W03),222.667,161.0,1392.0,2501.667,99.0
+W03,1994-01-06,B,E4 autre installation (W03),226.5,161.75,1393.0,2505.75,98.25
+W03,1994-01-07,B,E4 autre installation (W03),226.0,162.0,1392.0,2506.667,98.0
+W03,1994-01-08,B,E4 autre installation (W03),227.0,162.667,1391.333,2506.667,99.667
+W03,1994-01-09,B,E4 autre installation (W03),224.333,164.333,1388.0,2504.667,97.667
+W03,1994-01-10,B,E4 autre installation (W03),223.0,164.667,1386.667,2504.0,97.333
+W03,1994-01-11,B,E4 autre installation (W03),226.667,165.0,1388.0,2509.0,97.0
+W03,1994-01-12,B,E4 autre installation (W03),229.25,167.0,1387.0,2509.75,97.0
+W03,1994-01-13,B,E4 autre installation (W03),228.667,167.0,1385.667,2509.667,97.0
+W03,1994-01-14,B,E4 autre installation (W03),224.667,167.0,1392.333,2506.667,97.333
+W03,1994-01-15,B,E4 autre installation (W03),225.333,168.0,1385.0,2509.0,97.0
+W03,1994-01-16,B,E4 autre installation (W03),228.333,168.667,1381.333,2509.0,97.333
+W03,1994-01-17,B,E4 autre installation (W03),227.333,170.333,1380.0,2509.333,97.0
+W03,1994-01-18,B,E4 autre installation (W03),227.667,171.333,1377.667,2510.0,97.333
+W03,1994-01-19,B,E4 autre installation (W03),228.75,171.5,1377.75,2512.25,97.5
+W03,1994-01-20,B,E4 autre installation (W03),235.333,174.0,1378.333,2517.333,97.0
+W03,1994-01-21,B,E4 autre installation (W03),235.333,174.667,1377.0,2518.333,97.333
+W03,1994-01-22,B,E4 autre installation (W03),234.0,174.0,1374.667,2518.0,97.0
+W03,1994-01-23,B,E4 autre installation (W03),204.8,153.6,1614.8,2449.0,74.8
+W03,1994-01-24,B,E4 autre installation (W03),224.125,165.75,1616.875,2488.25,81.25
+W03,1994-01-25,B,E4 autre installation (W03),245.0,179.333,1461.667,2531.0,98.0
+W03,1994-01-26,B,E4 autre installation (W03),244.75,179.75,1449.5,2529.25,97.0
+W03,1994-01-27,B,E4 autre installation (W03),248.333,182.667,1439.667,2531.0,97.0
+W03,1994-01-30,B,E4 autre installation (W03),334.5,165.75,1694.5,2606.75,68.75
+W03,1994-01-31,B,E4 autre installation (W03),559.0,193.25,1555.25,2826.0,92.75
+W03,1994-02-01,B,E4 autre installation (W03),524.333,195.0,1473.667,2801.0,93.667
+W03,1994-02-02,B,E4 autre installation (W03),505.0,194.75,1462.0,2777.25,93.25
+W03,1994-02-03,B,E4 autre installation (W03),455.667,136.333,1977.333,2467.0,58.333
+W03,1994-02-04,B,E4 autre installation (W03),452.667,138.333,1976.333,2464.333,59.667
+W03,1994-02-05,B,E4 autre installation (W03),454.667,138.0,1974.667,2464.333,61.333
+W03,1994-02-06,B,E4 autre installation (W03),455.667,136.0,1972.333,2468.0,60.333
+W03,1994-02-07,B,E4 autre installation (W03),520.2,136.4,1972.0,2533.6,59.76
+W03,1994-02-08,B,E4 autre installation (W03),620.0,136.0,1971.0,2631.333,70.0
+W03,1994-02-09,B,E4 autre installation (W03),617.333,135.0,1969.667,2628.667,70.333
+W03,1994-02-10,B,E4 autre installation (W03),612.5,136.75,1970.0,2623.0,70.5
+W03,1994-02-11,B,E4 autre installation (W03),611.0,136.667,1970.333,2620.667,71.0
+W03,1994-02-12,B,E4 autre installation (W03),607.333,137.0,1970.333,2618.0,71.0
+W03,1994-02-13,B,E4 autre installation (W03),604.667,136.667,1970.0,2614.667,70.333
+W03,1994-02-14,B,E4 autre installation (W03),609.667,134.667,1970.0,2621.333,68.667
+W03,1994-02-15,B,E4 autre installation (W03),530.5,135.25,1969.25,2619.5,69.0
+W03,1994-02-16,B,E4 autre installation (W03),607.8,134.2,1969.6,2619.2,70.8
+W03,1994-02-17,B,E4 autre installation (W03),608.75,134.5,1969.75,2618.25,71.0
+W03,1994-02-18,B,E4 autre installation (W03),610.25,133.5,1969.75,2619.25,70.0
+W03,1994-02-19,B,E4 autre installation (W03),609.0,133.5,1969.75,2618.25,70.5
+W03,1994-02-20,B,E4 autre installation (W03),605.0,134.333,1970.333,2616.333,70.333
+W03,1994-02-21,B,E4 autre installation (W03),607.75,136.5,1970.75,2616.75,70.5
+W03,1994-02-22,B,E4 autre installation (W03),608.8,139.8,1970.2,2619.0,69.8
+W03,1994-02-23,B,E4 autre installation (W03),613.6,142.8,1969.8,2624.2,70.0
+W03,1994-02-24,B,E4 autre installation (W03),615.25,142.0,1969.5,2625.25,70.0
+W03,1994-02-25,B,E4 autre installation (W03),613.75,143.25,1969.5,2622.25,70.5
+W03,1994-02-26,B,E4 autre installation (W03),613.5,144.25,1969.25,2621.75,70.25
+W03,1994-02-27,B,E4 autre installation (W03),613.0,147.25,1970.0,2623.25,70.25
+W03,1994-02-28,B,E4 autre installation (W03),615.4,151.6,1970.4,2624.4,70.4
+W03,1994-03-01,B,E4 autre installation (W03),611.25,156.0,1970.25,2620.5,70.0
+W03,1994-03-02,B,E4 autre installation (W03),610.6,156.8,1970.0,2620.8,70.4
+W03,1994-03-03,B,E4 autre installation (W03),533.75,157.75,1970.0,2617.25,70.75
+W03,1994-03-04,B,E4 autre installation (W03),610.25,159.25,1971.5,2620.0,69.75
+W03,1994-03-05,B,E4 autre installation (W03),603.25,148.25,1971.5,2613.5,70.5
+W03,1994-03-06,B,E4 autre installation (W03),589.0,112.5,1971.0,2601.25,70.5
+W03,1994-03-07,B,E4 autre installation (W03),590.25,112.5,1971.0,2598.75,70.75
+W03,1994-03-08,B,E4 autre installation (W03),590.75,112.75,1971.75,2598.5,70.0
+W03,1994-03-09,B,E4 autre installation (W03),590.0,112.5,1971.75,2598.0,70.25
+W03,1994-03-10,B,E4 autre installation (W03),603.0,113.6,1971.8,2610.2,70.2
+W03,1994-03-11,B,E4 autre installation (W03),609.75,113.0,1972.0,2633.0,70.5
+W03,1994-03-12,B,E4 autre installation (W03),605.0,113.0,1973.0,2674.0,69.0
+W03,1994-03-13,B,E4 autre installation (W03),665.75,117.25,1974.25,2675.5,70.0
+W03,1994-03-14,B,E4 autre installation (W03),674.5,118.25,1974.25,2681.5,70.25
+W03,1994-03-15,B,E4 autre installation (W03),675.5,119.25,1974.0,2682.75,71.0
+W03,1994-03-16,B,E4 autre installation (W03),676.5,120.0,1974.25,2680.5,70.75
+W03,1994-03-17,B,E4 autre installation (W03),672.5,119.0,1975.0,2678.25,70.5
+W03,1994-03-18,B,E4 autre installation (W03),673.0,118.75,1975.25,2679.0,70.5
+W03,1994-03-19,B,E4 autre installation (W03),678.25,118.25,1975.5,2685.25,69.5
+W03,1994-03-20,B,E4 autre installation (W03),682.0,118.0,1976.0,2689.25,69.75
+W03,1994-03-21,B,E4 autre installation (W03),685.25,113.75,1975.5,2692.5,70.5
+W03,1994-03-22,B,E4 autre installation (W03),687.75,113.75,1976.75,2693.5,70.25
+W03,1994-03-23,B,E4 autre installation (W03),684.0,116.0,1976.5,2691.0,70.0
+W03,1994-03-24,B,E4 autre installation (W03),682.0,117.0,1977.25,2689.25,70.0
+W03,1994-03-25,B,E4 autre installation (W03),682.5,117.75,1977.75,2688.0,70.0
+W03,1994-03-26,B,E4 autre installation (W03),680.75,115.0,1977.25,2686.5,69.75
+W03,1994-03-27,B,E4 autre installation (W03),688.4,121.4,1977.6,2696.0,70.4
+W03,1994-03-28,B,E4 autre installation (W03),703.0,140.5,1978.0,2706.5,70.75
+W03,1994-03-29,B,E4 autre installation (W03),699.5,123.25,1978.25,2702.75,69.5
+W03,1994-03-30,B,E4 autre installation (W03),697.6,116.6,1977.6,2700.4,69.8
+W03,1994-03-31,B,E4 autre installation (W03),695.75,116.0,1978.0,2700.5,70.75
+W03,1994-04-01,B,E4 autre installation (W03),697.2,117.8,1978.4,2701.2,70.4
+W03,1994-04-02,B,E4 autre installation (W03),700.5,118.75,1978.25,2703.5,72.5
+W03,1994-04-03,B,E4 autre installation (W03),702.0,118.25,1978.5,2706.5,72.25
+W03,1994-04-04,B,E4 autre installation (W03),701.5,119.75,1978.25,2705.75,70.5
+W03,1994-04-05,B,E4 autre installation (W03),702.25,119.5,1978.5,2705.75,70.5
+W03,1994-04-06,B,E4 autre installation (W03),699.2,121.0,1978.4,2704.2,69.8
+W03,1994-04-07,B,E4 autre installation (W03),697.5,121.75,1978.5,2699.25,69.75
+W03,1994-04-08,B,E4 autre installation (W03),700.75,120.5,1978.5,2701.25,70.25
+W03,1994-04-09,B,E4 autre installation (W03),691.25,120.0,1979.25,2695.5,69.5
+W03,1994-04-10,B,E4 autre installation (W03),346.5,50.5,1983.333,2228.333,23.0
+W03,1994-04-11,B,E4 autre installation (W03),639.286,68.643,1979.571,2638.214,70.071
+W03,1994-04-13,B,E4 autre installation (W03),488.2,79.4,1978.167,2407.5,52.833
+W03,1994-04-14,B,E4 autre installation (W03),694.0,87.0,1979.0,2697.0,74.0
+W03,1994-04-15,B,E4 autre installation (W03),381.923,58.615,1934.214,2606.286,49.538
+W03,1994-04-16,B,E4 autre installation (W03),540.333,88.667,1937.0,2818.333,66.667
+W03,1994-04-17,B,E4 autre installation (W03),519.25,89.0,1979.25,2515.75,51.25
+W03,1994-04-18,B,E4 autre installation (W03),671.75,97.5,1983.0,2655.0,59.0
+W03,1994-04-19,B,E4 autre installation (W03),585.2,121.8,1982.2,2528.0,57.8
+W03,1994-04-20,B,E4 autre installation (W03),639.0,174.0,1980.0,2622.25,68.75
+W03,1994-04-21,B,E4 autre installation (W03),654.0,192.714,1980.429,2629.714,69.0
+W03,1994-04-22,B,E4 autre installation (W03),640.333,204.333,1980.833,2608.0,68.0
+W03,1994-04-23,B,E4 autre installation (W03),656.2,218.8,1982.0,2600.0,66.4
+W03,1994-04-24,B,E4 autre installation (W03),681.25,216.75,1982.0,2611.75,63.5
+W03,1994-04-25,B,E4 autre installation (W03),690.6,227.0,1982.4,2606.2,62.2
+W03,1994-04-26,B,E4 autre installation (W03),708.0,192.0,1983.0,2611.5,59.25
+W03,1994-04-27,B,E4 autre installation (W03),678.0,226.0,1983.2,2563.0,62.0
+W03,1994-04-28,B,E4 autre installation (W03),633.2,241.8,1983.0,2498.6,61.4
+W03,1994-04-29,B,E4 autre installation (W03),643.0,248.75,1983.25,2495.25,61.25
+W03,1994-04-30,B,E4 autre installation (W03),660.8,250.0,1983.2,2496.8,60.75
+W03,1994-05-01,B,E4 autre installation (W03),674.5,250.75,1983.5,2497.5,60.75
+W03,1994-05-02,B,E4 autre installation (W03),685.0,250.2,1987.0,2483.4,60.5
+W03,1994-05-03,B,E4 autre installation (W03),691.25,250.5,1987.75,2478.5,60.75
+W03,1994-05-04,B,E4 autre installation (W03),712.75,250.5,1988.0,2471.75,60.75
+W03,1994-05-05,B,E4 autre installation (W03),720.5,250.75,1989.25,2459.5,60.0
+W03,1994-05-06,B,E4 autre installation (W03),751.5,249.5,1990.0,2429.25,59.5
+W03,1994-05-07,B,E4 autre installation (W03),760.0,248.25,1991.0,2419.0,59.25
+W03,1994-05-08,B,E4 autre installation (W03),758.75,249.25,1992.0,2418.5,59.0
+W03,1994-05-09,B,E4 autre installation (W03),764.4,249.6,1993.0,2410.2,59.0
+W03,1994-05-10,B,E4 autre installation (W03),769.25,249.5,1994.25,2398.5,58.5
+W03,1994-05-11,B,E4 autre installation (W03),780.5,248.25,1995.5,2379.25,57.5
+W03,1994-05-12,B,E4 autre installation (W03),793.0,246.5,1995.5,2367.5,57.25
+W03,1994-05-13,B,E4 autre installation (W03),803.5,246.5,1995.75,2351.75,56.75
+W03,1994-05-14,B,E4 autre installation (W03),815.4,244.8,1998.0,2332.8,55.8
+W03,1994-05-15,B,E4 autre installation (W03),830.167,244.833,1999.667,2296.0,54.167
+W03,1994-05-16,B,E4 autre installation (W03),798.5,242.75,2001.0,2146.75,50.5
+W03,1994-05-17,B,E4 autre installation (W03),803.25,241.75,2002.0,2143.0,49.75
+W03,1994-05-18,B,E4 autre installation (W03),818.0,244.25,2004.5,2126.0,46.75
+W03,1994-05-19,B,E4 autre installation (W03),831.5,243.25,2006.5,2105.25,47.75
+W03,1994-05-20,B,E4 autre installation (W03),791.0,243.333,2011.667,,32.0
+W03,1994-05-22,B,E2 pompe à l’arrêt,893.0,244.0,2017.0,2022.0,
+W03,1994-05-24,B,E2 pompe à l’arrêt,908.0,241.0,2018.0,2022.0,
+W03,1994-05-25,B,E2 pompe à l’arrêt,916.0,241.0,2020.0,2023.0,
+W03,1994-05-29,B,E1 pas de cible,,,2009.0,2015.0,0.0
+W03,1994-06-05,B,E2 pompe à l’arrêt,813.0,236.0,2014.0,2020.0,0.0
+W03,1994-06-06,B,E2 pompe à l’arrêt,813.0,244.0,2016.0,2019.0,
+W03,1994-06-07,B,E2 pompe à l’arrêt,820.0,243.0,2016.0,2020.0,
+W04,1988-05-09,C,E7 marche partielle (courant en retrait),342.2,143.6,2228.2,2573.5,393.125
+W04,1988-05-13,C,E8 sortie de pompe hors norme,466.143,160.429,2187.857,2707.857,717.714
+W04,1988-05-16,C,E8 sortie de pompe hors norme,355.333,144.667,2203.333,2552.0,709.0
+W04,1988-05-19,C,E8 sortie de pompe hors norme,419.857,154.143,2182.6,2637.429,711.5
+W04,1988-05-20,C,E6 veille ou lendemain d’un arrêt,467.667,161.333,2181.833,2703.667,711.5
+W04,1988-05-24,C,E6 veille ou lendemain d’un arrêt,344.0,144.333,2204.333,2559.0,679.0
+W04,1988-05-27,C,E8 sortie de pompe hors norme,461.0,163.5,2175.667,2698.5,676.333
+W04,1988-05-28,C,E8 sortie de pompe hors norme,431.5,141.5,2205.333,2478.667,500.0
+W04,1988-06-11,C,E7 marche partielle (courant en retrait),451.273,183.909,2204.273,2552.273,361.273
+W04,1988-06-13,C,E6 veille ou lendemain d’un arrêt,481.4,198.9,2202.0,2580.6,406.6
+W04,1988-06-14,C,E1 pas de cible,,,2215.0,2208.0,0.0
+W04,1988-06-15,C,E1 pas de cible,,,2217.0,2214.5,0.0
+W04,1988-06-16,C,E6 veille ou lendemain d’un arrêt,351.667,156.333,2213.0,2409.0,204.25
+W04,1988-06-19,C,E7 marche partielle (courant en retrait),429.625,142.0,2203.286,2540.5,362.25
+W04,1988-06-26,C,E7 marche partielle (courant en retrait),419.571,138.571,2199.667,2529.429,355.143
+W04,1988-06-28,C,E6 veille ou lendemain d’un arrêt,469.0,143.0,2198.0,2540.0,413.0
+W04,1988-06-30,C,E1 pas de cible,,,2218.0,2216.0,0.0
+W04,1988-07-01,C,E1 pas de cible,,,2220.0,2219.0,0.0
+W04,1988-07-02,C,E6 veille ou lendemain d’un arrêt,276.5,123.5,2218.667,2354.667,139.0
+W04,1988-07-06,C,E7 marche partielle (courant en retrait),471.0,142.857,2205.875,2535.375,362.75
+W04,1988-08-14,C,E8 sortie de pompe hors norme,416.333,136.556,2174.625,2502.444,412.0
+W04,1988-08-20,C,E8 sortie de pompe hors norme,450.0,141.0,2171.0,2354.0,410.0
+W04,1988-08-21,C,E8 sortie de pompe hors norme,441.833,134.714,2173.167,2429.556,411.667
+W04,1988-08-30,C,E8 sortie de pompe hors norme,390.429,135.714,2164.4,2485.0,409.167
+W04,1988-09-03,C,E8 sortie de pompe hors norme,319.0,127.667,2166.5,2364.5,411.5
+W04,1988-10-15,C,E8 sortie de pompe hors norme,418.75,147.75,2141.0,2417.8,367.5
+W04,1988-10-16,C,E8 sortie de pompe hors norme,415.333,139.75,2145.2,2380.8,367.0
+W04,1988-10-23,C,E8 sortie de pompe hors norme,419.5,135.875,2139.5,2393.25,365.667
+W04,1988-10-27,C,E8 sortie de pompe hors norme,418.8,148.0,2136.5,2450.167,366.6
+W04,1988-11-01,C,E8 sortie de pompe hors norme,368.286,141.143,2132.143,2444.714,366.167
+W04,1988-11-16,C,E8 sortie de pompe hors norme,363.833,173.833,2125.0,2437.667,360.8
+W04,1988-11-17,C,E8 sortie de pompe hors norme,414.0,179.0,2125.0,2435.6,362.0
+W04,1988-11-20,C,E6 veille ou lendemain d’un arrêt,408.75,151.0,2122.25,2501.25,363.25
+W04,1988-11-21,C,E1 pas de cible,,,2132.0,2126.0,
+W04,1988-11-22,C,E1 pas de cible,,,2134.0,2132.0,
+W04,1988-11-24,C,E6 veille ou lendemain d’un arrêt,394.0,138.0,2134.333,2407.0,366.5
+W04,1988-12-14,C,E8 sortie de pompe hors norme,298.0,130.667,2123.75,2315.75,365.5
+W04,1989-04-19,C,E8 sortie de pompe hors norme,357.667,138.0,2080.667,2419.333,351.4
+W04,1989-04-24,C,E8 sortie de pompe hors norme,406.0,146.5,2080.8,2405.0,350.0
+W04,1989-05-29,C,E8 sortie de pompe hors norme,404.0,147.167,2077.143,2425.714,350.833
+W04,1989-05-31,C,E8 sortie de pompe hors norme,402.25,147.0,2077.0,2404.2,351.5
+W04,1989-06-08,C,E6 veille ou lendemain d’un arrêt,402.4,147.2,2075.4,2482.6,350.2
+W04,1989-06-09,C,E1 pas de cible,,,2080.0,2078.0,
+W04,1989-06-10,C,E1 pas de cible,,,2081.0,2081.0,
+W04,1989-06-11,C,E1 pas de cible,,,2083.0,2083.0,
+W04,1989-06-12,C,E1 pas de cible,,,2085.0,2084.0,
+W04,1989-06-13,C,E1 pas de cible,,,2086.5,2087.0,
+W04,1989-06-14,C,E1 pas de cible,,,2088.0,2088.5,
+W04,1989-06-15,C,E1 pas de cible,,,2090.0,2090.0,
+W04,1989-06-16,C,E1 pas de cible,,,2092.5,2091.0,
+W04,1989-06-17,C,E1 pas de cible,,,2093.5,2093.0,
+W04,1989-06-18,C,E1 pas de cible,,,2094.0,2094.5,
+W04,1989-06-19,C,E1 pas de cible,,,2096.0,2096.0,
+W04,1989-06-20,C,E1 pas de cible,,,2097.5,2097.5,
+W04,1989-06-21,C,E1 pas de cible,,,2099.0,2098.0,
+W04,1989-06-22,C,E1 pas de cible,,,2100.0,2100.0,
+W04,1989-06-23,C,E1 pas de cible,,,2101.0,2101.0,
+W04,1989-06-24,C,E6 veille ou lendemain d’un arrêt,394.0,136.0,2101.0,2306.0,360.0
+W04,1989-07-07,C,E1 pas de cible,,,2202.5,2520.5,
+W04,1989-07-08,C,E6 veille ou lendemain d’un arrêt,530.333,134.583,2203.154,2692.769,251.167
+W04,1989-10-11,C,E8 sortie de pompe hors norme,589.0,146.8,2159.8,2826.8,427.8
+W04,1989-10-12,C,E8 sortie de pompe hors norme,587.75,146.5,2159.333,2697.2,431.5
+W04,1989-10-24,C,E8 sortie de pompe hors norme,458.0,144.6,2156.2,2680.2,318.8
+W04,1989-11-26,C,E6 veille ou lendemain d’un arrêt,473.0,150.0,2154.5,2430.0,298.0
+W04,1989-11-29,C,E6 veille ou lendemain d’un arrêt,474.0,139.25,2165.4,2571.0,238.75
+W04,1990-02-09,C,E8 sortie de pompe hors norme,481.5,139.5,2156.75,2419.75,260.0
+W04,1990-03-08,C,E8 sortie de pompe hors norme,435.6,146.4,2143.833,2571.667,277.6
+W04,1990-03-30,C,E7 marche partielle (courant en retrait),357.8,138.0,2139.6,2558.4,220.6
+W04,1990-04-02,C,E8 sortie de pompe hors norme,343.75,131.25,2142.25,2531.25,276.0
+W04,1990-04-05,C,E8 sortie de pompe hors norme,341.0,129.75,2141.75,2533.75,274.333
+W04,1990-04-10,C,E8 sortie de pompe hors norme,385.429,139.143,2140.286,2590.286,277.0
+W04,1990-04-29,C,E8 sortie de pompe hors norme,380.0,139.429,2133.6,2592.286,274.667
+W04,1990-05-20,C,E8 sortie de pompe hors norme,367.0,138.333,2130.0,2580.833,274.6
+W04,1990-05-23,C,E8 sortie de pompe hors norme,356.6,134.0,2129.0,2561.2,275.5
+W04,1990-07-25,C,E8 sortie de pompe hors norme,366.714,139.429,2122.714,2591.286,273.5
+W04,1990-08-15,C,E8 sortie de pompe hors norme,365.714,141.143,2119.429,2590.429,273.667
+W04,1990-10-05,C,E8 sortie de pompe hors norme,310.667,139.667,2118.333,2481.333,273.0
+W04,1990-10-06,C,E8 sortie de pompe hors norme,352.2,137.4,2117.2,2547.6,273.75
+W04,1990-10-19,C,E8 sortie de pompe hors norme,406.0,149.0,2116.0,2392.0,274.0
+W04,1990-10-20,C,E8 sortie de pompe hors norme,306.667,130.667,2119.5,2389.0,273.5
+W04,1990-11-09,C,E8 sortie de pompe hors norme,360.0,141.0,2110.429,2581.0,272.667
+W04,1991-03-29,C,E7 marche partielle (courant en retrait),382.25,143.5,2103.375,2582.75,230.0
+W04,1991-05-07,C,E6 veille ou lendemain d’un arrêt,401.0,154.0,2102.5,2248.0,278.0
+W04,1991-05-08,C,E1 pas de cible,,,2108.5,2111.0,
+W04,1991-05-09,C,E1 pas de cible,,,2101.4,2104.2,
+W04,1991-05-10,C,E1 pas de cible,,,2106.0,2110.0,
+W04,1991-05-11,C,E1 pas de cible,,,2106.5,2110.25,
+W04,1991-05-12,C,E1 pas de cible,,,2111.0,2114.667,
+W04,1991-05-13,C,E1 pas de cible,,,2108.25,2111.75,
+W04,1991-05-14,C,E1 pas de cible,,,2108.0,2111.0,
+W04,1991-05-15,C,E1 pas de cible,,,2110.8,2113.8,
+W04,1991-05-16,C,E1 pas de cible,,,2109.5,2113.25,
+W04,1991-05-17,C,E6 veille ou lendemain d’un arrêt,270.0,128.0,2109.0,2341.25,235.0
+W04,1991-08-12,C,E8 sortie de pompe hors norme,338.556,143.778,2101.0,2531.111,242.75
+W04,1991-08-22,C,E8 sortie de pompe hors norme,234.0,122.5,2100.25,2361.0,258.0
+W04,1991-08-23,C,E8 sortie de pompe hors norme,124.0,109.5,2103.167,2257.667,230.0
+W04,1991-08-24,C,E6 veille ou lendemain d’un arrêt,140.667,117.167,2101.833,2293.0,249.333
+W04,1991-08-25,C,E2 pompe à l’arrêt,94.0,94.0,2106.0,2108.0,
+W04,1991-08-26,C,E2 pompe à l’arrêt,94.0,94.0,2100.0,2103.0,
+W04,1991-08-27,C,E2 pompe à l’arrêt,94.0,94.0,2106.0,2109.0,
+W04,1991-08-28,C,E2 pompe à l’arrêt,94.0,94.0,2105.0,2109.0,
+W04,1991-08-29,C,E2 pompe à l’arrêt,94.0,94.0,2105.0,2108.0,
+W04,1991-08-30,C,E2 pompe à l’arrêt,94.0,94.0,2076.0,2078.0,
+W04,1991-08-31,C,E6 veille ou lendemain d’un arrêt,308.857,131.857,2105.143,2501.143,232.667
+W04,1991-12-08,C,E7 marche partielle (courant en retrait),319.5,139.4,2103.7,2499.0,210.3
+W04,1992-01-05,C,E8 sortie de pompe hors norme,294.667,136.167,2099.667,2463.5,234.2
+W04,1992-06-12,C,E7 marche partielle (courant en retrait),236.0,121.667,2102.333,2418.667,155.0
+W04,1992-10-06,C,E7 marche partielle (courant en retrait),245.333,135.0,2094.167,2478.167,195.667
+W04,1993-01-02,C,E7 marche partielle (courant en retrait),207.75,130.25,2095.25,2454.25,197.25
+W04,1993-01-24,C,E7 marche partielle (courant en retrait),220.143,140.714,2092.714,2508.429,201.0
+W04,1993-05-04,C,E7 marche partielle (courant en retrait),226.857,134.857,2093.857,2486.571,200.571
+W04,1993-05-31,C,E7 marche partielle (courant en retrait),187.429,131.857,2091.429,2505.429,202.286
+W04,1993-06-01,C,E8 sortie de pompe hors norme,245.333,145.5,2090.167,2589.167,239.833
+W04,1993-06-02,C,E7 marche partielle (courant en retrait),166.6,133.1,2094.8,2526.4,208.8
+W04,1993-06-03,C,E6 veille ou lendemain d’un arrêt,266.8,143.6,2089.6,2558.4,242.6
+W04,1993-06-05,C,E6 veille ou lendemain d’un arrêt,252.75,146.0,2087.75,2563.5,242.5
+W04,1993-09-10,C,E7 marche partielle (courant en retrait),185.333,134.667,2098.167,2519.0,188.833
+W04,1993-10-08,C,E7 marche partielle (courant en retrait),181.5,132.833,2102.333,2496.833,192.833
+W04,1993-10-09,C,E8 sortie de pompe hors norme,150.333,139.667,2116.667,2605.0,224.333
+W04,1994-01-20,C,E8 sortie de pompe hors norme,274.0,242.0,2099.0,2644.0,239.0
+W04,1994-01-21,C,E8 sortie de pompe hors norme,256.0,246.0,2098.0,2646.0,227.0
+W04,1994-04-15,C,E7 marche partielle (courant en retrait),195.429,147.143,2106.286,2552.571,202.714
+W04,1994-08-17,C,E8 sortie de pompe hors norme,257.667,155.333,2114.333,2572.333,248.667
+W04,1994-08-18,C,E7 marche partielle (courant en retrait),213.857,140.714,2117.143,2564.0,205.429
+W04,1994-10-06,C,E6 veille ou lendemain d’un arrêt,486.0,340.0,2139.0,2661.0,241.0
+W04,1994-10-07,C,E2 pompe à l’arrêt,234.0,94.0,2154.0,2155.0,
+W04,1994-10-08,C,E6 veille ou lendemain d’un arrêt,361.167,232.333,2146.667,2463.0,141.4
+W04,1994-10-10,C,E6 veille ou lendemain d’un arrêt,480.375,357.125,2140.875,2652.25,243.125
+W04,1994-10-11,C,E2 pompe à l’arrêt,335.0,94.0,2159.0,2160.0,
+W04,1994-10-12,C,E2 pompe à l’arrêt,335.0,94.0,2159.0,2160.0,
+W04,1994-10-13,C,E2 pompe à l’arrêt,331.0,94.0,2159.0,2160.0,
+W04,1994-10-14,C,E2 pompe à l’arrêt,328.0,,2159.0,2161.0,0.0
+W04,1994-10-15,C,E1 pas de cible,,,2159.0,2161.0,0.0
+W04,1994-10-16,C,E2 pompe à l’arrêt,324.0,94.0,2160.0,2162.0,
+W04,1994-10-17,C,E2 pompe à l’arrêt,334.0,94.0,2161.0,2163.0,
+W04,1994-10-18,C,E2 pompe à l’arrêt,336.0,94.0,2162.0,2164.0,
+W04,1994-10-19,C,E2 pompe à l’arrêt,334.0,94.0,2163.0,2165.0,
+W04,1994-10-20,C,E2 pompe à l’arrêt,334.0,94.0,2164.0,2165.0,
+W04,1994-10-21,C,E2 pompe à l’arrêt,335.0,94.0,2165.0,2167.0,
+W04,1994-10-22,C,E2 pompe à l’arrêt,334.0,94.0,2166.0,2168.0,
+W04,1994-10-23,C,E2 pompe à l’arrêt,330.0,94.0,2166.0,2168.0,0.0
+W04,1994-10-24,C,E2 pompe à l’arrêt,331.0,94.0,2167.0,2169.0,
+W04,1994-10-25,C,E2 pompe à l’arrêt,331.0,94.0,2168.0,2169.0,
+W04,1994-10-26,C,E2 pompe à l’arrêt,322.0,94.0,2167.0,2170.0,
+W04,1994-10-27,C,E2 pompe à l’arrêt,322.0,94.0,2168.0,2170.0,
+W04,1994-10-28,C,E6 veille ou lendemain d’un arrêt,365.0,241.25,2166.0,2511.0,177.5
+W04,1994-11-21,C,E6 veille ou lendemain d’un arrêt,730.333,488.0,2148.0,2637.0,238.333
+W04,1994-11-22,C,E2 pompe à l’arrêt,379.0,295.0,2172.0,2174.0,
+W04,1994-11-23,C,E2 pompe à l’arrêt,377.0,294.0,2176.0,2178.0,
+W04,1994-11-24,C,E6 veille ou lendemain d’un arrêt,487.714,366.714,2173.286,2569.714,197.286
+W04,1994-11-25,C,E8 sortie de pompe hors norme,455.75,374.917,2167.12,2579.64,202.24
+W04,1994-11-26,C,E8 sortie de pompe hors norme,198.692,201.308,2167.538,2254.538,217.615
+W04,1995-03-19,C,E7 marche partielle (courant en retrait),464.4,314.4,2182.6,2586.4,196.4
+W04,1995-05-07,C,E7 marche partielle (courant en retrait),403.167,298.167,2161.833,2625.667,210.333
+W04,1995-05-09,C,E7 marche partielle (courant en retrait),367.714,299.857,2160.429,2646.714,211.857
+W04,1995-05-12,C,E7 marche partielle (courant en retrait),300.8,250.0,2161.4,2534.0,151.4
+W04,1995-05-31,C,E7 marche partielle (courant en retrait),378.824,301.706,2177.588,2537.765,207.647
+W04,1995-06-01,C,E8 sortie de pompe hors norme,490.4,410.4,2172.4,2695.8,247.4
+W04,1995-06-10,C,E7 marche partielle (courant en retrait),288.889,284.333,2154.0,2470.0,110.111
+W04,1995-06-11,C,E7 marche partielle (courant en retrait),424.375,319.5,2164.25,2698.375,215.0
+W04,1995-06-27,C,E8 sortie de pompe hors norme,446.667,439.667,2151.0,2902.0,256.333
+W04,1995-06-30,C,E8 sortie de pompe hors norme,433.25,332.5,2156.25,2777.25,269.25
+W04,1995-07-01,C,E8 sortie de pompe hors norme,442.8,345.8,2157.4,2780.4,268.6
+W04,1995-07-04,C,E8 sortie de pompe hors norme,349.0,300.667,2151.667,2839.333,259.333
+W04,1995-07-05,C,E8 sortie de pompe hors norme,335.333,291.667,2152.0,2836.333,259.333
+W04,1995-07-22,C,E7 marche partielle (courant en retrait),461.25,372.75,2176.25,2564.0,184.5
+W04,1995-07-28,C,E7 marche partielle (courant en retrait),558.667,425.667,2188.667,2582.333,167.0
+W04,1995-07-29,C,E8 sortie de pompe hors norme,567.75,360.75,2194.25,2544.25,183.0
+W04,1995-07-30,C,E8 sortie de pompe hors norme,629.0,477.0,2184.0,2678.0,241.0
+W04,1995-08-01,C,E7 marche partielle (courant en retrait),519.333,359.333,2201.667,2360.333,127.0
+W04,1995-08-02,C,E7 marche partielle (courant en retrait),501.333,335.0,2200.333,2343.667,127.5
+W04,1995-08-06,C,E8 sortie de pompe hors norme,630.5,466.0,2199.5,2680.5,240.5
+W04,1995-08-07,C,E7 marche partielle (courant en retrait),554.25,409.25,2199.25,2555.5,182.5
+W05,1987-12-06,B,E1 pas de cible,,,1570.0,1568.0,
+W05,1987-12-07,B,E6 veille ou lendemain d’un arrêt,498.769,237.333,1528.75,1769.125,431.2
+W05,1987-12-09,B,E6 veille ou lendemain d’un arrêt,536.062,233.438,1498.474,1854.0,518.059
+W05,1987-12-11,B,E8 sortie de pompe hors norme,595.714,249.286,1453.286,1935.143,582.857
+W05,1987-12-12,B,E8 sortie de pompe hors norme,596.286,250.571,1451.0,1935.286,583.857
+W05,1987-12-14,B,E8 sortie de pompe hors norme,498.333,218.667,1514.5,1754.5,591.0
+W05,1987-12-15,B,E8 sortie de pompe hors norme,601.25,249.25,1481.4,1870.2,581.25
+W05,1987-12-24,B,E8 sortie de pompe hors norme,605.0,246.0,1494.333,1827.333,575.0
+W05,1988-01-03,B,E8 sortie de pompe hors norme,563.0,244.0,1503.0,1732.0,489.0
+W05,1988-02-24,B,E8 sortie de pompe hors norme,475.857,248.286,1398.429,1807.0,518.833
+W05,1988-03-14,B,E6 veille ou lendemain d’un arrêt,508.5,252.0,1371.0,1851.0,527.5
+W05,1988-03-15,B,E1 pas de cible,,,1509.0,1509.0,
+W05,1988-03-16,B,E1 pas de cible,,,1513.0,1512.0,
+W05,1988-03-19,B,E6 veille ou lendemain d’un arrêt,525.667,256.333,1429.75,1786.25,517.333
+W05,1988-03-25,B,E8 sortie de pompe hors norme,433.75,229.25,1425.5,1788.75,518.0
+W05,1988-07-18,B,E8 sortie de pompe hors norme,491.6,287.8,1336.0,1761.833,520.2
+W05,1988-07-19,B,E8 sortie de pompe hors norme,510.6,314.4,1337.6,1846.4,523.4
+W05,1988-07-20,B,E8 sortie de pompe hors norme,501.0,301.6,1338.0,1846.8,523.6
+W05,1988-07-23,B,E8 sortie de pompe hors norme,463.833,251.5,1335.167,1757.0,523.667
+W05,1988-07-25,B,E8 sortie de pompe hors norme,461.333,250.333,1332.833,1754.857,523.833
+W05,1988-08-12,B,E8 sortie de pompe hors norme,418.333,233.833,1348.833,1746.667,524.8
+W05,1988-08-17,B,E8 sortie de pompe hors norme,460.5,249.75,1328.0,1735.8,518.0
+W05,1988-09-04,B,E6 veille ou lendemain d’un arrêt,452.0,246.333,1358.0,1698.75,487.0
+W05,1988-09-05,B,E1 pas de cible,,,1457.0,1456.0,
+W05,1988-09-06,B,E6 veille ou lendemain d’un arrêt,391.25,248.667,1391.8,1663.8,485.0
+W05,1988-09-16,B,E6 veille ou lendemain d’un arrêt,450.4,246.7,1332.0,1788.6,481.4
+W05,1988-09-18,B,E6 veille ou lendemain d’un arrêt,464.167,243.833,1336.167,1797.333,474.333
+W05,1988-10-02,B,E6 veille ou lendemain d’un arrêt,475.667,244.333,1339.667,1806.333,467.333
+W05,1988-10-03,B,E1 pas de cible,,,1457.0,1456.0,
+W05,1988-10-04,B,E1 pas de cible,,,1461.0,1460.0,
+W05,1988-10-05,B,E1 pas de cible,,,1464.0,1463.0,
+W05,1988-10-06,B,E1 pas de cible,,,1467.0,1466.0,
+W05,1988-10-07,B,E1 pas de cible,,,1470.0,1469.5,
+W05,1988-10-08,B,E1 pas de cible,,,1473.0,1473.0,
+W05,1988-10-09,B,E1 pas de cible,,,1475.0,1475.0,
+W05,1988-10-10,B,E6 veille ou lendemain d’un arrêt,345.0,222.5,1453.25,1562.25,475.0
+W05,1988-10-12,B,E8 sortie de pompe hors norme,417.0,232.0,1399.25,1737.25,471.0
+W05,1988-10-15,B,E6 veille ou lendemain d’un arrêt,485.0,245.25,1365.25,1819.5,467.0
+W05,1988-10-16,B,E1 pas de cible,,,1484.0,1483.0,
+W05,1988-10-17,B,E1 pas de cible,,,1486.0,1485.0,
+W05,1988-10-18,B,E1 pas de cible,,,1487.0,1487.0,
+W05,1988-10-20,B,E1 pas de cible,,,1489.0,1488.0,
+W05,1988-10-22,B,E1 pas de cible,,,1493.3,1493.1,
+W05,1988-10-24,B,E6 veille ou lendemain d’un arrêt,495.0,255.0,1450.0,1664.0,480.0
+W05,1988-10-25,B,E8 sortie de pompe hors norme,490.2,245.4,1403.333,1765.333,470.8
+W05,1988-10-27,B,E8 sortie de pompe hors norme,491.4,246.8,1399.5,1771.0,474.8
+W05,1989-02-03,B,E8 sortie de pompe hors norme,477.25,246.25,1344.5,1738.0,472.75
+W05,1989-02-04,B,E8 sortie de pompe hors norme,490.0,250.5,1358.5,1642.0,477.0
+W05,1989-02-10,B,E8 sortie de pompe hors norme,482.6,245.2,1344.0,1750.5,469.8
+W05,1989-03-01,B,E8 sortie de pompe hors norme,439.714,236.0,1337.6,1754.571,470.5
+W05,1989-03-10,B,E8 sortie de pompe hors norme,473.0,248.0,1329.8,1748.857,485.833
+W05,1989-03-21,B,E6 veille ou lendemain d’un arrêt,465.0,246.0,1327.0,1620.5,486.0
+W05,1989-03-24,B,E6 veille ou lendemain d’un arrêt,527.0,232.0,1397.667,1727.0,348.333
+W05,1989-03-29,B,E8 sortie de pompe hors norme,433.667,237.167,1359.667,1756.0,484.6
+W05,1989-04-01,B,E8 sortie de pompe hors norme,486.4,247.8,1335.8,1815.2,484.2
+W05,1989-05-22,B,E8 sortie de pompe hors norme,464.0,247.833,1340.143,1741.429,485.833
+W05,1989-06-03,B,E8 sortie de pompe hors norme,462.0,246.0,1379.0,1614.5,485.0
+W05,1989-06-04,B,E7 marche partielle (courant en retrait),485.0,247.0,1417.667,1565.333,424.0
+W05,1989-06-21,B,E7 marche partielle (courant en retrait),435.833,225.333,1343.667,1751.833,400.333
+W05,1989-07-08,B,E7 marche partielle (courant en retrait),414.375,224.75,1351.875,1722.25,362.75
+W05,1989-07-13,B,E8 sortie de pompe hors norme,441.167,249.667,1341.333,1758.5,480.8
+W05,1989-07-23,B,E8 sortie de pompe hors norme,427.286,227.571,1343.286,1750.143,461.667
+W05,1989-07-26,B,E8 sortie de pompe hors norme,408.4,215.6,1362.6,1717.4,420.5
+W05,1989-07-29,B,E8 sortie de pompe hors norme,408.2,218.2,1353.2,1725.6,449.75
+W05,1989-08-05,B,E8 sortie de pompe hors norme,424.857,231.143,1340.571,1741.429,459.0
+W05,1989-08-22,B,E8 sortie de pompe hors norme,430.429,235.286,1331.857,1746.857,480.667
+W05,1989-10-04,B,E8 sortie de pompe hors norme,420.0,231.667,1335.0,1728.833,457.0
+W05,1989-10-11,B,E8 sortie de pompe hors norme,424.714,235.571,1306.333,1732.857,451.667
+W05,1989-11-17,B,E8 sortie de pompe hors norme,383.0,222.857,1303.667,1684.571,483.6
+W05,1989-12-09,B,E8 sortie de pompe hors norme,403.8,234.2,1324.6,1714.8,484.25
+W05,1989-12-16,B,E8 sortie de pompe hors norme,414.833,236.667,1318.167,1725.0,484.4
+W05,1989-12-17,B,E8 sortie de pompe hors norme,412.167,235.167,1316.667,1722.5,484.8
+W05,1990-01-17,B,E8 sortie de pompe hors norme,403.5,232.333,1322.667,1715.667,472.4
+W05,1990-02-11,B,E8 sortie de pompe hors norme,411.833,240.333,1320.167,1718.5,472.4
+W05,1990-03-18,B,E8 sortie de pompe hors norme,400.5,228.5,1314.167,1707.5,474.8
+W05,1990-04-02,B,E8 sortie de pompe hors norme,407.0,239.833,1312.167,1714.5,473.8
+W05,1990-06-14,B,E8 sortie de pompe hors norme,393.2,232.8,1307.8,1696.0,466.75
+W05,1990-07-07,B,E8 sortie de pompe hors norme,406.167,241.667,1313.167,1705.833,438.4
+W05,1990-09-27,B,E8 sortie de pompe hors norme,400.571,238.143,1296.286,1714.286,457.167
+W05,1990-11-09,B,E8 sortie de pompe hors norme,405.375,241.625,1280.875,1711.375,445.0
+W05,1990-12-28,B,E8 sortie de pompe hors norme,251.0,217.571,1327.857,1536.429,269.667
+W05,1991-03-22,B,E6 veille ou lendemain d’un arrêt,291.75,235.0,1318.8,1546.8,279.75
+W05,1991-03-23,B,E1 pas de cible,,,1364.0,1362.0,
+W05,1991-03-24,B,E2 pompe à l’arrêt,135.0,135.0,1367.0,1366.0,
+W05,1991-03-25,B,E6 veille ou lendemain d’un arrêt,250.889,212.667,1344.556,1530.556,258.429
+W05,1991-03-30,B,E7 marche partielle (courant en retrait),254.344,213.889,1340.0,1533.222,232.375
+W05,1991-03-31,B,E7 marche partielle (courant en retrait),253.0,210.75,1340.875,1531.125,201.625
+W05,1991-04-01,B,E7 marche partielle (courant en retrait),242.2,206.7,1345.4,1515.3,203.444
+W05,1991-04-07,B,E7 marche partielle (courant en retrait),264.222,222.222,1332.111,1548.333,225.75
+W05,1991-04-17,B,E8 sortie de pompe hors norme,260.333,217.5,1329.5,1541.5,288.4
+W05,1991-04-22,B,E8 sortie de pompe hors norme,265.25,222.5,1329.125,1548.625,317.571
+W05,1991-04-24,B,E8 sortie de pompe hors norme,268.25,222.375,1328.375,1551.375,325.714
+W05,1991-06-02,B,E7 marche partielle (courant en retrait),261.286,221.571,1323.857,1549.857,278.714
+W05,1991-06-04,B,E7 marche partielle (courant en retrait),285.125,225.5,1342.375,1559.5,265.0
+W05,1991-06-05,B,E7 marche partielle (courant en retrait),300.25,223.375,1346.5,1453.5,266.625
+W05,1991-06-11,B,E8 sortie de pompe hors norme,309.286,211.0,1366.0,1570.0,329.8
+W05,1991-07-12,B,E7 marche partielle (courant en retrait),220.0,183.5,1347.0,1483.0,172.0
+W05,1991-07-13,B,E7 marche partielle (courant en retrait),311.4,215.2,1360.4,1587.8,278.8
+W05,1991-08-15,B,E8 sortie de pompe hors norme,337.0,234.2,1316.0,1647.6,424.0
+W05,1991-08-20,B,E7 marche partielle (courant en retrait),303.2,232.2,1325.2,1602.6,300.0
+W05,1991-10-03,B,E7 marche partielle (courant en retrait),313.0,223.091,1342.091,1596.818,303.545
+W05,1991-10-06,B,E7 marche partielle (courant en retrait),294.333,194.0,1371.333,1630.0,238.0
+W05,1991-10-25,B,E8 sortie de pompe hors norme,293.375,236.667,1299.25,1636.0,377.125
+W05,1991-10-27,B,E7 marche partielle (courant en retrait),308.667,218.0,1365.0,1600.333,282.5
+W05,1991-11-30,B,E7 marche partielle (courant en retrait),292.429,216.143,1339.143,1580.0,289.571
+W05,1992-01-30,B,E7 marche partielle (courant en retrait),310.5,217.125,1348.625,1594.625,290.0
+W05,1992-04-27,B,E7 marche partielle (courant en retrait),322.143,218.571,1357.857,1599.286,284.143
+W05,1992-05-19,B,E7 marche partielle (courant en retrait),330.5,220.875,1358.75,1605.25,289.375
+W05,1992-09-03,B,E7 marche partielle (courant en retrait),294.111,220.556,1340.222,1592.222,307.444
+W05,1992-10-30,B,E7 marche partielle (courant en retrait),279.0,218.143,1333.429,1575.714,279.571
+W05,1992-12-30,B,E7 marche partielle (courant en retrait),256.667,204.333,1358.333,1546.333,226.0
+W05,1993-02-11,B,E8 sortie de pompe hors norme,281.0,235.667,1321.0,1697.333,330.667
+W05,1993-03-16,B,E7 marche partielle (courant en retrait),273.0,224.25,1345.0,1560.5,239.5
+W05,1993-04-02,B,E7 marche partielle (courant en retrait),305.8,223.8,1358.4,1585.8,258.8
+W05,1993-05-11,B,E7 marche partielle (courant en retrait),298.571,224.571,1348.0,1591.857,271.0
+W05,1993-08-17,B,E7 marche partielle (courant en retrait),315.429,250.714,1345.286,1605.143,287.571
+W05,1993-10-25,B,E7 marche partielle (courant en retrait),285.333,235.333,1321.0,1626.333,295.667
+W05,1993-11-16,B,E7 marche partielle (courant en retrait),286.0,237.0,1323.667,1627.667,286.667
+W05,1994-01-08,B,E7 marche partielle (courant en retrait),296.6,220.6,1359.4,1592.8,243.0
+W05,1994-07-14,B,E6 veille ou lendemain d’un arrêt,144.95,141.6,1400.95,,120.789
+W05,1994-07-15,B,E3 cible au plancher,135.0,140.0,1351.6,,101.4
+W05,1994-09-11,B,E6 veille ou lendemain d’un arrêt,482.667,250.765,1434.778,1762.056,230.778
+W05,1994-11-23,B,E7 marche partielle (courant en retrait),548.25,257.625,1434.25,1799.625,242.25

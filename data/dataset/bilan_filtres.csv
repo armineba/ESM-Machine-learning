@@ -1,0 +1,13 @@
+regle,W01,W02,W03,W04,W05,total
+E1 pas de cible,2,0,21,32,17,72
+E10 pression de ligne ou d’entrée absente,0,0,3,0,0,3
+E11 Pd indisponible (modèles B et C),0,0,42,0,0,42
+E2 pompe à l’arrêt,17,0,11,25,1,54
+E3 cible au plancher,0,0,1,0,1,2
+E4 autre installation (W03),0,0,261,0,0,261
+E5 WHP sous la pression de ligne,3,0,1,0,0,4
+E6 veille ou lendemain d’un arrêt,22,0,23,25,18,88
+E7 marche partielle (courant en retrait),45,5,37,31,31,149
+E8 sortie de pompe hors norme,5,3,65,60,55,188
+E9 cible aberrante,1,0,0,0,0,1
+gardée,1133,268,2237,2529,2438,8605

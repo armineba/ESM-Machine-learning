@@ -2,6 +2,8 @@
 
 Ce dossier est produit par le notebook `data_preparation.ipynb` (à la racine du dépôt) à partir de `DB_ESP_wells.csv`. Relancer le notebook réécrit les deux fichiers.
 
+> **Jeu de modélisation : voir `dataset/`.** Trois modèles (A = W01, B = W02 + W03 + W05, C = W04), filtres définitifs et découpage 70 / 15 / 15 par fenêtres glissantes. Il repart du fichier brut et remplace, pour la modélisation, les filtres et les drapeaux décrits ci-dessous.
+
 | Fichier | Contenu |
 |---|---|
 | `DB_ESP_clean.csv` | 9 266 journées gardées (une ligne = un puits, un jour), 29 colonnes |

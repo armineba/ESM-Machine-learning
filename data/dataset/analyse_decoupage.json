@@ -1,0 +1,299 @@
+{
+ "persistance": {
+  "1": 2.71,
+  "3": 3.77,
+  "7": 5.26,
+  "15": 7.0,
+  "30": 9.34,
+  "60": 14.17,
+  "120": 22.6
+ },
+ "comparaison": [
+  {
+   "decoupage": "aléatoire",
+   "fenetre": null,
+   "souple_val": 3.35,
+   "souple_test": 3.56,
+   "rigide_val": 8.63,
+   "rigide_test": 8.84,
+   "accord": 0.98,
+   "ecart_val_test": 0.21,
+   "regret": 0.0,
+   "choisi": "arbres très souples"
+  },
+  {
+   "decoupage": "chronologique",
+   "fenetre": null,
+   "souple_val": 29.89,
+   "souple_test": 35.82,
+   "rigide_val": 21.47,
+   "rigide_test": 28.03,
+   "accord": 0.62,
+   "ecart_val_test": 13.2,
+   "regret": 0.0,
+   "choisi": "linéaire (sonde rigide)"
+  },
+  {
+   "decoupage": "glissant 60 j",
+   "fenetre": 60,
+   "souple_val": 3.9,
+   "souple_test": 4.39,
+   "rigide_val": 8.82,
+   "rigide_test": 8.95,
+   "accord": 0.92,
+   "ecart_val_test": 0.89,
+   "regret": 0.11,
+   "dispersion_test": 0.57
+  },
+  {
+   "decoupage": "glissant 100 j",
+   "fenetre": 100,
+   "souple_val": 4.79,
+   "souple_test": 4.69,
+   "rigide_val": 9.26,
+   "rigide_test": 8.78,
+   "accord": 0.81,
+   "ecart_val_test": 0.54,
+   "regret": 0.12,
+   "dispersion_test": 0.64
+  },
+  {
+   "decoupage": "glissant 150 j",
+   "fenetre": 150,
+   "souple_val": 5.13,
+   "souple_test": 5.33,
+   "rigide_val": 8.86,
+   "rigide_test": 9.19,
+   "accord": 0.86,
+   "ecart_val_test": 0.65,
+   "regret": 0.22,
+   "dispersion_test": 0.24
+  },
+  {
+   "decoupage": "glissant 200 j",
+   "fenetre": 200,
+   "souple_val": 5.85,
+   "souple_test": 6.4,
+   "rigide_val": 9.44,
+   "rigide_test": 9.25,
+   "accord": 0.77,
+   "ecart_val_test": 0.74,
+   "regret": 0.32,
+   "dispersion_test": 0.79
+  },
+  {
+   "decoupage": "glissant 300 j",
+   "fenetre": 300,
+   "souple_val": 7.68,
+   "souple_test": 7.8,
+   "rigide_val": 9.66,
+   "rigide_test": 10.0,
+   "accord": 0.58,
+   "ecart_val_test": 0.9,
+   "regret": 0.24,
+   "dispersion_test": 0.57
+  },
+  {
+   "decoupage": "glissant 400 j",
+   "fenetre": 400,
+   "souple_val": 8.39,
+   "souple_test": 8.46,
+   "rigide_val": 10.32,
+   "rigide_test": 10.29,
+   "accord": 0.67,
+   "ecart_val_test": 0.97,
+   "regret": 0.18,
+   "dispersion_test": 0.45
+  }
+ ],
+ "livre": {
+  "souple_val": {
+   "macro": 6.21,
+   "W01": 5.4,
+   "W02": 5.44,
+   "W03": 4.95,
+   "W04": 12.11,
+   "W05": 3.16
+  },
+  "souple_test": {
+   "macro": 6.39,
+   "W01": 5.62,
+   "W02": 4.99,
+   "W03": 5.02,
+   "W04": 12.26,
+   "W05": 4.08
+  },
+  "rigide_val": {
+   "macro": 9.67,
+   "W01": 10.62,
+   "W02": 5.7,
+   "W03": 15.3,
+   "W04": 12.69,
+   "W05": 4.02
+  },
+  "rigide_test": {
+   "macro": 9.94,
+   "W01": 12.39,
+   "W02": 6.18,
+   "W03": 13.18,
+   "W04": 13.13,
+   "W05": 4.83
+  },
+  "chrono_souple_val": {
+   "macro": 29.89,
+   "W01": 64.0,
+   "W02": 2.33,
+   "W03": 28.97,
+   "W04": 35.36,
+   "W05": 18.8
+  },
+  "chrono_souple_test": {
+   "macro": 35.82,
+   "W01": 26.71,
+   "W02": 2.83,
+   "W03": 49.69,
+   "W04": 55.46,
+   "W05": 44.39
+  },
+  "chrono_rigide_val": {
+   "macro": 21.47,
+   "W01": 52.93,
+   "W02": 2.15,
+   "W03": 16.73,
+   "W04": 28.94,
+   "W05": 6.59
+  },
+  "chrono_rigide_test": {
+   "macro": 28.03,
+   "W01": 37.01,
+   "W02": 2.35,
+   "W03": 47.22,
+   "W04": 46.46,
+   "W05": 7.1
+  }
+ },
+ "reperes": {
+  "constante": {
+   "val": {
+    "macro": 27.06,
+    "W01": 21.0,
+    "W02": 2.74,
+    "W03": 52.93,
+    "W04": 42.45,
+    "W05": 16.19
+   },
+   "test": {
+    "macro": 27.93,
+    "W01": 21.26,
+    "W02": 4.79,
+    "W03": 55.3,
+    "W04": 41.15,
+    "W05": 17.17
+   }
+  },
+  "voisin": {
+   "val": {
+    "macro": 9.26,
+    "W01": 13.64,
+    "W02": 4.32,
+    "W03": 9.38,
+    "W04": 15.68,
+    "W05": 3.28
+   },
+   "test": {
+    "macro": 9.11,
+    "W01": 11.09,
+    "W02": 4.88,
+    "W03": 8.27,
+    "W04": 16.7,
+    "W05": 4.62
+   }
+  }
+ },
+ "tampon": {
+  "0": {
+   "souple": 6.3,
+   "rigide": 9.8,
+   "retirees": 0
+  },
+  "3": {
+   "souple": 6.66,
+   "rigide": 9.83,
+   "retirees": 227
+  },
+  "7": {
+   "souple": 7.47,
+   "rigide": 9.87,
+   "retirees": 565
+  },
+  "15": {
+   "souple": 8.69,
+   "rigide": 9.9,
+   "retirees": 1300
+  }
+ },
+ "erreur_selon_distance": {
+  "(0, 5]": {
+   "erreur": 5.79,
+   "journees": 382
+  },
+  "(5, 10]": {
+   "erreur": 6.5,
+   "journees": 432
+  },
+  "(10, 20]": {
+   "erreur": 7.91,
+   "journees": 877
+  },
+  "(20, 30]": {
+   "erreur": 6.44,
+   "journees": 708
+  },
+  "(30, 200]": {
+   "erreur": 5.55,
+   "journees": 186
+  }
+ },
+ "hors_plage": {
+  "glissant": {
+   "val": 3.86,
+   "test": 5.43
+  },
+  "chronologique": {
+   "val": 38.14,
+   "test": 96.28
+  }
+ },
+ "marche_avant": {
+  "souple": {
+   "macro": 20.26,
+   "fenetres": 49,
+   "journees": 8050,
+   "W01": 26.55,
+   "W02": 2.31,
+   "W03": 28.2,
+   "W04": 34.51,
+   "W05": 9.72,
+   "horizon": {
+    "1 à 30 j": 14.46,
+    "31 à 100 j": 20.35,
+    "au-delà": 27.63
+   }
+  },
+  "rigide": {
+   "macro": 17.26,
+   "fenetres": 49,
+   "journees": 8050,
+   "W01": 22.78,
+   "W02": 3.5,
+   "W03": 24.01,
+   "W04": 25.72,
+   "W05": 10.27,
+   "horizon": {
+    "1 à 30 j": 13.53,
+    "31 à 100 j": 16.5,
+    "au-delà": 23.71
+   }
+  }
+ }
+}
