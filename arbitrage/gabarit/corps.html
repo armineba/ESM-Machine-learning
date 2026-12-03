@@ -1,0 +1,123 @@
+<div class="page">
+  <aside class="rail" aria-label="Étapes de l'arbitrage">
+    <div class="marque">Arbitrage ESP</div>
+    <ol>
+      <li><a href="#regroupement" data-etape="regroupement"><span class="t">Regroupement</span><span class="s" id="rail-g"></span></a></li>
+      <li><a href="#variables" data-etape="variables"><span class="t">Variables</span><span class="s" id="rail-v"></span></a></li>
+      <li><a href="#decision" data-etape="decision"><span class="t">Décision</span><span class="s" id="rail-d"></span></a></li>
+    </ol>
+    <button class="bouton plein" type="button" data-action="enregistrer">Enregistrer la décision</button>
+    <div class="etat" id="rail-etat"></div>
+  </aside>
+
+  <main>
+    <header class="tete">
+      <h1>Arbitrage des modèles de puits ESP</h1>
+      <p>Deux décisions à prendre avant de construire le jeu de données : comment regrouper les cinq puits, puis quelles variables garder pour chaque modèle. Chaque décision propose trois options, mesurées avec les mêmes tests.</p>
+      <ul class="faits" id="faits"></ul>
+    </header>
+
+    <section id="regroupement">
+      <h2>Regrouper les puits</h2>
+      <p class="intro">La cible est la WHP, la pression en tête de puits. Une grandeur physique construite à partir des capteurs simplifie la comparaison des puits ; les tests mesurés départagent ensuite les regroupements.</p>
+
+      <div class="bloc">
+        <h3>La grandeur physique : le poids de la colonne</h3>
+        <p>Entre la sortie de la pompe et la tête de puits, le fluide remonte le tubing. La pression qu'il y perd, <code>colonne = Pd − WHP</code>, est le poids de la colonne de fluide, plus les frottements. Pd est mesurée : connaître la colonne, c'est connaître la WHP. Et comme c'est une différence entre deux pressions du même puits, la constante ajoutée aux pressions de chaque puits (62 à 135 psi, notebook § 2.3) s'annule.</p>
+        <div class="cascade" id="cascade"></div>
+        <p class="note" id="cascade-note"></p>
+      </div>
+
+      <div class="bloc">
+        <h3>La colonne bouge peu, la WHP beaucoup</h3>
+        <p id="series-texte"></p>
+        <div class="carte">
+          <div class="legende" style="margin-bottom:8px"><span><i></i>WHP</span><span><i class="gros"></i>colonne, dans la couleur du puits</span><span>écart à la médiane du puits, en psi</span></div>
+          <div class="defile"><div class="series" id="series"></div></div>
+        </div>
+      </div>
+
+      <div class="bloc">
+        <h3>Fiche physique des cinq puits</h3>
+        <div class="carte defile"><table id="fiche"></table></div>
+        <p class="note" id="fiche-note"></p>
+      </div>
+
+      <div class="bloc">
+        <h3>Ce que la colonne apprend sur les puits</h3>
+        <div class="constats" id="constats"></div>
+      </div>
+
+      <div class="bloc">
+        <h3>Ce que coûte un modèle commun à deux puits</h3>
+        <p>Chaque case donne la variation d'erreur du puits en ligne quand il partage son modèle avec le puits en colonne, par rapport à son modèle seul. Sur la diagonale, l'erreur du puits seul.</p>
+        <div class="commandes">
+          <span>Sonde</span><div class="segments" id="cmd-sonde"></div>
+          <span>Test</span><div class="segments" id="cmd-test"></div>
+        </div>
+        <div class="carte defile"><table class="matrice" id="matrice"></table></div>
+        <p id="matrice-lecture"></p>
+        <details>
+          <summary>Comment lire ces chiffres</summary>
+          <div id="methode"></div>
+        </details>
+      </div>
+
+      <div class="bloc">
+        <h3>Trois regroupements possibles</h3>
+        <p id="options-intro"></p>
+        <div class="options" id="options-g" role="radiogroup" aria-label="Regroupement des puits"></div>
+        <details id="compose-bloc">
+          <summary>Composer un autre regroupement</summary>
+          <div>
+            <p class="note">Affectez chaque puits à un modèle. Les 52 regroupements possibles ont été mesurés. Les lettres sont réattribuées dans l’ordre des puits après chaque choix.</p>
+            <div class="compose" id="compose"></div>
+            <div class="actions"><button class="bouton" type="button" data-action="unique">Voir le modèle unique pour les cinq puits</button></div>
+          </div>
+        </details>
+        <h4 id="detail-titre"></h4>
+        <div class="carte defile"><table id="detail-g"></table></div>
+        <p class="note" id="detail-note"></p>
+      </div>
+    </section>
+
+    <section id="variables">
+      <h2>Choisir les variables de chaque modèle</h2>
+      <p class="intro" id="var-intro"></p>
+      <div class="constats" id="var-constats"></div>
+      <div class="bloc">
+        <h3>Un jeu de variables par modèle</h3>
+        <p id="var-modeles-texte"></p>
+        <div class="onglets" id="onglets" role="tablist"></div>
+        <div class="bloc" id="modele"></div>
+      </div>
+      <div class="bloc" id="coherence-bloc">
+        <h3>Cohérence entre les modèles</h3>
+        <p class="note">Une même variable gardée dans un modèle et écartée dans un autre n'est pas une erreur, mais doit être voulue.</p>
+        <div class="carte defile"><table id="coherence"></table></div>
+      </div>
+    </section>
+
+    <section id="decision">
+      <h2>Ma décision</h2>
+      <p class="intro">Le récapitulatif suit vos choix. Une fois enregistré, il sert de base à la construction du jeu de données.</p>
+      <div class="carte recap" id="recap"></div>
+      <label class="champ" for="remarques">Remarques pour la suite (facultatif)
+        <textarea class="libre" id="remarques" rows="3" placeholder="Par exemple : garder Freq partout pour le jumeau numérique ; ne pas écarter la fin de W03…"></textarea>
+      </label>
+      <div class="actions">
+        <button class="bouton plein" type="button" data-action="enregistrer">Enregistrer la décision</button>
+        <button class="bouton" type="button" data-action="copier">Copier le résumé</button>
+        <span class="statut" id="statut" role="status"></span>
+      </div>
+      <label class="champ" for="resume">Résumé à coller dans la conversation si l'enregistrement n'aboutit pas
+        <textarea id="resume" rows="9" readonly></textarea>
+      </label>
+      <div class="bloc">
+        <h3>Ensuite : le jeu de données</h3>
+        <ol class="suite" id="suite"></ol>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="bulle" role="tooltip"></div>
