@@ -227,6 +227,14 @@ def suite():
     es['essais'] = es.essais.astype(int); es.insert(0, 'cle', es.groupe + '-' + es.modele); ecrire('essais', es, ['entrainer.py', 'comparaisons.py'], 'modelisation/resultats/reglages.csv')
     ro = arrondir(lire('robustesse'), ['mae', 'hausse']); ro.insert(0, 'cle', ro.groupe + '-' + ro.modele + '-' + ro.epreuve + '-' + ro.capteur + '-' + ro.niveau.astype(str))
     assert ro.cle.is_unique; ecrire('robustesse', ro, ['comparaisons.py'], 'data/dataset et modelisation/resultats/reglages.csv')
+    # ------------------------------------------------------------------ surapprentissage
+    su = lire('surapprentissage'); su['mae'] = su.mae.round(1); su['mae_min'] = su.mae_min.round(1); su['r2'] = su.r2.round(3); su['r2_net'] = su.r2_net.round(2)
+    su['embargo'] = su.embargo.astype(int); su['n_appris'] = su.n_appris.fillna(0).astype(int)
+    su.insert(0, 'cle', su.groupe + '-' + su.modele + '-' + su.epreuve.map(slug) + '-' + su.embargo.astype(str)); assert su.cle.is_unique
+    ecrire('surapprentissage', su, ['surapprentissage.py'], 'data/dataset, modelisation/resultats : reglages, metriques')
+    cx = lire('complexite'); cx['mae'] = cx.mae.round(1); cx['valeur'] = cx.valeur.astype(int).astype(str)
+    cx.insert(0, 'cle', cx.groupe + '-' + cx.modele + '-' + cx.rang.astype(str) + '-' + cx.jeu.map(slug)); assert cx.cle.is_unique
+    ecrire('complexite', cx, ['surapprentissage.py'], 'data/dataset, modelisation/resultats/reglages.csv')
     # ------------------------------------------------------------------ un modèle renforcé par un autre
     re_ = arrondir(lire('renforts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); re_['detail'] = re_.detail.fillna(''); re_['r2'] = re_.r2.round(3)
     re_.insert(0, 'cle', re_.groupe + '-' + re_.renfort.str.replace('+', '_', regex=False) + '-' + re_.jeu + '-' + re_.puits); assert re_.cle.is_unique

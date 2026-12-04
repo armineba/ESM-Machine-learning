@@ -34,6 +34,7 @@
     <div class="tb-onglets" role="tablist" aria-label="Parties du tableau de bord">
       <button type="button" role="tab" class="tb-onglet" data-onglet="classement" aria-selected="true">Classement</button>
       <button type="button" role="tab" class="tb-onglet" data-onglet="comparer" aria-selected="false">Comparer</button>
+      <button type="button" role="tab" class="tb-onglet" data-onglet="surapprentissage" aria-selected="false">Surapprentissage</button>
       <button type="button" role="tab" class="tb-onglet" data-onglet="diagnostic" aria-selected="false">Diagnostic d’un modèle</button>
       <button type="button" role="tab" class="tb-onglet" data-onglet="variables" aria-selected="false">Variables</button>
       <button type="button" role="tab" class="tb-onglet" data-onglet="renforts" aria-selected="false">Renforts</button>
@@ -139,6 +140,51 @@
         <h2>Et si un capteur restait figé ?</h2>
         <p>Le capteur garde sa valeur médiane ; le chiffre est la hausse de l’erreur de test, en psi. La pression qui sert à revenir à la WHP, FLP pour W01 et Pd pour les autres, est le plus souvent le capteur qui coûte le plus.</p>
         <div class="tb-graph" style="min-height:440px" data-draw="pannes" data-source="robustesse modeles"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tb-page" id="surapprentissage" hidden>
+    <div class="tb-barre tb-barre-2" id="barre-surapprentissage">
+      <label class="tb-champ">Modèle <select class="dash-select" data-draw="sel-modele" aria-label="Modèle" data-source="modeles"></select></label>
+    </div>
+    <p class="tb-intro" id="intro-surapprentissage">Un R² élevé ne dit pas si un modèle surapprend. Cinq épreuves le disent, sur sept modèles, du plus rigide au plus souple. Toutes portent sur les <strong>mêmes journées de test</strong> : seule change la façon d’apprendre.</p>
+
+    <div class="tb-carte" id="surapprentissage-verdict">
+      <h2>Verdict</h2>
+      <p class="tb-verdict"><span class="tb-puce tb-ok">Pas de surapprentissage du bruit : validation et test s’accordent</span><span class="tb-puce tb-alerte">Les modèles souples s’appuient sur les journées voisines</span><span class="tb-puce tb-neutre">Le R² brut ne mesure presque rien ici</span></p>
+      <ul class="tb-liste">
+        <li>Le R² est haut même sans modèle. En brouillant la cible avant d’apprendre, k plus proches voisins garde sur B un R² de <b data-draw="val" data-fmt="3" data-source="surapprentissage" data-field="r2" data-where="cle=B-knn-permutation-0">—</b> alors qu’il n’a plus rien à apprendre, contre <b data-draw="val" data-fmt="3" data-source="surapprentissage" data-field="r2" data-where="cle=B-knn-test-0">—</b> avec la vraie cible. Son erreur, elle, passe de <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-test-0">—</b> à <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-permutation-0">—</b> psi : le modèle a bien appris une relation réelle, et c’est l’erreur en psi qu’il faut lire.</li>
+        <li>L’évaluation naïve aurait flatté. Sur des journées tirées au hasard, k plus proches voisins afficherait <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-hasard-0">—</b> psi sur B et <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=C-knn-hasard-0">—</b> sur W04. Le découpage par blocs retenu donne <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-test-0">—</b> et <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=C-knn-test-0">—</b>.</li>
+        <li>Les modèles souples vivent de leurs voisines. Sans aucune journée apprise à moins de 60 jours des journées de test, k plus proches voisins passe à <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-embargo-60">—</b> psi sur B, contre <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-temoin-60">—</b> quand on retire autant de journées au hasard. Huber, linéaire, ne bouge pas : <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-huber-embargo-60">—</b> psi.</li>
+        <li>La précision à annoncer est celle de la marche avant dès que le puits peut changer de régime ; celle du test ne vaut que si des journées récentes du même régime ont été apprises.</li>
+      </ul>
+    </div>
+
+    <div class="tb-carte" id="surapprentissage-echelle">
+      <h2>La même erreur, du protocole le plus indulgent au plus sévère</h2>
+      <p>Appris : les journées que le modèle connaît par cœur. Hasard : test sur des journées tirées au hasard, voisines apprises comprises. Test : le découpage par blocs retenu. Embargo 30 j : aucune journée apprise à moins de 30 jours d’une journée de test. Marche avant : le modèle apprend le passé et prédit les 200 jours suivants. Plus la courbe monte tard et fort, plus le modèle dépend de ce qu’il a déjà vu.</p>
+      <div class="tb-graph" style="min-height:320px" data-draw="echelle" data-source="surapprentissage modeles"></div>
+    </div>
+    <div class="tb-grille2">
+      <div class="tb-carte" id="surapprentissage-brouille">
+        <h2>Le R² d’un modèle qui n’a rien appris</h2>
+        <p>On mélange la cible entre les journées d’une même installation, puis on apprend, dix fois. Le modèle n’a plus rien à trouver. Le R² qui lui reste vient de la pression de retour et de la constante par installation, pas de lui.</p>
+        <div class="tb-graph" style="min-height:230px" data-draw="brouille" data-source="surapprentissage"></div>
+      </div>
+      <div class="tb-carte" id="surapprentissage-embargo">
+        <h2>Et sans les journées voisines ?</h2>
+        <p>On retire de l’apprentissage toutes les journées à moins de k jours d’une journée de test. La courbe témoin retire autant de journées, mais au hasard : l’écart entre les deux est ce que le modèle doit à ses voisines.</p>
+        <div class="tb-graph" style="min-height:300px" data-draw="embargo" data-source="surapprentissage modeles"></div>
+      </div>
+    </div>
+    <div class="tb-carte" id="surapprentissage-complexite">
+      <h2>Plus souple, donc meilleur ?</h2>
+      <p>De gauche à droite, le modèle devient plus souple. L’erreur d’apprentissage tombe vers zéro. Un surapprentissage classique se verrait à une erreur de validation et de test qui remonte ; ici elle atteint un palier, puis remonte peu.</p>
+      <div class="tb-mini">
+        <div><div class="tb-mini-titre">k plus proches voisins : nombre de voisins</div><div class="tb-graph" style="min-height:250px" data-draw="complexite" data-modele="knn" data-source="complexite"></div></div>
+        <div><div class="tb-mini-titre">Arbre de décision : profondeur</div><div class="tb-graph" style="min-height:250px" data-draw="complexite" data-modele="arbre" data-source="complexite"></div></div>
+        <div><div class="tb-mini-titre">Boosting par histogrammes : nombre d’arbres</div><div class="tb-graph" style="min-height:250px" data-draw="complexite" data-modele="hgb" data-source="complexite"></div></div>
       </div>
     </div>
   </section>
@@ -474,6 +520,7 @@
           <li>Aucun modèle seul ne gagne à la fois en régime connu et en régime à venir. Les modèles souples (voisins, arbres, réseau) sont les plus précis là où ils ont déjà vu des journées semblables ; les modèles linéaires tiennent mieux quand le régime change.</li>
           <li>Sur dix critères réunis, les mieux classés sont l’arbre de décision pour W01, les splines additives pour B, l’elastic net et la ridge pour W04. Pour B et W04, ce n’est pas le modèle le plus précis en régime connu.</li>
           <li>Les erreurs viennent par périodes : quelques fenêtres portent une grande part de l’erreur totale, et ce sont les mêmes pour presque tous les modèles.</li>
+          <li>Surapprentissage : aucun modèle n’apprend du bruit, validation et test s’accordent. Mais les modèles souples s’appuient sur les journées voisines : leur erreur de test ne vaut que dans un régime déjà appris. Le R² brut, lui, reste haut même avec une cible brouillée.</li>
         </ul>
       </div>
       <div class="tb-carte" id="conclusion-residus">
@@ -559,3 +606,4 @@
 <script src="choix.js"></script>
 <script src="comparer.js"></script>
 <script src="renforts.js"></script>
+<script src="surapprentissage.js"></script>

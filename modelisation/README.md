@@ -26,6 +26,7 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 | `comparaisons.py` | erreur par fenêtre, dix critères et leurs rangs, coût d'un mauvais réglage, capteurs bruités ou figés, éloignement du domaine d'apprentissage |
 | `renforts.py` | un modèle renforcé par un autre : assemblages, duos, hybrides sur les résidus, correction par le dernier résidu mesuré |
 | `transferts.py` | un regroupement renforcé par un autre : fusion, modèle donneur, puits jamais vu |
+| `surapprentissage.py` | tirage au hasard, embargo, cible brouillée, courbes de complexité : le modèle surapprend-il ? |
 | `resultats/` | toutes les sorties, en CSV |
 | `tableau/page/` | la page (structure, style, scripts) ; `tableau/construire.py` l'assemble |
 
@@ -70,6 +71,25 @@ Un bon R² ne prouve pas l'absence de surapprentissage. Trois garde-fous : régl
 apprentissage et test ; et surtout la marche avant, où le modèle prédit 200 jours qu'il n'a pas vus. C'est là que le surapprentissage se voit : les modèles
 souples retiennent les régimes déjà vus (SVR : de 0,96 à 0,44 au-delà de la constante ; réseau de neurones : de 0,99 à 0,60), les modèles linéaires
 tiennent mieux (Huber : de 0,90 à 0,81).
+
+### Le modèle surapprend-il ? (`surapprentissage.py`)
+
+Cinq épreuves sur sept modèles, toutes mesurées sur les mêmes journées de test. Erreurs en psi, regroupement B.
+
+| Modèle | Appris | Hasard | Test | Embargo 30 j | Embargo 60 j | Témoin 60 j | Marche avant | Cible brouillée |
+|---|---|---|---|---|---|---|---|---|
+| Huber | 5,9 | 7,2 | 7,3 | 7,3 | 7,3 | 7,3 | 11,3 | 27,5 |
+| k plus proches voisins | 0,0 | 2,8 | 3,9 | 4,9 | 8,4 | 4,5 | 12,2 | 28,6 |
+| Extra-Trees | 1,7 | 2,5 | 3,9 | 8,0 | 15,3 | 4,9 | 13,3 | 27,7 |
+| Réseau de neurones | 1,9 | 2,6 | 3,4 | 7,4 | 10,1 | 3,4 | 13,9 | 31,4 |
+
+- **Pas de surapprentissage du bruit** : validation et test s'accordent (k voisins : 3,7 et 3,9), et une cible brouillée ne donne rien (28 psi, R² au-delà de la constante négatif).
+- **Le R² brut ne mesure presque rien** : avec une cible brouillée, il reste à 0,89-0,92 sur B. Il vient de la pression de retour et de la constante.
+- **L'évaluation naïve aurait flatté** : sur des journées tirées au hasard, k voisins afficherait 2,8 psi sur B et 3,8 sur W04, contre 3,9 et 10,9 avec le découpage par blocs.
+- **Les modèles souples vivent de leurs voisines** : sans journée apprise à moins de 60 jours, leur erreur double ou plus ; celle de Huber ne bouge pas.
+- **Complexité** : rendre un modèle plus souple fait tomber l'erreur d'apprentissage vers zéro ; validation et test atteignent un palier puis remontent peu.
+
+La précision à annoncer est donc celle de la marche avant dès que le puits peut changer de régime.
 
 ## Nos choix, à l'épreuve
 

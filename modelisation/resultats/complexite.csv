@@ -1,0 +1,301 @@
+groupe,modele,nom,parametre,rang,valeur,jeu,mae
+A,knn,k plus proches voisins,n_neighbors,0,160,apprentissage,12.943
+A,knn,k plus proches voisins,n_neighbors,0,160,validation,21.55
+A,knn,k plus proches voisins,n_neighbors,0,160,test,21.064
+A,knn,k plus proches voisins,n_neighbors,0,160,marche avant,31.792
+A,knn,k plus proches voisins,n_neighbors,1,80,apprentissage,8.263
+A,knn,k plus proches voisins,n_neighbors,1,80,validation,13.198
+A,knn,k plus proches voisins,n_neighbors,1,80,test,12.8
+A,knn,k plus proches voisins,n_neighbors,1,80,marche avant,31.941
+A,knn,k plus proches voisins,n_neighbors,2,40,apprentissage,4.625
+A,knn,k plus proches voisins,n_neighbors,2,40,validation,7.412
+A,knn,k plus proches voisins,n_neighbors,2,40,test,7.116
+A,knn,k plus proches voisins,n_neighbors,2,40,marche avant,26.311
+A,knn,k plus proches voisins,n_neighbors,3,20,apprentissage,4.121
+A,knn,k plus proches voisins,n_neighbors,3,20,validation,6.228
+A,knn,k plus proches voisins,n_neighbors,3,20,test,6.578
+A,knn,k plus proches voisins,n_neighbors,3,20,marche avant,22.025
+A,knn,k plus proches voisins,n_neighbors,4,10,apprentissage,3.83
+A,knn,k plus proches voisins,n_neighbors,4,10,validation,5.127
+A,knn,k plus proches voisins,n_neighbors,4,10,test,6.406
+A,knn,k plus proches voisins,n_neighbors,4,10,marche avant,21.988
+A,knn,k plus proches voisins,n_neighbors,5,5,apprentissage,3.535
+A,knn,k plus proches voisins,n_neighbors,5,5,validation,4.889
+A,knn,k plus proches voisins,n_neighbors,5,5,test,6.353
+A,knn,k plus proches voisins,n_neighbors,5,5,marche avant,23.223
+A,knn,k plus proches voisins,n_neighbors,6,3,apprentissage,3.026
+A,knn,k plus proches voisins,n_neighbors,6,3,validation,4.659
+A,knn,k plus proches voisins,n_neighbors,6,3,test,6.164
+A,knn,k plus proches voisins,n_neighbors,6,3,marche avant,23.989
+A,knn,k plus proches voisins,n_neighbors,7,2,apprentissage,2.507
+A,knn,k plus proches voisins,n_neighbors,7,2,validation,5.46
+A,knn,k plus proches voisins,n_neighbors,7,2,test,6.204
+A,knn,k plus proches voisins,n_neighbors,7,2,marche avant,24.365
+A,knn,k plus proches voisins,n_neighbors,8,1,apprentissage,0.163
+A,knn,k plus proches voisins,n_neighbors,8,1,validation,5.752
+A,knn,k plus proches voisins,n_neighbors,8,1,test,6.415
+A,knn,k plus proches voisins,n_neighbors,8,1,marche avant,25.824
+A,arbre,Arbre de décision,max_depth,0,1,apprentissage,10.616
+A,arbre,Arbre de décision,max_depth,0,1,validation,12.032
+A,arbre,Arbre de décision,max_depth,0,1,test,12.425
+A,arbre,Arbre de décision,max_depth,0,1,marche avant,31.577
+A,arbre,Arbre de décision,max_depth,1,2,apprentissage,5.416
+A,arbre,Arbre de décision,max_depth,1,2,validation,7.895
+A,arbre,Arbre de décision,max_depth,1,2,test,7.839
+A,arbre,Arbre de décision,max_depth,1,2,marche avant,22.367
+A,arbre,Arbre de décision,max_depth,2,3,apprentissage,4.185
+A,arbre,Arbre de décision,max_depth,2,3,validation,6.253
+A,arbre,Arbre de décision,max_depth,2,3,test,5.606
+A,arbre,Arbre de décision,max_depth,2,3,marche avant,22.35
+A,arbre,Arbre de décision,max_depth,3,4,apprentissage,3.644
+A,arbre,Arbre de décision,max_depth,3,4,validation,5.125
+A,arbre,Arbre de décision,max_depth,3,4,test,5.469
+A,arbre,Arbre de décision,max_depth,3,4,marche avant,22.777
+A,arbre,Arbre de décision,max_depth,4,6,apprentissage,2.493
+A,arbre,Arbre de décision,max_depth,4,6,validation,5.697
+A,arbre,Arbre de décision,max_depth,4,6,test,5.971
+A,arbre,Arbre de décision,max_depth,4,6,marche avant,22.01
+A,arbre,Arbre de décision,max_depth,5,8,apprentissage,1.854
+A,arbre,Arbre de décision,max_depth,5,8,validation,6.257
+A,arbre,Arbre de décision,max_depth,5,8,test,5.877
+A,arbre,Arbre de décision,max_depth,5,8,marche avant,25.911
+A,arbre,Arbre de décision,max_depth,6,12,apprentissage,0.937
+A,arbre,Arbre de décision,max_depth,6,12,validation,6.508
+A,arbre,Arbre de décision,max_depth,6,12,test,5.837
+A,arbre,Arbre de décision,max_depth,6,12,marche avant,24.928
+A,arbre,Arbre de décision,max_depth,7,16,apprentissage,0.406
+A,arbre,Arbre de décision,max_depth,7,16,validation,6.364
+A,arbre,Arbre de décision,max_depth,7,16,test,5.946
+A,arbre,Arbre de décision,max_depth,7,16,marche avant,25.728
+A,arbre,Arbre de décision,max_depth,8,24,apprentissage,0.149
+A,arbre,Arbre de décision,max_depth,8,24,validation,6.336
+A,arbre,Arbre de décision,max_depth,8,24,test,5.979
+A,arbre,Arbre de décision,max_depth,8,24,marche avant,25.214
+A,hgb,Boosting par histogrammes,max_iter,0,5,apprentissage,17.098
+A,hgb,Boosting par histogrammes,max_iter,0,5,validation,24.074
+A,hgb,Boosting par histogrammes,max_iter,0,5,test,24.534
+A,hgb,Boosting par histogrammes,max_iter,0,5,marche avant,21.421
+A,hgb,Boosting par histogrammes,max_iter,1,10,apprentissage,13.609
+A,hgb,Boosting par histogrammes,max_iter,1,10,validation,20.01
+A,hgb,Boosting par histogrammes,max_iter,1,10,test,20.266
+A,hgb,Boosting par histogrammes,max_iter,1,10,marche avant,23.303
+A,hgb,Boosting par histogrammes,max_iter,2,20,apprentissage,8.858
+A,hgb,Boosting par histogrammes,max_iter,2,20,validation,14.478
+A,hgb,Boosting par histogrammes,max_iter,2,20,test,14.355
+A,hgb,Boosting par histogrammes,max_iter,2,20,marche avant,24.642
+A,hgb,Boosting par histogrammes,max_iter,3,50,apprentissage,3.767
+A,hgb,Boosting par histogrammes,max_iter,3,50,validation,7.713
+A,hgb,Boosting par histogrammes,max_iter,3,50,test,7.308
+A,hgb,Boosting par histogrammes,max_iter,3,50,marche avant,26.144
+A,hgb,Boosting par histogrammes,max_iter,4,100,apprentissage,3.087
+A,hgb,Boosting par histogrammes,max_iter,4,100,validation,6.131
+A,hgb,Boosting par histogrammes,max_iter,4,100,test,5.886
+A,hgb,Boosting par histogrammes,max_iter,4,100,marche avant,25.615
+A,hgb,Boosting par histogrammes,max_iter,5,300,apprentissage,2.756
+A,hgb,Boosting par histogrammes,max_iter,5,300,validation,5.359
+A,hgb,Boosting par histogrammes,max_iter,5,300,test,5.922
+A,hgb,Boosting par histogrammes,max_iter,5,300,marche avant,25.387
+A,hgb,Boosting par histogrammes,max_iter,6,1000,apprentissage,2.27
+A,hgb,Boosting par histogrammes,max_iter,6,1000,validation,5.35
+A,hgb,Boosting par histogrammes,max_iter,6,1000,test,6.146
+A,hgb,Boosting par histogrammes,max_iter,6,1000,marche avant,25.759
+B,knn,k plus proches voisins,n_neighbors,0,160,apprentissage,5.643
+B,knn,k plus proches voisins,n_neighbors,0,160,validation,7.043
+B,knn,k plus proches voisins,n_neighbors,0,160,test,7.465
+B,knn,k plus proches voisins,n_neighbors,0,160,marche avant,17.079
+B,knn,k plus proches voisins,n_neighbors,1,80,apprentissage,4.136
+B,knn,k plus proches voisins,n_neighbors,1,80,validation,5.235
+B,knn,k plus proches voisins,n_neighbors,1,80,test,5.447
+B,knn,k plus proches voisins,n_neighbors,1,80,marche avant,15.145
+B,knn,k plus proches voisins,n_neighbors,2,40,apprentissage,3.187
+B,knn,k plus proches voisins,n_neighbors,2,40,validation,4.38
+B,knn,k plus proches voisins,n_neighbors,2,40,test,4.818
+B,knn,k plus proches voisins,n_neighbors,2,40,marche avant,13.999
+B,knn,k plus proches voisins,n_neighbors,3,20,apprentissage,2.525
+B,knn,k plus proches voisins,n_neighbors,3,20,validation,3.955
+B,knn,k plus proches voisins,n_neighbors,3,20,test,4.265
+B,knn,k plus proches voisins,n_neighbors,3,20,marche avant,12.909
+B,knn,k plus proches voisins,n_neighbors,4,10,apprentissage,2.148
+B,knn,k plus proches voisins,n_neighbors,4,10,validation,3.783
+B,knn,k plus proches voisins,n_neighbors,4,10,test,4.028
+B,knn,k plus proches voisins,n_neighbors,4,10,marche avant,12.438
+B,knn,k plus proches voisins,n_neighbors,5,5,apprentissage,1.779
+B,knn,k plus proches voisins,n_neighbors,5,5,validation,3.704
+B,knn,k plus proches voisins,n_neighbors,5,5,test,3.937
+B,knn,k plus proches voisins,n_neighbors,5,5,marche avant,12.013
+B,knn,k plus proches voisins,n_neighbors,6,3,apprentissage,1.42
+B,knn,k plus proches voisins,n_neighbors,6,3,validation,3.83
+B,knn,k plus proches voisins,n_neighbors,6,3,test,4.025
+B,knn,k plus proches voisins,n_neighbors,6,3,marche avant,11.61
+B,knn,k plus proches voisins,n_neighbors,7,2,apprentissage,1.107
+B,knn,k plus proches voisins,n_neighbors,7,2,validation,3.912
+B,knn,k plus proches voisins,n_neighbors,7,2,test,4.101
+B,knn,k plus proches voisins,n_neighbors,7,2,marche avant,11.919
+B,knn,k plus proches voisins,n_neighbors,8,1,apprentissage,0.013
+B,knn,k plus proches voisins,n_neighbors,8,1,validation,4.349
+B,knn,k plus proches voisins,n_neighbors,8,1,test,4.504
+B,knn,k plus proches voisins,n_neighbors,8,1,marche avant,12.448
+B,arbre,Arbre de décision,max_depth,0,1,apprentissage,18.293
+B,arbre,Arbre de décision,max_depth,0,1,validation,20.016
+B,arbre,Arbre de décision,max_depth,0,1,test,20.441
+B,arbre,Arbre de décision,max_depth,0,1,marche avant,21.777
+B,arbre,Arbre de décision,max_depth,1,2,apprentissage,12.282
+B,arbre,Arbre de décision,max_depth,1,2,validation,12.646
+B,arbre,Arbre de décision,max_depth,1,2,test,13.447
+B,arbre,Arbre de décision,max_depth,1,2,marche avant,22.687
+B,arbre,Arbre de décision,max_depth,2,3,apprentissage,10.12
+B,arbre,Arbre de décision,max_depth,2,3,validation,10.24
+B,arbre,Arbre de décision,max_depth,2,3,test,11.73
+B,arbre,Arbre de décision,max_depth,2,3,marche avant,18.993
+B,arbre,Arbre de décision,max_depth,3,4,apprentissage,6.137
+B,arbre,Arbre de décision,max_depth,3,4,validation,6.082
+B,arbre,Arbre de décision,max_depth,3,4,test,7.81
+B,arbre,Arbre de décision,max_depth,3,4,marche avant,17.163
+B,arbre,Arbre de décision,max_depth,4,6,apprentissage,3.487
+B,arbre,Arbre de décision,max_depth,4,6,validation,3.854
+B,arbre,Arbre de décision,max_depth,4,6,test,5.623
+B,arbre,Arbre de décision,max_depth,4,6,marche avant,15.184
+B,arbre,Arbre de décision,max_depth,5,8,apprentissage,2.177
+B,arbre,Arbre de décision,max_depth,5,8,validation,4.373
+B,arbre,Arbre de décision,max_depth,5,8,test,4.87
+B,arbre,Arbre de décision,max_depth,5,8,marche avant,14.122
+B,arbre,Arbre de décision,max_depth,6,12,apprentissage,0.873
+B,arbre,Arbre de décision,max_depth,6,12,validation,4.083
+B,arbre,Arbre de décision,max_depth,6,12,test,4.457
+B,arbre,Arbre de décision,max_depth,6,12,marche avant,14.593
+B,arbre,Arbre de décision,max_depth,7,16,apprentissage,0.278
+B,arbre,Arbre de décision,max_depth,7,16,validation,4.879
+B,arbre,Arbre de décision,max_depth,7,16,test,5.121
+B,arbre,Arbre de décision,max_depth,7,16,marche avant,14.752
+B,arbre,Arbre de décision,max_depth,8,24,apprentissage,0.016
+B,arbre,Arbre de décision,max_depth,8,24,validation,5.338
+B,arbre,Arbre de décision,max_depth,8,24,test,4.567
+B,arbre,Arbre de décision,max_depth,8,24,marche avant,14.463
+B,hgb,Boosting par histogrammes,max_iter,0,5,apprentissage,22.017
+B,hgb,Boosting par histogrammes,max_iter,0,5,validation,20.916
+B,hgb,Boosting par histogrammes,max_iter,0,5,test,21.427
+B,hgb,Boosting par histogrammes,max_iter,0,5,marche avant,24.015
+B,hgb,Boosting par histogrammes,max_iter,1,10,apprentissage,17.141
+B,hgb,Boosting par histogrammes,max_iter,1,10,validation,16.318
+B,hgb,Boosting par histogrammes,max_iter,1,10,test,17.235
+B,hgb,Boosting par histogrammes,max_iter,1,10,marche avant,19.775
+B,hgb,Boosting par histogrammes,max_iter,2,20,apprentissage,11.393
+B,hgb,Boosting par histogrammes,max_iter,2,20,validation,11.084
+B,hgb,Boosting par histogrammes,max_iter,2,20,test,12.416
+B,hgb,Boosting par histogrammes,max_iter,2,20,marche avant,16.052
+B,hgb,Boosting par histogrammes,max_iter,3,50,apprentissage,4.849
+B,hgb,Boosting par histogrammes,max_iter,3,50,validation,5.632
+B,hgb,Boosting par histogrammes,max_iter,3,50,test,6.654
+B,hgb,Boosting par histogrammes,max_iter,3,50,marche avant,13.813
+B,hgb,Boosting par histogrammes,max_iter,4,100,apprentissage,2.783
+B,hgb,Boosting par histogrammes,max_iter,4,100,validation,3.896
+B,hgb,Boosting par histogrammes,max_iter,4,100,test,5.015
+B,hgb,Boosting par histogrammes,max_iter,4,100,marche avant,13.367
+B,hgb,Boosting par histogrammes,max_iter,5,300,apprentissage,2.149
+B,hgb,Boosting par histogrammes,max_iter,5,300,validation,4.52
+B,hgb,Boosting par histogrammes,max_iter,5,300,test,4.696
+B,hgb,Boosting par histogrammes,max_iter,5,300,marche avant,13.437
+B,hgb,Boosting par histogrammes,max_iter,6,1000,apprentissage,1.676
+B,hgb,Boosting par histogrammes,max_iter,6,1000,validation,4.845
+B,hgb,Boosting par histogrammes,max_iter,6,1000,test,4.499
+B,hgb,Boosting par histogrammes,max_iter,6,1000,marche avant,13.613
+C,knn,k plus proches voisins,n_neighbors,0,160,apprentissage,13.464
+C,knn,k plus proches voisins,n_neighbors,0,160,validation,13.017
+C,knn,k plus proches voisins,n_neighbors,0,160,test,14.538
+C,knn,k plus proches voisins,n_neighbors,0,160,marche avant,43.768
+C,knn,k plus proches voisins,n_neighbors,1,80,apprentissage,10.464
+C,knn,k plus proches voisins,n_neighbors,1,80,validation,11.614
+C,knn,k plus proches voisins,n_neighbors,1,80,test,16.674
+C,knn,k plus proches voisins,n_neighbors,1,80,marche avant,37.907
+C,knn,k plus proches voisins,n_neighbors,2,40,apprentissage,8.291
+C,knn,k plus proches voisins,n_neighbors,2,40,validation,11.517
+C,knn,k plus proches voisins,n_neighbors,2,40,test,14.478
+C,knn,k plus proches voisins,n_neighbors,2,40,marche avant,34.979
+C,knn,k plus proches voisins,n_neighbors,3,20,apprentissage,6.127
+C,knn,k plus proches voisins,n_neighbors,3,20,validation,10.124
+C,knn,k plus proches voisins,n_neighbors,3,20,test,12.433
+C,knn,k plus proches voisins,n_neighbors,3,20,marche avant,32.164
+C,knn,k plus proches voisins,n_neighbors,4,10,apprentissage,4.406
+C,knn,k plus proches voisins,n_neighbors,4,10,validation,10.181
+C,knn,k plus proches voisins,n_neighbors,4,10,test,12.21
+C,knn,k plus proches voisins,n_neighbors,4,10,marche avant,30.691
+C,knn,k plus proches voisins,n_neighbors,5,5,apprentissage,3.326
+C,knn,k plus proches voisins,n_neighbors,5,5,validation,9.777
+C,knn,k plus proches voisins,n_neighbors,5,5,test,11.626
+C,knn,k plus proches voisins,n_neighbors,5,5,marche avant,28.013
+C,knn,k plus proches voisins,n_neighbors,6,3,apprentissage,2.542
+C,knn,k plus proches voisins,n_neighbors,6,3,validation,9.695
+C,knn,k plus proches voisins,n_neighbors,6,3,test,11.154
+C,knn,k plus proches voisins,n_neighbors,6,3,marche avant,27.729
+C,knn,k plus proches voisins,n_neighbors,7,2,apprentissage,2.016
+C,knn,k plus proches voisins,n_neighbors,7,2,validation,9.948
+C,knn,k plus proches voisins,n_neighbors,7,2,test,11.085
+C,knn,k plus proches voisins,n_neighbors,7,2,marche avant,27.008
+C,knn,k plus proches voisins,n_neighbors,8,1,apprentissage,0.0
+C,knn,k plus proches voisins,n_neighbors,8,1,validation,10.659
+C,knn,k plus proches voisins,n_neighbors,8,1,test,12.013
+C,knn,k plus proches voisins,n_neighbors,8,1,marche avant,26.854
+C,arbre,Arbre de décision,max_depth,0,1,apprentissage,36.686
+C,arbre,Arbre de décision,max_depth,0,1,validation,29.979
+C,arbre,Arbre de décision,max_depth,0,1,test,27.574
+C,arbre,Arbre de décision,max_depth,0,1,marche avant,45.132
+C,arbre,Arbre de décision,max_depth,1,2,apprentissage,26.345
+C,arbre,Arbre de décision,max_depth,1,2,validation,21.536
+C,arbre,Arbre de décision,max_depth,1,2,test,21.404
+C,arbre,Arbre de décision,max_depth,1,2,marche avant,38.051
+C,arbre,Arbre de décision,max_depth,2,3,apprentissage,20.453
+C,arbre,Arbre de décision,max_depth,2,3,validation,19.85
+C,arbre,Arbre de décision,max_depth,2,3,test,20.149
+C,arbre,Arbre de décision,max_depth,2,3,marche avant,31.523
+C,arbre,Arbre de décision,max_depth,3,4,apprentissage,13.281
+C,arbre,Arbre de décision,max_depth,3,4,validation,19.224
+C,arbre,Arbre de décision,max_depth,3,4,test,19.828
+C,arbre,Arbre de décision,max_depth,3,4,marche avant,30.8
+C,arbre,Arbre de décision,max_depth,4,6,apprentissage,6.824
+C,arbre,Arbre de décision,max_depth,4,6,validation,13.283
+C,arbre,Arbre de décision,max_depth,4,6,test,14.364
+C,arbre,Arbre de décision,max_depth,4,6,marche avant,30.163
+C,arbre,Arbre de décision,max_depth,5,8,apprentissage,4.203
+C,arbre,Arbre de décision,max_depth,5,8,validation,16.132
+C,arbre,Arbre de décision,max_depth,5,8,test,15.129
+C,arbre,Arbre de décision,max_depth,5,8,marche avant,28.159
+C,arbre,Arbre de décision,max_depth,6,12,apprentissage,1.408
+C,arbre,Arbre de décision,max_depth,6,12,validation,11.913
+C,arbre,Arbre de décision,max_depth,6,12,test,11.046
+C,arbre,Arbre de décision,max_depth,6,12,marche avant,26.849
+C,arbre,Arbre de décision,max_depth,7,16,apprentissage,0.365
+C,arbre,Arbre de décision,max_depth,7,16,validation,12.895
+C,arbre,Arbre de décision,max_depth,7,16,test,12.834
+C,arbre,Arbre de décision,max_depth,7,16,marche avant,27.878
+C,arbre,Arbre de décision,max_depth,8,24,apprentissage,0.011
+C,arbre,Arbre de décision,max_depth,8,24,validation,13.722
+C,arbre,Arbre de décision,max_depth,8,24,test,13.509
+C,arbre,Arbre de décision,max_depth,8,24,marche avant,26.981
+C,hgb,Boosting par histogrammes,max_iter,0,5,apprentissage,42.769
+C,hgb,Boosting par histogrammes,max_iter,0,5,validation,35.457
+C,hgb,Boosting par histogrammes,max_iter,0,5,test,33.992
+C,hgb,Boosting par histogrammes,max_iter,0,5,marche avant,56.473
+C,hgb,Boosting par histogrammes,max_iter,1,10,apprentissage,36.677
+C,hgb,Boosting par histogrammes,max_iter,1,10,validation,29.059
+C,hgb,Boosting par histogrammes,max_iter,1,10,test,28.14
+C,hgb,Boosting par histogrammes,max_iter,1,10,marche avant,53.914
+C,hgb,Boosting par histogrammes,max_iter,2,20,apprentissage,26.446
+C,hgb,Boosting par histogrammes,max_iter,2,20,validation,20.475
+C,hgb,Boosting par histogrammes,max_iter,2,20,test,21.515
+C,hgb,Boosting par histogrammes,max_iter,2,20,marche avant,49.676
+C,hgb,Boosting par histogrammes,max_iter,3,50,apprentissage,13.638
+C,hgb,Boosting par histogrammes,max_iter,3,50,validation,13.246
+C,hgb,Boosting par histogrammes,max_iter,3,50,test,13.584
+C,hgb,Boosting par histogrammes,max_iter,3,50,marche avant,41.893
+C,hgb,Boosting par histogrammes,max_iter,4,100,apprentissage,9.344
+C,hgb,Boosting par histogrammes,max_iter,4,100,validation,11.588
+C,hgb,Boosting par histogrammes,max_iter,4,100,test,11.298
+C,hgb,Boosting par histogrammes,max_iter,4,100,marche avant,38.977
+C,hgb,Boosting par histogrammes,max_iter,5,300,apprentissage,7.063
+C,hgb,Boosting par histogrammes,max_iter,5,300,validation,12.881
+C,hgb,Boosting par histogrammes,max_iter,5,300,test,13.57
+C,hgb,Boosting par histogrammes,max_iter,5,300,marche avant,35.389
+C,hgb,Boosting par histogrammes,max_iter,6,1000,apprentissage,5.473
+C,hgb,Boosting par histogrammes,max_iter,6,1000,validation,12.279
+C,hgb,Boosting par histogrammes,max_iter,6,1000,test,12.605
+C,hgb,Boosting par histogrammes,max_iter,6,1000,marche avant,35.538
