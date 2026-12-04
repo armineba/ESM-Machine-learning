@@ -128,7 +128,7 @@
     let dom = o.domaine || d3.extent(vals.concat(o.ref != null ? [o.ref] : []));
     if (o.plafond != null) dom = [Math.max(dom[0], -o.plafond), Math.min(dom[1], o.plafond)];
     const x = d3.scaleLinear().domain(dom).nice().range([m.g, w - m.d]).clamp(true);
-    svg.append('g').attr('class', 'tb-axe tb-grille').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((w - m.g) / 70))).tickSize(-(h - m.b - m.h)).tickSizeOuter(0).tickFormat(fmtAxe));
+    svg.append('g').attr('class', 'tb-axe tb-grille').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor((w - m.g) / 70))).tickSize(-(h - m.b - m.h)).tickSizeOuter(0).tickFormat(o.format || fmtAxe));
     if (o.xTitre) svg.append('text').attr('class', 'tb-axe-titre').attr('x', w - m.d).attr('y', h - 6).attr('text-anchor', 'end').text(o.xTitre);
     if (o.ref != null) svg.append('line').attr('class', 'tb-repere').attr('x1', x(o.ref)).attr('x2', x(o.ref)).attr('y1', m.h).attr('y2', h - m.b);
     const bulle = T.bulle(el);

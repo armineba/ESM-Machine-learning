@@ -48,6 +48,29 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 - **Les résidus ne sont ni gaussiens, ni de dispersion constante, ni indépendants** : les trois hypothèses sont rejetées pour les 54 cas (18 modèles ou repères × 3 regroupements). Le biais, lui, n'est rejeté qu'une fois. Les intervalles sont donc construits sur des quantiles observés et des fenêtres entières tirées au sort.
 - **En marche avant, l'essentiel de l'erreur est un décalage de niveau.** Une fois le niveau recalé sur les 7 premiers jours de la fenêtre, une simple constante fait 8,5 psi sur B, autant que les meilleurs modèles.
 
+### Et le R² ?
+
+R² sur la WHP, toutes les journées du regroupement réunies. Il est calculé pour tous les modèles (`resultats/metriques.csv`, colonne `r2`) et affiché
+dans le tableau de bord. Il flatte : la WHP varie tant au fil de la vie d'un puits qu'une simple constante par installation obtient déjà un R² élevé.
+D'où le R² « au-delà de la constante » : la part de ce que la constante laisse inexpliqué.
+
+| Regroupement | Modèle | R² apprentissage | R² connu | R² à venir | Au-delà de la constante (connu / à venir) |
+|---|---|---|---|---|---|
+| A · W01 | Constante par installation | 0,799 | 0,656 | 0,672 | 0 / 0 |
+| A · W01 | Splines additives | 0,988 | 0,983 | 0,884 | 0,95 / 0,65 |
+| B · W02, W03, W05 | Constante par installation | 0,920 | 0,917 | 0,869 | 0 / 0 |
+| B · W02, W03, W05 | k plus proches voisins | 1,000 | 0,998 | 0,971 | 0,98 / 0,78 |
+| B · W02, W03, W05 | Huber | 0,995 | 0,992 | 0,975 | 0,90 / 0,81 |
+| B · W02, W03, W05 | Moyenne des 3 meilleurs | | 0,999 | 0,987 | |
+| C · W04 | Constante par installation | 0,623 | 0,623 | 0,510 | 0 / 0 |
+| C · W04 | Gradient boosting | 0,998 | 0,979 | 0,892 | 0,94 / 0,78 |
+| C · W04 | Empilement | | 0,979 | 0,938 | |
+
+Un bon R² ne prouve pas l'absence de surapprentissage. Trois garde-fous : réglages choisis sur la validation et test lu une seule fois ; écart entre
+apprentissage et test ; et surtout la marche avant, où le modèle prédit 200 jours qu'il n'a pas vus. C'est là que le surapprentissage se voit : les modèles
+souples retiennent les régimes déjà vus (SVR : de 0,96 à 0,44 au-delà de la constante ; réseau de neurones : de 0,99 à 0,60), les modèles linéaires
+tiennent mieux (Huber : de 0,90 à 0,81).
+
 ## Nos choix, à l'épreuve
 
 Deux modèles de référence à réglages fixes (ridge, rigide ; boosting par histogrammes, souple), écarts avec intervalle à 95 %.

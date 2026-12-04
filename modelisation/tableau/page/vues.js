@@ -50,6 +50,7 @@
 
   /* ---------- synthèse des trois regroupements */
   const psi = { num: 1, f: (v) => T.f(v) };
+  const r2 = { num: 1, f: (v) => T.f(v, 3) };
   T.dessin('synthese', ['synthese'], (tb, rows) =>
     T.table(tb, rows.map((r) => ({ ...r, cle: r.groupe })), [{ k: 'groupe' }, { k: 'puits' }, { k: 'connu_nom' }, { k: 'connu_test', ...psi }, { k: 'avenir_nom' }, { k: 'avenir_avant', ...psi },
       { k: 'compromis_nom' }, { k: 'compromis_test', ...psi }, { k: 'compromis_avant', ...psi }, { k: 'voisin_test', ...psi }, { k: 'voisin_avant', ...psi }]));
@@ -85,7 +86,7 @@
   T.dessin('mesures', ['modeles'], (tb, modeles) => {
     const g = P().g, choisi = T.modele(modeles).modele;
     T.table(tb, modeles.filter((r) => r.groupe === g).sort((a, b) => a.ordre - b.ordre).map((r) => ({ ...r, _accent: r.modele === choisi })),
-      [{ k: 'nom' }, { k: 'famille' }, { k: 'mae_train', ...psi }, { k: 'mae_val', ...psi }, { k: 'mae_test', ...psi }, { k: 'ic_test', fixe: 1 }, { k: 'mae_avant', ...psi }, { k: 'ic_avant', fixe: 1 }, { k: 'compromis', ...psi }, { k: 'p90_test', ...psi }, { k: 'biais_test', ...psi }, { k: 'reglages' }]);
+      [{ k: 'nom' }, { k: 'famille' }, { k: 'mae_train', ...psi }, { k: 'mae_val', ...psi }, { k: 'mae_test', ...psi }, { k: 'ic_test', fixe: 1 }, { k: 'mae_avant', ...psi }, { k: 'ic_avant', fixe: 1 }, { k: 'compromis', ...psi }, { k: 'p90_test', ...psi }, { k: 'biais_test', ...psi }, { k: 'r2_train', ...r2 }, { k: 'r2_test', ...r2 }, { k: 'r2_avant', ...r2 }, { k: 'r2_net_test', num: 1, f: (x) => T.f(x, 2) }, { k: 'reglages' }]);
   });
 
   /* ---------- Variables */

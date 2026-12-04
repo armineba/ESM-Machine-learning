@@ -51,6 +51,12 @@ def main():
     te = m[(m.puits == 'tous') & (m.jeu == 'test')].set_index(['groupe', 'modele'])
     for col, src in (('rmse_test', 'rmse'), ('p90_test', 'p90'), ('biais_test', 'biais'), ('r2_cible_test', 'r2_cible')):
         t[col] = [te.loc[(g, i), src] for g, i in zip(t.groupe, t.modele)]
+    # R² sur la WHP, toutes les journées du regroupement réunies ; « net » = part de ce que la constante par installation laisse inexpliqué
+    rr = m[m.puits == 'tous'].set_index(['groupe', 'modele', 'jeu']).r2
+    for jeu in ('train', 'test', 'avant'):
+        t[f'r2_{jeu}'] = [round(float(rr[(g, i, jeu)]), 3) for g, i in zip(t.groupe, t.modele)]
+    for jeu in ('test', 'avant'):
+        t[f'r2_net_{jeu}'] = [round(1 - (1 - float(rr[(g, i, jeu)])) / (1 - float(rr[(g, 'constante', jeu)])), 2) for g, i in zip(t.groupe, t.modele)]
     i2 = ic[ic.puits == 'tous'].set_index(['groupe', 'modele', 'jeu'])
     for jeu in ('test', 'avant'):
         t[f'{jeu}_bas'] = [i2.loc[(g, i, jeu), 'ic_bas'] for g, i in zip(t.groupe, t.modele)]
@@ -222,14 +228,14 @@ def suite():
     ro = arrondir(lire('robustesse'), ['mae', 'hausse']); ro.insert(0, 'cle', ro.groupe + '-' + ro.modele + '-' + ro.epreuve + '-' + ro.capteur + '-' + ro.niveau.astype(str))
     assert ro.cle.is_unique; ecrire('robustesse', ro, ['comparaisons.py'], 'data/dataset et modelisation/resultats/reglages.csv')
     # ------------------------------------------------------------------ un modèle renforcé par un autre
-    re_ = arrondir(lire('renforts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); re_['detail'] = re_.detail.fillna('')
+    re_ = arrondir(lire('renforts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); re_['detail'] = re_.detail.fillna(''); re_['r2'] = re_.r2.round(3)
     re_.insert(0, 'cle', re_.groupe + '-' + re_.renfort.str.replace('+', '_', regex=False) + '-' + re_.jeu + '-' + re_.puits); assert re_.cle.is_unique
     ecrire('renforts', re_, ['renforts.py'], pred + ' ; data/dataset pour les hybrides')
     po = lire('poids_empilement'); po['poids'] = (100 * po.poids).round(0).astype(int); po['mae_val_modele'] = po.mae_val_modele.round(1)
     po.insert(0, 'cle', po.groupe + '-' + po.renfort + '-' + po.modele); ecrire('poids_empilement', po, ['renforts.py'], pred)
     pa = arrondir(lire('paires'), ['mae_a', 'mae_b', 'ecart', 'ecart_bas', 'ecart_haut', 'mae_duo', 'gain_duo']); pa['part_a'] = pa.part_a.round(0).astype(int); pa['correlation'] = pa.correlation.round(2)
     pa.insert(0, 'cle', pa.groupe + '-' + pa.jeu + '-' + pa.a + '-' + pa.b); ecrire('paires', pa, ['renforts.py'], pred)
-    me = arrondir(lire('memoire'), ['mae_sans', 'mae_avec']); me['coefficient'] = me.coefficient.round(2); me['part'] = me.part.round(0).astype(int)
+    me = arrondir(lire('memoire'), ['mae_sans', 'mae_avec']); me['coefficient'] = me.coefficient.round(2); me['part'] = me.part.round(0).astype(int); me[['r2_sans', 'r2_avec']] = me[['r2_sans', 'r2_avec']].round(3)
     me.insert(0, 'cle', me.groupe + '-' + me.modele + '-' + me.jeu + '-' + me.retard.astype(str)); ecrire('memoire', me, ['renforts.py'], pred)
     # ------------------------------------------------------------------ un regroupement renforcé par un autre
     tr = arrondir(lire('transferts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); tr['donneur'] = tr.donneur.fillna('')

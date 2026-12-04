@@ -17,6 +17,7 @@ honnêtement : le meilleur sur la validation. Un écart négatif = le renfort fa
     memoire       corriger la prédiction par le résidu mesuré h jours plus tôt (suppose que la WHP de ce jour-là est connue)
 
 Sorties, dans modelisation/resultats/ : renforts.csv, poids_empilement.csv, paires.csv, memoire.csv
+Les R² sont calculés sur la WHP, toutes les journées du jeu réunies.
 """
 import json, os, sys, time, warnings
 from itertools import combinations
@@ -139,7 +140,7 @@ def main():
                 for w in list(GROUPES[g]['puits']) + (['tous'] if len(GROUPES[g]['puits']) > 1 else []) if jeu != 'val' else ['tous' if len(GROUPES[g]['puits']) > 1 else GROUPES[g]['puits'][0]]:
                     Dw = D if w == 'tous' else D[D.Well == w]; iw = Dw.index.to_numpy(); Dw = Dw.reset_index(drop=True)
                     mae, ec, bas, haut = ecart(Dw, a[iw], A[ref][iw])
-                    renforts.append(dict(groupe=g, renfort=m, nom=lib, type=typ, detail=detail, jeu=jeu, puits=w, n=len(Dw), mae=mae,
+                    renforts.append(dict(groupe=g, renfort=m, nom=lib, type=typ, detail=detail, jeu=jeu, puits=w, n=len(Dw), mae=mae, r2=1 - float((a[iw] ** 2).sum() / ((y[iw] - y[iw].mean()) ** 2).sum()),
                                          ecart=ec, ecart_bas=bas, ecart_haut=haut, lecture='référence' if m == 'reference' else lecture(bas, haut)))
             if jeu == 'val':
                 continue
@@ -164,8 +165,10 @@ def main():
                     s = ok & (P.jeu == jeu).to_numpy()
                     if s.sum() < 20:
                         continue
+                    ys = P.WHP_psig.to_numpy()[s]; sst = float(((ys - ys.mean()) ** 2).sum())
                     mem.append(dict(groupe=g, modele=m, jeu=jeu, retard=h, coefficient=phi, n=int(s.sum()), part=100 * s.sum() / (P.jeu == jeu).sum(),
-                                    mae_sans=macro(np.abs(e[s]), P.Well[s]), mae_avec=macro(np.abs(e[s] - phi * av[s]), P.Well[s])))
+                                    mae_sans=macro(np.abs(e[s]), P.Well[s]), mae_avec=macro(np.abs(e[s] - phi * av[s]), P.Well[s]),
+                                    r2_sans=1 - float((e[s] ** 2).sum()) / sst, r2_avec=1 - float(((e[s] - phi * av[s]) ** 2).sum()) / sst))
         print(f'{g} fait · {time.time() - t0:.0f} s', flush=True)
     for nom_f, lignes in (('renforts', renforts), ('poids_empilement', poids), ('paires', paires), ('memoire', mem)):
         d = pd.DataFrame(lignes)

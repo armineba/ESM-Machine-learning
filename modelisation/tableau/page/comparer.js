@@ -60,6 +60,17 @@
       aria: 'Rang de chaque modèle du regroupement ' + g + ' sur dix critères' });
   });
 
+  /* ---------- R² : apprentissage, test, régime à venir ; les valeurs sous le plancher de l'axe sont écrites après le nom */
+  T.dessin('r2', ['modeles'], (el, modeles) => {
+    const g = P().g, choisi = T.modele(modeles).modele, du = modeles.filter((r) => r.groupe === g).sort((a, b) => b.r2_test - a.r2_test);
+    const dans = du.flatMap((r) => [r.r2_test, r.r2_avant]).filter((v) => v >= 0), bas = Math.max(0, Math.floor(d3.quantile(dans.sort(d3.ascending), 0.1) * 20 - 1) / 20);
+    const rows = du.map((r) => { const hors = [r.r2_test, r.r2_avant].filter((v) => v < bas); return { label: r.nom + (hors.length ? ' (' + hors.map((v) => T.f(v, 2)).join(' et ') + ')' : ''), accent: r.modele === choisi, r, points: [{ s: 0, v: r.r2_train }, { s: 1, v: r.r2_test }, { s: 2, v: r.r2_avant }] }; });
+    T.rangs(el, rows, { pas: 26, aligne: true, domaine: [bas, 1], format: (v) => T.f(v, 2), xTitre: 'R² sur la WHP', clic: (x) => dash.setParams({ m: x.r.modele }),
+      series: [{ nom: 'apprentissage', couleur: 'var(--cds-chart-muted)', petit: true }, { nom: 'régime connu (test)', couleur: T.c(0) }, { nom: 'régime à venir (marche avant)', couleur: T.c(1) }],
+      bulle: ({ r }) => [[r.nom], ['de R² sur l’apprentissage', T.f(r.r2_train, 3)], ['de R² en régime connu', T.f(r.r2_test, 3)], ['de R² en régime à venir', T.f(r.r2_avant, 3)], ['de R² au-delà de la constante, régime connu', T.f(r.r2_net_test, 2)], ['de R² au-delà de la constante, régime à venir', T.f(r.r2_net_avant, 2)]],
+      aria: 'R² de chaque modèle du regroupement ' + g + ' sur l’apprentissage, le test et la marche avant' });
+  });
+
   /* ---------- duels : chaque modèle face à chaque autre */
   const miroir = (r) => ({ ...r, a: r.b, b: r.a, mae_a: r.mae_b, mae_b: r.mae_a, ecart: -r.ecart, ecart_bas: -r.ecart_haut, ecart_haut: -r.ecart_bas, part_a: 100 - r.part_a });
   T.paires = (pa, g, j) => pa.filter((r) => r.groupe === g && r.jeu === j).flatMap((r) => [r, miroir(r)]);

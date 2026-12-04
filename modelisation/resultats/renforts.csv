@@ -1,286 +1,286 @@
-groupe,renfort,nom,type,detail,jeu,puits,n,mae,ecart,ecart_bas,ecart_haut,lecture
-A,reference,Meilleur modèle seul sur la validation,référence,"100 % Polynomiale, degré 2",val,W01,171,4.481,0.0,0.0,0.0,référence
-A,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),val,W01,171,6.753,2.272,0.14,6.67,fait moins bien
-A,mediane,Médiane des quinze modèles de base,assemblage,,val,W01,171,5.742,1.261,-0.558,4.343,écart non établi
-A,top3,Moyenne des 3 meilleurs,assemblage,"33 % Polynomiale, degré 2 + 33 % Réseau de neurones + 33 % k plus proches voisins",val,W01,171,4.355,-0.126,-0.456,0.148,écart non établi
-A,top5,Moyenne des 5 meilleurs,assemblage,"20 % Polynomiale, degré 2 + 20 % Réseau de neurones + 20 % k plus proches voisins + 20 % SVR, noyau RBF",val,W01,171,4.516,0.035,-0.707,1.043,écart non établi
-A,inverse,Poids en 1/erreur²,assemblage,"12 % Polynomiale, degré 2 + 11 % Réseau de neurones + 11 % k plus proches voisins + 10 % SVR, noyau RBF",val,W01,171,5.408,0.926,-0.507,3.519,écart non établi
-A,empilement,Empilement à poids positifs,assemblage,91 % Réseau de neurones + 9 % k plus proches voisins,val,W01,171,4.553,0.071,-0.666,0.721,écart non établi
-A,duo,Meilleur duo,assemblage,"60 % Polynomiale, degré 2 + 40 % k plus proches voisins",val,W01,171,4.327,-0.155,-0.469,0.19,écart non établi
-A,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,val,W01,171,4.906,0.425,-0.619,1.33,écart non établi
-A,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,val,W01,171,4.187,-0.294,-1.208,0.42,écart non établi
-A,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,val,W01,171,4.942,0.46,-0.879,2.18,écart non établi
-A,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),val,W01,171,4.92,0.438,-0.606,1.527,écart non établi
-A,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),val,W01,171,4.514,0.033,-0.699,0.566,écart non établi
-A,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),val,W01,171,5.186,0.704,-0.688,2.345,écart non établi
-A,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,val,W01,171,5.273,0.792,-0.572,2.426,écart non établi
-A,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,val,W01,171,4.819,0.337,-0.618,1.287,écart non établi
-A,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,val,W01,171,5.362,0.88,-0.879,3.07,écart non établi
-A,apres_coup,"Meilleur modèle seul, connu après coup",borne,"Polynomiale, degré 2",val,W01,171,4.481,0.0,0.0,0.0,écart non établi
-A,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,val,W01,171,2.064,-2.418,-3.457,-1.641,fait mieux
-A,reference,Meilleur modèle seul sur la validation,référence,"100 % Polynomiale, degré 2",test,W01,169,6.638,0.0,0.0,0.0,référence
-A,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W01,169,6.703,0.065,-0.924,0.941,écart non établi
-A,mediane,Médiane des quinze modèles de base,assemblage,,test,W01,169,5.889,-0.749,-2.001,0.222,écart non établi
-A,top3,Moyenne des 3 meilleurs,assemblage,"33 % Polynomiale, degré 2 + 33 % Réseau de neurones + 33 % k plus proches voisins",test,W01,169,5.999,-0.639,-1.496,0.044,écart non établi
-A,top5,Moyenne des 5 meilleurs,assemblage,"20 % Polynomiale, degré 2 + 20 % Réseau de neurones + 20 % k plus proches voisins + 20 % SVR, noyau RBF",test,W01,169,5.729,-0.909,-2.145,0.147,écart non établi
-A,inverse,Poids en 1/erreur²,assemblage,"12 % Polynomiale, degré 2 + 11 % Réseau de neurones + 11 % k plus proches voisins + 10 % SVR, noyau RBF",test,W01,169,5.855,-0.783,-2.198,0.301,écart non établi
-A,empilement,Empilement à poids positifs,assemblage,91 % Réseau de neurones + 9 % k plus proches voisins,test,W01,169,5.882,-0.756,-2.22,0.24,écart non établi
-A,duo,Meilleur duo,assemblage,"60 % Polynomiale, degré 2 + 40 % k plus proches voisins",test,W01,169,6.233,-0.405,-0.998,0.131,écart non établi
-A,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W01,169,6.189,-0.449,-1.731,0.365,écart non établi
-A,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W01,169,5.841,-0.798,-2.152,0.307,écart non établi
-A,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W01,169,4.836,-1.802,-4.634,-0.197,fait mieux
-A,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W01,169,6.1,-0.538,-2.754,0.998,écart non établi
-A,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W01,169,6.071,-0.567,-2.073,0.549,écart non établi
-A,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W01,169,5.589,-1.049,-3.877,0.815,écart non établi
-A,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W01,169,5.912,-0.726,-3.233,1.404,écart non établi
-A,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W01,169,5.403,-1.235,-3.618,0.49,écart non établi
-A,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W01,169,5.645,-0.993,-3.139,0.508,écart non établi
-A,apres_coup,"Meilleur modèle seul, connu après coup",borne,Arbre de décision,test,W01,169,4.644,-1.994,-6.293,0.524,écart non établi
-A,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W01,169,2.801,-3.837,-7.565,-1.767,fait mieux
-A,reference,Meilleur modèle seul sur la validation,référence,"100 % Polynomiale, degré 2",avant,W01,932,22.159,0.0,0.0,0.0,référence
-A,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W01,932,17.741,-4.418,-20.997,8.556,écart non établi
-A,mediane,Médiane des quinze modèles de base,assemblage,,avant,W01,932,21.105,-1.053,-15.229,11.767,écart non établi
-A,top3,Moyenne des 3 meilleurs,assemblage,"33 % Polynomiale, degré 2 + 33 % Réseau de neurones + 33 % k plus proches voisins",avant,W01,932,12.245,-9.914,-38.677,6.167,écart non établi
-A,top5,Moyenne des 5 meilleurs,assemblage,"20 % Polynomiale, degré 2 + 20 % Réseau de neurones + 20 % k plus proches voisins + 20 % SVR, noyau RBF",avant,W01,932,13.251,-8.907,-36.024,8.076,écart non établi
-A,inverse,Poids en 1/erreur²,assemblage,"12 % Polynomiale, degré 2 + 11 % Réseau de neurones + 11 % k plus proches voisins + 10 % SVR, noyau RBF",avant,W01,932,16.079,-6.08,-25.615,8.273,écart non établi
-A,empilement,Empilement à poids positifs,assemblage,91 % Réseau de neurones + 9 % k plus proches voisins,avant,W01,932,37.281,15.122,-0.602,43.379,écart non établi
-A,duo,Meilleur duo,assemblage,"60 % Polynomiale, degré 2 + 40 % k plus proches voisins",avant,W01,932,21.903,-0.256,-2.866,2.292,écart non établi
-A,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W01,932,21.531,-0.628,-15.51,11.056,écart non établi
-A,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W01,932,22.13,-0.029,-12.76,10.911,écart non établi
-A,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W01,932,19.239,-2.92,-23.778,9.409,écart non établi
-A,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W01,932,17.249,-4.909,-16.051,1.35,écart non établi
-A,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W01,932,18.22,-3.939,-15.062,2.269,écart non établi
-A,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W01,932,16.246,-5.913,-24.742,4.585,écart non établi
-A,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W01,932,14.495,-7.664,-24.015,1.368,écart non établi
-A,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W01,932,16.344,-5.815,-20.437,2.013,écart non établi
-A,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W01,932,13.707,-8.451,-29.854,1.455,écart non établi
-A,apres_coup,"Meilleur modèle seul, connu après coup",borne,Splines additives,avant,W01,932,14.97,-7.188,-22.874,0.266,écart non établi
-A,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W01,932,6.309,-15.85,-41.024,-3.983,fait mieux
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,val,tous,745,3.657,0.0,0.0,0.0,référence
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),val,tous,745,4.56,0.903,-0.011,1.507,écart non établi
-B,mediane,Médiane des quinze modèles de base,assemblage,,val,tous,745,4.112,0.455,-0.563,0.986,écart non établi
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,val,tous,745,3.267,-0.389,-1.389,0.218,écart non établi
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,val,tous,745,3.322,-0.335,-1.178,0.384,écart non établi
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,val,tous,745,3.663,0.007,-0.934,0.61,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,val,tous,745,3.342,-0.315,-1.357,0.467,écart non établi
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,val,tous,745,3.264,-0.393,-1.33,0.207,écart non établi
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,val,tous,745,5.094,1.437,0.475,1.988,fait moins bien
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,val,tous,745,4.24,0.583,-0.701,1.192,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,val,tous,745,4.675,1.018,-0.317,1.745,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),val,tous,745,4.766,1.109,-0.407,1.988,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),val,tous,745,4.291,0.634,-0.757,1.281,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),val,tous,745,4.268,0.611,-0.167,1.11,écart non établi
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,val,tous,745,4.368,0.711,0.054,1.499,fait moins bien
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,val,tous,745,3.734,0.078,-0.511,0.426,écart non établi
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,val,tous,745,4.811,1.154,-0.005,1.854,écart non établi
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,k plus proches voisins,val,tous,745,3.657,0.0,0.0,0.0,écart non établi
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,val,tous,745,0.774,-2.883,-4.074,-1.949,fait mieux
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,W02,40,3.249,0.0,0.0,0.0,référence
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,W03,336,5.412,0.0,0.0,0.0,référence
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,W05,365,3.0,0.0,0.0,0.0,référence
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,tous,741,3.887,0.0,0.0,0.0,référence
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W02,40,4.991,1.742,1.714,1.816,fait moins bien
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W03,336,5.887,0.474,-2.073,3.258,écart non établi
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W05,365,2.983,-0.017,-0.703,0.914,écart non établi
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,tous,741,4.62,0.733,-0.215,1.707,écart non établi
-B,mediane,Médiane des quinze modèles de base,assemblage,,test,W02,40,4.609,1.36,1.295,1.384,fait moins bien
-B,mediane,Médiane des quinze modèles de base,assemblage,,test,W03,336,4.717,-0.696,-3.034,1.582,écart non établi
-B,mediane,Médiane des quinze modèles de base,assemblage,,test,W05,365,2.906,-0.094,-0.754,0.838,écart non établi
-B,mediane,Médiane des quinze modèles de base,assemblage,,test,tous,741,4.077,0.19,-0.602,1.036,écart non établi
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,W02,40,3.155,-0.093,-0.099,-0.091,fait mieux
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,W03,336,3.787,-1.625,-3.342,-0.158,fait mieux
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,W05,365,2.431,-0.569,-1.003,-0.141,fait mieux
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,tous,741,3.125,-0.763,-1.411,-0.256,fait mieux
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,W02,40,3.454,0.205,0.124,0.235,fait moins bien
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,W03,336,4.087,-1.325,-3.343,0.438,écart non établi
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,W05,365,2.888,-0.112,-0.609,0.565,écart non établi
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,tous,741,3.476,-0.411,-1.139,0.252,écart non établi
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,W02,40,4.06,0.811,0.735,0.84,fait moins bien
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,W03,336,4.398,-1.015,-3.182,1.297,écart non établi
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,W05,365,2.857,-0.143,-0.769,0.555,écart non établi
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,tous,741,3.772,-0.116,-0.902,0.604,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,W02,40,3.274,0.025,-0.116,0.398,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,W03,336,4.019,-1.394,-3.235,0.126,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,W05,365,2.713,-0.288,-1.099,0.578,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,tous,741,3.335,-0.552,-1.15,0.029,écart non établi
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,W02,40,3.103,-0.146,-0.317,-0.081,fait mieux
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,W03,336,3.602,-1.811,-3.424,-0.495,fait mieux
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,W05,365,2.405,-0.595,-1.178,-0.015,fait mieux
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,tous,741,3.036,-0.851,-1.508,-0.381,fait mieux
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W02,40,4.745,1.496,1.23,1.597,fait moins bien
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W03,336,5.728,0.316,-0.763,1.438,écart non établi
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W05,365,3.4,0.4,-0.375,1.428,écart non établi
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,tous,741,4.624,0.737,0.26,1.219,fait moins bien
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W02,40,4.044,0.796,-0.151,1.155,écart non établi
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W03,336,5.186,-0.226,-1.058,0.675,écart non établi
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W05,365,2.817,-0.183,-0.563,0.166,écart non établi
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,tous,741,4.016,0.129,-0.385,0.474,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W02,40,4.223,0.974,-0.014,1.349,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W03,336,5.418,0.005,-1.072,1.102,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W05,365,3.04,0.04,-0.518,0.718,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,tous,741,4.227,0.34,-0.268,0.799,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W02,40,3.967,0.718,0.421,0.831,fait moins bien
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W03,336,5.035,-0.378,-2.003,0.956,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W05,365,3.332,0.332,-0.391,1.358,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,tous,741,4.111,0.224,-0.429,0.766,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W02,40,4.012,0.763,-0.19,1.124,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W03,336,5.171,-0.242,-1.07,0.58,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W05,365,2.818,-0.182,-0.587,0.195,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,tous,741,4.0,0.113,-0.404,0.457,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W02,40,4.404,1.155,0.515,1.398,fait moins bien
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W03,336,5.648,0.235,-0.439,0.998,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W05,365,3.143,0.143,-0.435,0.918,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,tous,741,4.398,0.511,0.086,0.895,fait moins bien
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W02,40,9.61,6.361,5.546,8.51,fait moins bien
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W03,336,5.484,0.072,-2.202,1.931,écart non établi
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W05,365,3.703,0.703,0.081,1.357,fait moins bien
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,tous,741,6.266,2.379,1.558,3.546,fait moins bien
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W02,40,4.57,1.321,0.021,1.814,fait moins bien
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W03,336,5.055,-0.357,-1.242,0.463,écart non établi
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W05,365,2.941,-0.059,-0.244,0.142,écart non établi
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,tous,741,4.189,0.302,-0.316,0.659,écart non établi
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W02,40,6.288,3.039,2.953,3.071,fait moins bien
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W03,336,5.081,-0.331,-1.99,1.113,écart non établi
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W05,365,3.884,0.884,0.043,1.978,fait moins bien
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,tous,741,5.084,1.197,0.538,1.82,fait moins bien
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,W02,40,3.758,0.509,0.421,0.542,fait moins bien
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,W03,336,3.63,-1.782,-3.522,-0.441,fait mieux
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,W05,365,2.756,-0.244,-0.792,0.487,écart non établi
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,tous,741,3.381,-0.506,-1.128,0.023,écart non établi
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W02,40,1.079,-2.17,-2.667,-0.861,fait mieux
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W03,336,1.101,-4.312,-7.017,-2.074,fait mieux
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W05,365,0.785,-2.215,-2.86,-1.635,fait mieux
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,tous,741,0.988,-2.899,-3.825,-1.927,fait mieux
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,W02,75,2.5,0.0,0.0,0.0,référence
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,W03,2196,25.762,0.0,0.0,0.0,référence
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,W05,2350,8.489,0.0,0.0,0.0,référence
-B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,tous,4621,12.25,0.0,0.0,0.0,référence
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W02,75,1.826,-0.674,-0.674,-0.674,fait mieux
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W03,2196,19.22,-6.542,-15.627,2.363,écart non établi
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W05,2350,5.123,-3.366,-6.719,-0.605,fait mieux
-B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,tous,4621,8.723,-3.527,-6.977,-0.284,fait mieux
-B,mediane,Médiane des quinze modèles de base,assemblage,,avant,W02,75,1.733,-0.767,-0.767,-0.767,fait mieux
-B,mediane,Médiane des quinze modèles de base,assemblage,,avant,W03,2196,22.254,-3.508,-6.314,-0.918,fait mieux
-B,mediane,Médiane des quinze modèles de base,assemblage,,avant,W05,2350,5.107,-3.381,-6.831,-0.459,fait mieux
-B,mediane,Médiane des quinze modèles de base,assemblage,,avant,tous,4621,9.698,-2.552,-4.126,-1.253,fait mieux
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,W02,75,2.231,-0.269,-0.269,-0.269,fait mieux
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,W03,2196,16.989,-8.773,-22.591,-1.044,fait mieux
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,W05,2350,7.812,-0.677,-3.185,1.593,écart non établi
-B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,tous,4621,9.01,-3.24,-7.689,-0.312,fait mieux
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,W02,75,1.762,-0.738,-0.738,-0.738,fait mieux
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,W03,2196,21.219,-4.543,-9.753,-0.622,fait mieux
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,W05,2350,6.742,-1.747,-4.94,0.809,écart non établi
-B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,tous,4621,9.908,-2.343,-4.421,-0.722,fait mieux
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,W02,75,1.595,-0.905,-0.905,-0.905,fait mieux
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,W03,2196,22.515,-3.247,-8.661,3.646,écart non établi
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,W05,2350,6.118,-2.371,-5.208,-0.148,fait mieux
-B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,tous,4621,10.076,-2.174,-4.27,0.042,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,W02,75,1.909,-0.591,-0.591,-0.591,fait mieux
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,W03,2196,15.367,-10.395,-24.362,-1.081,fait mieux
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,W05,2350,7.478,-1.011,-4.165,1.414,écart non établi
-B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,tous,4621,8.251,-3.999,-8.854,-0.644,fait mieux
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,W02,75,2.206,-0.293,-0.293,-0.293,fait mieux
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,W03,2196,19.231,-6.531,-14.121,0.63,écart non établi
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,W05,2350,7.78,-0.709,-3.254,1.64,écart non établi
-B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,tous,4621,9.739,-2.511,-5.246,-0.072,fait mieux
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W02,75,3.895,1.395,1.395,1.395,fait moins bien
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W03,2196,24.79,-0.972,-6.096,5.662,écart non établi
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W05,2350,7.622,-0.867,-4.331,3.159,écart non établi
-B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,tous,4621,12.102,-0.148,-2.205,2.183,écart non établi
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W02,75,3.278,0.778,0.778,0.778,fait moins bien
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W03,2196,23.152,-2.61,-8.341,4.418,écart non établi
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W05,2350,7.942,-0.547,-2.724,1.804,écart non établi
-B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,tous,4621,11.457,-0.793,-2.965,1.598,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W02,75,3.697,1.197,1.197,1.197,fait moins bien
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W03,2196,22.807,-2.955,-9.251,5.174,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W05,2350,8.613,0.124,-3.129,4.219,écart non établi
-B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,tous,4621,11.705,-0.545,-3.003,2.197,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W02,75,7.301,4.802,4.802,4.802,fait moins bien
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W03,2196,23.448,-2.314,-7.212,4.101,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W05,2350,7.087,-1.402,-4.212,2.014,écart non établi
-B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,tous,4621,12.612,0.362,-1.573,2.716,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W02,75,3.333,0.833,0.833,0.833,fait moins bien
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W03,2196,21.589,-4.173,-9.019,2.138,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W05,2350,7.59,-0.899,-3.053,1.385,écart non établi
-B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,tous,4621,10.837,-1.413,-3.223,0.924,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W02,75,4.467,1.967,1.967,1.967,fait moins bien
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W03,2196,21.817,-3.945,-9.177,3.78,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W05,2350,8.018,-0.471,-3.733,3.816,écart non établi
-B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,tous,4621,11.434,-0.816,-3.1,2.075,écart non établi
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W02,75,3.908,1.408,1.408,1.408,fait moins bien
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W03,2196,20.312,-5.451,-8.927,-1.826,fait mieux
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W05,2350,7.225,-1.264,-3.711,0.881,écart non établi
-B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,tous,4621,10.481,-1.769,-3.076,-0.203,fait mieux
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W02,75,4.234,1.734,1.734,1.734,fait moins bien
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W03,2196,20.311,-5.451,-8.617,-1.723,fait mieux
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W05,2350,7.017,-1.472,-3.921,1.093,écart non établi
-B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,tous,4621,10.521,-1.73,-3.256,-0.236,fait mieux
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W02,75,3.592,1.092,1.092,1.092,fait moins bien
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W03,2196,19.902,-5.86,-9.648,-2.216,fait mieux
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W05,2350,7.209,-1.279,-3.639,0.985,écart non établi
-B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,tous,4621,10.234,-2.016,-3.473,-0.544,fait mieux
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W02,75,1.997,-0.503,-0.503,-0.503,fait mieux
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W03,2196,22.575,-3.187,-10.307,4.838,écart non établi
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W05,2350,9.36,0.871,-2.444,4.747,écart non établi
-B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,tous,4621,11.311,-0.939,-3.47,1.919,écart non établi
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W02,75,0.361,-2.139,-2.139,-2.139,fait mieux
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W03,2196,5.131,-20.631,-33.452,-11.002,fait mieux
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W05,2350,1.486,-7.003,-10.295,-4.21,fait mieux
-B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,tous,4621,2.326,-9.924,-14.757,-6.465,fait mieux
-C,reference,Meilleur modèle seul sur la validation,référence,100 % Extra-Trees,val,W04,379,6.736,0.0,0.0,0.0,référence
-C,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),val,W04,379,7.519,0.783,-0.867,1.916,écart non établi
-C,mediane,Médiane des quinze modèles de base,assemblage,,val,W04,379,7.07,0.333,-1.258,1.672,écart non établi
-C,top3,Moyenne des 3 meilleurs,assemblage,33 % Extra-Trees + 33 % Forêt aléatoire + 33 % Gradient boosting,val,W04,379,7.147,0.411,-0.619,1.583,écart non établi
-C,top5,Moyenne des 5 meilleurs,assemblage,"20 % Extra-Trees + 20 % Forêt aléatoire + 20 % Gradient boosting + 20 % SVR, noyau RBF",val,W04,379,7.055,0.318,-1.065,1.757,écart non établi
-C,inverse,Poids en 1/erreur²,assemblage,"14 % Extra-Trees + 10 % Forêt aléatoire + 9 % Gradient boosting + 8 % SVR, noyau RBF",val,W04,379,7.129,0.392,-0.987,1.423,écart non établi
-C,empilement,Empilement à poids positifs,assemblage,33 % Régression linéaire + 29 % Réseau de neurones + 29 % Gradient boosting + 9 % Extra-Trees,val,W04,379,7.007,0.27,-1.56,1.503,écart non établi
-C,duo,Meilleur duo,assemblage,80 % Extra-Trees + 20 % Régression linéaire,val,W04,379,6.38,-0.356,-1.217,0.337,écart non établi
-C,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,val,W04,379,10.076,3.34,0.981,5.107,fait moins bien
-C,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,val,W04,379,8.978,2.242,0.768,3.979,fait moins bien
-C,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,val,W04,379,8.238,1.502,0.201,2.904,fait moins bien
-C,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),val,W04,379,11.402,4.666,2.485,6.335,fait moins bien
-C,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),val,W04,379,9.061,2.325,1.159,3.521,fait moins bien
-C,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),val,W04,379,8.381,1.645,0.836,2.562,fait moins bien
-C,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,val,W04,379,10.655,3.919,1.669,6.01,fait moins bien
-C,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,val,W04,379,8.644,1.908,0.267,3.754,fait moins bien
-C,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,val,W04,379,8.454,1.718,0.3,3.399,fait moins bien
-C,apres_coup,"Meilleur modèle seul, connu après coup",borne,Extra-Trees,val,W04,379,6.736,0.0,0.0,0.0,écart non établi
-C,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,val,W04,379,1.797,-4.939,-8.069,-2.864,fait mieux
-C,reference,Meilleur modèle seul sur la validation,référence,100 % Extra-Trees,test,W04,380,7.719,0.0,0.0,0.0,référence
-C,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W04,380,8.282,0.563,-0.892,1.76,écart non établi
-C,mediane,Médiane des quinze modèles de base,assemblage,,test,W04,380,7.86,0.141,-0.886,1.01,écart non établi
-C,top3,Moyenne des 3 meilleurs,assemblage,33 % Extra-Trees + 33 % Forêt aléatoire + 33 % Gradient boosting,test,W04,380,7.485,-0.234,-1.725,1.078,écart non établi
-C,top5,Moyenne des 5 meilleurs,assemblage,"20 % Extra-Trees + 20 % Forêt aléatoire + 20 % Gradient boosting + 20 % SVR, noyau RBF",test,W04,380,7.279,-0.439,-2.536,0.896,écart non établi
-C,inverse,Poids en 1/erreur²,assemblage,"14 % Extra-Trees + 10 % Forêt aléatoire + 9 % Gradient boosting + 8 % SVR, noyau RBF",test,W04,380,7.751,0.032,-1.218,1.02,écart non établi
-C,empilement,Empilement à poids positifs,assemblage,33 % Régression linéaire + 29 % Réseau de neurones + 29 % Gradient boosting + 9 % Extra-Trees,test,W04,380,8.484,0.765,-2.1,3.522,écart non établi
-C,duo,Meilleur duo,assemblage,80 % Extra-Trees + 20 % Régression linéaire,test,W04,380,8.251,0.532,-0.441,1.965,écart non établi
-C,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W04,380,12.077,4.358,1.216,8.118,fait moins bien
-C,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W04,380,10.094,2.376,-0.577,5.95,écart non établi
-C,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W04,380,10.329,2.61,-0.454,7.032,écart non établi
-C,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W04,380,12.014,4.296,3.063,5.53,fait moins bien
-C,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W04,380,9.56,1.842,0.113,3.651,fait moins bien
-C,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W04,380,8.346,0.627,-1.358,2.011,écart non établi
-C,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W04,380,12.01,4.291,0.605,9.068,fait moins bien
-C,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W04,380,10.674,2.955,-0.875,8.606,écart non établi
-C,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W04,380,9.565,1.846,-1.67,6.488,écart non établi
-C,apres_coup,"Meilleur modèle seul, connu après coup",borne,Extra-Trees,test,W04,380,7.719,0.0,0.0,0.0,écart non établi
-C,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W04,380,1.544,-6.175,-10.499,-3.033,fait mieux
-C,reference,Meilleur modèle seul sur la validation,référence,100 % Extra-Trees,avant,W04,2497,27.845,0.0,0.0,0.0,référence
-C,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W04,2497,24.41,-3.434,-8.934,1.954,écart non établi
-C,mediane,Médiane des quinze modèles de base,assemblage,,avant,W04,2497,23.981,-3.864,-8.92,1.32,écart non établi
-C,top3,Moyenne des 3 meilleurs,assemblage,33 % Extra-Trees + 33 % Forêt aléatoire + 33 % Gradient boosting,avant,W04,2497,27.946,0.101,-2.939,2.847,écart non établi
-C,top5,Moyenne des 5 meilleurs,assemblage,"20 % Extra-Trees + 20 % Forêt aléatoire + 20 % Gradient boosting + 20 % SVR, noyau RBF",avant,W04,2497,23.288,-4.557,-9.209,-0.927,fait mieux
-C,inverse,Poids en 1/erreur²,assemblage,"14 % Extra-Trees + 10 % Forêt aléatoire + 9 % Gradient boosting + 8 % SVR, noyau RBF",avant,W04,2497,24.451,-3.394,-8.177,1.762,écart non établi
-C,empilement,Empilement à poids positifs,assemblage,33 % Régression linéaire + 29 % Réseau de neurones + 29 % Gradient boosting + 9 % Extra-Trees,avant,W04,2497,19.84,-8.004,-16.659,-1.427,fait mieux
-C,duo,Meilleur duo,assemblage,80 % Extra-Trees + 20 % Régression linéaire,avant,W04,2497,25.956,-1.889,-3.297,-0.196,fait mieux
-C,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W04,2497,20.89,-6.955,-12.066,-2.356,fait mieux
-C,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W04,2497,17.776,-10.068,-17.02,-3.409,fait mieux
-C,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W04,2497,19.454,-8.391,-14.22,-3.159,fait mieux
-C,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W04,2497,20.858,-6.987,-12.348,-2.09,fait mieux
-C,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W04,2497,17.886,-9.959,-16.686,-3.035,fait mieux
-C,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W04,2497,19.949,-7.895,-14.424,-2.239,fait mieux
-C,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W04,2497,27.166,-0.678,-8.01,8.66,écart non établi
-C,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W04,2497,26.105,-1.74,-9.888,9.21,écart non établi
-C,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W04,2497,26.971,-0.874,-8.656,8.717,écart non établi
-C,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W04,2497,20.945,-6.899,-12.934,-1.215,fait mieux
-C,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W04,2497,7.441,-20.404,-27.128,-13.891,fait mieux
+groupe,renfort,nom,type,detail,jeu,puits,n,mae,r2,ecart,ecart_bas,ecart_haut,lecture
+A,reference,Meilleur modèle seul sur la validation,référence,"100 % Polynomiale, degré 2",val,W01,171,4.481,0.991,0.0,0.0,0.0,référence
+A,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),val,W01,171,6.753,0.98,2.272,0.14,6.67,fait moins bien
+A,mediane,Médiane des quinze modèles de base,assemblage,,val,W01,171,5.742,0.985,1.261,-0.558,4.343,écart non établi
+A,top3,Moyenne des 3 meilleurs,assemblage,"33 % Polynomiale, degré 2 + 33 % Réseau de neurones + 33 % k plus proches voisins",val,W01,171,4.355,0.991,-0.126,-0.456,0.148,écart non établi
+A,top5,Moyenne des 5 meilleurs,assemblage,"20 % Polynomiale, degré 2 + 20 % Réseau de neurones + 20 % k plus proches voisins + 20 % SVR, noyau RBF",val,W01,171,4.516,0.99,0.035,-0.707,1.043,écart non établi
+A,inverse,Poids en 1/erreur²,assemblage,"12 % Polynomiale, degré 2 + 11 % Réseau de neurones + 11 % k plus proches voisins + 10 % SVR, noyau RBF",val,W01,171,5.408,0.986,0.926,-0.507,3.519,écart non établi
+A,empilement,Empilement à poids positifs,assemblage,91 % Réseau de neurones + 9 % k plus proches voisins,val,W01,171,4.553,0.992,0.071,-0.666,0.721,écart non établi
+A,duo,Meilleur duo,assemblage,"60 % Polynomiale, degré 2 + 40 % k plus proches voisins",val,W01,171,4.327,0.991,-0.155,-0.469,0.19,écart non établi
+A,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,val,W01,171,4.906,0.991,0.425,-0.619,1.33,écart non établi
+A,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,val,W01,171,4.187,0.991,-0.294,-1.208,0.42,écart non établi
+A,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,val,W01,171,4.942,0.987,0.46,-0.879,2.18,écart non établi
+A,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),val,W01,171,4.92,0.99,0.438,-0.606,1.527,écart non établi
+A,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),val,W01,171,4.514,0.99,0.033,-0.699,0.566,écart non établi
+A,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),val,W01,171,5.186,0.987,0.704,-0.688,2.345,écart non établi
+A,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,val,W01,171,5.273,0.989,0.792,-0.572,2.426,écart non établi
+A,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,val,W01,171,4.819,0.989,0.337,-0.618,1.287,écart non établi
+A,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,val,W01,171,5.362,0.986,0.88,-0.879,3.07,écart non établi
+A,apres_coup,"Meilleur modèle seul, connu après coup",borne,"Polynomiale, degré 2",val,W01,171,4.481,0.991,0.0,0.0,0.0,écart non établi
+A,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,val,W01,171,2.064,0.996,-2.418,-3.457,-1.641,fait mieux
+A,reference,Meilleur modèle seul sur la validation,référence,"100 % Polynomiale, degré 2",test,W01,169,6.638,0.981,0.0,0.0,0.0,référence
+A,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W01,169,6.703,0.98,0.065,-0.924,0.941,écart non établi
+A,mediane,Médiane des quinze modèles de base,assemblage,,test,W01,169,5.889,0.982,-0.749,-2.001,0.222,écart non établi
+A,top3,Moyenne des 3 meilleurs,assemblage,"33 % Polynomiale, degré 2 + 33 % Réseau de neurones + 33 % k plus proches voisins",test,W01,169,5.999,0.983,-0.639,-1.496,0.044,écart non établi
+A,top5,Moyenne des 5 meilleurs,assemblage,"20 % Polynomiale, degré 2 + 20 % Réseau de neurones + 20 % k plus proches voisins + 20 % SVR, noyau RBF",test,W01,169,5.729,0.983,-0.909,-2.145,0.147,écart non établi
+A,inverse,Poids en 1/erreur²,assemblage,"12 % Polynomiale, degré 2 + 11 % Réseau de neurones + 11 % k plus proches voisins + 10 % SVR, noyau RBF",test,W01,169,5.855,0.983,-0.783,-2.198,0.301,écart non établi
+A,empilement,Empilement à poids positifs,assemblage,91 % Réseau de neurones + 9 % k plus proches voisins,test,W01,169,5.882,0.985,-0.756,-2.22,0.24,écart non établi
+A,duo,Meilleur duo,assemblage,"60 % Polynomiale, degré 2 + 40 % k plus proches voisins",test,W01,169,6.233,0.981,-0.405,-0.998,0.131,écart non établi
+A,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W01,169,6.189,0.984,-0.449,-1.731,0.365,écart non établi
+A,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W01,169,5.841,0.985,-0.798,-2.152,0.307,écart non établi
+A,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W01,169,4.836,0.989,-1.802,-4.634,-0.197,fait mieux
+A,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W01,169,6.1,0.986,-0.538,-2.754,0.998,écart non établi
+A,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W01,169,6.071,0.983,-0.567,-2.073,0.549,écart non établi
+A,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W01,169,5.589,0.985,-1.049,-3.877,0.815,écart non établi
+A,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W01,169,5.912,0.986,-0.726,-3.233,1.404,écart non établi
+A,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W01,169,5.403,0.988,-1.235,-3.618,0.49,écart non établi
+A,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W01,169,5.645,0.986,-0.993,-3.139,0.508,écart non établi
+A,apres_coup,"Meilleur modèle seul, connu après coup",borne,Arbre de décision,test,W01,169,4.644,0.986,-1.994,-6.293,0.524,écart non établi
+A,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W01,169,2.801,0.993,-3.837,-7.565,-1.767,fait mieux
+A,reference,Meilleur modèle seul sur la validation,référence,"100 % Polynomiale, degré 2",avant,W01,932,22.159,0.662,0.0,0.0,0.0,référence
+A,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W01,932,17.741,0.856,-4.418,-20.997,8.556,écart non établi
+A,mediane,Médiane des quinze modèles de base,assemblage,,avant,W01,932,21.105,0.785,-1.053,-15.229,11.767,écart non établi
+A,top3,Moyenne des 3 meilleurs,assemblage,"33 % Polynomiale, degré 2 + 33 % Réseau de neurones + 33 % k plus proches voisins",avant,W01,932,12.245,0.944,-9.914,-38.677,6.167,écart non établi
+A,top5,Moyenne des 5 meilleurs,assemblage,"20 % Polynomiale, degré 2 + 20 % Réseau de neurones + 20 % k plus proches voisins + 20 % SVR, noyau RBF",avant,W01,932,13.251,0.935,-8.907,-36.024,8.076,écart non établi
+A,inverse,Poids en 1/erreur²,assemblage,"12 % Polynomiale, degré 2 + 11 % Réseau de neurones + 11 % k plus proches voisins + 10 % SVR, noyau RBF",avant,W01,932,16.079,0.895,-6.08,-25.615,8.273,écart non établi
+A,empilement,Empilement à poids positifs,assemblage,91 % Réseau de neurones + 9 % k plus proches voisins,avant,W01,932,37.281,0.133,15.122,-0.602,43.379,écart non établi
+A,duo,Meilleur duo,assemblage,"60 % Polynomiale, degré 2 + 40 % k plus proches voisins",avant,W01,932,21.903,0.737,-0.256,-2.866,2.292,écart non établi
+A,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W01,932,21.531,0.8,-0.628,-15.51,11.056,écart non établi
+A,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W01,932,22.13,0.776,-0.029,-12.76,10.911,écart non établi
+A,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W01,932,19.239,0.877,-2.92,-23.778,9.409,écart non établi
+A,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W01,932,17.249,0.828,-4.909,-16.051,1.35,écart non établi
+A,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W01,932,18.22,0.812,-3.939,-15.062,2.269,écart non établi
+A,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W01,932,16.246,0.898,-5.913,-24.742,4.585,écart non établi
+A,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W01,932,14.495,0.885,-7.664,-24.015,1.368,écart non établi
+A,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W01,932,16.344,0.864,-5.815,-20.437,2.013,écart non établi
+A,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W01,932,13.707,0.923,-8.451,-29.854,1.455,écart non établi
+A,apres_coup,"Meilleur modèle seul, connu après coup",borne,Splines additives,avant,W01,932,14.97,0.884,-7.188,-22.874,0.266,écart non établi
+A,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W01,932,6.309,0.964,-15.85,-41.024,-3.983,fait mieux
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,val,tous,745,3.657,0.997,0.0,0.0,0.0,référence
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),val,tous,745,4.56,0.997,0.903,-0.011,1.507,écart non établi
+B,mediane,Médiane des quinze modèles de base,assemblage,,val,tous,745,4.112,0.998,0.455,-0.563,0.986,écart non établi
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,val,tous,745,3.267,0.998,-0.389,-1.389,0.218,écart non établi
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,val,tous,745,3.322,0.998,-0.335,-1.178,0.384,écart non établi
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,val,tous,745,3.663,0.998,0.007,-0.934,0.61,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,val,tous,745,3.342,0.999,-0.315,-1.357,0.467,écart non établi
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,val,tous,745,3.264,0.998,-0.393,-1.33,0.207,écart non établi
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,val,tous,745,5.094,0.997,1.437,0.475,1.988,fait moins bien
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,val,tous,745,4.24,0.997,0.583,-0.701,1.192,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,val,tous,745,4.675,0.997,1.018,-0.317,1.745,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),val,tous,745,4.766,0.997,1.109,-0.407,1.988,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),val,tous,745,4.291,0.997,0.634,-0.757,1.281,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),val,tous,745,4.268,0.997,0.611,-0.167,1.11,écart non établi
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,val,tous,745,4.368,0.997,0.711,0.054,1.499,fait moins bien
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,val,tous,745,3.734,0.997,0.078,-0.511,0.426,écart non établi
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,val,tous,745,4.811,0.997,1.154,-0.005,1.854,écart non établi
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,k plus proches voisins,val,tous,745,3.657,0.997,0.0,0.0,0.0,écart non établi
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,val,tous,745,0.774,1.0,-2.883,-4.074,-1.949,fait mieux
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,W02,40,3.249,0.93,0.0,0.0,0.0,référence
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,W03,336,5.412,0.997,0.0,0.0,0.0,référence
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,W05,365,3.0,0.998,0.0,0.0,0.0,référence
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,test,tous,741,3.887,0.998,0.0,0.0,0.0,référence
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W02,40,4.991,0.892,1.742,1.714,1.816,fait moins bien
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W03,336,5.887,0.997,0.474,-2.073,3.258,écart non établi
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W05,365,2.983,0.998,-0.017,-0.703,0.914,écart non établi
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,tous,741,4.62,0.998,0.733,-0.215,1.707,écart non établi
+B,mediane,Médiane des quinze modèles de base,assemblage,,test,W02,40,4.609,0.902,1.36,1.295,1.384,fait moins bien
+B,mediane,Médiane des quinze modèles de base,assemblage,,test,W03,336,4.717,0.998,-0.696,-3.034,1.582,écart non établi
+B,mediane,Médiane des quinze modèles de base,assemblage,,test,W05,365,2.906,0.998,-0.094,-0.754,0.838,écart non établi
+B,mediane,Médiane des quinze modèles de base,assemblage,,test,tous,741,4.077,0.998,0.19,-0.602,1.036,écart non établi
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,W02,40,3.155,0.938,-0.093,-0.099,-0.091,fait mieux
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,W03,336,3.787,0.998,-1.625,-3.342,-0.158,fait mieux
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,W05,365,2.431,0.999,-0.569,-1.003,-0.141,fait mieux
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,test,tous,741,3.125,0.999,-0.763,-1.411,-0.256,fait mieux
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,W02,40,3.454,0.931,0.205,0.124,0.235,fait moins bien
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,W03,336,4.087,0.998,-1.325,-3.343,0.438,écart non établi
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,W05,365,2.888,0.999,-0.112,-0.609,0.565,écart non établi
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,test,tous,741,3.476,0.999,-0.411,-1.139,0.252,écart non établi
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,W02,40,4.06,0.918,0.811,0.735,0.84,fait moins bien
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,W03,336,4.398,0.998,-1.015,-3.182,1.297,écart non établi
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,W05,365,2.857,0.999,-0.143,-0.769,0.555,écart non établi
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,test,tous,741,3.772,0.998,-0.116,-0.902,0.604,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,W02,40,3.274,0.938,0.025,-0.116,0.398,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,W03,336,4.019,0.998,-1.394,-3.235,0.126,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,W05,365,2.713,0.999,-0.288,-1.099,0.578,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,test,tous,741,3.335,0.999,-0.552,-1.15,0.029,écart non établi
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,W02,40,3.103,0.94,-0.146,-0.317,-0.081,fait mieux
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,W03,336,3.602,0.999,-1.811,-3.424,-0.495,fait mieux
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,W05,365,2.405,0.999,-0.595,-1.178,-0.015,fait mieux
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,test,tous,741,3.036,0.999,-0.851,-1.508,-0.381,fait mieux
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W02,40,4.745,0.886,1.496,1.23,1.597,fait moins bien
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W03,336,5.728,0.997,0.316,-0.763,1.438,écart non établi
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W05,365,3.4,0.998,0.4,-0.375,1.428,écart non établi
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,tous,741,4.624,0.998,0.737,0.26,1.219,fait moins bien
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W02,40,4.044,0.902,0.796,-0.151,1.155,écart non établi
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W03,336,5.186,0.997,-0.226,-1.058,0.675,écart non établi
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W05,365,2.817,0.999,-0.183,-0.563,0.166,écart non établi
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,tous,741,4.016,0.998,0.129,-0.385,0.474,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W02,40,4.223,0.894,0.974,-0.014,1.349,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W03,336,5.418,0.997,0.005,-1.072,1.102,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W05,365,3.04,0.998,0.04,-0.518,0.718,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,tous,741,4.227,0.998,0.34,-0.268,0.799,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W02,40,3.967,0.911,0.718,0.421,0.831,fait moins bien
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W03,336,5.035,0.998,-0.378,-2.003,0.956,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W05,365,3.332,0.998,0.332,-0.391,1.358,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,tous,741,4.111,0.998,0.224,-0.429,0.766,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W02,40,4.012,0.906,0.763,-0.19,1.124,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W03,336,5.171,0.997,-0.242,-1.07,0.58,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W05,365,2.818,0.999,-0.182,-0.587,0.195,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,tous,741,4.0,0.998,0.113,-0.404,0.457,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W02,40,4.404,0.894,1.155,0.515,1.398,fait moins bien
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W03,336,5.648,0.997,0.235,-0.439,0.998,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W05,365,3.143,0.998,0.143,-0.435,0.918,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,tous,741,4.398,0.998,0.511,0.086,0.895,fait moins bien
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W02,40,9.61,0.636,6.361,5.546,8.51,fait moins bien
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W03,336,5.484,0.998,0.072,-2.202,1.931,écart non établi
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W05,365,3.703,0.997,0.703,0.081,1.357,fait moins bien
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,tous,741,6.266,0.998,2.379,1.558,3.546,fait moins bien
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W02,40,4.57,0.881,1.321,0.021,1.814,fait moins bien
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W03,336,5.055,0.997,-0.357,-1.242,0.463,écart non établi
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W05,365,2.941,0.998,-0.059,-0.244,0.142,écart non établi
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,tous,741,4.189,0.998,0.302,-0.316,0.659,écart non établi
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W02,40,6.288,0.821,3.039,2.953,3.071,fait moins bien
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W03,336,5.081,0.998,-0.331,-1.99,1.113,écart non établi
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W05,365,3.884,0.997,0.884,0.043,1.978,fait moins bien
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,tous,741,5.084,0.998,1.197,0.538,1.82,fait moins bien
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,W02,40,3.758,0.918,0.509,0.421,0.542,fait moins bien
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,W03,336,3.63,0.998,-1.782,-3.522,-0.441,fait mieux
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,W05,365,2.756,0.998,-0.244,-0.792,0.487,écart non établi
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Réseau de neurones,test,tous,741,3.381,0.999,-0.506,-1.128,0.023,écart non établi
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W02,40,1.079,0.984,-2.17,-2.667,-0.861,fait mieux
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W03,336,1.101,1.0,-4.312,-7.017,-2.074,fait mieux
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W05,365,0.785,1.0,-2.215,-2.86,-1.635,fait mieux
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,tous,741,0.988,1.0,-2.899,-3.825,-1.927,fait mieux
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,W02,75,2.5,0.985,0.0,0.0,0.0,référence
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,W03,2196,25.762,0.957,0.0,0.0,0.0,référence
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,W05,2350,8.489,0.987,0.0,0.0,0.0,référence
+B,reference,Meilleur modèle seul sur la validation,référence,100 % k plus proches voisins,avant,tous,4621,12.25,0.971,0.0,0.0,0.0,référence
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W02,75,1.826,0.993,-0.674,-0.674,-0.674,fait mieux
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W03,2196,19.22,0.97,-6.542,-15.627,2.363,écart non établi
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W05,2350,5.123,0.996,-3.366,-6.719,-0.605,fait mieux
+B,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,tous,4621,8.723,0.98,-3.527,-6.977,-0.284,fait mieux
+B,mediane,Médiane des quinze modèles de base,assemblage,,avant,W02,75,1.733,0.993,-0.767,-0.767,-0.767,fait mieux
+B,mediane,Médiane des quinze modèles de base,assemblage,,avant,W03,2196,22.254,0.963,-3.508,-6.314,-0.918,fait mieux
+B,mediane,Médiane des quinze modèles de base,assemblage,,avant,W05,2350,5.107,0.996,-3.381,-6.831,-0.459,fait mieux
+B,mediane,Médiane des quinze modèles de base,assemblage,,avant,tous,4621,9.698,0.977,-2.552,-4.126,-1.253,fait mieux
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,W02,75,2.231,0.989,-0.269,-0.269,-0.269,fait mieux
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,W03,2196,16.989,0.983,-8.773,-22.591,-1.044,fait mieux
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,W05,2350,7.812,0.99,-0.677,-3.185,1.593,écart non établi
+B,top3,Moyenne des 3 meilleurs,assemblage,33 % k plus proches voisins + 33 % Réseau de neurones + 33 % Extra-Trees,avant,tous,4621,9.01,0.987,-3.24,-7.689,-0.312,fait mieux
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,W02,75,1.762,0.992,-0.738,-0.738,-0.738,fait mieux
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,W03,2196,21.219,0.973,-4.543,-9.753,-0.622,fait mieux
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,W05,2350,6.742,0.993,-1.747,-4.94,0.809,écart non établi
+B,top5,Moyenne des 5 meilleurs,assemblage,20 % k plus proches voisins + 20 % Réseau de neurones + 20 % Extra-Trees + 20 % Boosting par histogrammes,avant,tous,4621,9.908,0.982,-2.343,-4.421,-0.722,fait mieux
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,W02,75,1.595,0.994,-0.905,-0.905,-0.905,fait mieux
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,W03,2196,22.515,0.966,-3.247,-8.661,3.646,écart non établi
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,W05,2350,6.118,0.994,-2.371,-5.208,-0.148,fait mieux
+B,inverse,Poids en 1/erreur²,assemblage,12 % k plus proches voisins + 11 % Réseau de neurones + 11 % Extra-Trees + 10 % Boosting par histogrammes,avant,tous,4621,10.076,0.978,-2.174,-4.27,0.042,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,W02,75,1.909,0.992,-0.591,-0.591,-0.591,fait mieux
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,W03,2196,15.367,0.984,-10.395,-24.362,-1.081,fait mieux
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,W05,2350,7.478,0.991,-1.011,-4.165,1.414,écart non établi
+B,empilement,Empilement à poids positifs,assemblage,48 % Réseau de neurones + 23 % Gradient boosting + 17 % Arbre de décision + 9 % Boosting par histogrammes,avant,tous,4621,8.251,0.988,-3.999,-8.854,-0.644,fait mieux
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,W02,75,2.206,0.989,-0.293,-0.293,-0.293,fait mieux
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,W03,2196,19.231,0.976,-6.531,-14.121,0.63,écart non établi
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,W05,2350,7.78,0.989,-0.709,-3.254,1.64,écart non établi
+B,duo,Meilleur duo,assemblage,60 % Réseau de neurones + 40 % k plus proches voisins,avant,tous,4621,9.739,0.983,-2.511,-5.246,-0.072,fait mieux
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W02,75,3.895,0.97,1.395,1.395,1.395,fait moins bien
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W03,2196,24.79,0.958,-0.972,-6.096,5.662,écart non établi
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W05,2350,7.622,0.985,-0.867,-4.331,3.159,écart non établi
+B,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,tous,4621,12.102,0.971,-0.148,-2.205,2.183,écart non établi
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W02,75,3.278,0.979,0.778,0.778,0.778,fait moins bien
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W03,2196,23.152,0.96,-2.61,-8.341,4.418,écart non établi
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W05,2350,7.942,0.986,-0.547,-2.724,1.804,écart non établi
+B,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,tous,4621,11.457,0.973,-0.793,-2.965,1.598,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W02,75,3.697,0.971,1.197,1.197,1.197,fait moins bien
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W03,2196,22.807,0.962,-2.955,-9.251,5.174,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W05,2350,8.613,0.981,0.124,-3.129,4.219,écart non établi
+B,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,tous,4621,11.705,0.973,-0.545,-3.003,2.197,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W02,75,7.301,0.912,4.802,4.802,4.802,fait moins bien
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W03,2196,23.448,0.962,-2.314,-7.212,4.101,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W05,2350,7.087,0.988,-1.402,-4.212,2.014,écart non établi
+B,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,tous,4621,12.612,0.974,0.362,-1.573,2.716,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W02,75,3.333,0.978,0.833,0.833,0.833,fait moins bien
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W03,2196,21.589,0.966,-4.173,-9.019,2.138,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W05,2350,7.59,0.987,-0.899,-3.053,1.385,écart non établi
+B,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,tous,4621,10.837,0.976,-1.413,-3.223,0.924,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W02,75,4.467,0.961,1.967,1.967,1.967,fait moins bien
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W03,2196,21.817,0.965,-3.945,-9.177,3.78,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W05,2350,8.018,0.982,-0.471,-3.733,3.816,écart non établi
+B,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,tous,4621,11.434,0.975,-0.816,-3.1,2.075,écart non établi
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W02,75,3.908,0.968,1.408,1.408,1.408,fait moins bien
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W03,2196,20.312,0.968,-5.451,-8.927,-1.826,fait mieux
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W05,2350,7.225,0.989,-1.264,-3.711,0.881,écart non établi
+B,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,tous,4621,10.481,0.978,-1.769,-3.076,-0.203,fait mieux
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W02,75,4.234,0.967,1.734,1.734,1.734,fait moins bien
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W03,2196,20.311,0.967,-5.451,-8.617,-1.723,fait mieux
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W05,2350,7.017,0.99,-1.472,-3.921,1.093,écart non établi
+B,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,tous,4621,10.521,0.978,-1.73,-3.256,-0.236,fait mieux
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W02,75,3.592,0.971,1.092,1.092,1.092,fait moins bien
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W03,2196,19.902,0.967,-5.86,-9.648,-2.216,fait mieux
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W05,2350,7.209,0.989,-1.279,-3.639,0.985,écart non établi
+B,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,tous,4621,10.234,0.978,-2.016,-3.473,-0.544,fait mieux
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W02,75,1.997,0.989,-0.503,-0.503,-0.503,fait mieux
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W03,2196,22.575,0.966,-3.187,-10.307,4.838,écart non établi
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W05,2350,9.36,0.98,0.871,-2.444,4.747,écart non établi
+B,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,tous,4621,11.311,0.975,-0.939,-3.47,1.919,écart non établi
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W02,75,0.361,1.0,-2.139,-2.139,-2.139,fait mieux
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W03,2196,5.131,0.997,-20.631,-33.452,-11.002,fait mieux
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W05,2350,1.486,0.999,-7.003,-10.295,-4.21,fait mieux
+B,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,tous,4621,2.326,0.998,-9.924,-14.757,-6.465,fait mieux
+C,reference,Meilleur modèle seul sur la validation,référence,100 % Extra-Trees,val,W04,379,6.736,0.981,0.0,0.0,0.0,référence
+C,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),val,W04,379,7.519,0.982,0.783,-0.867,1.916,écart non établi
+C,mediane,Médiane des quinze modèles de base,assemblage,,val,W04,379,7.07,0.982,0.333,-1.258,1.672,écart non établi
+C,top3,Moyenne des 3 meilleurs,assemblage,33 % Extra-Trees + 33 % Forêt aléatoire + 33 % Gradient boosting,val,W04,379,7.147,0.982,0.411,-0.619,1.583,écart non établi
+C,top5,Moyenne des 5 meilleurs,assemblage,"20 % Extra-Trees + 20 % Forêt aléatoire + 20 % Gradient boosting + 20 % SVR, noyau RBF",val,W04,379,7.055,0.984,0.318,-1.065,1.757,écart non établi
+C,inverse,Poids en 1/erreur²,assemblage,"14 % Extra-Trees + 10 % Forêt aléatoire + 9 % Gradient boosting + 8 % SVR, noyau RBF",val,W04,379,7.129,0.983,0.392,-0.987,1.423,écart non établi
+C,empilement,Empilement à poids positifs,assemblage,33 % Régression linéaire + 29 % Réseau de neurones + 29 % Gradient boosting + 9 % Extra-Trees,val,W04,379,7.007,0.986,0.27,-1.56,1.503,écart non établi
+C,duo,Meilleur duo,assemblage,80 % Extra-Trees + 20 % Régression linéaire,val,W04,379,6.38,0.983,-0.356,-1.217,0.337,écart non établi
+C,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,val,W04,379,10.076,0.975,3.34,0.981,5.107,fait moins bien
+C,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,val,W04,379,8.978,0.969,2.242,0.768,3.979,fait moins bien
+C,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,val,W04,379,8.238,0.979,1.502,0.201,2.904,fait moins bien
+C,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),val,W04,379,11.402,0.97,4.666,2.485,6.335,fait moins bien
+C,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),val,W04,379,9.061,0.967,2.325,1.159,3.521,fait moins bien
+C,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),val,W04,379,8.381,0.978,1.645,0.836,2.562,fait moins bien
+C,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,val,W04,379,10.655,0.974,3.919,1.669,6.01,fait moins bien
+C,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,val,W04,379,8.644,0.972,1.908,0.267,3.754,fait moins bien
+C,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,val,W04,379,8.454,0.98,1.718,0.3,3.399,fait moins bien
+C,apres_coup,"Meilleur modèle seul, connu après coup",borne,Extra-Trees,val,W04,379,6.736,0.981,0.0,0.0,0.0,écart non établi
+C,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,val,W04,379,1.797,0.996,-4.939,-8.069,-2.864,fait mieux
+C,reference,Meilleur modèle seul sur la validation,référence,100 % Extra-Trees,test,W04,380,7.719,0.974,0.0,0.0,0.0,référence
+C,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),test,W04,380,8.282,0.976,0.563,-0.892,1.76,écart non établi
+C,mediane,Médiane des quinze modèles de base,assemblage,,test,W04,380,7.86,0.975,0.141,-0.886,1.01,écart non établi
+C,top3,Moyenne des 3 meilleurs,assemblage,33 % Extra-Trees + 33 % Forêt aléatoire + 33 % Gradient boosting,test,W04,380,7.485,0.98,-0.234,-1.725,1.078,écart non établi
+C,top5,Moyenne des 5 meilleurs,assemblage,"20 % Extra-Trees + 20 % Forêt aléatoire + 20 % Gradient boosting + 20 % SVR, noyau RBF",test,W04,380,7.279,0.983,-0.439,-2.536,0.896,écart non établi
+C,inverse,Poids en 1/erreur²,assemblage,"14 % Extra-Trees + 10 % Forêt aléatoire + 9 % Gradient boosting + 8 % SVR, noyau RBF",test,W04,380,7.751,0.978,0.032,-1.218,1.02,écart non établi
+C,empilement,Empilement à poids positifs,assemblage,33 % Régression linéaire + 29 % Réseau de neurones + 29 % Gradient boosting + 9 % Extra-Trees,test,W04,380,8.484,0.979,0.765,-2.1,3.522,écart non établi
+C,duo,Meilleur duo,assemblage,80 % Extra-Trees + 20 % Régression linéaire,test,W04,380,8.251,0.974,0.532,-0.441,1.965,écart non établi
+C,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,test,W04,380,12.077,0.959,4.358,1.216,8.118,fait moins bien
+C,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,test,W04,380,10.094,0.963,2.376,-0.577,5.95,écart non établi
+C,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,test,W04,380,10.329,0.965,2.61,-0.454,7.032,écart non établi
+C,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),test,W04,380,12.014,0.96,4.296,3.063,5.53,fait moins bien
+C,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),test,W04,380,9.56,0.964,1.842,0.113,3.651,fait moins bien
+C,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),test,W04,380,8.346,0.978,0.627,-1.358,2.011,écart non établi
+C,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,test,W04,380,12.01,0.959,4.291,0.605,9.068,fait moins bien
+C,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,test,W04,380,10.674,0.952,2.955,-0.875,8.606,écart non établi
+C,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,test,W04,380,9.565,0.972,1.846,-1.67,6.488,écart non établi
+C,apres_coup,"Meilleur modèle seul, connu après coup",borne,Extra-Trees,test,W04,380,7.719,0.974,0.0,0.0,0.0,écart non établi
+C,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,test,W04,380,1.544,0.999,-6.175,-10.499,-3.033,fait mieux
+C,reference,Meilleur modèle seul sur la validation,référence,100 % Extra-Trees,avant,W04,2497,27.845,0.873,0.0,0.0,0.0,référence
+C,moyenne,Moyenne des quinze modèles de base,assemblage,7 % Régression linéaire + 7 % Ridge + 7 % Elastic Net + 7 % Huber (robuste),avant,W04,2497,24.41,0.898,-3.434,-8.934,1.954,écart non établi
+C,mediane,Médiane des quinze modèles de base,assemblage,,avant,W04,2497,23.981,0.9,-3.864,-8.92,1.32,écart non établi
+C,top3,Moyenne des 3 meilleurs,assemblage,33 % Extra-Trees + 33 % Forêt aléatoire + 33 % Gradient boosting,avant,W04,2497,27.946,0.877,0.101,-2.939,2.847,écart non établi
+C,top5,Moyenne des 5 meilleurs,assemblage,"20 % Extra-Trees + 20 % Forêt aléatoire + 20 % Gradient boosting + 20 % SVR, noyau RBF",avant,W04,2497,23.288,0.914,-4.557,-9.209,-0.927,fait mieux
+C,inverse,Poids en 1/erreur²,assemblage,"14 % Extra-Trees + 10 % Forêt aléatoire + 9 % Gradient boosting + 8 % SVR, noyau RBF",avant,W04,2497,24.451,0.9,-3.394,-8.177,1.762,écart non établi
+C,empilement,Empilement à poids positifs,assemblage,33 % Régression linéaire + 29 % Réseau de neurones + 29 % Gradient boosting + 9 % Extra-Trees,avant,W04,2497,19.84,0.938,-8.004,-16.659,-1.427,fait mieux
+C,duo,Meilleur duo,assemblage,80 % Extra-Trees + 20 % Régression linéaire,avant,W04,2497,25.956,0.887,-1.889,-3.297,-0.196,fait mieux
+C,ridge+hgb,Ridge + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Ridge,avant,W04,2497,20.89,0.925,-6.955,-12.066,-2.356,fait mieux
+C,ridge+knn,Ridge + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Ridge,avant,W04,2497,17.776,0.936,-10.068,-17.02,-3.409,fait mieux
+C,ridge+foret,Ridge + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Ridge,avant,W04,2497,19.454,0.929,-8.391,-14.22,-3.159,fait mieux
+C,huber+hgb,Huber (robuste) + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Huber (robuste),avant,W04,2497,20.858,0.928,-6.987,-12.348,-2.09,fait mieux
+C,huber+knn,Huber (robuste) + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Huber (robuste),avant,W04,2497,17.886,0.935,-9.959,-16.686,-3.035,fait mieux
+C,huber+foret,Huber (robuste) + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Huber (robuste),avant,W04,2497,19.949,0.93,-7.895,-14.424,-2.239,fait mieux
+C,splines+hgb,Splines additives + Boosting par histogrammes,hybride,Boosting par histogrammes appris sur les résidus de Splines additives,avant,W04,2497,27.166,0.858,-0.678,-8.01,8.66,écart non établi
+C,splines+knn,Splines additives + k plus proches voisins,hybride,k plus proches voisins appris sur les résidus de Splines additives,avant,W04,2497,26.105,0.866,-1.74,-9.888,9.21,écart non établi
+C,splines+foret,Splines additives + Forêt aléatoire,hybride,Forêt aléatoire appris sur les résidus de Splines additives,avant,W04,2497,26.971,0.858,-0.874,-8.656,8.717,écart non établi
+C,apres_coup,"Meilleur modèle seul, connu après coup",borne,Huber (robuste),avant,W04,2497,20.945,0.924,-6.899,-12.934,-1.215,fait mieux
+C,oracle,Oracle : le bon modèle chaque jour,borne,inatteignable,avant,W04,2497,7.441,0.983,-20.404,-27.128,-13.891,fait mieux

@@ -40,6 +40,7 @@
       tuile('Neuf journées sur dix', 'par_puits', 'p90', a, psi, 'psi d’erreur au plus'),
       tuile('À moins de 5 psi', 'par_puits', 'part_5', a, pc, 'des journées'),
       tuile('Biais', 'par_puits', 'biais', a, psi, 'psi : prédit moins mesuré, en moyenne'),
+      tuile('R²', 'par_puits', 'r2', a, (v) => T.f(v, 3), 'part de la variance de la WHP expliquée'),
       ...(b ? [tuile('À moins d’un écart-type', 'residus', 'part_1s', b, pc, 'des résidus ; 68 % sous une loi normale'),
         tuile('Loi la plus proche', 'residus', 'loi', b, (v) => v, b.loi === 'Student' ? 'à ' + T.f(b.ddl_student) + ' degrés de liberté : queues épaisses' : ''),
         tuile('D’un jour au suivant', 'residus', 'rho1', b, (v) => T.f(v, 2), 'corrélation des résidus ; 0 s’ils étaient indépendants'),
