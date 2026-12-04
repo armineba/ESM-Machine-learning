@@ -1,0 +1,736 @@
+groupe,puits,fenetre,debut,journees_passees,regle_sur_le_passe,modele,reglages,mae_val_passe,dans_la_moyenne
+B,W02,2,1996-04-14,4868,oui,lineaire,,8.8,non
+B,W02,2,1996-04-14,4868,oui,ridge,alpha: 0.01,8.8,non
+B,W02,2,1996-04-14,4868,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",9.94,non
+B,W02,2,1996-04-14,4868,oui,huber,"epsilon: 1.35, alpha: 0.001",8.63,non
+B,W02,2,1996-04-14,4868,oui,poly2,alpha: 1,5.66,non
+B,W02,2,1996-04-14,4868,oui,splines,"n_knots: 6, alpha: 1",6.94,non
+B,W02,2,1996-04-14,4868,oui,knn,"n_neighbors: 40, weights: distance",3.72,oui
+B,W02,2,1996-04-14,4868,oui,svr,"C: 1, epsilon: 0.01, gamma: scale",4.15,oui
+B,W02,2,1996-04-14,4868,oui,gp,,5.64,non
+B,W02,2,1996-04-14,4868,oui,arbre,"max_depth: 8, min_samples_leaf: 50",5.2,non
+B,W02,2,1996-04-14,4868,oui,foret,"min_samples_leaf: 20, max_features: 1.0",4.18,oui
+B,W02,2,1996-04-14,4868,oui,extra,"min_samples_leaf: 5, max_features: 1.0",4.31,non
+B,W02,2,1996-04-14,4868,oui,gbm,"max_depth: 3, n_estimators: 100",4.32,non
+B,W02,2,1996-04-14,4868,oui,hgb,"max_depth: 2, max_iter: 300",4.34,non
+B,W02,2,1996-04-14,4868,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",4.55,non
+B,W03,2,1987-01-06,41,non,lineaire,,,oui
+B,W03,2,1987-01-06,41,non,ridge,alpha: 0.01,,oui
+B,W03,2,1987-01-06,41,non,elastic,"alpha: 0.01, l1_ratio: 0.2",,oui
+B,W03,2,1987-01-06,41,non,huber,"epsilon: 1.35, alpha: 0.001",,oui
+B,W03,2,1987-01-06,41,non,poly2,alpha: 0.1,,oui
+B,W03,2,1987-01-06,41,non,splines,"n_knots: 4, alpha: 0.1",,oui
+B,W03,2,1987-01-06,41,non,knn,"n_neighbors: 3, weights: uniform",,oui
+B,W03,2,1987-01-06,41,non,svr,"C: 1, epsilon: 0.01, gamma: scale",,oui
+B,W03,2,1987-01-06,41,non,gp,,,oui
+B,W03,2,1987-01-06,41,non,arbre,"max_depth: 3, min_samples_leaf: 5",,oui
+B,W03,2,1987-01-06,41,non,foret,"min_samples_leaf: 1, max_features: 0.5",,oui
+B,W03,2,1987-01-06,41,non,extra,"min_samples_leaf: 1, max_features: 0.5",,oui
+B,W03,2,1987-01-06,41,non,gbm,"max_depth: 2, n_estimators: 100",,oui
+B,W03,2,1987-01-06,41,non,hgb,"max_depth: 2, max_iter: 100",,oui
+B,W03,2,1987-01-06,41,non,mlp,"hidden_layer_sizes: [16], alpha: 0.001",,oui
+B,W03,3,1987-07-25,212,oui,lineaire,,1.93,non
+B,W03,3,1987-07-25,212,oui,ridge,alpha: 0.01,1.93,non
+B,W03,3,1987-07-25,212,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",2.43,non
+B,W03,3,1987-07-25,212,oui,huber,"epsilon: 2.0, alpha: 0.001",1.8,oui
+B,W03,3,1987-07-25,212,oui,poly2,alpha: 1,1.75,oui
+B,W03,3,1987-07-25,212,oui,splines,"n_knots: 6, alpha: 1",2.12,non
+B,W03,3,1987-07-25,212,oui,knn,"n_neighbors: 20, weights: distance",1.39,oui
+B,W03,3,1987-07-25,212,oui,svr,"C: 10, epsilon: 0.01, gamma: scale",2.5,non
+B,W03,3,1987-07-25,212,oui,gp,,21.25,non
+B,W03,3,1987-07-25,212,oui,arbre,"max_depth: 8, min_samples_leaf: 5",2.43,non
+B,W03,3,1987-07-25,212,oui,foret,"min_samples_leaf: 5, max_features: 1.0",4.38,non
+B,W03,3,1987-07-25,212,oui,extra,"min_samples_leaf: 5, max_features: 0.5",6.35,non
+B,W03,3,1987-07-25,212,oui,gbm,"max_depth: 3, n_estimators: 100",7.09,non
+B,W03,3,1987-07-25,212,oui,hgb,"max_depth: 4, max_iter: 1000",7.0,non
+B,W03,3,1987-07-25,212,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",1.97,non
+B,W03,4,1987-11-07,272,oui,lineaire,,1.84,non
+B,W03,4,1987-11-07,272,oui,ridge,alpha: 0.01,1.84,non
+B,W03,4,1987-11-07,272,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",1.88,non
+B,W03,4,1987-11-07,272,oui,huber,"epsilon: 1.35, alpha: 0.001",1.74,non
+B,W03,4,1987-11-07,272,oui,poly2,alpha: 1,1.27,oui
+B,W03,4,1987-11-07,272,oui,splines,"n_knots: 6, alpha: 0.1",1.23,oui
+B,W03,4,1987-11-07,272,oui,knn,"n_neighbors: 20, weights: distance",1.66,non
+B,W03,4,1987-11-07,272,oui,svr,"C: 10, epsilon: 0.01, gamma: scale",1.82,non
+B,W03,4,1987-11-07,272,oui,gp,,2.24,non
+B,W03,4,1987-11-07,272,oui,arbre,"max_depth: null, min_samples_leaf: 5",1.59,non
+B,W03,4,1987-11-07,272,oui,foret,"min_samples_leaf: 5, max_features: 1.0",1.35,non
+B,W03,4,1987-11-07,272,oui,extra,"min_samples_leaf: 5, max_features: 1.0",1.39,non
+B,W03,4,1987-11-07,272,oui,gbm,"max_depth: 3, n_estimators: 300",1.42,non
+B,W03,4,1987-11-07,272,oui,hgb,"max_depth: 2, max_iter: 300",1.5,non
+B,W03,4,1987-11-07,272,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",1.24,oui
+B,W03,5,1988-02-06,399,oui,lineaire,,3.11,non
+B,W03,5,1988-02-06,399,oui,ridge,alpha: 0.01,3.12,non
+B,W03,5,1988-02-06,399,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",3.7,non
+B,W03,5,1988-02-06,399,oui,huber,"epsilon: 1.35, alpha: 0.001",3.03,non
+B,W03,5,1988-02-06,399,oui,poly2,alpha: 0.1,2.15,oui
+B,W03,5,1988-02-06,399,oui,splines,"n_knots: 6, alpha: 0.1",2.54,oui
+B,W03,5,1988-02-06,399,oui,knn,"n_neighbors: 5, weights: uniform",3.35,non
+B,W03,5,1988-02-06,399,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",2.51,oui
+B,W03,5,1988-02-06,399,oui,gp,,2.99,non
+B,W03,5,1988-02-06,399,oui,arbre,"max_depth: 5, min_samples_leaf: 5",2.64,non
+B,W03,5,1988-02-06,399,oui,foret,"min_samples_leaf: 1, max_features: 1.0",2.63,non
+B,W03,5,1988-02-06,399,oui,extra,"min_samples_leaf: 1, max_features: 0.5",2.8,non
+B,W03,5,1988-02-06,399,oui,gbm,"max_depth: 5, n_estimators: 300",2.72,non
+B,W03,5,1988-02-06,399,oui,hgb,"max_depth: 8, max_iter: 1000",2.74,non
+B,W03,5,1988-02-06,399,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",2.78,non
+B,W03,6,1988-09-30,831,oui,lineaire,,6.44,non
+B,W03,6,1988-09-30,831,oui,ridge,alpha: 1,6.39,non
+B,W03,6,1988-09-30,831,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",6.4,non
+B,W03,6,1988-09-30,831,oui,huber,"epsilon: 1.35, alpha: 0.001",6.54,non
+B,W03,6,1988-09-30,831,oui,poly2,alpha: 0.1,3.7,oui
+B,W03,6,1988-09-30,831,oui,splines,"n_knots: 6, alpha: 0.1",3.78,oui
+B,W03,6,1988-09-30,831,oui,knn,"n_neighbors: 3, weights: distance",5.15,non
+B,W03,6,1988-09-30,831,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",4.47,non
+B,W03,6,1988-09-30,831,oui,gp,,4.92,non
+B,W03,6,1988-09-30,831,oui,arbre,"max_depth: 8, min_samples_leaf: 5",4.91,non
+B,W03,6,1988-09-30,831,oui,foret,"min_samples_leaf: 1, max_features: 0.5",5.12,non
+B,W03,6,1988-09-30,831,oui,extra,"min_samples_leaf: 1, max_features: 0.5",5.21,non
+B,W03,6,1988-09-30,831,oui,gbm,"max_depth: 2, n_estimators: 300",3.9,non
+B,W03,6,1988-09-30,831,oui,hgb,"max_depth: 4, max_iter: 100",5.55,non
+B,W03,6,1988-09-30,831,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",3.51,oui
+B,W03,7,1989-04-18,1187,oui,lineaire,,9.84,non
+B,W03,7,1989-04-18,1187,oui,ridge,alpha: 0.01,9.85,non
+B,W03,7,1989-04-18,1187,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",9.97,non
+B,W03,7,1989-04-18,1187,oui,huber,"epsilon: 1.35, alpha: 0.001",9.33,non
+B,W03,7,1989-04-18,1187,oui,poly2,alpha: 1,3.73,non
+B,W03,7,1989-04-18,1187,oui,splines,"n_knots: 10, alpha: 0.1",3.36,oui
+B,W03,7,1989-04-18,1187,oui,knn,"n_neighbors: 5, weights: distance",3.97,non
+B,W03,7,1989-04-18,1187,oui,svr,"C: 100, epsilon: 0.2, gamma: 0.3",3.47,non
+B,W03,7,1989-04-18,1187,oui,gp,,4.85,non
+B,W03,7,1989-04-18,1187,oui,arbre,"max_depth: null, min_samples_leaf: 5",4.41,non
+B,W03,7,1989-04-18,1187,oui,foret,"min_samples_leaf: 1, max_features: 1.0",3.96,non
+B,W03,7,1989-04-18,1187,oui,extra,"min_samples_leaf: 1, max_features: 1.0",3.34,oui
+B,W03,7,1989-04-18,1187,oui,gbm,"max_depth: 5, n_estimators: 300",3.73,non
+B,W03,7,1989-04-18,1187,oui,hgb,"max_depth: 8, max_iter: 1000",3.89,non
+B,W03,7,1989-04-18,1187,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.001",2.79,oui
+B,W03,8,1989-08-08,1379,oui,lineaire,,8.4,non
+B,W03,8,1989-08-08,1379,oui,ridge,alpha: 100,7.86,non
+B,W03,8,1989-08-08,1379,oui,elastic,"alpha: 0.1, l1_ratio: 0.2",7.87,non
+B,W03,8,1989-08-08,1379,oui,huber,"epsilon: 1.35, alpha: 1",7.88,non
+B,W03,8,1989-08-08,1379,oui,poly2,alpha: 0.1,3.5,non
+B,W03,8,1989-08-08,1379,oui,splines,"n_knots: 10, alpha: 0.1",2.99,non
+B,W03,8,1989-08-08,1379,oui,knn,"n_neighbors: 20, weights: distance",2.91,oui
+B,W03,8,1989-08-08,1379,oui,svr,"C: 100, epsilon: 0.2, gamma: 0.3",2.97,non
+B,W03,8,1989-08-08,1379,oui,gp,,4.09,non
+B,W03,8,1989-08-08,1379,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.78,non
+B,W03,8,1989-08-08,1379,oui,foret,"min_samples_leaf: 1, max_features: 0.5",2.98,non
+B,W03,8,1989-08-08,1379,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.54,oui
+B,W03,8,1989-08-08,1379,oui,gbm,"max_depth: 5, n_estimators: 300",2.98,non
+B,W03,8,1989-08-08,1379,oui,hgb,"max_depth: 8, max_iter: 100",4.54,non
+B,W03,8,1989-08-08,1379,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",2.74,oui
+B,W03,9,1990-02-24,1762,oui,lineaire,,7.74,non
+B,W03,9,1990-02-24,1762,oui,ridge,alpha: 0.01,7.74,non
+B,W03,9,1990-02-24,1762,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",7.81,non
+B,W03,9,1990-02-24,1762,oui,huber,"epsilon: 1.35, alpha: 0.001",6.82,non
+B,W03,9,1990-02-24,1762,oui,poly2,alpha: 0.1,2.93,non
+B,W03,9,1990-02-24,1762,oui,splines,"n_knots: 10, alpha: 0.1",2.71,oui
+B,W03,9,1990-02-24,1762,oui,knn,"n_neighbors: 20, weights: distance",3.1,non
+B,W03,9,1990-02-24,1762,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",2.81,oui
+B,W03,9,1990-02-24,1762,oui,gp,,4.16,non
+B,W03,9,1990-02-24,1762,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.33,non
+B,W03,9,1990-02-24,1762,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.1,non
+B,W03,9,1990-02-24,1762,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.82,oui
+B,W03,9,1990-02-24,1762,oui,gbm,"max_depth: 5, n_estimators: 100",2.83,non
+B,W03,9,1990-02-24,1762,oui,hgb,"max_depth: 8, max_iter: 1000",3.78,non
+B,W03,9,1990-02-24,1762,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.001",2.96,non
+B,W03,10,1990-06-11,1967,oui,lineaire,,6.9,non
+B,W03,10,1990-06-11,1967,oui,ridge,alpha: 0.01,6.9,non
+B,W03,10,1990-06-11,1967,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",6.94,non
+B,W03,10,1990-06-11,1967,oui,huber,"epsilon: 1.35, alpha: 0.001",6.01,non
+B,W03,10,1990-06-11,1967,oui,poly2,alpha: 0.1,2.8,non
+B,W03,10,1990-06-11,1967,oui,splines,"n_knots: 10, alpha: 0.1",2.63,non
+B,W03,10,1990-06-11,1967,oui,knn,"n_neighbors: 10, weights: distance",2.65,non
+B,W03,10,1990-06-11,1967,oui,svr,"C: 100, epsilon: 0.05, gamma: 0.3",2.44,oui
+B,W03,10,1990-06-11,1967,oui,gp,,3.27,non
+B,W03,10,1990-06-11,1967,oui,arbre,"max_depth: 8, min_samples_leaf: 5",2.94,non
+B,W03,10,1990-06-11,1967,oui,foret,"min_samples_leaf: 5, max_features: 0.5",2.68,non
+B,W03,10,1990-06-11,1967,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.26,oui
+B,W03,10,1990-06-11,1967,oui,gbm,"max_depth: 3, n_estimators: 300",2.51,non
+B,W03,10,1990-06-11,1967,oui,hgb,"max_depth: 8, max_iter: 1000",2.95,non
+B,W03,10,1990-06-11,1967,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.28,oui
+B,W03,11,1990-12-28,2356,oui,lineaire,,6.1,non
+B,W03,11,1990-12-28,2356,oui,ridge,alpha: 0.01,6.1,non
+B,W03,11,1990-12-28,2356,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",6.12,non
+B,W03,11,1990-12-28,2356,oui,huber,"epsilon: 1.35, alpha: 0.001",5.65,non
+B,W03,11,1990-12-28,2356,oui,poly2,alpha: 0.1,3.3,non
+B,W03,11,1990-12-28,2356,oui,splines,"n_knots: 10, alpha: 0.1",2.93,non
+B,W03,11,1990-12-28,2356,oui,knn,"n_neighbors: 10, weights: distance",3.03,non
+B,W03,11,1990-12-28,2356,oui,svr,"C: 100, epsilon: 0.05, gamma: 0.3",3.03,non
+B,W03,11,1990-12-28,2356,oui,gp,,4.13,non
+B,W03,11,1990-12-28,2356,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.16,non
+B,W03,11,1990-12-28,2356,oui,foret,"min_samples_leaf: 1, max_features: 1.0",3.11,non
+B,W03,11,1990-12-28,2356,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.63,oui
+B,W03,11,1990-12-28,2356,oui,gbm,"max_depth: 5, n_estimators: 300",2.88,oui
+B,W03,11,1990-12-28,2356,oui,hgb,"max_depth: 8, max_iter: 1000",3.0,non
+B,W03,11,1990-12-28,2356,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.001",2.85,oui
+B,W03,12,1991-07-16,2733,oui,lineaire,,5.76,non
+B,W03,12,1991-07-16,2733,oui,ridge,alpha: 0.01,5.76,non
+B,W03,12,1991-07-16,2733,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",5.82,non
+B,W03,12,1991-07-16,2733,oui,huber,"epsilon: 1.35, alpha: 0.001",5.49,non
+B,W03,12,1991-07-16,2733,oui,poly2,alpha: 0.1,3.31,non
+B,W03,12,1991-07-16,2733,oui,splines,"n_knots: 10, alpha: 0.1",2.92,non
+B,W03,12,1991-07-16,2733,oui,knn,"n_neighbors: 10, weights: distance",2.74,non
+B,W03,12,1991-07-16,2733,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",2.69,non
+B,W03,12,1991-07-16,2733,oui,gp,,3.48,non
+B,W03,12,1991-07-16,2733,oui,arbre,"max_depth: 8, min_samples_leaf: 5",2.83,non
+B,W03,12,1991-07-16,2733,oui,foret,"min_samples_leaf: 5, max_features: 1.0",2.57,oui
+B,W03,12,1991-07-16,2733,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.17,oui
+B,W03,12,1991-07-16,2733,oui,gbm,"max_depth: 5, n_estimators: 300",2.72,non
+B,W03,12,1991-07-16,2733,oui,hgb,"max_depth: 8, max_iter: 1000",2.49,oui
+B,W03,12,1991-07-16,2733,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.73,non
+B,W03,13,1992-02-01,3117,oui,lineaire,,5.76,non
+B,W03,13,1992-02-01,3117,oui,ridge,alpha: 10,5.66,non
+B,W03,13,1992-02-01,3117,oui,elastic,"alpha: 0.1, l1_ratio: 0.8",5.59,non
+B,W03,13,1992-02-01,3117,oui,huber,"epsilon: 1.35, alpha: 0.001",5.54,non
+B,W03,13,1992-02-01,3117,oui,poly2,alpha: 0.1,3.5,non
+B,W03,13,1992-02-01,3117,oui,splines,"n_knots: 10, alpha: 0.1",4.31,non
+B,W03,13,1992-02-01,3117,oui,knn,"n_neighbors: 10, weights: distance",3.48,non
+B,W03,13,1992-02-01,3117,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",2.5,oui
+B,W03,13,1992-02-01,3117,oui,gp,,4.13,non
+B,W03,13,1992-02-01,3117,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.74,non
+B,W03,13,1992-02-01,3117,oui,foret,"min_samples_leaf: 1, max_features: 1.0",3.11,non
+B,W03,13,1992-02-01,3117,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.99,non
+B,W03,13,1992-02-01,3117,oui,gbm,"max_depth: 5, n_estimators: 300",3.46,non
+B,W03,13,1992-02-01,3117,oui,hgb,"max_depth: 8, max_iter: 1000",2.99,oui
+B,W03,13,1992-02-01,3117,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.46,oui
+B,W03,14,1992-09-22,3574,oui,lineaire,,7.46,non
+B,W03,14,1992-09-22,3574,oui,ridge,alpha: 10,7.44,non
+B,W03,14,1992-09-22,3574,oui,elastic,"alpha: 0.01, l1_ratio: 0.2",7.43,non
+B,W03,14,1992-09-22,3574,oui,huber,"epsilon: 1.35, alpha: 0.001",7.35,non
+B,W03,14,1992-09-22,3574,oui,poly2,alpha: 0.1,4.72,non
+B,W03,14,1992-09-22,3574,oui,splines,"n_knots: 10, alpha: 0.1",4.68,non
+B,W03,14,1992-09-22,3574,oui,knn,"n_neighbors: 3, weights: distance",3.24,non
+B,W03,14,1992-09-22,3574,oui,svr,"C: 10, epsilon: 0.01, gamma: 0.3",2.73,non
+B,W03,14,1992-09-22,3574,oui,gp,,3.63,non
+B,W03,14,1992-09-22,3574,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.16,non
+B,W03,14,1992-09-22,3574,oui,foret,"min_samples_leaf: 1, max_features: 0.5",2.61,oui
+B,W03,14,1992-09-22,3574,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.15,oui
+B,W03,14,1992-09-22,3574,oui,gbm,"max_depth: 5, n_estimators: 300",2.76,non
+B,W03,14,1992-09-22,3574,oui,hgb,"max_depth: 4, max_iter: 1000",2.82,non
+B,W03,14,1992-09-22,3574,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.001",2.69,oui
+B,W03,15,1993-04-10,3962,oui,lineaire,,9.63,non
+B,W03,15,1993-04-10,3962,oui,ridge,alpha: 1,9.62,non
+B,W03,15,1993-04-10,3962,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",9.62,non
+B,W03,15,1993-04-10,3962,oui,huber,"epsilon: 2.0, alpha: 0.001",9.62,non
+B,W03,15,1993-04-10,3962,oui,poly2,alpha: 0.1,5.33,non
+B,W03,15,1993-04-10,3962,oui,splines,"n_knots: 10, alpha: 0.1",5.0,non
+B,W03,15,1993-04-10,3962,oui,knn,"n_neighbors: 5, weights: distance",3.33,non
+B,W03,15,1993-04-10,3962,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",2.58,oui
+B,W03,15,1993-04-10,3962,oui,gp,,3.87,non
+B,W03,15,1993-04-10,3962,oui,arbre,"max_depth: null, min_samples_leaf: 5",6.77,non
+B,W03,15,1993-04-10,3962,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.02,non
+B,W03,15,1993-04-10,3962,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.27,oui
+B,W03,15,1993-04-10,3962,oui,gbm,"max_depth: 3, n_estimators: 300",3.6,non
+B,W03,15,1993-04-10,3962,oui,hgb,"max_depth: 2, max_iter: 1000",4.22,non
+B,W03,15,1993-04-10,3962,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.76,oui
+B,W05,2,1988-03-20,469,oui,lineaire,,7.09,non
+B,W05,2,1988-03-20,469,oui,ridge,alpha: 10,6.89,non
+B,W05,2,1988-03-20,469,oui,elastic,"alpha: 0.1, l1_ratio: 0.2",6.89,non
+B,W05,2,1988-03-20,469,oui,huber,"epsilon: 1.35, alpha: 1",5.8,non
+B,W05,2,1988-03-20,469,oui,poly2,alpha: 0.1,1.61,non
+B,W05,2,1988-03-20,469,oui,splines,"n_knots: 6, alpha: 0.1",1.55,non
+B,W05,2,1988-03-20,469,oui,knn,"n_neighbors: 20, weights: distance",1.98,non
+B,W05,2,1988-03-20,469,oui,svr,"C: 100, epsilon: 0.01, gamma: scale",1.63,non
+B,W05,2,1988-03-20,469,oui,gp,,2.62,non
+B,W05,2,1988-03-20,469,oui,arbre,"max_depth: 5, min_samples_leaf: 5",1.55,non
+B,W05,2,1988-03-20,469,oui,foret,"min_samples_leaf: 1, max_features: 1.0",1.54,oui
+B,W05,2,1988-03-20,469,oui,extra,"min_samples_leaf: 1, max_features: 1.0",1.5,oui
+B,W05,2,1988-03-20,469,oui,gbm,"max_depth: 5, n_estimators: 300",1.49,oui
+B,W05,2,1988-03-20,469,oui,hgb,"max_depth: 8, max_iter: 1000",1.55,non
+B,W05,2,1988-03-20,469,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",1.58,non
+B,W05,3,1988-10-11,843,oui,lineaire,,6.47,non
+B,W05,3,1988-10-11,843,oui,ridge,alpha: 0.1,6.47,non
+B,W05,3,1988-10-11,843,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",6.51,non
+B,W05,3,1988-10-11,843,oui,huber,"epsilon: 1.35, alpha: 0.001",6.53,non
+B,W05,3,1988-10-11,843,oui,poly2,alpha: 0.1,3.67,oui
+B,W05,3,1988-10-11,843,oui,splines,"n_knots: 6, alpha: 0.1",4.02,oui
+B,W05,3,1988-10-11,843,oui,knn,"n_neighbors: 3, weights: uniform",5.14,non
+B,W05,3,1988-10-11,843,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",4.58,non
+B,W05,3,1988-10-11,843,oui,gp,,4.07,non
+B,W05,3,1988-10-11,843,oui,arbre,"max_depth: null, min_samples_leaf: 5",5.7,non
+B,W05,3,1988-10-11,843,oui,foret,"min_samples_leaf: 1, max_features: 0.5",5.02,non
+B,W05,3,1988-10-11,843,oui,extra,"min_samples_leaf: 5, max_features: 1.0",5.15,non
+B,W05,3,1988-10-11,843,oui,gbm,"max_depth: 3, n_estimators: 300",4.52,non
+B,W05,3,1988-10-11,843,oui,hgb,"max_depth: 8, max_iter: 100",4.5,non
+B,W05,3,1988-10-11,843,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.001",3.82,oui
+B,W05,4,1989-03-25,1142,oui,lineaire,,10.15,non
+B,W05,4,1989-03-25,1142,oui,ridge,alpha: 10,9.89,non
+B,W05,4,1989-03-25,1142,oui,elastic,"alpha: 0.1, l1_ratio: 0.8",9.75,non
+B,W05,4,1989-03-25,1142,oui,huber,"epsilon: 1.35, alpha: 1",9.22,non
+B,W05,4,1989-03-25,1142,oui,poly2,alpha: 0.1,4.06,non
+B,W05,4,1989-03-25,1142,oui,splines,"n_knots: 6, alpha: 0.1",3.49,oui
+B,W05,4,1989-03-25,1142,oui,knn,"n_neighbors: 3, weights: distance",4.5,non
+B,W05,4,1989-03-25,1142,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",3.97,non
+B,W05,4,1989-03-25,1142,oui,gp,,4.1,non
+B,W05,4,1989-03-25,1142,oui,arbre,"max_depth: null, min_samples_leaf: 5",4.87,non
+B,W05,4,1989-03-25,1142,oui,foret,"min_samples_leaf: 1, max_features: 0.5",4.32,non
+B,W05,4,1989-03-25,1142,oui,extra,"min_samples_leaf: 1, max_features: 1.0",3.92,oui
+B,W05,4,1989-03-25,1142,oui,gbm,"max_depth: 5, n_estimators: 300",4.6,non
+B,W05,4,1989-03-25,1142,oui,hgb,"max_depth: 8, max_iter: 1000",5.16,non
+B,W05,4,1989-03-25,1142,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",3.51,oui
+B,W05,5,1989-10-12,1505,oui,lineaire,,7.63,non
+B,W05,5,1989-10-12,1505,oui,ridge,alpha: 0.01,7.63,non
+B,W05,5,1989-10-12,1505,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",7.76,non
+B,W05,5,1989-10-12,1505,oui,huber,"epsilon: 1.35, alpha: 0.001",6.72,non
+B,W05,5,1989-10-12,1505,oui,poly2,alpha: 0.1,3.14,non
+B,W05,5,1989-10-12,1505,oui,splines,"n_knots: 10, alpha: 0.1",2.33,oui
+B,W05,5,1989-10-12,1505,oui,knn,"n_neighbors: 20, weights: distance",2.74,non
+B,W05,5,1989-10-12,1505,oui,svr,"C: 100, epsilon: 0.05, gamma: 0.3",2.74,non
+B,W05,5,1989-10-12,1505,oui,gp,,3.44,non
+B,W05,5,1989-10-12,1505,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.36,non
+B,W05,5,1989-10-12,1505,oui,foret,"min_samples_leaf: 1, max_features: 0.5",2.95,non
+B,W05,5,1989-10-12,1505,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.52,oui
+B,W05,5,1989-10-12,1505,oui,gbm,"max_depth: 5, n_estimators: 300",2.76,non
+B,W05,5,1989-10-12,1505,oui,hgb,"max_depth: 8, max_iter: 100",3.76,non
+B,W05,5,1989-10-12,1505,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.53,oui
+B,W05,6,1990-04-29,1885,oui,lineaire,,7.15,non
+B,W05,6,1990-04-29,1885,oui,ridge,alpha: 0.01,7.15,non
+B,W05,6,1990-04-29,1885,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",7.24,non
+B,W05,6,1990-04-29,1885,oui,huber,"epsilon: 1.35, alpha: 0.001",6.23,non
+B,W05,6,1990-04-29,1885,oui,poly2,alpha: 0.1,2.88,non
+B,W05,6,1990-04-29,1885,oui,splines,"n_knots: 10, alpha: 0.1",2.58,non
+B,W05,6,1990-04-29,1885,oui,knn,"n_neighbors: 10, weights: distance",2.71,non
+B,W05,6,1990-04-29,1885,oui,svr,"C: 100, epsilon: 0.05, gamma: 0.3",2.48,oui
+B,W05,6,1990-04-29,1885,oui,gp,,3.09,non
+B,W05,6,1990-04-29,1885,oui,arbre,"max_depth: 8, min_samples_leaf: 5",2.88,non
+B,W05,6,1990-04-29,1885,oui,foret,"min_samples_leaf: 5, max_features: 0.5",2.62,non
+B,W05,6,1990-04-29,1885,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.18,oui
+B,W05,6,1990-04-29,1885,oui,gbm,"max_depth: 3, n_estimators: 300",2.57,non
+B,W05,6,1990-04-29,1885,oui,hgb,"max_depth: 8, max_iter: 1000",3.14,non
+B,W05,6,1990-04-29,1885,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.001",2.23,oui
+B,W05,7,1990-11-15,2271,oui,lineaire,,6.87,non
+B,W05,7,1990-11-15,2271,oui,ridge,alpha: 10,6.31,non
+B,W05,7,1990-11-15,2271,oui,elastic,"alpha: 0.1, l1_ratio: 0.8",5.87,non
+B,W05,7,1990-11-15,2271,oui,huber,"epsilon: 1.35, alpha: 1",6.19,non
+B,W05,7,1990-11-15,2271,oui,poly2,alpha: 1,3.39,non
+B,W05,7,1990-11-15,2271,oui,splines,"n_knots: 10, alpha: 0.1",2.97,non
+B,W05,7,1990-11-15,2271,oui,knn,"n_neighbors: 10, weights: distance",2.86,non
+B,W05,7,1990-11-15,2271,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",2.99,non
+B,W05,7,1990-11-15,2271,oui,gp,,3.8,non
+B,W05,7,1990-11-15,2271,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.09,non
+B,W05,7,1990-11-15,2271,oui,foret,"min_samples_leaf: 1, max_features: 1.0",2.81,non
+B,W05,7,1990-11-15,2271,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.37,oui
+B,W05,7,1990-11-15,2271,oui,gbm,"max_depth: 5, n_estimators: 100",2.68,oui
+B,W05,7,1990-11-15,2271,oui,hgb,"max_depth: 8, max_iter: 1000",2.72,oui
+B,W05,7,1990-11-15,2271,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.74,non
+B,W05,8,1991-03-26,2523,oui,lineaire,,6.06,non
+B,W05,8,1991-03-26,2523,oui,ridge,alpha: 0.01,6.06,non
+B,W05,8,1991-03-26,2523,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",6.07,non
+B,W05,8,1991-03-26,2523,oui,huber,"epsilon: 1.35, alpha: 0.001",5.82,non
+B,W05,8,1991-03-26,2523,oui,poly2,alpha: 0.1,3.67,non
+B,W05,8,1991-03-26,2523,oui,splines,"n_knots: 10, alpha: 0.1",3.61,non
+B,W05,8,1991-03-26,2523,oui,knn,"n_neighbors: 10, weights: distance",2.8,non
+B,W05,8,1991-03-26,2523,oui,svr,"C: 10, epsilon: 0.01, gamma: 0.3",3.07,non
+B,W05,8,1991-03-26,2523,oui,gp,,3.27,non
+B,W05,8,1991-03-26,2523,oui,arbre,"max_depth: 8, min_samples_leaf: 20",3.56,non
+B,W05,8,1991-03-26,2523,oui,foret,"min_samples_leaf: 5, max_features: 1.0",2.72,oui
+B,W05,8,1991-03-26,2523,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.51,oui
+B,W05,8,1991-03-26,2523,oui,gbm,"max_depth: 5, n_estimators: 300",3.12,non
+B,W05,8,1991-03-26,2523,oui,hgb,"max_depth: 8, max_iter: 1000",2.58,oui
+B,W05,8,1991-03-26,2523,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.001",3.13,non
+B,W05,9,1991-10-12,2902,oui,lineaire,,5.61,non
+B,W05,9,1991-10-12,2902,oui,ridge,alpha: 0.01,5.61,non
+B,W05,9,1991-10-12,2902,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",5.72,non
+B,W05,9,1991-10-12,2902,oui,huber,"epsilon: 1.35, alpha: 0.001",5.42,non
+B,W05,9,1991-10-12,2902,oui,poly2,alpha: 0.1,3.2,non
+B,W05,9,1991-10-12,2902,oui,splines,"n_knots: 10, alpha: 0.1",3.2,non
+B,W05,9,1991-10-12,2902,oui,knn,"n_neighbors: 10, weights: distance",2.73,non
+B,W05,9,1991-10-12,2902,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",2.5,oui
+B,W05,9,1991-10-12,2902,oui,gp,,3.12,non
+B,W05,9,1991-10-12,2902,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.06,non
+B,W05,9,1991-10-12,2902,oui,foret,"min_samples_leaf: 1, max_features: 1.0",2.6,non
+B,W05,9,1991-10-12,2902,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.25,oui
+B,W05,9,1991-10-12,2902,oui,gbm,"max_depth: 5, n_estimators: 300",2.72,non
+B,W05,9,1991-10-12,2902,oui,hgb,"max_depth: 8, max_iter: 1000",2.88,non
+B,W05,9,1991-10-12,2902,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.55,oui
+B,W05,10,1992-04-29,3292,oui,lineaire,,5.6,non
+B,W05,10,1992-04-29,3292,oui,ridge,alpha: 10,5.6,non
+B,W05,10,1992-04-29,3292,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",5.61,non
+B,W05,10,1992-04-29,3292,oui,huber,"epsilon: 1.35, alpha: 0.001",5.5,non
+B,W05,10,1992-04-29,3292,oui,poly2,alpha: 0.1,3.28,non
+B,W05,10,1992-04-29,3292,oui,splines,"n_knots: 10, alpha: 0.1",3.57,non
+B,W05,10,1992-04-29,3292,oui,knn,"n_neighbors: 10, weights: distance",2.6,non
+B,W05,10,1992-04-29,3292,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",2.27,oui
+B,W05,10,1992-04-29,3292,oui,gp,,2.96,non
+B,W05,10,1992-04-29,3292,oui,arbre,"max_depth: 8, min_samples_leaf: 20",3.25,non
+B,W05,10,1992-04-29,3292,oui,foret,"min_samples_leaf: 1, max_features: 1.0",2.03,oui
+B,W05,10,1992-04-29,3292,oui,extra,"min_samples_leaf: 1, max_features: 1.0",1.89,oui
+B,W05,10,1992-04-29,3292,oui,gbm,"max_depth: 5, n_estimators: 300",2.63,non
+B,W05,10,1992-04-29,3292,oui,hgb,"max_depth: 8, max_iter: 1000",2.28,non
+B,W05,10,1992-04-29,3292,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.001",2.43,non
+B,W05,11,1992-11-15,3678,oui,lineaire,,7.65,non
+B,W05,11,1992-11-15,3678,oui,ridge,alpha: 10,7.58,non
+B,W05,11,1992-11-15,3678,oui,elastic,"alpha: 0.01, l1_ratio: 0.2",7.55,non
+B,W05,11,1992-11-15,3678,oui,huber,"epsilon: 2.0, alpha: 1",7.54,non
+B,W05,11,1992-11-15,3678,oui,poly2,alpha: 0.1,4.97,non
+B,W05,11,1992-11-15,3678,oui,splines,"n_knots: 10, alpha: 0.1",5.05,non
+B,W05,11,1992-11-15,3678,oui,knn,"n_neighbors: 3, weights: distance",3.19,non
+B,W05,11,1992-11-15,3678,oui,svr,"C: 10, epsilon: 0.01, gamma: 0.3",2.81,non
+B,W05,11,1992-11-15,3678,oui,gp,,3.21,non
+B,W05,11,1992-11-15,3678,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.27,non
+B,W05,11,1992-11-15,3678,oui,foret,"min_samples_leaf: 1, max_features: 0.5",2.69,oui
+B,W05,11,1992-11-15,3678,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.17,oui
+B,W05,11,1992-11-15,3678,oui,gbm,"max_depth: 5, n_estimators: 300",2.94,non
+B,W05,11,1992-11-15,3678,oui,hgb,"max_depth: 8, max_iter: 1000",2.76,non
+B,W05,11,1992-11-15,3678,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.67,oui
+B,W05,12,1993-06-03,4068,oui,lineaire,,9.56,non
+B,W05,12,1993-06-03,4068,oui,ridge,alpha: 1,9.55,non
+B,W05,12,1993-06-03,4068,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",9.55,non
+B,W05,12,1993-06-03,4068,oui,huber,"epsilon: 2.0, alpha: 0.001",9.53,non
+B,W05,12,1993-06-03,4068,oui,poly2,alpha: 1,6.01,non
+B,W05,12,1993-06-03,4068,oui,splines,"n_knots: 10, alpha: 0.1",5.51,non
+B,W05,12,1993-06-03,4068,oui,knn,"n_neighbors: 3, weights: distance",3.95,non
+B,W05,12,1993-06-03,4068,oui,svr,"C: 10, epsilon: 0.01, gamma: scale",3.46,non
+B,W05,12,1993-06-03,4068,oui,gp,,4.13,non
+B,W05,12,1993-06-03,4068,oui,arbre,"max_depth: 8, min_samples_leaf: 5",3.67,non
+B,W05,12,1993-06-03,4068,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.0,oui
+B,W05,12,1993-06-03,4068,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.61,oui
+B,W05,12,1993-06-03,4068,oui,gbm,"max_depth: 5, n_estimators: 300",3.13,non
+B,W05,12,1993-06-03,4068,oui,hgb,"max_depth: 8, max_iter: 1000",3.52,non
+B,W05,12,1993-06-03,4068,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.001",3.12,oui
+B,W05,13,1993-12-20,4316,oui,lineaire,,9.48,non
+B,W05,13,1993-12-20,4316,oui,ridge,alpha: 1,9.48,non
+B,W05,13,1993-12-20,4316,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",9.51,non
+B,W05,13,1993-12-20,4316,oui,huber,"epsilon: 2.0, alpha: 0.001",9.41,non
+B,W05,13,1993-12-20,4316,oui,poly2,alpha: 1,6.56,non
+B,W05,13,1993-12-20,4316,oui,splines,"n_knots: 10, alpha: 0.1",5.86,non
+B,W05,13,1993-12-20,4316,oui,knn,"n_neighbors: 3, weights: distance",4.03,non
+B,W05,13,1993-12-20,4316,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",3.98,non
+B,W05,13,1993-12-20,4316,oui,gp,,4.24,non
+B,W05,13,1993-12-20,4316,oui,arbre,"max_depth: null, min_samples_leaf: 5",4.02,non
+B,W05,13,1993-12-20,4316,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.08,oui
+B,W05,13,1993-12-20,4316,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.78,oui
+B,W05,13,1993-12-20,4316,oui,gbm,"max_depth: 5, n_estimators: 300",3.41,non
+B,W05,13,1993-12-20,4316,oui,hgb,"max_depth: 8, max_iter: 1000",3.44,non
+B,W05,13,1993-12-20,4316,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",3.0,oui
+B,W05,14,1994-09-12,4521,oui,lineaire,,9.68,non
+B,W05,14,1994-09-12,4521,oui,ridge,alpha: 0.01,9.68,non
+B,W05,14,1994-09-12,4521,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",9.71,non
+B,W05,14,1994-09-12,4521,oui,huber,"epsilon: 2.0, alpha: 0.001",9.53,non
+B,W05,14,1994-09-12,4521,oui,poly2,alpha: 1,6.61,non
+B,W05,14,1994-09-12,4521,oui,splines,"n_knots: 10, alpha: 0.1",5.82,non
+B,W05,14,1994-09-12,4521,oui,knn,"n_neighbors: 3, weights: distance",3.9,non
+B,W05,14,1994-09-12,4521,oui,svr,"C: 10, epsilon: 0.01, gamma: 0.3",3.85,non
+B,W05,14,1994-09-12,4521,oui,gp,,4.58,non
+B,W05,14,1994-09-12,4521,oui,arbre,"max_depth: 8, min_samples_leaf: 5",4.38,non
+B,W05,14,1994-09-12,4521,oui,foret,"min_samples_leaf: 1, max_features: 1.0",3.04,oui
+B,W05,14,1994-09-12,4521,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.69,oui
+B,W05,14,1994-09-12,4521,oui,gbm,"max_depth: 5, n_estimators: 300",3.41,non
+B,W05,14,1994-09-12,4521,oui,hgb,"max_depth: 8, max_iter: 1000",3.48,non
+B,W05,14,1994-09-12,4521,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.001",2.84,oui
+A,W01,2,1991-01-07,201,oui,lineaire,,1.81,non
+A,W01,2,1991-01-07,201,oui,ridge,alpha: 100,1.66,non
+A,W01,2,1991-01-07,201,oui,elastic,"alpha: 1, l1_ratio: 0.8",1.59,non
+A,W01,2,1991-01-07,201,oui,huber,"epsilon: 1.35, alpha: 100",1.52,non
+A,W01,2,1991-01-07,201,oui,poly2,alpha: 100,1.44,non
+A,W01,2,1991-01-07,201,oui,splines,"n_knots: 10, alpha: 10",1.27,non
+A,W01,2,1991-01-07,201,oui,knn,"n_neighbors: 40, weights: distance",1.28,non
+A,W01,2,1991-01-07,201,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",1.08,oui
+A,W01,2,1991-01-07,201,oui,gp,,1.55,non
+A,W01,2,1991-01-07,201,oui,arbre,"max_depth: 5, min_samples_leaf: 5",1.3,non
+A,W01,2,1991-01-07,201,oui,foret,"min_samples_leaf: 20, max_features: 0.5",1.08,oui
+A,W01,2,1991-01-07,201,oui,extra,"min_samples_leaf: 1, max_features: 0.5",1.11,oui
+A,W01,2,1991-01-07,201,oui,gbm,"max_depth: 3, n_estimators: 300",1.14,non
+A,W01,2,1991-01-07,201,oui,hgb,"max_depth: 2, max_iter: 1000",1.22,non
+A,W01,2,1991-01-07,201,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.001",1.14,non
+A,W01,3,1991-08-27,412,oui,lineaire,,2.94,non
+A,W01,3,1991-08-27,412,oui,ridge,alpha: 0.01,2.94,non
+A,W01,3,1991-08-27,412,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",3.04,non
+A,W01,3,1991-08-27,412,oui,huber,"epsilon: 1.35, alpha: 0.001",2.75,non
+A,W01,3,1991-08-27,412,oui,poly2,alpha: 0.1,3.01,non
+A,W01,3,1991-08-27,412,oui,splines,"n_knots: 6, alpha: 10",2.67,non
+A,W01,3,1991-08-27,412,oui,knn,"n_neighbors: 3, weights: uniform",2.2,non
+A,W01,3,1991-08-27,412,oui,svr,"C: 100, epsilon: 0.2, gamma: 0.3",1.86,non
+A,W01,3,1991-08-27,412,oui,gp,,2.75,non
+A,W01,3,1991-08-27,412,oui,arbre,"max_depth: 5, min_samples_leaf: 5",1.59,non
+A,W01,3,1991-08-27,412,oui,foret,"min_samples_leaf: 5, max_features: 1.0",1.46,oui
+A,W01,3,1991-08-27,412,oui,extra,"min_samples_leaf: 1, max_features: 1.0",1.51,oui
+A,W01,3,1991-08-27,412,oui,gbm,"max_depth: 2, n_estimators: 300",1.62,non
+A,W01,3,1991-08-27,412,oui,hgb,"max_depth: 8, max_iter: 300",1.65,non
+A,W01,3,1991-08-27,412,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",1.36,oui
+A,W01,4,1991-11-24,495,oui,lineaire,,2.83,non
+A,W01,4,1991-11-24,495,oui,ridge,alpha: 0.01,2.83,non
+A,W01,4,1991-11-24,495,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",2.9,non
+A,W01,4,1991-11-24,495,oui,huber,"epsilon: 1.35, alpha: 0.001",2.78,non
+A,W01,4,1991-11-24,495,oui,poly2,alpha: 0.1,2.53,non
+A,W01,4,1991-11-24,495,oui,splines,"n_knots: 10, alpha: 0.1",1.87,non
+A,W01,4,1991-11-24,495,oui,knn,"n_neighbors: 5, weights: uniform",2.09,non
+A,W01,4,1991-11-24,495,oui,svr,"C: 100, epsilon: 0.2, gamma: 0.3",2.01,non
+A,W01,4,1991-11-24,495,oui,gp,,2.29,non
+A,W01,4,1991-11-24,495,oui,arbre,"max_depth: null, min_samples_leaf: 5",1.86,non
+A,W01,4,1991-11-24,495,oui,foret,"min_samples_leaf: 5, max_features: 1.0",1.82,oui
+A,W01,4,1991-11-24,495,oui,extra,"min_samples_leaf: 1, max_features: 0.5",1.96,non
+A,W01,4,1991-11-24,495,oui,gbm,"max_depth: 5, n_estimators: 100",1.84,non
+A,W01,4,1991-11-24,495,oui,hgb,"max_depth: 8, max_iter: 100",1.77,oui
+A,W01,4,1991-11-24,495,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.001",1.68,oui
+A,W01,5,1992-06-11,685,oui,lineaire,,3.55,non
+A,W01,5,1992-06-11,685,oui,ridge,alpha: 1000,3.37,non
+A,W01,5,1992-06-11,685,oui,elastic,"alpha: 1, l1_ratio: 0.2",3.41,non
+A,W01,5,1992-06-11,685,oui,huber,"epsilon: 1.35, alpha: 0.001",3.16,non
+A,W01,5,1992-06-11,685,oui,poly2,alpha: 0.1,3.57,non
+A,W01,5,1992-06-11,685,oui,splines,"n_knots: 4, alpha: 0.1",3.54,non
+A,W01,5,1992-06-11,685,oui,knn,"n_neighbors: 10, weights: uniform",3.19,non
+A,W01,5,1992-06-11,685,oui,svr,"C: 100, epsilon: 0.2, gamma: 0.3",3.06,non
+A,W01,5,1992-06-11,685,oui,gp,,2.72,oui
+A,W01,5,1992-06-11,685,oui,arbre,"max_depth: 5, min_samples_leaf: 5",3.21,non
+A,W01,5,1992-06-11,685,oui,foret,"min_samples_leaf: 5, max_features: 0.5",3.11,non
+A,W01,5,1992-06-11,685,oui,extra,"min_samples_leaf: 5, max_features: 1.0",3.12,non
+A,W01,5,1992-06-11,685,oui,gbm,"max_depth: 2, n_estimators: 100",2.94,oui
+A,W01,5,1992-06-11,685,oui,hgb,"max_depth: 4, max_iter: 100",3.12,non
+A,W01,5,1992-06-11,685,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",2.53,oui
+A,W01,6,1992-12-14,857,oui,lineaire,,3.77,non
+A,W01,6,1992-12-14,857,oui,ridge,alpha: 1000,3.6,non
+A,W01,6,1992-12-14,857,oui,elastic,"alpha: 1, l1_ratio: 0.2",3.61,non
+A,W01,6,1992-12-14,857,oui,huber,"epsilon: 1.35, alpha: 0.001",3.43,non
+A,W01,6,1992-12-14,857,oui,poly2,alpha: 1000,3.76,non
+A,W01,6,1992-12-14,857,oui,splines,"n_knots: 10, alpha: 10",3.69,non
+A,W01,6,1992-12-14,857,oui,knn,"n_neighbors: 10, weights: uniform",3.26,oui
+A,W01,6,1992-12-14,857,oui,svr,"C: 100, epsilon: 0.05, gamma: 0.3",3.04,oui
+A,W01,6,1992-12-14,857,oui,gp,,3.94,non
+A,W01,6,1992-12-14,857,oui,arbre,"max_depth: 5, min_samples_leaf: 5",3.42,non
+A,W01,6,1992-12-14,857,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.39,non
+A,W01,6,1992-12-14,857,oui,extra,"min_samples_leaf: 5, max_features: 1.0",3.41,non
+A,W01,6,1992-12-14,857,oui,gbm,"max_depth: 2, n_estimators: 100",2.96,oui
+A,W01,6,1992-12-14,857,oui,hgb,"max_depth: 4, max_iter: 1000",3.5,non
+A,W01,6,1992-12-14,857,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",4.42,non
+A,W01,7,1993-05-03,983,oui,lineaire,,8.85,non
+A,W01,7,1993-05-03,983,oui,ridge,alpha: 0.01,8.85,non
+A,W01,7,1993-05-03,983,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",8.92,non
+A,W01,7,1993-05-03,983,oui,huber,"epsilon: 1.35, alpha: 0.001",8.67,non
+A,W01,7,1993-05-03,983,oui,poly2,alpha: 100,5.36,oui
+A,W01,7,1993-05-03,983,oui,splines,"n_knots: 6, alpha: 0.1",6.14,non
+A,W01,7,1993-05-03,983,oui,knn,"n_neighbors: 3, weights: uniform",5.08,oui
+A,W01,7,1993-05-03,983,oui,svr,"C: 100, epsilon: 0.01, gamma: 0.3",5.94,non
+A,W01,7,1993-05-03,983,oui,gp,,9.05,non
+A,W01,7,1993-05-03,983,oui,arbre,"max_depth: 5, min_samples_leaf: 5",6.6,non
+A,W01,7,1993-05-03,983,oui,foret,"min_samples_leaf: 1, max_features: 1.0",6.15,non
+A,W01,7,1993-05-03,983,oui,extra,"min_samples_leaf: 1, max_features: 0.5",7.23,non
+A,W01,7,1993-05-03,983,oui,gbm,"max_depth: 5, n_estimators: 300",6.39,non
+A,W01,7,1993-05-03,983,oui,hgb,"max_depth: 8, max_iter: 1000",5.93,non
+A,W01,7,1993-05-03,983,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",4.58,oui
+C,W04,2,1988-07-03,32,non,lineaire,,,oui
+C,W04,2,1988-07-03,32,non,ridge,alpha: 0.01,,oui
+C,W04,2,1988-07-03,32,non,elastic,"alpha: 0.01, l1_ratio: 0.2",,oui
+C,W04,2,1988-07-03,32,non,huber,"epsilon: 1.35, alpha: 0.001",,oui
+C,W04,2,1988-07-03,32,non,poly2,alpha: 0.1,,oui
+C,W04,2,1988-07-03,32,non,splines,"n_knots: 4, alpha: 0.1",,oui
+C,W04,2,1988-07-03,32,non,knn,"n_neighbors: 3, weights: uniform",,oui
+C,W04,2,1988-07-03,32,non,svr,"C: 1, epsilon: 0.01, gamma: scale",,oui
+C,W04,2,1988-07-03,32,non,gp,,,oui
+C,W04,2,1988-07-03,32,non,arbre,"max_depth: 3, min_samples_leaf: 5",,oui
+C,W04,2,1988-07-03,32,non,foret,"min_samples_leaf: 1, max_features: 0.5",,oui
+C,W04,2,1988-07-03,32,non,extra,"min_samples_leaf: 1, max_features: 0.5",,oui
+C,W04,2,1988-07-03,32,non,gbm,"max_depth: 2, n_estimators: 100",,oui
+C,W04,2,1988-07-03,32,non,hgb,"max_depth: 2, max_iter: 100",,oui
+C,W04,2,1988-07-03,32,non,mlp,"hidden_layer_sizes: [16], alpha: 0.001",,oui
+C,W04,3,1988-11-25,159,oui,lineaire,,41.19,non
+C,W04,3,1988-11-25,159,oui,ridge,alpha: 1000,4.42,non
+C,W04,3,1988-11-25,159,oui,elastic,"alpha: 1, l1_ratio: 0.2",30.0,non
+C,W04,3,1988-11-25,159,oui,huber,"epsilon: 1.35, alpha: 100",5.51,non
+C,W04,3,1988-11-25,159,oui,poly2,alpha: 0.1,3.82,oui
+C,W04,3,1988-11-25,159,oui,splines,"n_knots: 4, alpha: 1",5.77,non
+C,W04,3,1988-11-25,159,oui,knn,"n_neighbors: 40, weights: uniform",16.39,non
+C,W04,3,1988-11-25,159,oui,svr,"C: 10, epsilon: 0.2, gamma: scale",26.04,non
+C,W04,3,1988-11-25,159,oui,gp,,3.75,oui
+C,W04,3,1988-11-25,159,oui,arbre,"max_depth: 3, min_samples_leaf: 50",12.06,non
+C,W04,3,1988-11-25,159,oui,foret,"min_samples_leaf: 20, max_features: 0.5",9.66,non
+C,W04,3,1988-11-25,159,oui,extra,"min_samples_leaf: 20, max_features: 0.5",3.38,oui
+C,W04,3,1988-11-25,159,oui,gbm,"max_depth: 2, n_estimators: 300",7.97,non
+C,W04,3,1988-11-25,159,oui,hgb,"max_depth: 4, max_iter: 100",10.97,non
+C,W04,3,1988-11-25,159,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",4.37,non
+C,W04,4,1989-07-09,349,oui,lineaire,,6.56,non
+C,W04,4,1989-07-09,349,oui,ridge,alpha: 0.1,5.12,non
+C,W04,4,1989-07-09,349,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",5.65,non
+C,W04,4,1989-07-09,349,oui,huber,"epsilon: 1.35, alpha: 100",6.07,non
+C,W04,4,1989-07-09,349,oui,poly2,alpha: 0.1,1.63,oui
+C,W04,4,1989-07-09,349,oui,splines,"n_knots: 6, alpha: 1",2.4,non
+C,W04,4,1989-07-09,349,oui,knn,"n_neighbors: 3, weights: distance",2.43,non
+C,W04,4,1989-07-09,349,oui,svr,"C: 10, epsilon: 0.05, gamma: scale",6.3,non
+C,W04,4,1989-07-09,349,oui,gp,,1.55,oui
+C,W04,4,1989-07-09,349,oui,arbre,"max_depth: 8, min_samples_leaf: 20",2.96,non
+C,W04,4,1989-07-09,349,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.82,non
+C,W04,4,1989-07-09,349,oui,extra,"min_samples_leaf: 1, max_features: 1.0",1.94,non
+C,W04,4,1989-07-09,349,oui,gbm,"max_depth: 5, n_estimators: 300",2.87,non
+C,W04,4,1989-07-09,349,oui,hgb,"max_depth: 4, max_iter: 1000",2.74,non
+C,W04,4,1989-07-09,349,oui,mlp,"hidden_layer_sizes: [16], alpha: 1",1.74,oui
+C,W04,5,1989-11-30,486,oui,lineaire,,22.49,non
+C,W04,5,1989-11-30,486,oui,ridge,alpha: 100,6.77,non
+C,W04,5,1989-11-30,486,oui,elastic,"alpha: 1, l1_ratio: 0.2",5.72,non
+C,W04,5,1989-11-30,486,oui,huber,"epsilon: 1.35, alpha: 100",9.26,non
+C,W04,5,1989-11-30,486,oui,poly2,alpha: 1000,5.33,non
+C,W04,5,1989-11-30,486,oui,splines,"n_knots: 4, alpha: 0.1",3.53,non
+C,W04,5,1989-11-30,486,oui,knn,"n_neighbors: 20, weights: distance",3.13,non
+C,W04,5,1989-11-30,486,oui,svr,"C: 10, epsilon: 0.05, gamma: scale",6.43,non
+C,W04,5,1989-11-30,486,oui,gp,,2.97,oui
+C,W04,5,1989-11-30,486,oui,arbre,"max_depth: null, min_samples_leaf: 5",4.38,non
+C,W04,5,1989-11-30,486,oui,foret,"min_samples_leaf: 1, max_features: 0.5",5.98,non
+C,W04,5,1989-11-30,486,oui,extra,"min_samples_leaf: 1, max_features: 0.5",4.6,non
+C,W04,5,1989-11-30,486,oui,gbm,"max_depth: 5, n_estimators: 100",7.44,non
+C,W04,5,1989-11-30,486,oui,hgb,"max_depth: 2, max_iter: 1000",2.65,oui
+C,W04,5,1989-11-30,486,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",2.64,oui
+C,W04,6,1990-06-18,677,oui,lineaire,,18.95,non
+C,W04,6,1990-06-18,677,oui,ridge,alpha: 100,9.22,non
+C,W04,6,1990-06-18,677,oui,elastic,"alpha: 1, l1_ratio: 0.8",9.0,non
+C,W04,6,1990-06-18,677,oui,huber,"epsilon: 1.35, alpha: 1",11.98,non
+C,W04,6,1990-06-18,677,oui,poly2,alpha: 10,6.78,non
+C,W04,6,1990-06-18,677,oui,splines,"n_knots: 10, alpha: 1",8.07,non
+C,W04,6,1990-06-18,677,oui,knn,"n_neighbors: 3, weights: distance",4.58,non
+C,W04,6,1990-06-18,677,oui,svr,"C: 10, epsilon: 0.05, gamma: scale",4.49,oui
+C,W04,6,1990-06-18,677,oui,gp,,4.28,oui
+C,W04,6,1990-06-18,677,oui,arbre,"max_depth: null, min_samples_leaf: 5",5.31,non
+C,W04,6,1990-06-18,677,oui,foret,"min_samples_leaf: 1, max_features: 0.5",4.92,non
+C,W04,6,1990-06-18,677,oui,extra,"min_samples_leaf: 1, max_features: 1.0",4.74,non
+C,W04,6,1990-06-18,677,oui,gbm,"max_depth: 2, n_estimators: 300",6.54,non
+C,W04,6,1990-06-18,677,oui,hgb,"max_depth: 2, max_iter: 1000",5.91,non
+C,W04,6,1990-06-18,677,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",4.15,oui
+C,W04,7,1991-01-04,870,oui,lineaire,,15.83,non
+C,W04,7,1991-01-04,870,oui,ridge,alpha: 100,9.16,non
+C,W04,7,1991-01-04,870,oui,elastic,"alpha: 1, l1_ratio: 0.8",8.88,non
+C,W04,7,1991-01-04,870,oui,huber,"epsilon: 1.35, alpha: 1",12.07,non
+C,W04,7,1991-01-04,870,oui,poly2,alpha: 10,7.14,non
+C,W04,7,1991-01-04,870,oui,splines,"n_knots: 10, alpha: 1",4.94,non
+C,W04,7,1991-01-04,870,oui,knn,"n_neighbors: 20, weights: distance",5.53,non
+C,W04,7,1991-01-04,870,oui,svr,"C: 10, epsilon: 0.05, gamma: scale",5.24,non
+C,W04,7,1991-01-04,870,oui,gp,,8.17,non
+C,W04,7,1991-01-04,870,oui,arbre,"max_depth: 5, min_samples_leaf: 50",8.74,non
+C,W04,7,1991-01-04,870,oui,foret,"min_samples_leaf: 1, max_features: 0.5",3.94,oui
+C,W04,7,1991-01-04,870,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.35,oui
+C,W04,7,1991-01-04,870,oui,gbm,"max_depth: 2, n_estimators: 100",6.02,non
+C,W04,7,1991-01-04,870,oui,hgb,"max_depth: 8, max_iter: 1000",4.42,non
+C,W04,7,1991-01-04,870,oui,mlp,"hidden_layer_sizes: [16], alpha: 0.1",3.54,oui
+C,W04,8,1991-05-18,992,oui,lineaire,,13.97,non
+C,W04,8,1991-05-18,992,oui,ridge,alpha: 100,9.43,non
+C,W04,8,1991-05-18,992,oui,elastic,"alpha: 1, l1_ratio: 0.8",9.34,non
+C,W04,8,1991-05-18,992,oui,huber,"epsilon: 1.35, alpha: 100",10.85,non
+C,W04,8,1991-05-18,992,oui,poly2,alpha: 1000,5.91,non
+C,W04,8,1991-05-18,992,oui,splines,"n_knots: 10, alpha: 10",4.91,non
+C,W04,8,1991-05-18,992,oui,knn,"n_neighbors: 20, weights: distance",5.2,non
+C,W04,8,1991-05-18,992,oui,svr,"C: 1, epsilon: 0.01, gamma: scale",6.17,non
+C,W04,8,1991-05-18,992,oui,gp,,11.48,non
+C,W04,8,1991-05-18,992,oui,arbre,"max_depth: 8, min_samples_leaf: 50",5.55,non
+C,W04,8,1991-05-18,992,oui,foret,"min_samples_leaf: 5, max_features: 0.5",3.69,oui
+C,W04,8,1991-05-18,992,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.3,oui
+C,W04,8,1991-05-18,992,oui,gbm,"max_depth: 5, n_estimators: 300",5.86,non
+C,W04,8,1991-05-18,992,oui,hgb,"max_depth: 4, max_iter: 100",3.11,oui
+C,W04,8,1991-05-18,992,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",3.71,non
+C,W04,9,1991-09-01,1087,oui,lineaire,,13.36,non
+C,W04,9,1991-09-01,1087,oui,ridge,alpha: 100,8.97,non
+C,W04,9,1991-09-01,1087,oui,elastic,"alpha: 1, l1_ratio: 0.8",8.96,non
+C,W04,9,1991-09-01,1087,oui,huber,"epsilon: 1.35, alpha: 1",10.76,non
+C,W04,9,1991-09-01,1087,oui,poly2,alpha: 1000,6.76,non
+C,W04,9,1991-09-01,1087,oui,splines,"n_knots: 10, alpha: 10",6.21,non
+C,W04,9,1991-09-01,1087,oui,knn,"n_neighbors: 5, weights: distance",5.94,non
+C,W04,9,1991-09-01,1087,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",4.77,non
+C,W04,9,1991-09-01,1087,oui,gp,,6.78,non
+C,W04,9,1991-09-01,1087,oui,arbre,"max_depth: null, min_samples_leaf: 5",6.83,non
+C,W04,9,1991-09-01,1087,oui,foret,"min_samples_leaf: 20, max_features: 0.5",3.87,oui
+C,W04,9,1991-09-01,1087,oui,extra,"min_samples_leaf: 1, max_features: 1.0",2.63,oui
+C,W04,9,1991-09-01,1087,oui,gbm,"max_depth: 5, n_estimators: 100",3.4,oui
+C,W04,9,1991-09-01,1087,oui,hgb,"max_depth: 2, max_iter: 300",4.33,non
+C,W04,9,1991-09-01,1087,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",5.46,non
+C,W04,10,1992-03-19,1285,oui,lineaire,,11.84,non
+C,W04,10,1992-03-19,1285,oui,ridge,alpha: 100,8.71,non
+C,W04,10,1992-03-19,1285,oui,elastic,"alpha: 0.1, l1_ratio: 0.2",8.63,non
+C,W04,10,1992-03-19,1285,oui,huber,"epsilon: 1.35, alpha: 1",8.18,non
+C,W04,10,1992-03-19,1285,oui,poly2,alpha: 1,7.0,non
+C,W04,10,1992-03-19,1285,oui,splines,"n_knots: 6, alpha: 10",6.41,non
+C,W04,10,1992-03-19,1285,oui,knn,"n_neighbors: 5, weights: uniform",7.79,non
+C,W04,10,1992-03-19,1285,oui,svr,"C: 100, epsilon: 0.05, gamma: scale",5.97,non
+C,W04,10,1992-03-19,1285,oui,gp,,7.8,non
+C,W04,10,1992-03-19,1285,oui,arbre,"max_depth: null, min_samples_leaf: 5",8.83,non
+C,W04,10,1992-03-19,1285,oui,foret,"min_samples_leaf: 1, max_features: 0.5",5.91,oui
+C,W04,10,1992-03-19,1285,oui,extra,"min_samples_leaf: 5, max_features: 1.0",3.99,oui
+C,W04,10,1992-03-19,1285,oui,gbm,"max_depth: 2, n_estimators: 100",5.83,oui
+C,W04,10,1992-03-19,1285,oui,hgb,"max_depth: 2, max_iter: 100",6.97,non
+C,W04,10,1992-03-19,1285,oui,mlp,"hidden_layer_sizes: [16], alpha: 1",7.16,non
+C,W04,11,1992-10-05,1484,oui,lineaire,,10.42,non
+C,W04,11,1992-10-05,1484,oui,ridge,alpha: 100,8.2,non
+C,W04,11,1992-10-05,1484,oui,elastic,"alpha: 1, l1_ratio: 0.8",8.03,non
+C,W04,11,1992-10-05,1484,oui,huber,"epsilon: 1.35, alpha: 1",6.7,non
+C,W04,11,1992-10-05,1484,oui,poly2,alpha: 1,6.11,non
+C,W04,11,1992-10-05,1484,oui,splines,"n_knots: 10, alpha: 10",8.64,non
+C,W04,11,1992-10-05,1484,oui,knn,"n_neighbors: 3, weights: uniform",6.56,non
+C,W04,11,1992-10-05,1484,oui,svr,"C: 100, epsilon: 0.01, gamma: scale",4.9,oui
+C,W04,11,1992-10-05,1484,oui,gp,,6.92,non
+C,W04,11,1992-10-05,1484,oui,arbre,"max_depth: 8, min_samples_leaf: 5",5.86,non
+C,W04,11,1992-10-05,1484,oui,foret,"min_samples_leaf: 1, max_features: 0.5",4.09,oui
+C,W04,11,1992-10-05,1484,oui,extra,"min_samples_leaf: 1, max_features: 0.5",3.87,oui
+C,W04,11,1992-10-05,1484,oui,gbm,"max_depth: 3, n_estimators: 300",5.04,non
+C,W04,11,1992-10-05,1484,oui,hgb,"max_depth: 8, max_iter: 100",5.1,non
+C,W04,11,1992-10-05,1484,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",4.95,non
+C,W04,12,1993-06-06,1718,oui,lineaire,,10.3,non
+C,W04,12,1993-06-06,1718,oui,ridge,alpha: 100,8.81,non
+C,W04,12,1993-06-06,1718,oui,elastic,"alpha: 0.1, l1_ratio: 0.2",8.79,non
+C,W04,12,1993-06-06,1718,oui,huber,"epsilon: 1.35, alpha: 1",6.95,non
+C,W04,12,1993-06-06,1718,oui,poly2,alpha: 0.1,5.79,non
+C,W04,12,1993-06-06,1718,oui,splines,"n_knots: 10, alpha: 1",6.76,non
+C,W04,12,1993-06-06,1718,oui,knn,"n_neighbors: 5, weights: uniform",5.71,non
+C,W04,12,1993-06-06,1718,oui,svr,"C: 1, epsilon: 0.01, gamma: 0.3",4.8,non
+C,W04,12,1993-06-06,1718,oui,gp,,10.33,non
+C,W04,12,1993-06-06,1718,oui,arbre,"max_depth: 3, min_samples_leaf: 50",8.22,non
+C,W04,12,1993-06-06,1718,oui,foret,"min_samples_leaf: 1, max_features: 0.5",4.48,oui
+C,W04,12,1993-06-06,1718,oui,extra,"min_samples_leaf: 1, max_features: 0.5",3.22,oui
+C,W04,12,1993-06-06,1718,oui,gbm,"max_depth: 2, n_estimators: 300",4.71,non
+C,W04,12,1993-06-06,1718,oui,hgb,"max_depth: 2, max_iter: 100",6.29,non
+C,W04,12,1993-06-06,1718,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",4.33,oui
+C,W04,13,1993-12-23,1915,oui,lineaire,,9.68,non
+C,W04,13,1993-12-23,1915,oui,ridge,alpha: 0.1,9.68,non
+C,W04,13,1993-12-23,1915,oui,elastic,"alpha: 0.1, l1_ratio: 0.8",9.57,non
+C,W04,13,1993-12-23,1915,oui,huber,"epsilon: 1.35, alpha: 1",7.78,non
+C,W04,13,1993-12-23,1915,oui,poly2,alpha: 0.1,8.52,non
+C,W04,13,1993-12-23,1915,oui,splines,"n_knots: 10, alpha: 0.1",8.4,non
+C,W04,13,1993-12-23,1915,oui,knn,"n_neighbors: 5, weights: distance",6.67,non
+C,W04,13,1993-12-23,1915,oui,svr,"C: 1, epsilon: 0.01, gamma: 0.3",5.74,oui
+C,W04,13,1993-12-23,1915,oui,gp,,9.97,non
+C,W04,13,1993-12-23,1915,oui,arbre,"max_depth: 5, min_samples_leaf: 5",9.41,non
+C,W04,13,1993-12-23,1915,oui,foret,"min_samples_leaf: 1, max_features: 0.5",5.29,oui
+C,W04,13,1993-12-23,1915,oui,extra,"min_samples_leaf: 1, max_features: 0.5",4.26,oui
+C,W04,13,1993-12-23,1915,oui,gbm,"max_depth: 3, n_estimators: 300",6.02,non
+C,W04,13,1993-12-23,1915,oui,hgb,"max_depth: 4, max_iter: 1000",8.26,non
+C,W04,13,1993-12-23,1915,oui,mlp,"hidden_layer_sizes: [16], alpha: 1",6.24,non
+C,W04,14,1994-07-11,2112,oui,lineaire,,10.82,non
+C,W04,14,1994-07-11,2112,oui,ridge,alpha: 0.01,10.82,non
+C,W04,14,1994-07-11,2112,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",11.17,non
+C,W04,14,1994-07-11,2112,oui,huber,"epsilon: 1.35, alpha: 1",10.96,non
+C,W04,14,1994-07-11,2112,oui,poly2,alpha: 100,9.79,non
+C,W04,14,1994-07-11,2112,oui,splines,"n_knots: 6, alpha: 0.1",8.9,non
+C,W04,14,1994-07-11,2112,oui,knn,"n_neighbors: 5, weights: uniform",6.52,non
+C,W04,14,1994-07-11,2112,oui,svr,"C: 1, epsilon: 0.01, gamma: 0.3",6.08,non
+C,W04,14,1994-07-11,2112,oui,gp,,11.96,non
+C,W04,14,1994-07-11,2112,oui,arbre,"max_depth: 8, min_samples_leaf: 5",9.07,non
+C,W04,14,1994-07-11,2112,oui,foret,"min_samples_leaf: 1, max_features: 0.5",5.04,oui
+C,W04,14,1994-07-11,2112,oui,extra,"min_samples_leaf: 1, max_features: 0.5",4.09,oui
+C,W04,14,1994-07-11,2112,oui,gbm,"max_depth: 5, n_estimators: 300",5.33,oui
+C,W04,14,1994-07-11,2112,oui,hgb,"max_depth: 4, max_iter: 100",6.37,non
+C,W04,14,1994-07-11,2112,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",5.95,non
+C,W04,15,1994-10-29,2198,oui,lineaire,,12.13,non
+C,W04,15,1994-10-29,2198,oui,ridge,alpha: 0.1,12.13,non
+C,W04,15,1994-10-29,2198,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",12.42,non
+C,W04,15,1994-10-29,2198,oui,huber,"epsilon: 1.35, alpha: 1",11.62,non
+C,W04,15,1994-10-29,2198,oui,poly2,alpha: 100,10.79,non
+C,W04,15,1994-10-29,2198,oui,splines,"n_knots: 4, alpha: 1",9.34,non
+C,W04,15,1994-10-29,2198,oui,knn,"n_neighbors: 20, weights: distance",9.02,non
+C,W04,15,1994-10-29,2198,oui,svr,"C: 1, epsilon: 0.01, gamma: 0.3",7.94,non
+C,W04,15,1994-10-29,2198,oui,gp,,12.02,non
+C,W04,15,1994-10-29,2198,oui,arbre,"max_depth: null, min_samples_leaf: 5",10.49,non
+C,W04,15,1994-10-29,2198,oui,foret,"min_samples_leaf: 1, max_features: 0.5",6.6,oui
+C,W04,15,1994-10-29,2198,oui,extra,"min_samples_leaf: 1, max_features: 0.5",6.11,oui
+C,W04,15,1994-10-29,2198,oui,gbm,"max_depth: 3, n_estimators: 300",6.97,oui
+C,W04,15,1994-10-29,2198,oui,hgb,"max_depth: 4, max_iter: 100",7.89,non
+C,W04,15,1994-10-29,2198,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 0.1",7.31,non
+C,W04,16,1995-05-17,2388,oui,lineaire,,11.1,non
+C,W04,16,1995-05-17,2388,oui,ridge,alpha: 10,10.75,non
+C,W04,16,1995-05-17,2388,oui,elastic,"alpha: 0.01, l1_ratio: 0.8",10.42,non
+C,W04,16,1995-05-17,2388,oui,huber,"epsilon: 1.35, alpha: 1",10.3,non
+C,W04,16,1995-05-17,2388,oui,poly2,alpha: 100,11.03,non
+C,W04,16,1995-05-17,2388,oui,splines,"n_knots: 4, alpha: 0.1",10.31,non
+C,W04,16,1995-05-17,2388,oui,knn,"n_neighbors: 5, weights: distance",8.96,non
+C,W04,16,1995-05-17,2388,oui,svr,"C: 1, epsilon: 0.01, gamma: 0.3",8.24,non
+C,W04,16,1995-05-17,2388,oui,gp,,9.85,non
+C,W04,16,1995-05-17,2388,oui,arbre,"max_depth: 8, min_samples_leaf: 5",10.73,non
+C,W04,16,1995-05-17,2388,oui,foret,"min_samples_leaf: 1, max_features: 0.5",6.5,oui
+C,W04,16,1995-05-17,2388,oui,extra,"min_samples_leaf: 1, max_features: 0.5",6.35,oui
+C,W04,16,1995-05-17,2388,oui,gbm,"max_depth: 5, n_estimators: 100",7.02,oui
+C,W04,16,1995-05-17,2388,oui,hgb,"max_depth: 4, max_iter: 100",8.7,non
+C,W04,16,1995-05-17,2388,oui,mlp,"hidden_layer_sizes: [32, 16], alpha: 1",7.46,non

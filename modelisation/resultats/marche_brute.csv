@@ -1,0 +1,477 @@
+groupe,modele,nom,population,journees,dont_propres,mae,mediane,r2
+A,lineaire,Régression linéaire,propres,932,932,23.229,7.326,0.77
+A,lineaire,Régression linéaire,temps réel,936,929,23.878,7.337,0.725
+A,lineaire,Régression linéaire,en marche,969,932,24.048,7.8,0.727
+A,lineaire,Régression linéaire,tout,972,932,24.185,7.814,0.727
+A,lineaire,Régression linéaire,E2,3,0,68.44,48.259,
+A,lineaire,Régression linéaire,E5,3,0,48.875,53.808,
+A,lineaire,Régression linéaire,E6,6,0,12.486,12.318,0.989
+A,lineaire,Régression linéaire,E7,26,0,25.353,20.194,0.712
+A,lineaire,Régression linéaire,E8,1,0,49.937,49.937,
+A,lineaire,Régression linéaire,E9,1,0,721.848,721.848,
+A,ridge,Ridge,propres,932,932,23.032,7.107,0.771
+A,ridge,Ridge,temps réel,936,929,23.68,7.139,0.726
+A,ridge,Ridge,en marche,969,932,23.832,7.45,0.728
+A,ridge,Ridge,tout,972,932,23.967,7.526,0.728
+A,ridge,Ridge,E2,3,0,67.444,46.766,
+A,ridge,Ridge,E5,3,0,48.874,53.808,
+A,ridge,Ridge,E6,6,0,12.082,11.392,0.989
+A,ridge,Ridge,E7,26,0,24.603,20.19,0.736
+A,ridge,Ridge,E8,1,0,46.658,46.658,
+A,ridge,Ridge,E9,1,0,721.852,721.852,
+A,elastic,Elastic Net,propres,932,932,22.087,4.185,0.768
+A,elastic,Elastic Net,temps réel,936,929,22.722,4.185,0.723
+A,elastic,Elastic Net,en marche,969,932,22.641,4.334,0.727
+A,elastic,Elastic Net,tout,972,932,22.741,4.402,0.728
+A,elastic,Elastic Net,E2,3,0,54.918,29.492,
+A,elastic,Elastic Net,E5,3,0,48.807,53.767,
+A,elastic,Elastic Net,E6,6,0,7.808,2.172,0.992
+A,elastic,Elastic Net,E7,26,0,16.346,14.733,0.886
+A,elastic,Elastic Net,E8,1,0,12.15,12.15,
+A,elastic,Elastic Net,E9,1,0,724.034,724.034,
+A,huber,Huber (robuste),propres,932,932,19.542,3.823,0.793
+A,huber,Huber (robuste),temps réel,936,929,20.246,3.832,0.745
+A,huber,Huber (robuste),en marche,969,932,20.268,4.069,0.749
+A,huber,Huber (robuste),tout,972,932,20.363,4.081,0.75
+A,huber,Huber (robuste),E2,3,0,50.983,33.068,
+A,huber,Huber (robuste),E5,3,0,52.048,61.068,
+A,huber,Huber (robuste),E6,6,0,9.854,5.965,0.991
+A,huber,Huber (robuste),E7,26,0,18.074,16.14,0.888
+A,huber,Huber (robuste),E8,1,0,20.396,20.396,
+A,huber,Huber (robuste),E9,1,0,720.683,720.683,
+A,poly2,"Polynomiale, degré 2",propres,932,932,22.159,5.479,0.662
+A,poly2,"Polynomiale, degré 2",temps réel,936,929,23.09,5.479,0.599
+A,poly2,"Polynomiale, degré 2",en marche,969,932,23.709,5.704,0.598
+A,poly2,"Polynomiale, degré 2",tout,972,932,23.891,5.718,0.599
+A,poly2,"Polynomiale, degré 2",E2,3,0,82.588,65.502,
+A,poly2,"Polynomiale, degré 2",E5,3,0,34.623,39.412,
+A,poly2,"Polynomiale, degré 2",E6,6,0,66.664,26.345,0.378
+A,poly2,"Polynomiale, degré 2",E7,26,0,37.12,28.236,0.427
+A,poly2,"Polynomiale, degré 2",E8,1,0,17.942,17.942,
+A,poly2,"Polynomiale, degré 2",E9,1,0,835.69,835.69,
+A,splines,Splines additives,propres,932,932,14.97,6.549,0.884
+A,splines,Splines additives,temps réel,936,929,15.842,6.628,0.821
+A,splines,Splines additives,en marche,969,932,15.663,6.627,0.825
+A,splines,Splines additives,tout,972,932,15.964,6.635,0.822
+A,splines,Splines additives,E2,3,0,113.358,108.836,
+A,splines,Splines additives,E5,3,0,46.674,56.689,
+A,splines,Splines additives,E6,6,0,12.714,1.749,0.975
+A,splines,Splines additives,E7,26,0,10.013,7.005,0.959
+A,splines,Splines additives,E8,1,0,11.159,11.159,
+A,splines,Splines additives,E9,1,0,736.96,736.96,
+A,knn,k plus proches voisins,propres,932,932,23.989,6.133,0.714
+A,knn,k plus proches voisins,temps réel,936,929,24.767,6.133,0.67
+A,knn,k plus proches voisins,en marche,969,932,24.389,6.333,0.678
+A,knn,k plus proches voisins,tout,972,932,24.482,6.333,0.679
+A,knn,k plus proches voisins,E2,3,0,54.274,25.863,
+A,knn,k plus proches voisins,E5,3,0,46.413,55.37,
+A,knn,k plus proches voisins,E6,6,0,11.575,7.783,0.983
+A,knn,k plus proches voisins,E7,26,0,12.348,6.652,0.912
+A,knn,k plus proches voisins,E8,1,0,6.387,6.387,
+A,knn,k plus proches voisins,E9,1,0,739.567,739.567,
+A,svr,"SVR, noyau RBF",propres,932,932,26.383,13.846,0.706
+A,svr,"SVR, noyau RBF",temps réel,936,929,27.2,13.846,0.658
+A,svr,"SVR, noyau RBF",en marche,969,932,26.742,13.588,0.666
+A,svr,"SVR, noyau RBF",tout,972,932,26.792,13.611,0.668
+A,svr,"SVR, noyau RBF",E2,3,0,42.802,21.724,
+A,svr,"SVR, noyau RBF",E5,3,0,46.925,64.059,
+A,svr,"SVR, noyau RBF",E6,6,0,19.638,16.113,0.958
+A,svr,"SVR, noyau RBF",E7,26,0,11.706,6.669,0.93
+A,svr,"SVR, noyau RBF",E8,1,0,0.507,0.507,
+A,svr,"SVR, noyau RBF",E9,1,0,760.714,760.714,
+A,gp,Processus gaussien,propres,932,932,23.538,5.983,0.662
+A,gp,Processus gaussien,temps réel,936,929,24.448,6.031,0.616
+A,gp,Processus gaussien,en marche,969,932,24.128,6.071,0.624
+A,gp,Processus gaussien,tout,972,932,24.156,6.088,0.627
+A,gp,Processus gaussien,E2,3,0,33.197,15.136,
+A,gp,Processus gaussien,E5,3,0,48.232,55.178,
+A,gp,Processus gaussien,E6,6,0,21.509,7.92,0.935
+A,gp,Processus gaussien,E7,26,0,14.846,7.848,0.872
+A,gp,Processus gaussien,E8,1,0,6.184,6.184,
+A,gp,Processus gaussien,E9,1,0,776.347,776.347,
+A,arbre,Arbre de décision,propres,932,932,20.619,4.452,0.79
+A,arbre,Arbre de décision,temps réel,936,929,21.412,4.452,0.739
+A,arbre,Arbre de décision,en marche,969,932,21.06,4.439,0.745
+A,arbre,Arbre de décision,tout,972,932,21.142,4.477,0.746
+A,arbre,Arbre de décision,E2,3,0,47.611,15.8,
+A,arbre,Arbre de décision,E5,3,0,45.861,51.286,
+A,arbre,Arbre de décision,E6,6,0,9.093,5.115,0.988
+A,arbre,Arbre de décision,E7,26,0,9.954,3.752,0.936
+A,arbre,Arbre de décision,E8,1,0,4.037,4.037,
+A,arbre,Arbre de décision,E9,1,0,734.433,734.433,
+A,foret,Forêt aléatoire,propres,932,932,22.189,5.942,0.79
+A,foret,Forêt aléatoire,temps réel,936,929,22.845,5.942,0.743
+A,foret,Forêt aléatoire,en marche,969,932,22.674,5.958,0.747
+A,foret,Forêt aléatoire,tout,972,932,22.781,5.973,0.747
+A,foret,Forêt aléatoire,E2,3,0,57.325,22.902,
+A,foret,Forêt aléatoire,E5,3,0,43.097,49.513,
+A,foret,Forêt aléatoire,E6,6,0,9.54,6.274,0.99
+A,foret,Forêt aléatoire,E7,26,0,14.6,5.789,0.868
+A,foret,Forêt aléatoire,E8,1,0,8.457,8.457,
+A,foret,Forêt aléatoire,E9,1,0,715.74,715.74,
+A,extra,Extra-Trees,propres,932,932,22.397,4.506,0.748
+A,extra,Extra-Trees,temps réel,936,929,23.144,4.493,0.701
+A,extra,Extra-Trees,en marche,969,932,22.792,4.587,0.707
+A,extra,Extra-Trees,tout,972,932,22.887,4.602,0.708
+A,extra,Extra-Trees,E2,3,0,53.803,19.617,
+A,extra,Extra-Trees,E5,3,0,44.071,51.543,
+A,extra,Extra-Trees,E6,6,0,9.801,4.392,0.984
+A,extra,Extra-Trees,E7,26,0,10.577,5.211,0.93
+A,extra,Extra-Trees,E8,1,0,3.596,3.596,
+A,extra,Extra-Trees,E9,1,0,741.642,741.642,
+A,gbm,Gradient boosting,propres,932,932,18.319,6.517,0.878
+A,gbm,Gradient boosting,temps réel,936,929,19.036,6.517,0.826
+A,gbm,Gradient boosting,en marche,969,932,19.0,6.604,0.828
+A,gbm,Gradient boosting,tout,972,932,19.179,6.637,0.826
+A,gbm,Gradient boosting,E2,3,0,76.76,36.899,
+A,gbm,Gradient boosting,E5,3,0,41.926,48.627,
+A,gbm,Gradient boosting,E6,6,0,14.972,8.829,0.97
+A,gbm,Gradient boosting,E7,26,0,16.346,6.004,0.84
+A,gbm,Gradient boosting,E8,1,0,9.861,9.861,
+A,gbm,Gradient boosting,E9,1,0,687.694,687.694,
+A,hgb,Boosting par histogrammes,propres,932,932,25.762,4.515,0.685
+A,hgb,Boosting par histogrammes,temps réel,936,929,26.377,4.515,0.644
+A,hgb,Boosting par histogrammes,en marche,969,932,26.194,4.552,0.649
+A,hgb,Boosting par histogrammes,tout,972,932,26.261,4.558,0.651
+A,hgb,Boosting par histogrammes,E2,3,0,47.765,19.935,
+A,hgb,Boosting par histogrammes,E5,3,0,44.341,48.985,
+A,hgb,Boosting par histogrammes,E6,6,0,13.669,7.445,0.973
+A,hgb,Boosting par histogrammes,E7,26,0,15.334,7.985,0.831
+A,hgb,Boosting par histogrammes,E8,1,0,9.109,9.109,
+A,hgb,Boosting par histogrammes,E9,1,0,749.591,749.591,
+A,mlp,Réseau de neurones,propres,932,932,41.396,5.489,-0.132
+A,mlp,Réseau de neurones,temps réel,936,929,41.799,5.489,-0.038
+A,mlp,Réseau de neurones,en marche,969,932,42.297,5.896,-0.042
+A,mlp,Réseau de neurones,tout,972,932,42.615,5.917,-0.04
+A,mlp,Réseau de neurones,E2,3,0,145.234,156.621,
+A,mlp,Réseau de neurones,E5,3,0,50.185,65.242,
+A,mlp,Réseau de neurones,E6,6,0,67.065,36.057,0.379
+A,mlp,Réseau de neurones,E7,26,0,51.184,28.893,-0.71
+A,mlp,Réseau de neurones,E8,1,0,31.164,31.164,
+A,mlp,Réseau de neurones,E9,1,0,489.438,489.438,
+A,moyenne15,Moyenne des quinze modèles,propres,932,932,17.741,3.91,0.856
+A,moyenne15,Moyenne des quinze modèles,temps réel,936,929,18.456,3.91,0.8
+A,moyenne15,Moyenne des quinze modèles,en marche,969,932,18.424,4.115,0.803
+A,moyenne15,Moyenne des quinze modèles,tout,972,932,18.572,4.132,0.803
+A,moyenne15,Moyenne des quinze modèles,E2,3,0,66.433,44.534,
+A,moyenne15,Moyenne des quinze modèles,E5,3,0,46.064,54.05,
+A,moyenne15,Moyenne des quinze modèles,E6,6,0,7.923,4.953,0.994
+A,moyenne15,Moyenne des quinze modèles,E7,26,0,15.157,13.417,0.904
+A,moyenne15,Moyenne des quinze modèles,E8,1,0,14.944,14.944,
+A,moyenne15,Moyenne des quinze modèles,E9,1,0,723.749,723.749,
+A,mediane15,Médiane des quinze modèles,propres,932,932,21.106,4.23,0.785
+A,mediane15,Médiane des quinze modèles,temps réel,936,929,21.783,4.23,0.736
+A,mediane15,Médiane des quinze modèles,en marche,969,932,21.592,4.344,0.74
+A,mediane15,Médiane des quinze modèles,tout,972,932,21.7,4.363,0.741
+A,mediane15,Médiane des quinze modèles,E2,3,0,56.658,29.492,
+A,mediane15,Médiane des quinze modèles,E5,3,0,45.346,53.808,
+A,mediane15,Médiane des quinze modèles,E6,6,0,8.844,4.232,0.989
+A,mediane15,Médiane des quinze modèles,E7,26,0,12.262,7.081,0.917
+A,mediane15,Médiane des quinze modèles,E8,1,0,9.861,9.861,
+A,mediane15,Médiane des quinze modèles,E9,1,0,734.433,734.433,
+B,lineaire,Régression linéaire,propres,4621,4621,12.613,8.0,0.972
+B,lineaire,Régression linéaire,temps réel,4563,4548,12.631,8.028,0.972
+B,lineaire,Régression linéaire,en marche,4802,4621,13.328,8.339,0.966
+B,lineaire,Régression linéaire,tout,4805,4621,13.345,8.358,0.966
+B,lineaire,Régression linéaire,E10,3,0,15.317,12.651,
+B,lineaire,Régression linéaire,E2,3,0,65.073,40.278,
+B,lineaire,Régression linéaire,E5,1,0,6.821,6.821,
+B,lineaire,Régression linéaire,E6,20,0,59.237,30.964,0.78
+B,lineaire,Régression linéaire,E7,62,0,29.763,21.592,0.887
+B,lineaire,Régression linéaire,E8,95,0,53.897,32.217,0.475
+B,ridge,Ridge,propres,4621,4621,12.618,7.998,0.972
+B,ridge,Ridge,temps réel,4563,4548,12.636,8.033,0.972
+B,ridge,Ridge,en marche,4802,4621,13.333,8.338,0.966
+B,ridge,Ridge,tout,4805,4621,13.351,8.357,0.966
+B,ridge,Ridge,E10,3,0,15.315,12.72,
+B,ridge,Ridge,E2,3,0,65.118,40.345,
+B,ridge,Ridge,E5,1,0,6.82,6.82,
+B,ridge,Ridge,E6,20,0,59.228,30.926,0.78
+B,ridge,Ridge,E7,62,0,29.762,21.589,0.887
+B,ridge,Ridge,E8,95,0,53.904,32.204,0.475
+B,elastic,Elastic Net,propres,4621,4621,14.866,8.2,0.968
+B,elastic,Elastic Net,temps réel,4563,4548,14.916,8.188,0.968
+B,elastic,Elastic Net,en marche,4802,4621,15.595,8.549,0.963
+B,elastic,Elastic Net,tout,4805,4621,15.616,8.553,0.962
+B,elastic,Elastic Net,E10,3,0,15.093,12.541,
+B,elastic,Elastic Net,E2,3,0,75.668,56.361,
+B,elastic,Elastic Net,E5,1,0,6.13,6.13,
+B,elastic,Elastic Net,E6,20,0,59.891,32.924,0.779
+B,elastic,Elastic Net,E7,62,0,29.937,21.133,0.885
+B,elastic,Elastic Net,E8,95,0,55.459,31.314,0.453
+B,huber,Huber (robuste),propres,4621,4621,11.311,7.214,0.975
+B,huber,Huber (robuste),temps réel,4563,4548,11.32,7.196,0.975
+B,huber,Huber (robuste),en marche,4802,4621,12.002,7.547,0.97
+B,huber,Huber (robuste),tout,4805,4621,12.022,7.557,0.97
+B,huber,Huber (robuste),E10,3,0,22.791,11.591,
+B,huber,Huber (robuste),E2,3,0,69.757,45.826,
+B,huber,Huber (robuste),E5,1,0,0.527,0.527,
+B,huber,Huber (robuste),E6,20,0,56.936,30.532,0.819
+B,huber,Huber (robuste),E7,62,0,29.724,21.737,0.883
+B,huber,Huber (robuste),E8,95,0,50.356,35.435,0.547
+B,poly2,"Polynomiale, degré 2",propres,4621,4621,33.264,6.12,-1.668
+B,poly2,"Polynomiale, degré 2",temps réel,4563,4548,33.602,6.072,-1.704
+B,poly2,"Polynomiale, degré 2",en marche,4802,4621,33.591,6.345,-1.613
+B,poly2,"Polynomiale, degré 2",tout,4805,4621,33.59,6.351,-1.608
+B,poly2,"Polynomiale, degré 2",E10,3,0,17.19,18.113,
+B,poly2,"Polynomiale, degré 2",E2,3,0,84.374,77.708,
+B,poly2,"Polynomiale, degré 2",E5,1,0,13.995,13.995,
+B,poly2,"Polynomiale, degré 2",E6,20,0,55.833,30.37,0.831
+B,poly2,"Polynomiale, degré 2",E7,62,0,32.605,17.913,0.675
+B,poly2,"Polynomiale, degré 2",E8,95,0,86.54,32.508,-3.396
+B,splines,Splines additives,propres,4621,4621,11.633,7.329,0.978
+B,splines,Splines additives,temps réel,4563,4548,11.653,7.32,0.978
+B,splines,Splines additives,en marche,4802,4621,12.484,7.526,0.972
+B,splines,Splines additives,tout,4805,4621,12.532,7.532,0.971
+B,splines,Splines additives,E10,3,0,21.718,12.651,
+B,splines,Splines additives,E2,3,0,132.223,92.37,
+B,splines,Splines additives,E5,1,0,20.023,20.023,
+B,splines,Splines additives,E6,20,0,61.417,52.507,0.784
+B,splines,Splines additives,E7,62,0,35.059,24.332,0.832
+B,splines,Splines additives,E8,95,0,53.241,34.029,0.46
+B,knn,k plus proches voisins,propres,4621,4621,12.25,7.636,0.971
+B,knn,k plus proches voisins,temps réel,4563,4548,12.075,7.531,0.971
+B,knn,k plus proches voisins,en marche,4802,4621,13.182,8.056,0.963
+B,knn,k plus proches voisins,tout,4805,4621,13.264,8.057,0.962
+B,knn,k plus proches voisins,E10,3,0,37.198,31.654,
+B,knn,k plus proches voisins,E2,3,0,215.758,241.854,
+B,knn,k plus proches voisins,E5,1,0,18.691,18.691,
+B,knn,k plus proches voisins,E6,20,0,78.799,74.335,0.626
+B,knn,k plus proches voisins,E7,62,0,34.389,19.872,0.836
+B,knn,k plus proches voisins,E8,95,0,60.488,45.129,0.348
+B,svr,"SVR, noyau RBF",propres,4621,4621,15.727,6.273,0.927
+B,svr,"SVR, noyau RBF",temps réel,4563,4548,15.527,6.182,0.928
+B,svr,"SVR, noyau RBF",en marche,4802,4621,16.56,6.504,0.919
+B,svr,"SVR, noyau RBF",tout,4805,4621,16.64,6.504,0.917
+B,svr,"SVR, noyau RBF",E10,3,0,42.802,37.02,
+B,svr,"SVR, noyau RBF",E2,3,0,212.04,312.691,
+B,svr,"SVR, noyau RBF",E5,1,0,48.301,48.301,
+B,svr,"SVR, noyau RBF",E6,20,0,90.065,77.07,0.448
+B,svr,"SVR, noyau RBF",E7,62,0,34.084,11.596,0.797
+B,svr,"SVR, noyau RBF",E8,95,0,59.923,36.177,0.31
+B,gp,Processus gaussien,propres,4621,4621,20.414,7.184,0.934
+B,gp,Processus gaussien,temps réel,4563,4548,20.348,7.04,0.935
+B,gp,Processus gaussien,en marche,4802,4621,21.426,7.705,0.923
+B,gp,Processus gaussien,tout,4805,4621,21.526,7.718,0.922
+B,gp,Processus gaussien,E10,3,0,49.069,44.647,
+B,gp,Processus gaussien,E2,3,0,270.718,297.921,
+B,gp,Processus gaussien,E5,1,0,18.502,18.502,
+B,gp,Processus gaussien,E6,20,0,88.785,63.15,0.478
+B,gp,Processus gaussien,E7,62,0,49.621,26.17,0.628
+B,gp,Processus gaussien,E8,95,0,66.439,45.342,0.209
+B,arbre,Arbre de décision,propres,4621,4621,14.731,9.172,0.952
+B,arbre,Arbre de décision,temps réel,4563,4548,14.599,9.035,0.952
+B,arbre,Arbre de décision,en marche,4802,4621,15.602,9.558,0.943
+B,arbre,Arbre de décision,tout,4805,4621,15.686,9.572,0.942
+B,arbre,Arbre de décision,E10,3,0,51.116,45.212,
+B,arbre,Arbre de décision,E2,3,0,226.24,260.94,
+B,arbre,Arbre de décision,E5,1,0,37.661,37.661,
+B,arbre,Arbre de décision,E6,20,0,84.136,59.698,0.564
+B,arbre,Arbre de décision,E7,62,0,32.671,17.16,0.84
+B,arbre,Arbre de décision,E8,95,0,63.015,44.194,0.305
+B,foret,Forêt aléatoire,propres,4621,4621,13.735,7.91,0.956
+B,foret,Forêt aléatoire,temps réel,4563,4548,13.604,7.779,0.957
+B,foret,Forêt aléatoire,en marche,4802,4621,14.6,8.315,0.948
+B,foret,Forêt aléatoire,tout,4805,4621,14.683,8.317,0.947
+B,foret,Forêt aléatoire,E10,3,0,51.126,45.222,
+B,foret,Forêt aléatoire,E2,3,0,222.823,256.483,
+B,foret,Forêt aléatoire,E5,1,0,36.881,36.881,
+B,foret,Forêt aléatoire,E6,20,0,81.547,55.574,0.579
+B,foret,Forêt aléatoire,E7,62,0,30.934,16.735,0.846
+B,foret,Forêt aléatoire,E8,95,0,61.206,44.204,0.325
+B,extra,Extra-Trees,propres,4621,4621,13.336,7.638,0.963
+B,extra,Extra-Trees,temps réel,4563,4548,13.23,7.6,0.964
+B,extra,Extra-Trees,en marche,4802,4621,14.152,7.849,0.955
+B,extra,Extra-Trees,tout,4805,4621,14.234,7.861,0.954
+B,extra,Extra-Trees,E10,3,0,53.552,46.635,
+B,extra,Extra-Trees,E2,3,0,218.863,245.348,
+B,extra,Extra-Trees,E5,1,0,27.966,27.966,
+B,extra,Extra-Trees,E6,20,0,81.075,64.676,0.603
+B,extra,Extra-Trees,E7,62,0,26.99,16.577,0.863
+B,extra,Extra-Trees,E8,95,0,58.263,44.322,0.342
+B,gbm,Gradient boosting,propres,4621,4621,12.938,8.41,0.962
+B,gbm,Gradient boosting,temps réel,4563,4548,12.784,8.268,0.962
+B,gbm,Gradient boosting,en marche,4802,4621,13.762,8.726,0.954
+B,gbm,Gradient boosting,tout,4805,4621,13.841,8.745,0.953
+B,gbm,Gradient boosting,E10,3,0,51.445,42.94,
+B,gbm,Gradient boosting,E2,3,0,209.972,236.246,
+B,gbm,Gradient boosting,E5,1,0,38.72,38.72,
+B,gbm,Gradient boosting,E6,20,0,78.305,53.952,0.624
+B,gbm,Gradient boosting,E7,62,0,25.466,12.286,0.869
+B,gbm,Gradient boosting,E8,95,0,60.256,40.447,0.319
+B,hgb,Boosting par histogrammes,propres,4621,4621,13.365,8.695,0.963
+B,hgb,Boosting par histogrammes,temps réel,4563,4548,13.218,8.652,0.963
+B,hgb,Boosting par histogrammes,en marche,4802,4621,14.221,9.027,0.955
+B,hgb,Boosting par histogrammes,tout,4805,4621,14.301,9.036,0.954
+B,hgb,Boosting par histogrammes,E10,3,0,52.772,45.34,
+B,hgb,Boosting par histogrammes,E2,3,0,213.438,242.45,
+B,hgb,Boosting par histogrammes,E5,1,0,38.357,38.357,
+B,hgb,Boosting par histogrammes,E6,20,0,79.791,60.904,0.611
+B,hgb,Boosting par histogrammes,E7,62,0,30.381,17.382,0.846
+B,hgb,Boosting par histogrammes,E8,95,0,59.38,45.894,0.34
+B,mlp,Réseau de neurones,propres,4621,4621,13.941,5.917,0.948
+B,mlp,Réseau de neurones,temps réel,4563,4548,13.899,5.792,0.948
+B,mlp,Réseau de neurones,en marche,4802,4621,14.703,6.251,0.942
+B,mlp,Réseau de neurones,tout,4805,4621,14.702,6.254,0.942
+B,mlp,Réseau de neurones,E10,3,0,33.944,18.804,
+B,mlp,Réseau de neurones,E2,3,0,29.603,28.156,
+B,mlp,Réseau de neurones,E5,1,0,38.129,38.129,
+B,mlp,Réseau de neurones,E6,20,0,54.477,41.658,0.801
+B,mlp,Réseau de neurones,E7,62,0,29.469,13.328,0.867
+B,mlp,Réseau de neurones,E8,95,0,61.77,48.627,0.39
+B,moyenne15,Moyenne des quinze modèles,propres,4621,4621,8.723,5.604,0.98
+B,moyenne15,Moyenne des quinze modèles,temps réel,4563,4548,8.718,5.579,0.98
+B,moyenne15,Moyenne des quinze modèles,en marche,4802,4621,9.544,5.773,0.974
+B,moyenne15,Moyenne des quinze modèles,tout,4805,4621,9.601,5.773,0.974
+B,moyenne15,Moyenne des quinze modèles,E10,3,0,24.988,24.939,
+B,moyenne15,Moyenne des quinze modèles,E2,3,0,152.224,163.892,
+B,moyenne15,Moyenne des quinze modèles,E5,1,0,14.101,14.101,
+B,moyenne15,Moyenne des quinze modèles,E6,20,0,66.344,47.658,0.759
+B,moyenne15,Moyenne des quinze modèles,E7,62,0,26.886,15.547,0.874
+B,moyenne15,Moyenne des quinze modèles,E8,95,0,51.443,28.591,0.462
+B,mediane15,Médiane des quinze modèles,propres,4621,4621,9.698,5.344,0.977
+B,mediane15,Médiane des quinze modèles,temps réel,4563,4548,9.639,5.325,0.977
+B,mediane15,Médiane des quinze modèles,en marche,4802,4621,10.565,5.524,0.969
+B,mediane15,Médiane des quinze modèles,tout,4805,4621,10.646,5.528,0.968
+B,mediane15,Médiane des quinze modèles,E10,3,0,37.198,31.654,
+B,mediane15,Médiane des quinze modèles,E2,3,0,209.218,236.246,
+B,mediane15,Médiane des quinze modèles,E5,1,0,18.502,18.502,
+B,mediane15,Médiane des quinze modèles,E6,20,0,76.933,68.713,0.637
+B,mediane15,Médiane des quinze modèles,E7,62,0,26.131,14.399,0.872
+B,mediane15,Médiane des quinze modèles,E8,95,0,55.01,30.268,0.419
+C,lineaire,Régression linéaire,propres,2497,2497,25.25,17.66,0.884
+C,lineaire,Régression linéaire,temps réel,2426,2421,24.277,17.227,0.894
+C,lineaire,Régression linéaire,en marche,2578,2497,26.259,17.961,0.87
+C,lineaire,Régression linéaire,tout,2581,2497,26.414,17.973,0.867
+C,lineaire,Régression linéaire,E2,3,0,159.468,190.374,
+C,lineaire,Régression linéaire,E6,4,0,138.541,94.43,
+C,lineaire,Régression linéaire,E7,25,0,54.945,29.815,0.583
+C,lineaire,Régression linéaire,E8,52,0,52.271,37.339,0.446
+C,ridge,Ridge,propres,2497,2497,22.204,16.378,0.92
+C,ridge,Ridge,temps réel,2426,2421,21.35,16.015,0.928
+C,ridge,Ridge,en marche,2578,2497,23.616,16.815,0.898
+C,ridge,Ridge,tout,2581,2497,23.912,16.823,0.89
+C,ridge,Ridge,E2,3,0,278.038,313.604,
+C,ridge,Ridge,E6,4,0,157.317,118.366,
+C,ridge,Ridge,E7,25,0,62.905,26.68,0.372
+C,ridge,Ridge,E8,52,0,62.284,38.006,0.232
+C,elastic,Elastic Net,propres,2497,2497,23.765,16.556,0.902
+C,elastic,Elastic Net,temps réel,2426,2421,22.76,16.282,0.912
+C,elastic,Elastic Net,en marche,2578,2497,25.174,16.94,0.879
+C,elastic,Elastic Net,tout,2581,2497,25.518,16.957,0.868
+C,elastic,Elastic Net,E2,3,0,321.198,359.82,
+C,elastic,Elastic Net,E6,4,0,164.279,128.321,
+C,elastic,Elastic Net,E7,25,0,69.888,36.855,0.237
+C,elastic,Elastic Net,E8,52,0,60.623,43.817,0.263
+C,huber,Huber (robuste),propres,2497,2497,20.945,14.112,0.924
+C,huber,Huber (robuste),temps réel,2426,2421,20.046,13.684,0.933
+C,huber,Huber (robuste),en marche,2578,2497,22.619,14.71,0.897
+C,huber,Huber (robuste),tout,2581,2497,23.008,14.718,0.884
+C,huber,Huber (robuste),E2,3,0,357.386,393.848,
+C,huber,Huber (robuste),E6,4,0,161.304,134.272,
+C,huber,Huber (robuste),E7,25,0,73.088,41.948,0.187
+C,huber,Huber (robuste),E8,52,0,68.031,41.961,0.09
+C,poly2,"Polynomiale, degré 2",propres,2497,2497,34.756,16.494,0.569
+C,poly2,"Polynomiale, degré 2",temps réel,2426,2421,32.936,16.32,0.615
+C,poly2,"Polynomiale, degré 2",en marche,2578,2497,36.476,16.973,0.541
+C,poly2,"Polynomiale, degré 2",tout,2581,2497,36.584,16.976,0.539
+C,poly2,"Polynomiale, degré 2",E2,3,0,129.543,182.865,
+C,poly2,"Polynomiale, degré 2",E6,4,0,136.577,111.392,
+C,poly2,"Polynomiale, degré 2",E7,25,0,67.429,49.525,0.324
+C,poly2,"Polynomiale, degré 2",E8,52,0,96.494,61.582,-0.989
+C,splines,Splines additives,propres,2497,2497,27.029,17.542,0.857
+C,splines,Splines additives,temps réel,2426,2421,26.058,17.233,0.87
+C,splines,Splines additives,en marche,2578,2497,28.109,17.763,0.842
+C,splines,Splines additives,tout,2581,2497,28.111,17.755,0.842
+C,splines,Splines additives,E2,3,0,30.371,9.026,
+C,splines,Splines additives,E6,4,0,98.493,61.142,
+C,splines,Splines additives,E7,25,0,41.243,30.009,0.794
+C,splines,Splines additives,E8,52,0,68.218,49.706,0.057
+C,knn,k plus proches voisins,propres,2497,2497,27.521,15.978,0.848
+C,knn,k plus proches voisins,temps réel,2426,2421,26.562,15.836,0.862
+C,knn,k plus proches voisins,en marche,2578,2497,29.391,17.016,0.813
+C,knn,k plus proches voisins,tout,2581,2497,29.811,17.039,0.797
+C,knn,k plus proches voisins,E2,3,0,390.938,421.287,
+C,knn,k plus proches voisins,E6,4,0,169.592,132.204,
+C,knn,k plus proches voisins,E7,25,0,83.732,43.961,-0.263
+C,knn,k plus proches voisins,E8,52,0,82.286,59.196,-0.242
+C,svr,"SVR, noyau RBF",propres,2497,2497,29.328,17.127,0.835
+C,svr,"SVR, noyau RBF",temps réel,2426,2421,28.273,16.536,0.851
+C,svr,"SVR, noyau RBF",en marche,2578,2497,31.785,18.333,0.787
+C,svr,"SVR, noyau RBF",tout,2581,2497,32.239,18.391,0.769
+C,svr,"SVR, noyau RBF",E2,3,0,422.226,459.452,
+C,svr,"SVR, noyau RBF",E6,4,0,187.628,155.947,
+C,svr,"SVR, noyau RBF",E7,25,0,92.773,55.958,-0.386
+C,svr,"SVR, noyau RBF",E8,52,0,108.462,95.314,-0.905
+C,gp,Processus gaussien,propres,2497,2497,29.697,14.177,0.797
+C,gp,Processus gaussien,temps réel,2426,2421,28.653,13.656,0.813
+C,gp,Processus gaussien,en marche,2578,2497,31.675,14.884,0.757
+C,gp,Processus gaussien,tout,2581,2497,32.14,15.004,0.738
+C,gp,Processus gaussien,E2,3,0,432.058,470.92,
+C,gp,Processus gaussien,E6,4,0,203.991,178.24,
+C,gp,Processus gaussien,E7,25,0,102.628,58.351,-0.607
+C,gp,Processus gaussien,E8,52,0,79.263,50.079,-0.225
+C,arbre,Arbre de décision,propres,2497,2497,32.202,22.237,0.818
+C,arbre,Arbre de décision,temps réel,2426,2421,30.806,21.476,0.833
+C,arbre,Arbre de décision,en marche,2578,2497,34.204,23.237,0.779
+C,arbre,Arbre de décision,tout,2581,2497,34.654,23.276,0.761
+C,arbre,Arbre de décision,E2,3,0,421.056,467.61,
+C,arbre,Arbre de décision,E6,4,0,171.988,145.987,
+C,arbre,Arbre de décision,E7,25,0,86.188,54.214,-0.108
+C,arbre,Arbre de décision,E8,52,0,94.789,74.733,-0.655
+C,foret,Forêt aléatoire,propres,2497,2497,30.88,26.072,0.849
+C,foret,Forêt aléatoire,temps réel,2426,2421,29.933,25.647,0.859
+C,foret,Forêt aléatoire,en marche,2578,2497,32.517,26.473,0.818
+C,foret,Forêt aléatoire,tout,2581,2497,32.938,26.48,0.802
+C,foret,Forêt aléatoire,E2,3,0,395.016,441.388,
+C,foret,Forêt aléatoire,E6,4,0,174.062,141.696,
+C,foret,Forêt aléatoire,E7,25,0,77.632,45.186,0.05
+C,foret,Forêt aléatoire,E8,52,0,78.525,59.475,-0.177
+C,extra,Extra-Trees,propres,2497,2497,27.845,20.49,0.873
+C,extra,Extra-Trees,temps réel,2426,2421,27.087,20.244,0.881
+C,extra,Extra-Trees,en marche,2578,2497,29.529,21.096,0.843
+C,extra,Extra-Trees,tout,2581,2497,29.955,21.224,0.827
+C,extra,Extra-Trees,E2,3,0,395.692,437.174,
+C,extra,Extra-Trees,E6,4,0,167.685,133.618,
+C,extra,Extra-Trees,E7,25,0,75.889,41.094,0.082
+C,extra,Extra-Trees,E8,52,0,77.497,57.275,-0.155
+C,gbm,Gradient boosting,propres,2497,2497,25.487,21.697,0.892
+C,gbm,Gradient boosting,temps réel,2426,2421,24.578,21.099,0.9
+C,gbm,Gradient boosting,en marche,2578,2497,26.969,22.262,0.868
+C,gbm,Gradient boosting,tout,2581,2497,27.384,22.32,0.852
+C,gbm,Gradient boosting,E2,3,0,384.287,432.937,
+C,gbm,Gradient boosting,E6,4,0,159.051,131.523,
+C,gbm,Gradient boosting,E7,25,0,60.971,42.191,0.412
+C,gbm,Gradient boosting,E8,52,0,71.585,58.631,-0.011
+C,hgb,Boosting par histogrammes,propres,2497,2497,38.981,27.786,0.785
+C,hgb,Boosting par histogrammes,temps réel,2426,2421,38.268,27.229,0.79
+C,hgb,Boosting par histogrammes,en marche,2578,2497,40.702,28.38,0.75
+C,hgb,Boosting par histogrammes,tout,2581,2497,41.141,28.38,0.732
+C,hgb,Boosting par histogrammes,E2,3,0,417.94,457.359,
+C,hgb,Boosting par histogrammes,E6,4,0,180.507,154.452,
+C,hgb,Boosting par histogrammes,E7,25,0,82.968,47.897,-0.015
+C,hgb,Boosting par histogrammes,E8,52,0,92.313,75.898,-0.529
+C,mlp,Réseau de neurones,propres,2497,2497,25.331,18.927,0.88
+C,mlp,Réseau de neurones,temps réel,2426,2421,24.358,18.696,0.9
+C,mlp,Réseau de neurones,en marche,2578,2497,27.65,19.576,0.811
+C,mlp,Réseau de neurones,tout,2581,2497,27.966,19.605,0.802
+C,mlp,Réseau de neurones,E2,3,0,299.402,297.136,
+C,mlp,Réseau de neurones,E6,4,0,68.624,73.695,
+C,mlp,Réseau de neurones,E7,25,0,172.721,115.319,-2.81
+C,mlp,Réseau de neurones,E8,52,0,66.096,34.709,-0.557
+C,moyenne15,Moyenne des quinze modèles,propres,2497,2497,24.41,20.24,0.898
+C,moyenne15,Moyenne des quinze modèles,temps réel,2426,2421,23.612,20.041,0.905
+C,moyenne15,Moyenne des quinze modèles,en marche,2578,2497,25.773,20.574,0.876
+C,moyenne15,Moyenne des quinze modèles,tout,2581,2497,26.067,20.602,0.868
+C,moyenne15,Moyenne des quinze modèles,E2,3,0,278.338,314.045,
+C,moyenne15,Moyenne des quinze modèles,E6,4,0,153.181,118.71,
+C,moyenne15,Moyenne des quinze modèles,E7,25,0,58.198,31.713,0.436
+C,moyenne15,Moyenne des quinze modèles,E8,52,0,65.822,50.105,0.145
+C,mediane15,Médiane des quinze modèles,propres,2497,2497,23.981,17.95,0.9
+C,mediane15,Médiane des quinze modèles,temps réel,2426,2421,23.052,17.829,0.91
+C,mediane15,Médiane des quinze modèles,en marche,2578,2497,25.636,18.315,0.872
+C,mediane15,Médiane des quinze modèles,tout,2581,2497,26.044,18.327,0.857
+C,mediane15,Médiane des quinze modèles,E2,3,0,376.555,421.287,
+C,mediane15,Médiane des quinze modèles,E6,4,0,164.149,133.34,
+C,mediane15,Médiane des quinze modèles,E7,25,0,69.626,39.327,0.225
+C,mediane15,Médiane des quinze modèles,E8,52,0,73.316,58.038,-0.058

@@ -148,15 +148,18 @@
     <div class="tb-barre tb-barre-2" id="barre-surapprentissage">
       <label class="tb-champ">Modèle <select class="dash-select" data-draw="sel-modele" aria-label="Modèle" data-source="modeles"></select></label>
     </div>
-    <p class="tb-intro" id="intro-surapprentissage">Un R² élevé ne dit pas si un modèle surapprend. Cinq épreuves le disent, sur sept modèles, du plus rigide au plus souple. Toutes portent sur les <strong>mêmes journées de test</strong> : seule change la façon d’apprendre.</p>
+    <p class="tb-intro" id="intro-surapprentissage">Un R² élevé ne dit pas si un modèle surapprend. Sept épreuves le disent. Les cinq premières portent sur sept modèles, du plus rigide au plus souple, et sur les <strong>mêmes journées de test</strong> : seule change la façon d’apprendre. Les deux dernières refont la marche avant dans des conditions plus dures.</p>
 
     <div class="tb-carte" id="surapprentissage-verdict">
       <h2>Verdict</h2>
-      <p class="tb-verdict"><span class="tb-puce tb-ok">Pas de surapprentissage du bruit : validation et test s’accordent</span><span class="tb-puce tb-alerte">Les modèles souples s’appuient sur les journées voisines</span><span class="tb-puce tb-neutre">Le R² brut ne mesure presque rien ici</span></p>
+      <p class="tb-verdict"><span class="tb-puce tb-ok">Pas de surapprentissage du bruit : validation et test s’accordent</span><span class="tb-puce tb-alerte">Les modèles souples s’appuient sur les journées voisines</span><span class="tb-puce tb-ok">Les réglages n’ont rien gagné à voir la suite</span><span class="tb-puce tb-alerte">Choisir des modèles d’après leurs notes est fragile</span><span class="tb-puce tb-ok">Les journées brutes ne changent pas la note</span><span class="tb-puce tb-neutre">Le R² brut ne mesure presque rien ici</span></p>
       <ul class="tb-liste">
         <li>Le R² est haut même sans modèle. En brouillant la cible avant d’apprendre, k plus proches voisins garde sur B un R² de <b data-draw="val" data-fmt="3" data-source="surapprentissage" data-field="r2" data-where="cle=B-knn-permutation-0">—</b> alors qu’il n’a plus rien à apprendre, contre <b data-draw="val" data-fmt="3" data-source="surapprentissage" data-field="r2" data-where="cle=B-knn-test-0">—</b> avec la vraie cible. Son erreur, elle, passe de <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-test-0">—</b> à <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-permutation-0">—</b> psi : le modèle a bien appris une relation réelle, et c’est l’erreur en psi qu’il faut lire.</li>
         <li>L’évaluation naïve aurait flatté. Sur des journées tirées au hasard, k plus proches voisins afficherait <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-hasard-0">—</b> psi sur B et <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=C-knn-hasard-0">—</b> sur W04. Le découpage par blocs retenu donne <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-test-0">—</b> et <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=C-knn-test-0">—</b>.</li>
         <li>Les modèles souples vivent de leurs voisines. Sans aucune journée apprise à moins de 60 jours des journées de test, k plus proches voisins passe à <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-embargo-60">—</b> psi sur B, contre <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-knn-temoin-60">—</b> quand on retire autant de journées au hasard. Huber, linéaire, ne bouge pas : <b data-draw="val" data-source="surapprentissage" data-field="mae" data-where="cle=B-huber-embargo-60">—</b> psi.</li>
+        <li>Les réglages n’avaient pas besoin de voir la suite. Dans la marche avant, le modèle est réappris sur le passé seul, mais ses réglages avaient été choisis sur une validation qui couvre tout l’historique. Rechoisis à chaque tour avec le passé seul, ils donnent pour Huber sur B <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-huber">—</b> psi, contre <b data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-huber">—</b> : aucun avantage caché.</li>
+        <li>Choisir « les meilleurs modèles » est en revanche fragile. La moyenne des trois meilleurs de la validation affichait <b data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-top3">—</b> psi sur B. Quand le choix des trois est refait à chaque tour avec le passé seul, elle tombe à <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-top3">—</b> psi : une fois, elle retient la polynomiale, qui s’emballe. La moyenne des quinze modèles, où il n’y a rien à choisir, tient à <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-moyenne15">—</b> psi. Choisir à chaque tour le modèle seul le plus précis sur les tours déjà joués ne vaut pas mieux : <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-choix_passe">—</b> psi.</li>
+        <li>Les journées brutes changent peu la note. En service, on ne peut pas nettoyer avec la mesure de WHP ni avec les jours suivants. Avec un filtre applicable le jour même, Huber fait <b data-draw="val" data-source="marche_brute" data-field="mae" data-where="cle=B-huber-temps_reel">—</b> psi sur B, comme sur le jeu nettoyé (<b data-draw="val" data-source="marche_brute" data-field="mae" data-where="cle=B-huber-propres">—</b>) ; sans autre filtre que « pompe en marche », <b data-draw="val" data-source="marche_brute" data-field="mae" data-where="cle=B-huber-en_marche">—</b>. Mais sur les journées perturbées elles-mêmes, l’erreur atteint plusieurs dizaines de psi : il faut les signaler, pas les prédire.</li>
         <li>La précision à annoncer est celle de la marche avant dès que le puits peut changer de régime ; celle du test ne vaut que si des journées récentes du même régime ont été apprises.</li>
       </ul>
     </div>
@@ -185,6 +188,20 @@
         <div><div class="tb-mini-titre">k plus proches voisins : nombre de voisins</div><div class="tb-graph" style="min-height:250px" data-draw="complexite" data-modele="knn" data-source="complexite"></div></div>
         <div><div class="tb-mini-titre">Arbre de décision : profondeur</div><div class="tb-graph" style="min-height:250px" data-draw="complexite" data-modele="arbre" data-source="complexite"></div></div>
         <div><div class="tb-mini-titre">Boosting par histogrammes : nombre d’arbres</div><div class="tb-graph" style="min-height:250px" data-draw="complexite" data-modele="hgb" data-source="complexite"></div></div>
+      </div>
+    </div>
+    <div class="tb-carte" id="surapprentissage-stricte">
+      <h2>Marche avant stricte : rien n’a vu la suite</h2>
+      <p>Dans la marche avant ordinaire, le modèle est réappris sur le passé seul, mais ses réglages ont été choisis une fois sur la validation, qui couvre tout l’historique. Ici, à chaque tour, les réglages de chaque modèle sont rechoisis sur les seules journées déjà passées, puis le modèle est réappris. Deux points proches : le protocole ordinaire ne cachait pas d’avantage. Les lignes à surveiller sont celles des recettes qui <strong>choisissent</strong> : la moyenne des trois meilleurs de la validation, et le modèle seul le plus précis sur les tours déjà joués, qui n’a qu’un point parce qu’il n’existe qu’en protocole strict.</p>
+      <div class="tb-graph" style="min-height:520px" data-draw="stricte" data-source="marche_stricte modeles"></div>
+    </div>
+    <div class="tb-carte" id="surapprentissage-brute">
+      <h2>Marche avant sur les journées brutes</h2>
+      <p>Le modèle apprend toujours sur le passé nettoyé : au moment d’apprendre, le passé et sa WHP sont connus, le nettoyer est légitime. Mais il prédit ici <strong>toutes</strong> les journées du fichier brut. « Filtre applicable le jour même » : pompe en marche, pas un lendemain d’arrêt, courant et pression de sortie proches de leur médiane des sept journées précédentes. Rien qui regarde la WHP ni les jours suivants.</p>
+      <div class="tb-grille2">
+        <div><h3>Jeu nettoyé ou journées brutes</h3><div class="tb-graph" style="min-height:480px" data-draw="brute" data-source="marche_brute modeles"></div></div>
+        <div><h3>Sur les journées que chaque règle écarte</h3><div class="tb-graph" style="min-height:200px" data-draw="brute-regles" data-source="marche_brute modeles"></div>
+          <p class="tb-note">Erreur du modèle choisi, ou de Huber à défaut, sur les journées écartées par chaque règle de nettoyage (au moins trois journées). W03 après août 1993, autre installation, est traité dans « Nos choix à l’épreuve ».</p></div>
       </div>
     </div>
   </section>
@@ -339,37 +356,71 @@
         <select class="dash-select" data-param="s" aria-label="Sonde"><option value="rigide">rigide (régression ridge)</option><option value="souple">souple (arbres boostés)</option></select>
       </label>
     </div>
-    <p class="tb-intro" id="intro-renforts">Deux questions. Un modèle gagne-t-il à être épaulé par un autre ? Un regroupement gagne-t-il à recevoir l’aide d’un autre ? Tout ce qui se choisit (membres, poids, dosage) se choisit sur la validation ; la mesure se fait sur le test et en marche avant. Le trait est l’intervalle à 95 % : s’il touche zéro, l’écart n’est <strong>pas établi</strong>.</p>
+    <p class="tb-intro" id="intro-renforts">Renforcer un modèle, c’est lui en adjoindre un autre pour compenser ses erreurs. Deux questions ici. Un modèle gagne-t-il à être épaulé par d’autres modèles ? Un regroupement de puits gagne-t-il à recevoir l’aide d’un autre regroupement ?</p>
+
+    <div class="tb-carte" id="renforts-lecture">
+      <h2>Comment lire cette page</h2>
+      <ul class="tb-liste">
+        <li><strong>La référence</strong> est le modèle seul qu’on aurait retenu sans rien savoir du test : celui qui a la plus petite erreur sur la validation.</li>
+        <li><strong>L’écart</strong> est l’erreur du renfort moins celle de la référence, en psi. Négatif, à gauche de zéro : le renfort fait mieux.</li>
+        <li><strong>Le trait</strong> autour d’un point est son intervalle à 95 %. On retire au sort des fenêtres entières de 200 jours, on refait le calcul mille fois, et on garde l’étendue des résultats. S’il touche zéro, l’écart peut venir du hasard des périodes : il n’est <strong>pas établi</strong>.</li>
+        <li><strong>Deux mesures</strong> à chaque fois : le régime connu (test) et le régime à venir (marche avant). Un renfort qui ne gagne que sur l’une des deux n’est pas un gain sûr.</li>
+        <li><strong>Tout ce qui se choisit</strong> (quels modèles, quels poids, quel dosage) se choisit sur la validation, jamais sur le test ni sur la marche avant.</li>
+      </ul>
+    </div>
 
     <div class="tb-carte" id="renforts-modeles">
       <h2>Un modèle épaulé par d’autres</h2>
-      <p class="tb-verdict"><span class="tb-puce tb-ok">Établi pour B, et pour C en régime à venir</span><span class="tb-puce tb-neutre">Rien d’établi pour W01, faute de fenêtres</span></p>
-      <p>La référence est le modèle seul qu’on aurait retenu sur la validation. Sur B, la moyenne de ses trois meilleurs modèles fait <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-top3-test-tous">—</b> psi en régime connu contre <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-reference-test-tous">—</b>, et <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-top3-avant-tous">—</b> psi en régime à venir contre <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-reference-avant-tous">—</b>. Sur W04, l’empilement passe de <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=C-reference-avant-W04">—</b> à <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=C-empilement-avant-W04">—</b> psi en régime à venir, sans gain en régime connu. L’oracle, qui choisirait chaque jour le bon modèle, montre la marge qui reste : les modèles ne se trompent pas les mêmes jours.</p>
+      <p class="tb-verdict"><span class="tb-puce tb-ok">Moyenner tous les modèles aide, sans rien avoir à choisir</span><span class="tb-puce tb-alerte">Choisir « les meilleurs » sur la validation est fragile</span><span class="tb-puce tb-neutre">Rien d’établi pour W01, faute de fenêtres</span></p>
+      <h3>Comment c’est fait</h3>
+      <ul class="tb-liste">
+        <li><strong>Moyenne ou médiane des quinze modèles.</strong> Chaque jour, les quinze modèles prédisent chacun une WHP ; on prend leur moyenne, ou la valeur du milieu. Avec trois modèles qui disent 512, 506 et 509 psi, la moyenne donne 509. Il n’y a rien à régler ni à choisir.</li>
+        <li><strong>Moyenne des 3 ou des 5 meilleurs.</strong> La même chose, avec seulement les modèles dont l’erreur de validation est la plus petite.</li>
+        <li><strong>Poids en 1/erreur².</strong> Tous les modèles comptent, mais un modèle deux fois plus précis en validation pèse quatre fois plus.</li>
+        <li><strong>Empilement.</strong> On cherche les poids, positifs et de somme 100 %, qui donnent au mélange la plus petite erreur sur la validation.</li>
+        <li><strong>Meilleur duo.</strong> La paire de modèles et son dosage, par exemple 60 % et 40 %, qui font le mieux sur la validation.</li>
+        <li><strong>Hybride.</strong> Un modèle linéaire prédit d’abord. Un modèle souple apprend ensuite ce que le premier a manqué sur les journées d’apprentissage, c’est-à-dire ses résidus. La prédiction finale est la somme des deux.</li>
+        <li><strong>Bornes.</strong> Ce qu’on ne peut pas obtenir en vrai : le meilleur modèle seul, connu seulement après coup, et un oracle qui choisirait chaque jour le bon modèle. Elles montrent la marge qui reste.</li>
+      </ul>
+      <h3>Ce que ça donne</h3>
+      <p>Sur B, la moyenne des trois meilleurs fait <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-top3-test-tous">—</b> psi en régime connu contre <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-reference-test-tous">—</b> pour la référence, et <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-top3-avant-tous">—</b> contre <b data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-reference-avant-tous">—</b> en régime à venir. Mais ces trois modèles ont été choisis sur une validation qui couvre tout l’historique. Quand on refait ce choix à chaque tour de la marche avant, avec le passé seulement, la recette tombe à <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-top3">—</b> psi : une fois, elle retient la polynomiale, qui s’emballe hors de ce qu’elle a vu. La moyenne des quinze modèles, où il n’y a rien à choisir, tient à <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-moyenne15">—</b> psi dans les mêmes conditions. C’est le seul assemblage à retenir. Huber seul fait jeu égal avec elle, à <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-huber">—</b> psi : l’écart entre les deux n’est pas établi.</p>
       <div class="tb-graph" style="min-height:560px" data-draw="renforts" data-source="renforts"></div>
-      <p class="tb-note">Assemblages : poids et membres choisis sur la validation. Hybrides : un modèle linéaire, puis un modèle souple appris sur les résidus qu’il laisse. Bornes : ce qu’on ne peut pas obtenir sans connaître la réponse.</p>
+      <p class="tb-note">Le graphique montre le protocole ordinaire : membres et poids choisis une fois sur la validation. La version stricte, où tout est rechoisi à chaque tour, est dans l’onglet Surapprentissage.</p>
     </div>
 
     <div class="tb-carte" id="renforts-memoire">
       <h2>Le renfort le plus fort : la dernière WHP mesurée</h2>
-      <p class="tb-verdict"><span class="tb-puce tb-ok">Jusqu’à trois fois moins d’erreur en régime à venir</span><span class="tb-puce tb-alerte">Suppose une mesure de WHP vieille de quelques jours</span></p>
-      <p>Les résidus se ressemblent d’un jour à l’autre. Si la WHP mesurée il y a quelques jours est connue, on retranche à la prédiction une part du résidu constaté ce jour-là ; la part est apprise sur la validation. En régime à venir, Huber sur B passe de <b data-draw="val" data-source="memoire" data-field="mae_sans" data-where="cle=B-huber-avant-1">—</b> à <b data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=B-huber-avant-1">—</b> psi avec la mesure de la veille, et à <b data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=B-huber-avant-7">—</b> psi avec une mesure vieille de sept jours. Ce n’est plus un capteur virtuel pur : c’est un modèle recalé, bon pour combler des trous de mesure ou surveiller une dérive.</p>
-      <div class="tb-graph" style="min-height:280px" data-draw="memoire" data-source="memoire modeles"></div>
+      <p class="tb-verdict"><span class="tb-puce tb-ok">Erreur divisée par deux ou plus avec une mesure de la semaine</span><span class="tb-puce tb-alerte">Si la mesure date d’hier, la recopier suffit</span><span class="tb-puce tb-neutre">Suppose une jauge, même intermittente</span></p>
+      <h3>Comment c’est fait</h3>
+      <ol class="tb-liste">
+        <li>Il y a sept jours, le modèle prédisait 500 psi et la jauge a mesuré 512. Il s’était trompé de 12 psi vers le bas : c’est son <strong>résidu</strong>.</li>
+        <li>Les résidus durent. Un modèle trop bas ce jour-là l’est encore les jours suivants, parce que la cause est toujours là : un niveau qui a glissé, un régime nouveau.</li>
+        <li>Aujourd’hui il prédit 505 psi. On lui rend l’erreur constatée : 505 + 12 = 517 psi.</li>
+        <li>Dit autrement : la dernière WHP mesurée, 512, plus la variation que le modèle prédit depuis, 505 − 500 = +5. La jauge donne le niveau, le modèle donne le mouvement.</li>
+      </ol>
+      <h3>Faut-il rendre toute l’erreur, ou une part seulement ?</h3>
+      <p>La première version rendait une part apprise sur la validation : <b data-draw="val" data-fmt="2" data-source="memoire" data-field="coefficient" data-where="cle=B-huber-avant-1">—</b> pour Huber sur B. Refait en marche avant stricte, rendre toute l’erreur fait aussi bien ou mieux qu’une part apprise sur le passé seul : <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-7">—</b> contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_apprise" data-where="cle=B-huber-7">—</b> psi sur B avec une mesure de sept jours, <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=A-huber-7">—</b> contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_apprise" data-where="cle=A-huber-7">—</b> sur W01. On rend donc tout : il n’y a plus rien à apprendre, donc rien qui puisse avoir vu la suite.</p>
+      <h3>Ce que ça donne, et face à quoi</h3>
+      <p>Le bon repère n’est pas le modèle seul. C’est la solution la plus simple : <strong>recopier la dernière WHP mesurée</strong>. Sur B, si la mesure date d’hier, la recopier donne <b data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=B-huber-1">—</b> psi d’erreur, mieux que Huber recalé (<b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-1">—</b>) : le modèle n’apporte rien. Il prend l’avantage quand la mesure vieillit : à sept jours, <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-7">—</b> psi contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=B-huber-7">—</b> ; à vingt-huit jours, <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-28">—</b> contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=B-huber-28">—</b>. Sans aucune mesure, Huber reste à <b data-draw="val" data-source="memoire_stricte" data-field="mae_sans" data-where="cle=B-huber-7">—</b> psi.</p>
+      <p>Sur W01, le modèle recalé gagne dès la veille (<b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=A-huber-1">—</b> contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=A-huber-1">—</b> psi) et l’écart se creuse : <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=A-huber-28">—</b> contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=A-huber-28">—</b> à vingt-huit jours. Sur W04, la recopie fait mieux le premier jour, puis les deux se valent, et Huber recalé ne la dépasse de façon établie qu’à vingt-huit jours (<b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=C-huber-28">—</b> contre <b data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=C-huber-28">—</b> psi).</p>
+      <div class="tb-graph" style="min-height:340px" data-draw="recalage-strict" data-source="memoire_stricte"></div>
+      <p class="tb-note">Marche avant stricte, sur les journées qui ont une mesure de cet âge dans la même fenêtre de 200 jours : plus de neuf sur dix jusqu’à sept jours, huit sur dix à vingt-huit jours. Le graphique suit le modèle choisi en haut de page, Huber à défaut. Ce n’est plus un capteur virtuel pur : c’est un modèle recalé, fait pour combler les trous d’une jauge, pas pour la remplacer.</p>
     </div>
 
     <div class="tb-carte" id="renforts-duos">
       <h2>Quelles paires se complètent ?</h2>
-      <p>Pour chaque paire de modèles de base, ce que la moyenne des deux gagne sur le meilleur des deux. Une case chiffrée : les deux se trompent assez différemment pour que leurs erreurs se compensent.</p>
+      <p>Pour chaque paire de modèles, on moyenne leurs deux prédictions et on compare au meilleur des deux. Le chiffre est le gain en psi. Une case chiffrée veut dire que les deux modèles se trompent assez différemment pour que leurs erreurs se compensent ; une case grise, que la moyenne n’apporte rien.</p>
       <div class="tb-graph" style="min-height:440px" data-draw="duos" data-source="paires modeles"></div>
     </div>
     <div class="tb-grille2">
       <div class="tb-carte" id="renforts-diversite">
         <h2>Se tromper différemment, c’est se renforcer</h2>
-        <p>Un point par paire. À gauche, des résidus peu ou pas corrélés ; en haut, une moyenne qui fait mieux que le meilleur des deux.</p>
+        <p>Un point par paire de modèles. En abscisse, la corrélation de leurs résidus : à 1, ils se trompent les mêmes jours dans le même sens ; à 0, sans rapport. En ordonnée, ce que gagne leur moyenne. Les gains sont à gauche : deux modèles ne se renforcent que s’ils ne font pas les mêmes erreurs.</p>
         <div class="tb-graph" style="min-height:300px" data-draw="diversite" data-source="paires modeles"></div>
       </div>
       <div class="tb-carte" id="renforts-poids">
         <h2>Qui pèse dans l’empilement ?</h2>
-        <p>Poids positifs, de somme 100 %, qui minimisent l’erreur du mélange sur la validation. Les modèles absents ont un poids nul.</p>
+        <p>Les poids, positifs et de somme 100 %, qui donnent au mélange la plus petite erreur sur la validation. Un modèle absent a un poids nul : ce qu’il sait, un autre le dit déjà.</p>
         <div class="tb-graph" style="min-height:180px" data-draw="poids" data-source="poids_empilement"></div>
       </div>
     </div>
@@ -377,13 +428,32 @@
     <div class="tb-carte" id="renforts-groupes">
       <h2>Un regroupement aidé par un autre</h2>
       <p class="tb-verdict"><span class="tb-puce tb-alerte">Non : l’aide nuit ou ne change rien</span><span class="tb-puce tb-ok">Une exception : un peu de W04 pour le modèle linéaire de B, en régime à venir</span></p>
-      <p>Six façons d’aider un regroupement avec les journées ou le modèle d’un autre. Fusionner les journées de W02, W03 et W05 avec celles de W01 fait passer son modèle rigide de <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=A.seul.seul.rigide.test.tous">—</b> à <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=A.B.fusion.rigide.test.tous">—</b> psi : la loi de la duse n’est pas la même d’un puits à l’autre. Le modèle d’un donneur, appliqué tel quel avec le seul niveau de la cible, fait bien pire dans presque tous les cas. L’avis du donneur donné en entrée change l’erreur de moins de 1 psi. Seule aide établie : des journées de W04 pesant 0,2 dans le modèle rigide de B, qui passe de <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=B.seul.seul.rigide.avant.tous">—</b> à <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=B.C.fusion_legere.rigide.avant.tous">—</b> psi en régime à venir.</p>
+      <h3>Comment c’est fait</h3>
+      <p>La <strong>cible</strong> est le regroupement qu’on veut améliorer, le <strong>donneur</strong> celui qui l’aide. Par exemple, W01 est la cible et les puits de B sont le donneur. Six façons d’aider :</p>
+      <ul class="tb-liste">
+        <li><strong>Fusion.</strong> Les journées du donneur rejoignent l’apprentissage de la cible, comme si c’étaient les siennes. Chaque puits garde sa propre constante.</li>
+        <li><strong>Fusion légère.</strong> La même chose, mais une journée du donneur compte cinq fois moins qu’une journée de la cible.</li>
+        <li><strong>Fusion à pentes propres.</strong> Les puits partagent une loi commune, que la cible a le droit de corriger pour elle-même sur chaque variable.</li>
+        <li><strong>Donneur seul.</strong> Le modèle du donneur est appliqué tel quel à la cible. La cible ne fournit que son niveau, une constante.</li>
+        <li><strong>Point de départ.</strong> Le modèle du donneur prédit d’abord ; le modèle de la cible n’apprend que ce qu’il reste à corriger.</li>
+        <li><strong>En entrée.</strong> L’avis du modèle du donneur devient une variable de plus pour le modèle de la cible, libre de s’en servir ou non.</li>
+      </ul>
+      <p>Chaque façon est essayée avec deux modèles de référence à réglages fixes, un rigide et un souple, pour que l’écart vienne de l’aide et non du réglage. En marche avant, le donneur ne fournit que ses journées antérieures à la fenêtre prédite.</p>
+      <h3>Ce que ça donne</h3>
+      <p>Fusionner les journées de W02, W03 et W05 avec celles de W01 fait passer son modèle rigide de <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=A.seul.seul.rigide.test.tous">—</b> à <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=A.B.fusion.rigide.test.tous">—</b> psi : la loi de la duse n’est pas la même d’un puits à l’autre. Le modèle d’un donneur, appliqué tel quel avec le seul niveau de la cible, fait bien pire dans presque tous les cas. L’avis du donneur donné en entrée change l’erreur de moins de 1 psi. Seule aide établie : des journées de W04 pesant 0,2 dans le modèle rigide de B, qui passe de <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=B.seul.seul.rigide.avant.tous">—</b> à <b data-draw="val" data-source="transferts" data-field="mae" data-where="cle=B.C.fusion_legere.rigide.avant.tous">—</b> psi en régime à venir.</p>
       <div class="tb-graph" style="min-height:300px" data-draw="transferts" data-source="transferts"></div>
       <p class="tb-note">Un point collé au bord droit sort du cadre : son écart est écrit après le nom de la ligne. W01 n’a pas de Pd : il ne peut ni donner ni recevoir de journées dans la formule de la colonne. Comme donneur, son modèle de la duse est converti en colonne.</p>
     </div>
     <div class="tb-carte" id="renforts-inconnu">
       <h2>Un puits jamais vu, avec 30 journées pour tout bagage</h2>
-      <p>Chaque puits est prédit comme s’il venait d’être mis en service : 30 journées de son historique, puis les 100 suivantes à prédire. Avec le modèle rigide, celui des autres puits, recalé sur le niveau du nouveau, fait mieux que son niveau seul sur W02, W03 et W04, pas sur W05.</p>
+      <h3>Comment c’est fait</h3>
+      <ol class="tb-liste">
+        <li>On fait comme si un puits venait d’être mis en service : on ne garde de lui que ses 30 premières journées.</li>
+        <li>Un modèle est appris sur les autres puits, puis appliqué au nouveau. Ses 30 journées ne servent qu’à fixer son niveau.</li>
+        <li>On mesure l’erreur sur les 100 journées suivantes, et on compare à trois autres façons de faire avec le même bagage : son niveau seul, un modèle appris sur ses 30 journées, les autres puits plus ses 30 journées.</li>
+      </ol>
+      <h3>Ce que ça donne</h3>
+      <p>Avec le modèle rigide, celui des autres puits, recalé sur le niveau du nouveau, fait mieux que son niveau seul sur W02, W03 et W04, pas sur W05. Les autres puits aident donc un peu un puits neuf, sans remplacer un historique qui lui soit propre.</p>
       <div class="tb-graph" style="min-height:230px" data-draw="inconnu" data-source="puits_inconnu"></div>
     </div>
   </section>
@@ -473,7 +543,7 @@
         <ol class="tb-liste">
           <li>Chaque modèle prédit la cible physique de son regroupement : la perte de charge de la duse (WHP − FLP) pour A, la colonne (Pd − WHP) pour B et C. Une constante par puits et par installation, apprise sur l’apprentissage seul, en est d’abord retirée.</li>
           <li>Les réglages sont choisis sur la validation. Le modèle, appris sur l’apprentissage seul, est ensuite mesuré une fois sur le test.</li>
-          <li>Les mêmes réglages sont rejoués en marche avant. Rien n’est réglé sur la marche avant : c’est la mesure indépendante.</li>
+          <li>Les mêmes réglages sont rejoués en marche avant. Rien n’est réglé sur la marche avant : c’est la mesure indépendante. Une réserve : la validation qui sert aux réglages couvre tout l’historique, donc des journées postérieures à certaines fenêtres prédites. L’onglet Surapprentissage refait la marche avant avec des réglages rechoisis sur le passé seul, puis sur les journées brutes.</li>
           <li>Toutes les erreurs sont mesurées sur la WHP, en psi.</li>
         </ol>
       </div>
@@ -512,15 +582,52 @@
   </section>
 
   <section class="tb-page" id="conclusion" hidden>
-    <p class="tb-intro" id="intro-conclusion">Ce que chaque partie établit, puis ce qu’il faut en faire. Un écart est dit <strong>établi</strong> quand son intervalle à 95 % ne contient pas zéro.</p>
+    <p class="tb-intro" id="intro-conclusion">Cette page reprend tout depuis le début : comment on a mesuré, ce que chaque partie établit, puis quoi déployer. Elle corrige aussi la première conclusion sur un point, signalé plus bas.</p>
+
+    <div class="tb-carte" id="conclusion-procede">
+      <h2>Comment on a procédé</h2>
+      <ol class="tb-liste">
+        <li><strong>Les données.</strong> Cinq puits, une ligne par jour. Après nettoyage, 8 605 journées sur 9 469. Trois regroupements : A pour W01, B pour W02, W03 et W05, C pour W04. Le modèle ne prédit pas la WHP directement mais une perte de charge, dont on déduit la WHP.</li>
+        <li><strong>Les candidats.</strong> Quinze modèles, du plus rigide (régressions linéaires) au plus souple (voisins, arbres, réseau), plus des mélanges de ces modèles.</li>
+        <li><strong>Les réglages.</strong> Chaque modèle a des réglages, par exemple le nombre de voisins. On les choisit sur des journées mises de côté, la validation, jamais sur celles qui servent à noter.</li>
+        <li><strong>Trois notes</strong>, de la plus indulgente à la plus sévère, toutes en psi d’erreur moyenne sur la WHP.</li>
+      </ol>
+      <div class="tb-defile">
+        <table class="tb-table" id="table-notes">
+          <thead><tr><th>Note</th><th>Ce que le modèle a appris avant de prédire</th><th>Ce qu’elle dit</th><th class="tb-num">Huber sur B</th><th class="tb-num">k plus proches voisins sur B</th></tr></thead>
+          <tbody>
+            <tr><td>Régime connu (test)</td><td>Des journées réparties sur tout l’historique, y compris juste avant et juste après celles qu’il prédit</td><td>La précision quand le puits fonctionne comme il a déjà fonctionné</td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_test" data-where="cle=B-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_test" data-where="cle=B-knn">—</span></td></tr>
+            <tr><td>Régime à venir (marche avant)</td><td>Tout ce qui précède une fenêtre de 200 jours, puis il la prédit en entier</td><td>La précision sur une période qu’il n’a pas vue</td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-knn">—</span></td></tr>
+            <tr><td>Régime à venir, protocole strict</td><td>La même chose, et ses réglages aussi sont rechoisis avec le passé seul</td><td>La précision d’une vraie mise en service : rien n’a vu la suite</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-huber">—</b></td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-knn">—</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>À quelle note se fier ?</h3>
+      <p>Pour annoncer une précision en service, à la troisième. La première n’est pas fausse, mais elle répond à une autre question : elle suppose que des journées toutes proches, avec leur WHP, ont été apprises. Les modèles souples y brillent parce qu’ils retrouvent ces journées voisines, et perdent cet avantage dès que la période est nouvelle.</p>
+      <h3>Les mots de cette page</h3>
+      <ul class="tb-liste">
+        <li><strong>Résidu</strong> : mesuré moins prédit, un jour donné.</li>
+        <li><strong>Écart établi</strong> : un écart dont l’intervalle à 95 % ne contient pas zéro. On retire au sort des fenêtres entières de 200 jours et on refait le calcul des milliers de fois ; si l’écart change de signe dans une partie des tirages, il peut venir du hasard des périodes.</li>
+        <li><strong>R²</strong> : part des variations de la WHP que le modèle explique. Il flatte ici, parce que les puits n’ont pas le même niveau : la constante par installation obtient déjà 0,87 sur B.</li>
+      </ul>
+    </div>
+
     <div class="tb-grille2">
       <div class="tb-carte" id="conclusion-modeles">
         <h2>Les modèles</h2>
         <ul class="tb-liste">
-          <li>Aucun modèle seul ne gagne à la fois en régime connu et en régime à venir. Les modèles souples (voisins, arbres, réseau) sont les plus précis là où ils ont déjà vu des journées semblables ; les modèles linéaires tiennent mieux quand le régime change.</li>
-          <li>Sur dix critères réunis, les mieux classés sont l’arbre de décision pour W01, les splines additives pour B, l’elastic net et la ridge pour W04. Pour B et W04, ce n’est pas le modèle le plus précis en régime connu.</li>
+          <li>Aucun modèle seul ne gagne à la fois en régime connu et en régime à venir. Les modèles souples sont les plus précis là où ils ont déjà vu des journées semblables ; les modèles linéaires tiennent mieux quand la période est nouvelle.</li>
+          <li>En protocole strict, Huber est le modèle seul le plus précis sur B et sur W04, et à égalité avec les meilleurs sur W01.</li>
           <li>Les erreurs viennent par périodes : quelques fenêtres portent une grande part de l’erreur totale, et ce sont les mêmes pour presque tous les modèles.</li>
-          <li>Surapprentissage : aucun modèle n’apprend du bruit, validation et test s’accordent. Mais les modèles souples s’appuient sur les journées voisines : leur erreur de test ne vaut que dans un régime déjà appris. Le R² brut, lui, reste haut même avec une cible brouillée.</li>
+        </ul>
+      </div>
+      <div class="tb-carte" id="conclusion-surapprentissage">
+        <h2>Le surapprentissage</h2>
+        <ul class="tb-liste">
+          <li>Aucun modèle n’apprend du bruit : avec une cible brouillée, l’erreur remonte au niveau de la constante.</li>
+          <li>Les modèles souples s’appuient sur les journées voisines : leur note de test ne vaut que dans un régime déjà appris.</li>
+          <li>Les réglages n’avaient pas besoin de voir la suite : rechoisis avec le passé seul, ils déplacent l’erreur de moins de 2 psi sur B.</li>
+          <li>Le nettoyage ne flatte pas la note : sur les journées brutes, avec un filtre applicable le jour même, Huber fait <b data-draw="val" data-source="marche_brute" data-field="mae" data-where="cle=B-huber-temps_reel">—</b> psi sur B, comme sur le jeu nettoyé.</li>
         </ul>
       </div>
       <div class="tb-carte" id="conclusion-residus">
@@ -528,7 +635,7 @@
         <ul class="tb-liste">
           <li>Ils ne sont ni gaussiens, ni de dispersion constante, ni indépendants, pour aucun modèle. Seule l’absence de biais tient.</li>
           <li>Conséquence : pas d’intervalle en plus ou moins deux écarts-types. Les intervalles construits sur les quantiles de la validation tiennent en régime connu, pas en régime à venir.</li>
-          <li>L’erreur suit l’éloignement du domaine d’apprentissage : k plus proches voisins, sur B en régime à venir, se trompe de quelques psi près de ce qu’il a vu et de plus de vingt loin. L’éloignement peut servir d’alarme.</li>
+          <li>L’erreur suit l’éloignement du domaine d’apprentissage : l’éloignement peut servir d’alarme.</li>
         </ul>
       </div>
       <div class="tb-carte" id="conclusion-capteurs">
@@ -542,9 +649,9 @@
       <div class="tb-carte" id="conclusion-renforts">
         <h2>Un modèle renforcé par un autre</h2>
         <ul class="tb-liste">
-          <li>Assembler plusieurs modèles paie sur B, en régime connu comme à venir, et sur W04 en régime à venir. Sur W01, rien n’est établi : six ou sept fenêtres ne suffisent pas à départager.</li>
-          <li>Un modèle souple appris sur les résidus d’un modèle linéaire aide W04 en régime à venir, mais lui coûte en régime connu.</li>
-          <li>La dernière WHP mesurée est le renfort le plus fort : même vieille de sept jours, elle ramène Huber de <b data-draw="val" data-source="memoire" data-field="mae_sans" data-where="cle=B-huber-avant-7">—</b> à <b data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=B-huber-avant-7">—</b> psi sur B en régime à venir.</li>
+          <li>Moyenner les quinze modèles donne <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-moyenne15">—</b> psi sur B en protocole strict, sans rien avoir à choisir. Huber seul fait <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-huber">—</b> : l’écart n’est pas établi.</li>
+          <li>Choisir des modèles d’après leurs notes est fragile. La moyenne des trois meilleurs de la validation tombe de <b data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-top3">—</b> à <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-top3">—</b> psi quand le choix ne voit que le passé. Un modèle seul choisi d’après les tours déjà joués fait <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-choix_passe">—</b>.</li>
+          <li>La dernière WHP mesurée est le renfort le plus fort : vieille de sept jours, elle ramène Huber de <b data-draw="val" data-source="memoire_stricte" data-field="mae_sans" data-where="cle=B-huber-7">—</b> à <b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-7">—</b> psi sur B. Datée d’hier, la recopier suffit.</li>
         </ul>
       </div>
       <div class="tb-carte" id="conclusion-transferts">
@@ -552,50 +659,77 @@
         <ul class="tb-liste">
           <li>Non. Fusionner les journées de deux regroupements nuit le plus souvent au modèle rigide et ne change rien d’établi pour le modèle souple.</li>
           <li>Le modèle d’un regroupement, appliqué à un autre avec son seul niveau, échoue : les lois apprises ne se transportent pas.</li>
-          <li>Une seule aide établie et utile : des journées de W04 à faible poids dans le modèle linéaire de B, en régime à venir. Et, pour un puits nouveau, le modèle des autres puits vaut mieux que rien sur trois puits sur quatre.</li>
-        </ul>
-      </div>
-      <div class="tb-carte" id="conclusion-choix">
-        <h2>Nos choix de départ</h2>
-        <ul class="tb-liste">
-          <li>Confirmés : la cible physique, la constante par installation, W04 à part, le découpage glissant, les filtres. La cible physique est le choix qui pèse le plus : sur B, elle divise l’erreur par deux.</li>
-          <li>L’étude des transferts ajoute une preuve au regroupement retenu : ni W01, ni W04 ne gagnent à recevoir les journées des autres.</li>
-          <li>À revoir : Pi, Freq ou Rate sur W01, le courant du variateur sur B.</li>
+          <li>Une seule aide établie : des journées de W04 à faible poids dans le modèle linéaire de B, en régime à venir. Et, pour un puits nouveau, le modèle des autres puits vaut mieux que rien sur trois puits sur quatre.</li>
         </ul>
       </div>
     </div>
 
     <div class="tb-carte" id="conclusion-finale">
       <h2>Conclusion finale : quoi déployer</h2>
-      <p>Deux usages, deux réponses. Sans aucune mesure récente de la WHP, un assemblage de modèles. Dès qu’une WHP mesurée dans les sept derniers jours existe, un modèle linéaire robuste corrigé par son dernier résidu.</p>
+      <p>Deux usages, deux réponses. Le premier remplace une jauge absente. Le second comble les trous d’une jauge qui existe.</p>
+
+      <h3>Usage 1 : aucune mesure de WHP en service</h3>
+      <p><strong>Huber, seul, réappris sur tout l’historique du regroupement.</strong> C’est un modèle linéaire : il ne s’emballe pas hors de ce qu’il a vu. En protocole strict, il fait jeu égal avec la moyenne des quinze modèles, la seule recette qui ne demande aucun choix, et il est quinze fois plus simple à maintenir.</p>
       <div class="tb-defile">
         <table class="tb-table" id="table-finale">
-          <thead><tr><th>Regroupement</th><th>Sans mesure récente de la WHP</th><th class="tb-num">Régime connu</th><th class="tb-num">Régime à venir</th><th class="tb-num">R² connu</th><th class="tb-num">R² à venir</th><th>Avec la WHP d’il y a 1 à 7 jours</th><th class="tb-num">À venir, mesure de la veille</th><th class="tb-num">À venir, mesure de 7 jours</th></tr></thead>
+          <thead><tr><th>Regroupement</th><th>Modèle</th><th class="tb-num">À venir, strict</th><th>Intervalle à 95 %, strict</th><th class="tb-num">R², strict</th><th class="tb-num">À venir, réglages vus une fois</th><th class="tb-num">Régime connu</th><th class="tb-num">Constante seule, à venir</th></tr></thead>
           <tbody>
-            <tr><td>A · W01</td><td>Splines additives, seules : aucun renfort n’est établi</td><td class="tb-num"><span data-draw="val" data-source="synthese" data-field="compromis_test" data-where="groupe=A">—</span></td><td class="tb-num"><span data-draw="val" data-source="synthese" data-field="compromis_avant" data-where="groupe=A">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="modeles" data-field="r2_test" data-where="cle=A-splines">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="modeles" data-field="r2_avant" data-where="cle=A-splines">—</span></td><td>Splines additives + dernier résidu</td><td class="tb-num"><span data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=A-splines-avant-1">—</span></td><td class="tb-num"><span data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=A-splines-avant-7">—</span></td></tr>
-            <tr><td>B · W02, W03, W05</td><td>Moyenne de k plus proches voisins, réseau de neurones et Extra-Trees</td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-top3-test-tous">—</span></td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-top3-avant-tous">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="renforts" data-field="r2" data-where="cle=B-top3-test-tous">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="renforts" data-field="r2" data-where="cle=B-top3-avant-tous">—</span></td><td>Huber + dernier résidu</td><td class="tb-num"><span data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=B-huber-avant-1">—</span></td><td class="tb-num"><span data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=B-huber-avant-7">—</span></td></tr>
-            <tr><td>C · W04</td><td>Empilement : régression linéaire, réseau de neurones, gradient boosting, Extra-Trees</td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=C-empilement-test-W04">—</span></td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=C-empilement-avant-W04">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="renforts" data-field="r2" data-where="cle=C-empilement-test-W04">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="renforts" data-field="r2" data-where="cle=C-empilement-avant-W04">—</span></td><td>Huber + dernier résidu</td><td class="tb-num"><span data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=C-huber-avant-1">—</span></td><td class="tb-num"><span data-draw="val" data-source="memoire" data-field="mae_avec" data-where="cle=C-huber-avant-7">—</span></td></tr>
+            <tr><td>A · W01</td><td>Huber, seul</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=A-huber">—</b></td><td><span data-draw="val" data-source="marche_stricte" data-field="ic_stricte" data-where="cle=A-huber">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="marche_stricte" data-field="r2_stricte" data-where="cle=A-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=A-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_test" data-where="cle=A-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_avant" data-where="cle=A-constante">—</span></td></tr>
+            <tr><td></td><td>Moyenne des quinze modèles</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=A-moyenne15">—</b></td><td><span data-draw="val" data-source="marche_stricte" data-field="ic_stricte" data-where="cle=A-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="marche_stricte" data-field="r2_stricte" data-where="cle=A-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=A-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=A-moyenne-test-W01">—</span></td><td class="tb-num"></td></tr>
+            <tr><td>B · W02, W03, W05</td><td>Huber, seul</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-huber">—</b></td><td><span data-draw="val" data-source="marche_stricte" data-field="ic_stricte" data-where="cle=B-huber">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="marche_stricte" data-field="r2_stricte" data-where="cle=B-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_test" data-where="cle=B-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_avant" data-where="cle=B-constante">—</span></td></tr>
+            <tr><td></td><td>Moyenne des quinze modèles</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-moyenne15">—</b></td><td><span data-draw="val" data-source="marche_stricte" data-field="ic_stricte" data-where="cle=B-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="marche_stricte" data-field="r2_stricte" data-where="cle=B-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=B-moyenne-test-tous">—</span></td><td class="tb-num"></td></tr>
+            <tr><td>C · W04</td><td>Huber, seul</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=C-huber">—</b></td><td><span data-draw="val" data-source="marche_stricte" data-field="ic_stricte" data-where="cle=C-huber">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="marche_stricte" data-field="r2_stricte" data-where="cle=C-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=C-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_test" data-where="cle=C-huber">—</span></td><td class="tb-num"><span data-draw="val" data-source="modeles" data-field="mae_avant" data-where="cle=C-constante">—</span></td></tr>
+            <tr><td></td><td>Moyenne des quinze modèles</td><td class="tb-num"><b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=C-moyenne15">—</b></td><td><span data-draw="val" data-source="marche_stricte" data-field="ic_stricte" data-where="cle=C-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-fmt="3" data-source="marche_stricte" data-field="r2_stricte" data-where="cle=C-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=C-moyenne15">—</span></td><td class="tb-num"><span data-draw="val" data-source="renforts" data-field="mae" data-where="cle=C-moyenne-test-W04">—</span></td><td class="tb-num"></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tb-note">Erreurs en psi sur la WHP ; R² sur la WHP, toutes les journées du regroupement réunies. Les colonnes « avec la WHP » portent sur les journées qui ont une mesure 1 ou 7 jours plus tôt dans la même fenêtre, soit plus de neuf sur dix.</p>
+      <p class="tb-note">Erreurs moyennes en psi sur la WHP, chaque puits pesant autant. La colonne à retenir est la première, « à venir, strict ». Les deux suivantes rappellent les notes plus indulgentes. La constante seule prédit pour chaque installation sa WHP moyenne : c’est le plancher à battre.</p>
+      <ul class="tb-liste">
+        <li><strong>B</strong> : environ 10 psi, entre 7 et 14 selon les périodes. La WHP y va de 80 à 683 psi.</li>
+        <li><strong>W04</strong> : environ 23 psi, entre 14 et 37. La fenêtre qui suit son changement d’installation pèse lourd.</li>
+        <li><strong>W01</strong> : environ 20 psi, à peine mieux que la constante, et l’intervalle va de 4 à 45. Six fenêtres ne permettent pas de dire mieux : sans mesure récente, W01 n’est pas prédit de façon fiable.</li>
+        <li><strong>Ne pas choisir « le meilleur du moment ».</strong> Les deux façons de choisir d’après des notes ont échoué en protocole strict. Un modèle fixé à l’avance, ou la moyenne de tous, tient mieux.</li>
+      </ul>
+
+      <h3>Usage 2 : une jauge qui a des trous</h3>
+      <p><strong>Huber recalé sur la dernière WHP mesurée</strong> : dernière mesure, plus la variation que Huber prédit depuis. Si la mesure date d’hier ou d’avant-hier, la recopier suffit sur B et sur W04.</p>
+      <div class="tb-defile">
+        <table class="tb-table" id="table-recalage">
+          <thead><tr><th rowspan="2">Regroupement</th><th rowspan="2" class="tb-num">Huber sans mesure</th><th colspan="2" class="tb-num">Mesure de la veille</th><th colspan="2" class="tb-num">Mesure de 7 jours</th><th colspan="2" class="tb-num">Mesure de 28 jours</th></tr>
+            <tr><th class="tb-num">recopiée</th><th class="tb-num">Huber recalé</th><th class="tb-num">recopiée</th><th class="tb-num">Huber recalé</th><th class="tb-num">recopiée</th><th class="tb-num">Huber recalé</th></tr></thead>
+          <tbody>
+            <tr><td>A · W01</td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_sans" data-where="cle=A-huber-7">—</span></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=A-huber-1">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=A-huber-1">—</b></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=A-huber-7">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=A-huber-7">—</b></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=A-huber-28">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=A-huber-28">—</b></td></tr>
+            <tr><td>B · W02, W03, W05</td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_sans" data-where="cle=B-huber-7">—</span></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=B-huber-1">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-1">—</b></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=B-huber-7">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-7">—</b></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=B-huber-28">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=B-huber-28">—</b></td></tr>
+            <tr><td>C · W04</td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_sans" data-where="cle=C-huber-7">—</span></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=C-huber-1">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=C-huber-1">—</b></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=C-huber-7">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=C-huber-7">—</b></td><td class="tb-num"><span data-draw="val" data-source="memoire_stricte" data-field="mae_recopie" data-where="cle=C-huber-28">—</span></td><td class="tb-num"><b data-draw="val" data-source="memoire_stricte" data-field="mae_part_1" data-where="cle=C-huber-28">—</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tb-note">Erreurs en psi, marche avant stricte, sur les journées qui ont une mesure de cet âge dans la même fenêtre. Rien n’est appris pour le recalage : toute l’erreur constatée est rendue.</p>
+
+      <h3>Ce qui a changé depuis la première conclusion</h3>
+      <ul class="tb-liste">
+        <li>Elle recommandait la moyenne des trois meilleurs modèles pour B, à <b data-draw="val" data-source="marche_stricte" data-field="mae_ordinaire" data-where="cle=B-top3">—</b> psi, et un empilement pour W04. Ces deux recettes choisissent leurs membres ou leurs poids sur une validation qui couvre tout l’historique : elles avaient vu la suite. Refaite avec le passé seul, la première ne tient pas : <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=B-top3">—</b> psi sur B, <b data-draw="val" data-source="marche_stricte" data-field="mae_stricte" data-where="cle=C-top3">—</b> sur W04. L’empilement n’a pas été refait ; il repose sur le même choix et il est retiré avec elle.</li>
+        <li>Le recalage apprenait une part de l’erreur à rendre sur cette même validation. Il rend maintenant toute l’erreur, sans rien apprendre, et il est comparé à la simple recopie de la dernière mesure.</li>
+        <li>Les notes des modèles seuls, elles, n’ont presque pas bougé : ce sont les choix faits d’après les notes qui étaient fragiles, pas les réglages.</li>
+      </ul>
+
       <h3>Ce qu’on garde</h3>
       <ul class="tb-liste">
         <li>Trois regroupements, chacun avec sa cible physique et une constante par installation. Aucune fusion entre regroupements.</li>
-        <li>Deux juges pour tout nouveau modèle : le test du découpage glissant et la marche avant. Un gain qui n’apparaît que sur l’un des deux n’est pas un gain.</li>
+        <li>Le nettoyage du jeu d’apprentissage. En service, un filtre du jour même suffit : pompe en marche, pas un lendemain d’arrêt, courant et pression de sortie proches de leur médiane des sept jours précédents.</li>
       </ul>
       <h3>Ce qu’on change</h3>
       <ul class="tb-liste">
-        <li>Un assemblage à la place du modèle unique sur B et sur W04.</li>
-        <li>Un recalage par la dernière WHP mesurée dès qu’elle existe : sur W01 et sur B, c’est lui, et non un modèle plus fin, qui fait tenir le régime à venir.</li>
-        <li>Des alarmes plutôt qu’une confiance aveugle : capteur Pd ou FLP figé, journée loin du domaine d’apprentissage, résidus du même signe plusieurs jours de suite.</li>
+        <li>La note de référence : la marche avant stricte, et non plus le test, pour toute précision annoncée.</li>
+        <li>Un seul modèle linéaire robuste par regroupement, recalé dès qu’une WHP mesurée existe.</li>
+        <li>Des alarmes plutôt qu’une prédiction sur les journées perturbées : sur celles que le nettoyage écarte, l’erreur de Huber atteint <b data-draw="val" data-source="marche_brute" data-field="mae" data-where="cle=B-huber-e8">—</b> psi sur B quand la pression de sortie de pompe sort de sa norme, <b data-draw="val" data-source="marche_brute" data-field="mae" data-where="cle=B-huber-e6">—</b> la veille ou le lendemain d’un arrêt. Même chose pour un capteur Pd ou FLP figé, ou une journée loin du domaine d’apprentissage.</li>
         <li>Les variables à revoir avant la version finale : retirer Pi, garder Freq ou Rate sur W01, essayer le courant du variateur sur B.</li>
       </ul>
       <h3>Ce qui reste incertain</h3>
       <ul class="tb-liste">
-        <li>W01 : trop peu de fenêtres pour établir un classement ou un renfort. Tout choix y reste provisoire.</li>
-        <li>W04 en régime à venir : même renforcé, il reste entre 15 et 20 psi ; la fenêtre qui suit son changement d’installation y pèse lourd.</li>
-        <li>Un puits nouveau : le modèle des autres puits aide un peu, sans remplacer un historique propre au puits.</li>
+        <li>W01 sans mesure : trop peu de fenêtres, et une erreur proche de celle de la constante.</li>
+        <li>Le choix de Huber lui-même a été fait en regardant ces résultats. Sa note peut donc être un peu optimiste ; celle de la moyenne des quinze, qui ne dépend d’aucun choix, ne l’est pas, et elle est du même ordre.</li>
+        <li>Tout repose sur un seul historique, de 1986 à 1996. Une période vraiment nouvelle, comme l’autre installation de W03 après août 1993, reste hors de portée sans nouvelles mesures.</li>
       </ul>
     </div>
   </section>

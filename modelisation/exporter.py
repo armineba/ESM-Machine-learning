@@ -6,7 +6,7 @@ Chaque fichier garde, dans meta, le texte du script qui a produit ses chiffres. 
 """
 import json, os, re, unicodedata
 import numpy as np, pandas as pd
-from commun import GROUPES, RACINE, SORTIE, charger
+from commun import GROUPES, RACINE, SORTIE, charger, macro
 from zoo import ORDRE
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -235,6 +235,36 @@ def suite():
     cx = lire('complexite'); cx['mae'] = cx.mae.round(1); cx['valeur'] = cx.valeur.astype(int).astype(str)
     cx.insert(0, 'cle', cx.groupe + '-' + cx.modele + '-' + cx.rang.astype(str) + '-' + cx.jeu.map(slug)); assert cx.cle.is_unique
     ecrire('complexite', cx, ['surapprentissage.py'], 'data/dataset, modelisation/resultats/reglages.csv')
+    # ------------------------------------------------------------------ marche avant stricte, marche avant sur journées brutes
+    from zoo import CATALOGUE
+    quinze = list(CATALOGUE); r2_ = lambda p, y: 1 - float(((p - y) ** 2).sum()) / float(((y - y.mean()) ** 2).sum()); plus = []
+    for g in GROUPES:
+        S = lire(f'marche_stricte_predictions_{g}'); O = lire(f'predictions_{g}'); O = O[O.jeu == 'avant']
+        for ident, lib, f in (('moyenne15', 'Moyenne des quinze modèles', lambda D: D[quinze].mean(axis=1).to_numpy()), ('mediane15', 'Médiane des quinze modèles', lambda D: D[quinze].median(axis=1).to_numpy())):
+            plus.append(dict(groupe=g, modele=ident, nom=lib, journees=len(S), mae_ordinaire=macro(np.abs(f(O) - O.WHP_psig.to_numpy()), O.Well), mae_stricte=macro(np.abs(f(S) - S.WHP_psig.to_numpy()), S.Well),
+                             r2_ordinaire=r2_(f(O), O.WHP_psig.to_numpy()), r2_stricte=r2_(f(S), S.WHP_psig.to_numpy())))
+    ms = pd.concat([lire('marche_stricte').drop(columns='ecart'), pd.DataFrame(plus)], ignore_index=True)
+    ms.loc[ms.modele == 'top3', 'nom'] = 'Moyenne des 3 meilleurs de la validation'
+    ms[['mae_ordinaire', 'mae_stricte']] = ms[['mae_ordinaire', 'mae_stricte']].round(1); ms[['r2_ordinaire', 'r2_stricte']] = ms[['r2_ordinaire', 'r2_stricte']].round(3)
+    ms['ecart'] = (ms.mae_stricte - ms.mae_ordinaire).round(1); ms.insert(0, 'cle', ms.groupe + '-' + ms.modele); assert ms.cle.is_unique
+    iv = lire('marche_stricte_intervalles'); it = iv[iv.mesure == 'erreur'].rename(columns={'recette': 'modele'})
+    cp = it[it.modele == 'choix_passe']; nb = ms.groupby('groupe').journees.first()   # recette sans équivalent ordinaire : une seule note
+    ms = pd.concat([ms, pd.DataFrame(dict(cle=cp.groupe + '-choix_passe', groupe=cp.groupe, modele='choix_passe', nom=cp.nom, journees=cp.groupe.map(nb), mae_stricte=cp.valeur.round(1)))], ignore_index=True)
+    ms = ms.merge(it[['groupe', 'modele', 'bas', 'haut']], on=['groupe', 'modele'], how='left')
+    eh = iv[iv.mesure == 'écart'].assign(modele='moyenne15').rename(columns={'valeur': 'ecart_huber', 'bas': 'ecart_huber_bas', 'haut': 'ecart_huber_haut'})[['groupe', 'modele', 'ecart_huber', 'ecart_huber_bas', 'ecart_huber_haut']]
+    eh[['ecart_huber', 'ecart_huber_bas', 'ecart_huber_haut']] = eh[['ecart_huber', 'ecart_huber_bas', 'ecart_huber_haut']].round(1)
+    eh['ecart_huber_lecture'] = ['fait mieux que Huber' if h < 0 else 'fait moins bien que Huber' if b_ > 0 else 'écart non établi' for b_, h in zip(eh.ecart_huber_bas, eh.ecart_huber_haut)]
+    ms = ms.merge(eh, on=['groupe', 'modele'], how='left'); ms['ecart_huber_lecture'] = ms.ecart_huber_lecture.fillna('')
+    ms['ic_stricte'] = ['' if pd.isna(a_) else 'de ' + f'{a_:.1f} à {b_:.1f}'.replace('.', ',') for a_, b_ in zip(ms.bas, ms.haut)]; ms[['bas', 'haut']] = ms[['bas', 'haut']].round(1)
+    ecrire('marche_stricte', ms, ['marche_stricte.py', 'marche_stricte_suite.py'], 'data/dataset, modelisation/resultats/predictions_<A|B|C>.csv')
+    mm = lire('marche_stricte_memoire'); c1 = ['mae_sans', 'mae_part_apprise', 'mae_part_1', 'mae_recopie', 'ecart_recopie', 'ecart_bas', 'ecart_haut']
+    mm[c1] = mm[c1].round(1); mm['part_moyenne'] = mm.part_moyenne.round(2); mm['part_des_journees'] = mm.part_des_journees.round(0).astype(int)
+    mm[['r2_sans', 'r2_part_apprise', 'r2_part_1', 'r2_recopie']] = mm[['r2_sans', 'r2_part_apprise', 'r2_part_1', 'r2_recopie']].round(3)
+    mm.insert(0, 'cle', mm.groupe + '-' + mm.modele + '-' + mm.retard.astype(str)); assert mm.cle.is_unique
+    ecrire('memoire_stricte', mm, ['marche_stricte.py', 'marche_stricte_suite.py'], 'modelisation/resultats/marche_stricte_predictions_<A|B|C>.csv')
+    mb = lire('marche_brute'); mb[['mae', 'mediane']] = mb[['mae', 'mediane']].round(1); mb['r2'] = mb.r2.round(3)
+    mb.insert(0, 'cle', mb.groupe + '-' + mb.modele + '-' + mb.population.map(slug)); assert mb.cle.is_unique
+    ecrire('marche_brute', mb, ['marche_brute.py'], 'DB_ESP_wells.csv, data/dataset, modelisation/resultats/reglages.csv')
     # ------------------------------------------------------------------ un modèle renforcé par un autre
     re_ = arrondir(lire('renforts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); re_['detail'] = re_.detail.fillna(''); re_['r2'] = re_.r2.round(3)
     re_.insert(0, 'cle', re_.groupe + '-' + re_.renfort.str.replace('+', '_', regex=False) + '-' + re_.jeu + '-' + re_.puits); assert re_.cle.is_unique

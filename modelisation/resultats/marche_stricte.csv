@@ -1,0 +1,49 @@
+groupe,modele,nom,journees,mae_ordinaire,mae_stricte,r2_ordinaire,r2_stricte,ecart
+B,lineaire,Régression linéaire,4621,12.613,12.613,0.972,0.972,-0.0
+B,ridge,Ridge,4621,12.618,11.913,0.972,0.975,-0.705
+B,elastic,Elastic Net,4621,14.866,14.077,0.968,0.972,-0.789
+B,huber,Huber (robuste),4621,11.311,10.401,0.975,0.979,-0.91
+B,poly2,"Polynomiale, degré 2",4621,33.264,33.33,-1.668,-1.14,0.066
+B,splines,Splines additives,4621,11.634,13.504,0.978,0.963,1.87
+B,knn,k plus proches voisins,4621,12.25,11.879,0.971,0.968,-0.372
+B,svr,"SVR, noyau RBF",4621,15.727,14.392,0.927,0.937,-1.335
+B,gp,Processus gaussien,4621,20.414,20.414,0.934,0.934,0.0
+B,arbre,Arbre de décision,4621,14.731,14.31,0.952,0.954,-0.421
+B,foret,Forêt aléatoire,4621,13.736,12.175,0.956,0.965,-1.561
+B,extra,Extra-Trees,4621,13.336,12.071,0.963,0.969,-1.264
+B,gbm,Gradient boosting,4621,12.938,12.986,0.962,0.964,0.048
+B,hgb,Boosting par histogrammes,4621,13.367,13.126,0.963,0.962,-0.241
+B,mlp,Réseau de neurones,4621,13.941,12.161,0.948,0.957,-1.779
+B,top3,Moyenne des 3 meilleurs,4621,9.01,16.193,0.987,0.742,7.183
+A,lineaire,Régression linéaire,932,23.229,23.229,0.77,0.77,0.0
+A,ridge,Ridge,932,23.032,24.802,0.771,0.691,1.77
+A,elastic,Elastic Net,932,22.087,24.835,0.768,0.692,2.748
+A,huber,Huber (robuste),932,19.542,19.709,0.793,0.793,0.167
+A,poly2,"Polynomiale, degré 2",932,22.159,20.34,0.662,0.801,-1.819
+A,splines,Splines additives,932,14.97,20.011,0.884,0.741,5.041
+A,knn,k plus proches voisins,932,23.989,22.956,0.714,0.734,-1.032
+A,svr,"SVR, noyau RBF",932,26.383,26.245,0.706,0.705,-0.138
+A,gp,Processus gaussien,932,23.538,23.538,0.662,0.662,-0.0
+A,arbre,Arbre de décision,932,20.62,20.654,0.79,0.79,0.035
+A,foret,Forêt aléatoire,932,22.189,22.496,0.79,0.755,0.307
+A,extra,Extra-Trees,932,22.397,22.771,0.748,0.736,0.375
+A,gbm,Gradient boosting,932,18.319,27.104,0.878,0.66,8.785
+A,hgb,Boosting par histogrammes,932,25.759,25.274,0.685,0.686,-0.486
+A,mlp,Réseau de neurones,932,41.396,46.62,-0.132,-0.187,5.224
+A,top3,Moyenne des 3 meilleurs,932,12.245,24.859,0.944,0.71,12.615
+C,lineaire,Régression linéaire,2497,25.251,25.25,0.884,0.884,-0.0
+C,ridge,Ridge,2497,22.204,23.332,0.92,0.897,1.129
+C,elastic,Elastic Net,2497,23.765,25.28,0.902,0.893,1.515
+C,huber,Huber (robuste),2497,20.945,23.047,0.924,0.88,2.101
+C,poly2,"Polynomiale, degré 2",2497,34.756,42.689,0.569,-0.19,7.934
+C,splines,Splines additives,2497,27.029,36.604,0.857,0.75,9.575
+C,knn,k plus proches voisins,2497,27.521,29.048,0.848,0.819,1.526
+C,svr,"SVR, noyau RBF",2497,29.328,27.465,0.835,0.847,-1.863
+C,gp,Processus gaussien,2497,29.697,29.697,0.797,0.797,0.0
+C,arbre,Arbre de décision,2497,32.202,27.464,0.818,0.852,-4.738
+C,foret,Forêt aléatoire,2497,30.88,30.936,0.849,0.851,0.056
+C,extra,Extra-Trees,2497,27.845,28.255,0.873,0.86,0.41
+C,gbm,Gradient boosting,2497,25.487,25.856,0.892,0.89,0.368
+C,hgb,Boosting par histogrammes,2497,38.977,35.222,0.785,0.808,-3.755
+C,mlp,Réseau de neurones,2497,25.331,25.521,0.88,0.878,0.19
+C,top3,Moyenne des 3 meilleurs,2497,27.946,33.983,0.877,0.674,6.037

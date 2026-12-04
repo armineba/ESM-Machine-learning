@@ -39,6 +39,9 @@
 .tb-ok::before { background: var(--color-ok); }
 .tb-alerte::before { background: var(--color-warn); }
 .tb-liste { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-xs); max-width: 80ch; }
+.tb-carte > .tb-liste, .tb-carte > ol.tb-liste { color: var(--color-fg); }
+.tb-carte > h3 { margin-top: var(--cds-gap-sm); }
+.tb-carte > h3 ~ p:not(.tb-note) { color: var(--color-fg); }
 
 .tb-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
 .tb-table th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: bottom; white-space: normal; }

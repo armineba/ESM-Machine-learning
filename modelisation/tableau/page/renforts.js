@@ -54,6 +54,17 @@
         legende: [{ nom: 'sans mémoire', couleur: T.c(1), forme: 'trait' }, { nom: 'corrigé par le résidu mesuré il y a 1 à 7 jours', couleur: T.c(0), forme: 'trait' }], aria: 'Erreur de ' + mo.nom + ' avec et sans correction par le dernier résidu mesuré, selon son ancienneté. ' + T.JEUX[j] });
   });
 
+  /* ---------- recalage, en marche avant stricte : la dernière WHP mesurée donne le niveau, le modèle donne le mouvement */
+  T.dessin('recalage-strict', ['memoire_stricte'], (el, ms) => {
+    const g = P().g, du = ms.filter((r) => r.groupe === g), m = du.some((r) => r.modele === P().m) ? P().m : 'huber';
+    const d = du.filter((r) => r.modele === m).sort((a, b) => a.retard - b.retard), nom = d[0].nom;
+    const S = [{ nom: nom + ', sans aucune mesure', couleur: 'var(--cds-chart-muted)', k: 'mae_sans' }, { nom: 'dernière WHP mesurée, recopiée telle quelle', couleur: T.c(1), k: 'mae_recopie' }, { nom: nom + ', recalé sur la dernière WHP mesurée', couleur: T.c(0), k: 'mae_part_1' }];
+    T.courbes(el, S.map((s) => ({ nom: s.nom, couleur: s.couleur, pts: d.map((r) => [String(r.retard), +r[s.k]]) })), { h: 320, ordinal: d.map((r) => String(r.retard)), unite: ' psi',
+      domaineY: [0, d3.max(d, (r) => Math.max(r.mae_sans, r.mae_recopie, r.mae_part_1)) * 1.08], xTitre: 'âge de la dernière WHP mesurée, jours', yTitre: 'erreur en régime à venir, psi',
+      titreBulle: (v) => 'dernière WHP mesurée il y a ' + v + ' jour' + (v > 1 ? 's' : ''), legende: S.map((s) => ({ nom: s.nom, couleur: s.couleur, forme: 'trait' })),
+      aria: 'Erreur en marche avant stricte selon l’âge de la dernière WHP mesurée : ' + nom + ' seul, la mesure recopiée, et ' + nom + ' recalé. Regroupement ' + g });
+  });
+
   /* ---------- un regroupement renforcé par un autre */
   T.dessin('transferts', ['transferts'], (el, tr) => {
     const g = P().g, du = tr.filter((r) => r.cible === g && r.sonde === sonde() && r.puits === 'tous' && r.retenu === 'non');

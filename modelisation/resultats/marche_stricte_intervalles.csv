@@ -1,0 +1,19 @@
+groupe,recette,nom,mesure,valeur,bas,haut
+A,huber,Huber (robuste),erreur,19.709,3.886,44.611
+A,moyenne15,Moyenne des quinze modèles,erreur,19.382,3.901,43.322
+A,mediane15,Médiane des quinze modèles,erreur,23.312,3.705,54.537
+A,top3,Moyenne des 3 meilleurs de la validation,erreur,24.859,6.258,54.311
+A,choix_passe,Modèle seul le plus précis sur les tours déjà joués,erreur,22.319,3.847,53.492
+A,moyenne15-huber,Moyenne des quinze moins Huber,écart,-0.327,-3.059,1.86
+B,huber,Huber (robuste),erreur,10.401,6.719,14.339
+B,moyenne15,Moyenne des quinze modèles,erreur,9.663,6.5,13.516
+B,mediane15,Médiane des quinze modèles,erreur,9.92,6.01,15.613
+B,top3,Moyenne des 3 meilleurs de la validation,erreur,16.193,7.275,30.425
+B,choix_passe,Modèle seul le plus précis sur les tours déjà joués,erreur,14.953,7.606,24.75
+B,moyenne15-huber,Moyenne des quinze moins Huber,écart,-0.738,-3.824,2.403
+C,huber,Huber (robuste),erreur,23.047,13.581,37.139
+C,moyenne15,Moyenne des quinze modèles,erreur,26.482,16.582,39.83
+C,mediane15,Médiane des quinze modèles,erreur,24.728,16.022,35.757
+C,top3,Moyenne des 3 meilleurs de la validation,erreur,33.983,17.815,58.489
+C,choix_passe,Modèle seul le plus précis sur les tours déjà joués,erreur,26.938,18.85,37.998
+C,moyenne15-huber,Moyenne des quinze moins Huber,écart,3.435,-0.098,6.748

@@ -1,4 +1,4 @@
-/* Surapprentissage : cinq épreuves sur les mêmes journées de test, de la plus indulgente à la plus sévère. */
+/* Surapprentissage : cinq épreuves sur les mêmes journées de test, puis la marche avant refaite en plus dur (stricte, journées brutes). */
 (() => {
   const P = () => T.p();
   const ETAPES = [['apprentissage', 0, 'appris'], ['hasard', 0, 'hasard'], ['test', 0, 'test'], ['embargo', 30, 'embargo 30 j'], ['marche avant', 0, 'marche avant']];
@@ -34,6 +34,33 @@
       titreBulle: (k) => (k === '0' ? 'rien de retiré' : 'à moins de ' + k + ' jours : retiré'),
       legende: [{ nom: nm.get(v) + ', sans ses journées voisines', couleur: T.c(0), forme: 'trait' }, { nom: 'autant de journées retirées, mais au hasard', couleur: T.c(1), forme: 'trait' }, { nom: 'les autres modèles, sans leurs voisines', couleur: 'var(--cds-chart-muted)', forme: 'trait' }],
       aria: 'Erreur de test de ' + nm.get(v) + ' quand on retire de l’apprentissage les journées proches des journées de test, regroupement ' + P().g });
+  });
+
+  /* ---------- marche avant stricte : réglages et choix refaits à chaque tour avec le passé seul */
+  T.dessin('stricte', ['marche_stricte', 'modeles'], (el, ms, modeles) => {
+    const g = P().g, choisi = T.modele(modeles).modele;
+    const rows = ms.filter((r) => r.groupe === g).sort((a, b) => a.mae_stricte - b.mae_stricte).map((r) => ({ label: r.nom, accent: r.modele === choisi, r, points: [{ s: 0, v: r.mae_ordinaire == null ? NaN : +r.mae_ordinaire }, { s: 1, v: +r.mae_stricte }].filter((p) => isFinite(p.v)) }));
+    T.rangs(el, rows, { relier: true, pas: 26, domaine: [0, d3.max(rows, (r) => d3.max(r.points, (p) => p.v)) * 1.05], xTitre: 'erreur en régime à venir, psi',
+      series: [{ nom: 'réglages choisis une fois, sur toute la validation', couleur: 'var(--cds-chart-muted)' }, { nom: 'tout rechoisi à chaque tour, avec le passé seul', couleur: T.c(0) }],
+      bulle: ({ r }) => [[r.nom], ...(r.mae_ordinaire == null ? [] : [['psi, réglages choisis une fois', T.f(r.mae_ordinaire)]]), ['psi, tout rechoisi avec le passé seul', T.f(r.mae_stricte)], ...(r.ic_stricte ? [['intervalle à 95 %, psi : ' + r.ic_stricte]] : []), ...(r.r2_stricte == null ? [] : [['de R², protocole strict', T.f(r.r2_stricte, 3)]])],
+      aria: 'Erreur en marche avant de chaque modèle selon que ses réglages ont été choisis une fois ou rechoisis à chaque tour, regroupement ' + g });
+  });
+
+  /* ---------- marche avant sur les journées brutes */
+  const REGLES = { E2: 'pompe à l’arrêt', E3: 'cible au plancher', E5: 'WHP sous la pression de ligne', E6: 'veille ou lendemain d’un arrêt', E7: 'marche partielle', E8: 'sortie de pompe hors norme', E9: 'cible aberrante', E10: 'pression de ligne ou d’entrée absente' };
+  T.dessin('brute', ['marche_brute', 'modeles'], (el, mb, modeles) => {
+    const g = P().g, choisi = T.modele(modeles).modele, POP = ['propres', 'temps réel', 'en marche'];
+    const rows = d3.groups(mb.filter((r) => r.groupe === g && POP.includes(r.population)), (r) => r.modele).map(([m, rs]) => ({ label: rs[0].nom, accent: m === choisi, rs, points: POP.map((p, i) => ({ s: i, v: +(rs.find((r) => r.population === p) || {}).mae })) })).sort((a, b) => a.points[1].v - b.points[1].v);
+    T.rangs(el, rows, { pas: 30, domaine: [0, d3.max(rows, (r) => d3.max(r.points, (p) => p.v)) * 1.05], xTitre: 'erreur en régime à venir, psi',
+      series: [{ nom: 'journées du jeu nettoyé', couleur: 'var(--cds-chart-muted)' }, { nom: 'journées brutes, filtre applicable le jour même', couleur: T.c(0) }, { nom: 'journées brutes, pompe en marche, sans autre filtre', couleur: T.c(1) }],
+      bulle: (r) => [[r.label], ...POP.map((p) => { const x = r.rs.find((q) => q.population === p); return ['psi sur ' + T.f(x.journees, 0) + ' journées : ' + p, T.f(x.mae)]; })],
+      aria: 'Erreur en marche avant de chaque modèle sur les journées nettoyées et sur les journées brutes, regroupement ' + g });
+  });
+  T.dessin('brute-regles', ['marche_brute', 'modeles'], (el, mb, modeles) => {
+    const g = P().g, m = P().m, du = mb.filter((r) => r.groupe === g), v = du.some((r) => r.modele === m) ? m : 'huber';
+    const rows = du.filter((r) => r.modele === v && (r.population === 'propres' || (REGLES[r.population] && r.journees >= 3))).map((r) => ({ label: (REGLES[r.population] || 'journées du jeu nettoyé') + ' · ' + T.f(r.journees, 0) + ' j', v: +r.mae, r, couleur: r.population === 'propres' ? 'var(--cds-chart-muted)' : T.c(1) })).sort((a, b) => a.v - b.v);
+    T.barresH(el, rows, { xTitre: 'erreur de ' + du.find((r) => r.modele === v).nom + ', psi', aria: 'Erreur du modèle sur les journées que chaque règle de nettoyage écarte, regroupement ' + g,
+      bulle: (x) => [[x.label], ['psi d’erreur moyenne', T.f(x.r.mae)], ['psi d’erreur médiane', T.f(x.r.mediane)], ['journées', T.f(x.r.journees, 0)]] });
   });
 
   /* Une courbe par modèle : le HTML dit lequel par data-modele. */
