@@ -1,19 +1,49 @@
-groupe,recette,nom,mesure,valeur,bas,haut
-A,huber,Huber (robuste),erreur,19.709,3.886,44.611
-A,moyenne15,Moyenne des quinze modèles,erreur,19.382,3.901,43.322
-A,mediane15,Médiane des quinze modèles,erreur,23.312,3.705,54.537
-A,top3,Moyenne des 3 meilleurs de la validation,erreur,24.859,6.258,54.311
-A,choix_passe,Modèle seul le plus précis sur les tours déjà joués,erreur,22.319,3.847,53.492
-A,moyenne15-huber,Moyenne des quinze moins Huber,écart,-0.327,-3.059,1.86
-B,huber,Huber (robuste),erreur,10.401,6.719,14.339
-B,moyenne15,Moyenne des quinze modèles,erreur,9.663,6.5,13.516
-B,mediane15,Médiane des quinze modèles,erreur,9.92,6.01,15.613
-B,top3,Moyenne des 3 meilleurs de la validation,erreur,16.193,7.275,30.425
-B,choix_passe,Modèle seul le plus précis sur les tours déjà joués,erreur,14.953,7.606,24.75
-B,moyenne15-huber,Moyenne des quinze moins Huber,écart,-0.738,-3.824,2.403
-C,huber,Huber (robuste),erreur,23.047,13.581,37.139
-C,moyenne15,Moyenne des quinze modèles,erreur,26.482,16.582,39.83
-C,mediane15,Médiane des quinze modèles,erreur,24.728,16.022,35.757
-C,top3,Moyenne des 3 meilleurs de la validation,erreur,33.983,17.815,58.489
-C,choix_passe,Modèle seul le plus précis sur les tours déjà joués,erreur,26.938,18.85,37.998
-C,moyenne15-huber,Moyenne des quinze moins Huber,écart,3.435,-0.098,6.748
+groupe,modele,nom,mae,bas,haut
+A,lineaire,Régression linéaire,23.229,5.608,47.386
+A,ridge,Ridge,24.802,3.851,57.541
+A,elastic,Elastic Net,24.835,3.724,57.514
+A,huber,Huber (robuste),19.709,3.933,44.611
+A,poly2,"Polynomiale, degré 2",20.34,5.833,43.006
+A,splines,Splines additives,20.011,4.723,51.645
+A,knn,k plus proches voisins,22.956,4.584,54.067
+A,svr,"SVR, noyau RBF",26.245,8.576,55.493
+A,gp,Processus gaussien,23.538,5.427,60.294
+A,arbre,Arbre de décision,20.654,4.269,45.702
+A,foret,Forêt aléatoire,22.496,3.725,49.94
+A,extra,Extra-Trees,22.772,3.768,53.403
+A,gbm,Gradient boosting,27.104,4.264,61.512
+A,hgb,Boosting par histogrammes,25.273,3.808,57.565
+A,mlp,Réseau de neurones,46.62,11.38,113.846
+A,choix_passe,Modèle le plus précis sur les tours déjà joués,22.572,4.295,53.044
+B,lineaire,Régression linéaire,12.613,8.334,17.227
+B,ridge,Ridge,11.913,8.148,15.838
+B,elastic,Elastic Net,14.077,10.184,18.273
+B,huber,Huber (robuste),10.401,6.685,14.372
+B,poly2,"Polynomiale, degré 2",33.33,8.477,75.178
+B,splines,Splines additives,13.504,8.772,20.815
+B,knn,k plus proches voisins,11.878,7.456,17.593
+B,svr,"SVR, noyau RBF",14.392,7.225,23.912
+B,gp,Processus gaussien,20.414,13.866,28.519
+B,arbre,Arbre de décision,14.31,8.949,21.344
+B,foret,Forêt aléatoire,12.175,7.731,18.527
+B,extra,Extra-Trees,12.071,7.996,17.572
+B,gbm,Gradient boosting,12.986,8.378,19.224
+B,hgb,Boosting par histogrammes,13.126,8.263,19.86
+B,mlp,Réseau de neurones,12.162,7.377,19.558
+B,choix_passe,Modèle le plus précis sur les tours déjà joués,15.111,7.785,25.157
+C,lineaire,Régression linéaire,25.251,15.79,37.109
+C,ridge,Ridge,23.332,14.969,34.373
+C,elastic,Elastic Net,25.28,16.813,35.807
+C,huber,Huber (robuste),23.047,13.786,37.129
+C,poly2,"Polynomiale, degré 2",42.689,14.734,97.746
+C,splines,Splines additives,36.604,23.118,52.568
+C,knn,k plus proches voisins,29.047,17.011,43.973
+C,svr,"SVR, noyau RBF",27.465,16.799,39.258
+C,gp,Processus gaussien,29.697,17.016,45.938
+C,arbre,Arbre de décision,27.464,17.896,40.005
+C,foret,Forêt aléatoire,30.936,21.587,41.324
+C,extra,Extra-Trees,28.255,18.078,39.865
+C,gbm,Gradient boosting,25.855,18.701,34.27
+C,hgb,Boosting par histogrammes,35.222,24.099,47.616
+C,mlp,Réseau de neurones,25.521,17.062,36.4
+C,choix_passe,Modèle le plus précis sur les tours déjà joués,26.632,18.475,37.626

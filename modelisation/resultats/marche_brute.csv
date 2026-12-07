@@ -149,26 +149,6 @@ A,mlp,Réseau de neurones,E6,6,0,67.065,36.057,0.379
 A,mlp,Réseau de neurones,E7,26,0,51.184,28.893,-0.71
 A,mlp,Réseau de neurones,E8,1,0,31.164,31.164,
 A,mlp,Réseau de neurones,E9,1,0,489.438,489.438,
-A,moyenne15,Moyenne des quinze modèles,propres,932,932,17.741,3.91,0.856
-A,moyenne15,Moyenne des quinze modèles,temps réel,936,929,18.456,3.91,0.8
-A,moyenne15,Moyenne des quinze modèles,en marche,969,932,18.424,4.115,0.803
-A,moyenne15,Moyenne des quinze modèles,tout,972,932,18.572,4.132,0.803
-A,moyenne15,Moyenne des quinze modèles,E2,3,0,66.433,44.534,
-A,moyenne15,Moyenne des quinze modèles,E5,3,0,46.064,54.05,
-A,moyenne15,Moyenne des quinze modèles,E6,6,0,7.923,4.953,0.994
-A,moyenne15,Moyenne des quinze modèles,E7,26,0,15.157,13.417,0.904
-A,moyenne15,Moyenne des quinze modèles,E8,1,0,14.944,14.944,
-A,moyenne15,Moyenne des quinze modèles,E9,1,0,723.749,723.749,
-A,mediane15,Médiane des quinze modèles,propres,932,932,21.106,4.23,0.785
-A,mediane15,Médiane des quinze modèles,temps réel,936,929,21.783,4.23,0.736
-A,mediane15,Médiane des quinze modèles,en marche,969,932,21.592,4.344,0.74
-A,mediane15,Médiane des quinze modèles,tout,972,932,21.7,4.363,0.741
-A,mediane15,Médiane des quinze modèles,E2,3,0,56.658,29.492,
-A,mediane15,Médiane des quinze modèles,E5,3,0,45.346,53.808,
-A,mediane15,Médiane des quinze modèles,E6,6,0,8.844,4.232,0.989
-A,mediane15,Médiane des quinze modèles,E7,26,0,12.262,7.081,0.917
-A,mediane15,Médiane des quinze modèles,E8,1,0,9.861,9.861,
-A,mediane15,Médiane des quinze modèles,E9,1,0,734.433,734.433,
 B,lineaire,Régression linéaire,propres,4621,4621,12.613,8.0,0.972
 B,lineaire,Régression linéaire,temps réel,4563,4548,12.631,8.028,0.972
 B,lineaire,Régression linéaire,en marche,4802,4621,13.328,8.339,0.966
@@ -319,26 +299,6 @@ B,mlp,Réseau de neurones,E5,1,0,38.129,38.129,
 B,mlp,Réseau de neurones,E6,20,0,54.477,41.658,0.801
 B,mlp,Réseau de neurones,E7,62,0,29.469,13.328,0.867
 B,mlp,Réseau de neurones,E8,95,0,61.77,48.627,0.39
-B,moyenne15,Moyenne des quinze modèles,propres,4621,4621,8.723,5.604,0.98
-B,moyenne15,Moyenne des quinze modèles,temps réel,4563,4548,8.718,5.579,0.98
-B,moyenne15,Moyenne des quinze modèles,en marche,4802,4621,9.544,5.773,0.974
-B,moyenne15,Moyenne des quinze modèles,tout,4805,4621,9.601,5.773,0.974
-B,moyenne15,Moyenne des quinze modèles,E10,3,0,24.988,24.939,
-B,moyenne15,Moyenne des quinze modèles,E2,3,0,152.224,163.892,
-B,moyenne15,Moyenne des quinze modèles,E5,1,0,14.101,14.101,
-B,moyenne15,Moyenne des quinze modèles,E6,20,0,66.344,47.658,0.759
-B,moyenne15,Moyenne des quinze modèles,E7,62,0,26.886,15.547,0.874
-B,moyenne15,Moyenne des quinze modèles,E8,95,0,51.443,28.591,0.462
-B,mediane15,Médiane des quinze modèles,propres,4621,4621,9.698,5.344,0.977
-B,mediane15,Médiane des quinze modèles,temps réel,4563,4548,9.639,5.325,0.977
-B,mediane15,Médiane des quinze modèles,en marche,4802,4621,10.565,5.524,0.969
-B,mediane15,Médiane des quinze modèles,tout,4805,4621,10.646,5.528,0.968
-B,mediane15,Médiane des quinze modèles,E10,3,0,37.198,31.654,
-B,mediane15,Médiane des quinze modèles,E2,3,0,209.218,236.246,
-B,mediane15,Médiane des quinze modèles,E5,1,0,18.502,18.502,
-B,mediane15,Médiane des quinze modèles,E6,20,0,76.933,68.713,0.637
-B,mediane15,Médiane des quinze modèles,E7,62,0,26.131,14.399,0.872
-B,mediane15,Médiane des quinze modèles,E8,95,0,55.01,30.268,0.419
 C,lineaire,Régression linéaire,propres,2497,2497,25.25,17.66,0.884
 C,lineaire,Régression linéaire,temps réel,2426,2421,24.277,17.227,0.894
 C,lineaire,Régression linéaire,en marche,2578,2497,26.259,17.961,0.87
@@ -459,19 +419,3 @@ C,mlp,Réseau de neurones,E2,3,0,299.402,297.136,
 C,mlp,Réseau de neurones,E6,4,0,68.624,73.695,
 C,mlp,Réseau de neurones,E7,25,0,172.721,115.319,-2.81
 C,mlp,Réseau de neurones,E8,52,0,66.096,34.709,-0.557
-C,moyenne15,Moyenne des quinze modèles,propres,2497,2497,24.41,20.24,0.898
-C,moyenne15,Moyenne des quinze modèles,temps réel,2426,2421,23.612,20.041,0.905
-C,moyenne15,Moyenne des quinze modèles,en marche,2578,2497,25.773,20.574,0.876
-C,moyenne15,Moyenne des quinze modèles,tout,2581,2497,26.067,20.602,0.868
-C,moyenne15,Moyenne des quinze modèles,E2,3,0,278.338,314.045,
-C,moyenne15,Moyenne des quinze modèles,E6,4,0,153.181,118.71,
-C,moyenne15,Moyenne des quinze modèles,E7,25,0,58.198,31.713,0.436
-C,moyenne15,Moyenne des quinze modèles,E8,52,0,65.822,50.105,0.145
-C,mediane15,Médiane des quinze modèles,propres,2497,2497,23.981,17.95,0.9
-C,mediane15,Médiane des quinze modèles,temps réel,2426,2421,23.052,17.829,0.91
-C,mediane15,Médiane des quinze modèles,en marche,2578,2497,25.636,18.315,0.872
-C,mediane15,Médiane des quinze modèles,tout,2581,2497,26.044,18.327,0.857
-C,mediane15,Médiane des quinze modèles,E2,3,0,376.555,421.287,
-C,mediane15,Médiane des quinze modèles,E6,4,0,164.149,133.34,
-C,mediane15,Médiane des quinze modèles,E7,25,0,69.626,39.327,0.225
-C,mediane15,Médiane des quinze modèles,E8,52,0,73.316,58.038,-0.058

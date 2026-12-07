@@ -214,7 +214,7 @@ def arrondir(d, cols, n=1):
 
 
 def suite():
-    """Comparaisons, renforts entre modèles, renforts entre regroupements."""
+    """Comparaisons, surapprentissage, marche avant stricte et sur journées brutes, panne de jauge."""
     pred = 'modelisation/resultats/predictions_<A|B|C>.csv'
     # ------------------------------------------------------------------ comparaisons
     fe = arrondir(lire('fenetres'), ['mae', 'biais'])
@@ -235,53 +235,30 @@ def suite():
     cx = lire('complexite'); cx['mae'] = cx.mae.round(1); cx['valeur'] = cx.valeur.astype(int).astype(str)
     cx.insert(0, 'cle', cx.groupe + '-' + cx.modele + '-' + cx.rang.astype(str) + '-' + cx.jeu.map(slug)); assert cx.cle.is_unique
     ecrire('complexite', cx, ['surapprentissage.py'], 'data/dataset, modelisation/resultats/reglages.csv')
+    # ------------------------------------------------------------------ les modèles deux à deux
+    pa = arrondir(lire('paires'), ['mae_a', 'mae_b', 'ecart', 'ecart_bas', 'ecart_haut']); pa['part_a'] = pa.part_a.round(0).astype(int); pa['correlation'] = pa.correlation.round(2)
+    pa.insert(0, 'cle', pa.groupe + '-' + pa.jeu + '-' + pa.a + '-' + pa.b); ecrire('paires', pa, ['comparaisons.py'], pred)
     # ------------------------------------------------------------------ marche avant stricte, marche avant sur journées brutes
-    from zoo import CATALOGUE
-    quinze = list(CATALOGUE); r2_ = lambda p, y: 1 - float(((p - y) ** 2).sum()) / float(((y - y.mean()) ** 2).sum()); plus = []
-    for g in GROUPES:
-        S = lire(f'marche_stricte_predictions_{g}'); O = lire(f'predictions_{g}'); O = O[O.jeu == 'avant']
-        for ident, lib, f in (('moyenne15', 'Moyenne des quinze modèles', lambda D: D[quinze].mean(axis=1).to_numpy()), ('mediane15', 'Médiane des quinze modèles', lambda D: D[quinze].median(axis=1).to_numpy())):
-            plus.append(dict(groupe=g, modele=ident, nom=lib, journees=len(S), mae_ordinaire=macro(np.abs(f(O) - O.WHP_psig.to_numpy()), O.Well), mae_stricte=macro(np.abs(f(S) - S.WHP_psig.to_numpy()), S.Well),
-                             r2_ordinaire=r2_(f(O), O.WHP_psig.to_numpy()), r2_stricte=r2_(f(S), S.WHP_psig.to_numpy())))
-    ms = pd.concat([lire('marche_stricte').drop(columns='ecart'), pd.DataFrame(plus)], ignore_index=True)
-    ms.loc[ms.modele == 'top3', 'nom'] = 'Moyenne des 3 meilleurs de la validation'
+    ms = lire('marche_stricte').drop(columns='ecart'); iv = lire('marche_stricte_intervalles'); nb = ms.groupby('groupe').journees.first()
+    cp = iv[iv.modele == 'choix_passe']      # recette sans équivalent ordinaire : une seule note
+    ms = pd.concat([ms, pd.DataFrame(dict(groupe=cp.groupe, modele='choix_passe', nom=cp.nom, journees=cp.groupe.map(nb), mae_stricte=cp.mae))], ignore_index=True)
     ms[['mae_ordinaire', 'mae_stricte']] = ms[['mae_ordinaire', 'mae_stricte']].round(1); ms[['r2_ordinaire', 'r2_stricte']] = ms[['r2_ordinaire', 'r2_stricte']].round(3)
     ms['ecart'] = (ms.mae_stricte - ms.mae_ordinaire).round(1); ms.insert(0, 'cle', ms.groupe + '-' + ms.modele); assert ms.cle.is_unique
-    iv = lire('marche_stricte_intervalles'); it = iv[iv.mesure == 'erreur'].rename(columns={'recette': 'modele'})
-    cp = it[it.modele == 'choix_passe']; nb = ms.groupby('groupe').journees.first()   # recette sans équivalent ordinaire : une seule note
-    ms = pd.concat([ms, pd.DataFrame(dict(cle=cp.groupe + '-choix_passe', groupe=cp.groupe, modele='choix_passe', nom=cp.nom, journees=cp.groupe.map(nb), mae_stricte=cp.valeur.round(1)))], ignore_index=True)
-    ms = ms.merge(it[['groupe', 'modele', 'bas', 'haut']], on=['groupe', 'modele'], how='left')
-    eh = iv[iv.mesure == 'écart'].assign(modele='moyenne15').rename(columns={'valeur': 'ecart_huber', 'bas': 'ecart_huber_bas', 'haut': 'ecart_huber_haut'})[['groupe', 'modele', 'ecart_huber', 'ecart_huber_bas', 'ecart_huber_haut']]
-    eh[['ecart_huber', 'ecart_huber_bas', 'ecart_huber_haut']] = eh[['ecart_huber', 'ecart_huber_bas', 'ecart_huber_haut']].round(1)
-    eh['ecart_huber_lecture'] = ['fait mieux que Huber' if h < 0 else 'fait moins bien que Huber' if b_ > 0 else 'écart non établi' for b_, h in zip(eh.ecart_huber_bas, eh.ecart_huber_haut)]
-    ms = ms.merge(eh, on=['groupe', 'modele'], how='left'); ms['ecart_huber_lecture'] = ms.ecart_huber_lecture.fillna('')
+    ms = ms.merge(iv[['groupe', 'modele', 'bas', 'haut']], on=['groupe', 'modele'], how='left')
     ms['ic_stricte'] = ['' if pd.isna(a_) else 'de ' + f'{a_:.1f} à {b_:.1f}'.replace('.', ',') for a_, b_ in zip(ms.bas, ms.haut)]; ms[['bas', 'haut']] = ms[['bas', 'haut']].round(1)
     ecrire('marche_stricte', ms, ['marche_stricte.py', 'marche_stricte_suite.py'], 'data/dataset, modelisation/resultats/predictions_<A|B|C>.csv')
-    mm = lire('marche_stricte_memoire'); c1 = ['mae_sans', 'mae_part_apprise', 'mae_part_1', 'mae_recopie', 'ecart_recopie', 'ecart_bas', 'ecart_haut']
-    mm[c1] = mm[c1].round(1); mm['part_moyenne'] = mm.part_moyenne.round(2); mm['part_des_journees'] = mm.part_des_journees.round(0).astype(int)
-    mm[['r2_sans', 'r2_part_apprise', 'r2_part_1', 'r2_recopie']] = mm[['r2_sans', 'r2_part_apprise', 'r2_part_1', 'r2_recopie']].round(3)
-    mm.insert(0, 'cle', mm.groupe + '-' + mm.modele + '-' + mm.retard.astype(str)); assert mm.cle.is_unique
-    ecrire('memoire_stricte', mm, ['marche_stricte.py', 'marche_stricte_suite.py'], 'modelisation/resultats/marche_stricte_predictions_<A|B|C>.csv')
     mb = lire('marche_brute'); mb[['mae', 'mediane']] = mb[['mae', 'mediane']].round(1); mb['r2'] = mb.r2.round(3)
     mb.insert(0, 'cle', mb.groupe + '-' + mb.modele + '-' + mb.population.map(slug)); assert mb.cle.is_unique
     ecrire('marche_brute', mb, ['marche_brute.py'], 'DB_ESP_wells.csv, data/dataset, modelisation/resultats/reglages.csv')
-    # ------------------------------------------------------------------ un modèle renforcé par un autre
-    re_ = arrondir(lire('renforts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); re_['detail'] = re_.detail.fillna(''); re_['r2'] = re_.r2.round(3)
-    re_.insert(0, 'cle', re_.groupe + '-' + re_.renfort.str.replace('+', '_', regex=False) + '-' + re_.jeu + '-' + re_.puits); assert re_.cle.is_unique
-    ecrire('renforts', re_, ['renforts.py'], pred + ' ; data/dataset pour les hybrides')
-    po = lire('poids_empilement'); po['poids'] = (100 * po.poids).round(0).astype(int); po['mae_val_modele'] = po.mae_val_modele.round(1)
-    po.insert(0, 'cle', po.groupe + '-' + po.renfort + '-' + po.modele); ecrire('poids_empilement', po, ['renforts.py'], pred)
-    pa = arrondir(lire('paires'), ['mae_a', 'mae_b', 'ecart', 'ecart_bas', 'ecart_haut', 'mae_duo', 'gain_duo']); pa['part_a'] = pa.part_a.round(0).astype(int); pa['correlation'] = pa.correlation.round(2)
-    pa.insert(0, 'cle', pa.groupe + '-' + pa.jeu + '-' + pa.a + '-' + pa.b); ecrire('paires', pa, ['renforts.py'], pred)
-    me = arrondir(lire('memoire'), ['mae_sans', 'mae_avec']); me['coefficient'] = me.coefficient.round(2); me['part'] = me.part.round(0).astype(int); me[['r2_sans', 'r2_avec']] = me[['r2_sans', 'r2_avec']].round(3)
-    me.insert(0, 'cle', me.groupe + '-' + me.modele + '-' + me.jeu + '-' + me.retard.astype(str)); ecrire('memoire', me, ['renforts.py'], pred)
-    # ------------------------------------------------------------------ un regroupement renforcé par un autre
-    tr = arrondir(lire('transferts'), ['mae', 'ecart', 'ecart_bas', 'ecart_haut']); tr['donneur'] = tr.donneur.fillna('')
-    tr.insert(0, 'cle', tr.cible + '.' + tr.donneur.replace('', 'seul') + '.' + tr.methode.map(slug) + '.' + tr.sonde + '.' + tr.jeu + '.' + tr.puits); assert tr.cle.is_unique
-    ecrire('transferts', tr, ['transferts.py', 'preuves.py'], 'DB_ESP_wells.csv, data/dataset, data/DB_ESP_clean.csv')
-    pi = arrondir(lire('puits_inconnu'), ['mae', 'mediane', 'mae_100_jours']); pi.insert(0, 'cle', pi.puits + '-' + pi.formule + '-' + pi.sonde + '-' + pi.methode.map(slug))
-    assert pi.cle.is_unique; ecrire('puits_inconnu', pi, ['transferts.py'], 'DB_ESP_wells.csv, data/dataset')
-
+    # ------------------------------------------------------------------ panne de jauge : ce que vaut le modèle quand la mesure manque
+    strict = 'modelisation/resultats/marche_stricte_predictions_<A|B|C>.csv'
+    bp = lire('bascule_pannes'); c1 = ['figee', 'physique', 'physique_habituel', 'modele', 'recale', 'recale_7j', 'recale_habituel']; bp[c1] = bp[c1].round(1)
+    c2 = [c for c in bp.columns if 'plus_' in c]; bp[c2] = bp[c2].round(0).astype(int); bp.insert(0, 'cle', bp.groupe + '-' + bp.jours.astype(str)); assert bp.cle.is_unique
+    ecrire('bascule_pannes', bp, ['marche_stricte.py', 'bascule.py'], strict)
+    bd = lire('bascule_detection'); bd['fausses_alertes_par_an'] = bd.fausses_alertes_par_an.round(1); bd['non_detectee_28j'] = bd.non_detectee_28j.round(0).astype(int)
+    bd['vue_28j'] = 100 - bd.non_detectee_28j; bd[['delai_median', 'delai_p90']] = bd[['delai_median', 'delai_p90']].round(0)
+    bd.insert(0, 'cle', bd.groupe + '-' + bd.temoin.map(slug) + '-' + bd.seuil.astype(str) + '-' + bd.panne.map(slug)); assert bd.cle.is_unique
+    ecrire('bascule_detection', bd, ['marche_stricte.py', 'bascule.py'], strict)
 
 if __name__ == '__main__':
     main()

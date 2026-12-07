@@ -65,24 +65,23 @@ def main():
             d0, d1 = kg.loc[ite].Date.min(), kg.loc[ite].Date.max()
             taches.append(delayed(tour)(g, f, kg.loc[itr], T[(T.Well == w) & (T.Date >= d0) & (T.Date <= d1) & (T.code != 'E4')], R))
         S = pd.concat(Parallel(n_jobs=2)(taches), ignore_index=True)
-        S['moyenne15'] = S[MODELES].mean(axis=1); S['mediane15'] = S[MODELES].median(axis=1)
         S = S[S.WHP_psig.notna() & S.huber.notna()].reset_index(drop=True)             # il faut une mesure pour noter, une pression de retour pour prédire
         S.round(2).to_csv(os.path.join(SORTIE, f'marche_brute_predictions_{g}.csv'), index=False)
         pops = {'propres': S.code == '', 'temps réel': S.temps_reel, 'en marche': S.en_marche, 'tout': pd.Series(True, index=S.index)}
         pops.update({c: S.code == c for c in sorted(S.code.unique()) if c})
-        for m in MODELES + ['moyenne15', 'mediane15']:
+        for m in MODELES:
             for pop, masque in pops.items():
                 d = S[masque]
                 if len(d) < 1:
                     continue
                 y, p = d.WHP_psig.to_numpy(), d[m].to_numpy(); sst = float(((y - y.mean()) ** 2).sum())
-                lignes.append(dict(groupe=g, modele=m, nom={'moyenne15': 'Moyenne des quinze modèles', 'mediane15': 'Médiane des quinze modèles'}.get(m) or nom(m), population=pop,
+                lignes.append(dict(groupe=g, modele=m, nom=nom(m), population=pop,
                                    journees=len(d), dont_propres=int((d.code == '').sum()), mae=macro(np.abs(p - y), d.Well), mediane=float(np.median(np.abs(p - y))),
                                    r2=1 - float(((p - y) ** 2).sum()) / sst if sst > 0 and len(d) > 5 else np.nan))
         print(f'{g} fait · {time.time() - t0:.0f} s', flush=True)
     d = pd.DataFrame(lignes); d[d.select_dtypes('float').columns] = d.select_dtypes('float').round(3)
     d.to_csv(os.path.join(SORTIE, 'marche_brute.csv'), index=False)
-    v = d[d.modele.isin(['huber', 'knn', 'moyenne15', 'mediane15'])]
+    v = d[d.modele.isin(['huber', 'knn', 'extra'])]
     print(v.pivot_table(index=['groupe', 'population'], columns='modele', values='mae', sort=False).round(1).join(v[v.modele == 'huber'].set_index(['groupe', 'population'])[['journees', 'dont_propres']]).to_string())
     print(v[v.population.isin(['propres', 'temps réel', 'en marche'])].pivot_table(index=['groupe', 'population'], columns='modele', values='r2', sort=False).round(3).to_string())
 

@@ -8,10 +8,13 @@
     robustesse    modèles réappris tels quels, puis capteurs bruités ou en panne sur le test (5 tirages par niveau de bruit)
                   niveau x = écart-type de x psi sur les pressions, de x % de leur dispersion sur les autres capteurs
     eloignement   pour chaque journée évaluée, sa distance au domaine d'apprentissage (1 = aussi entourée qu'une journée apprise)
+    paires        les modèles deux à deux : qui gagne, de combien (intervalle à 95 %), sur quelle part des journées,
+                  et si leurs erreurs tombent les mêmes jours (corrélation des résidus)
 
-Sorties, dans modelisation/resultats/ : fenetres.csv, rangs.csv, essais.csv, robustesse.csv, eloignement.csv
+Sorties, dans modelisation/resultats/ : fenetres.csv, rangs.csv, essais.csv, robustesse.csv, eloignement.csv, paires.csv
 """
 import json, os, time, warnings
+from itertools import combinations
 import numpy as np, pandas as pd
 from joblib import Parallel, delayed
 from sklearn.neighbors import NearestNeighbors
@@ -23,7 +26,7 @@ MODELES = list(CATALOGUE)
 CAPTEURS = {'A': ['FLP_psig', 'Pi_psia', 'BSW', 'Choke', 'Freq', 'Rate'], 'B': ['FLP_psig', 'Pd_psia', 'Pi_psia', 'BSW', 'Choke'],
             'C': ['FLP_psig', 'Pd_psia', 'Pi_psia', 'BSW', 'Choke', 'Freq', 'Rate']}
 PRESSIONS = ('FLP_psig', 'Pd_psia', 'Pi_psia')
-NIVEAUX = (1, 2, 5, 10)
+NIVEAUX = (1, 2, 5, 10); RNG = np.random.default_rng(0)
 lire = lambda f: pd.read_csv(os.path.join(SORTIE, f + '.csv'))
 
 
@@ -44,7 +47,7 @@ def rangs(fen):
     lignes = []
     for g in GROUPES:
         tous = 'tous' if len(GROUPES[g]['puits']) > 1 else GROUPES[g]['puits'][0]
-        for m in MODELES + ['melange']:
+        for m in MODELES:
             x = M.loc[(g, m)]
             c = C[(C.groupe == g) & (C.modele == m) & (C.jeu == 'avant') & (C.niveau == 90)]
             r = R[(R.groupe == g) & (R.modele == m) & (R.jeu == 'test') & (R.puits == tous)]
@@ -125,9 +128,37 @@ def eloignement(k):
     return pd.concat(blocs, ignore_index=True)
 
 
+def ecart(P, a, b, reps=400):
+    """P : les journées d'un jeu (Well, fenetre). a, b : erreurs absolues de deux modèles. Rend l'erreur de a (chaque puits
+    pèse autant), l'écart a − b et son intervalle à 95 % (fenêtres entières retirées au sort, puits par puits)."""
+    obs, boots = [], []
+    for w, i in P.groupby('Well').indices.items():
+        fen, inv = np.unique(P.fenetre.to_numpy()[i], return_inverse=True); d = a[i] - b[i]
+        obs.append((a[i].mean(), d.mean())); S, N = np.bincount(inv, d), np.bincount(inv)
+        t = RNG.integers(0, len(fen), (reps, len(fen))); boots.append(S[t].sum(1) / N[t].sum(1))
+    bt = np.mean(boots, axis=0)
+    return float(np.mean([o[0] for o in obs])), float(np.mean([o[1] for o in obs])), float(np.quantile(bt, .025)), float(np.quantile(bt, .975))
+
+
+def paires():
+    lignes = []
+    for g in GROUPES:
+        P = pd.read_csv(os.path.join(SORTIE, f'predictions_{g}.csv'), parse_dates=['Date'])
+        for jeu in ('test', 'avant'):
+            D = P[P.jeu == jeu].reset_index(drop=True); y = D.WHP_psig.to_numpy(); A = {m: np.abs(D[m].to_numpy() - y) for m in MODELES}
+            centre = lambda m: (D[m] - D.WHP_psig) - (D[m] - D.WHP_psig).groupby(D.Well).transform('mean')
+            C = pd.DataFrame({m: centre(m) for m in MODELES}).corr()
+            for a, b in combinations(MODELES, 2):
+                ma, ec, bas, haut = ecart(D, A[a], A[b])
+                lignes.append(dict(groupe=g, jeu=jeu, a=a, b=b, mae_a=ma, mae_b=macro(A[b], D.Well), ecart=ec, ecart_bas=bas, ecart_haut=haut,
+                                   lecture='a gagne' if haut < 0 else 'b gagne' if bas > 0 else 'non départagés',
+                                   part_a=100 * float((A[a] < A[b]).mean()), correlation=float(C.loc[a, b])))
+    return pd.DataFrame(lignes)
+
+
 def main():
     t0 = time.time(); k = charger(); sorties = {}
-    sorties['fenetres'] = fenetres(); sorties['rangs'] = rangs(sorties['fenetres']); sorties['essais'] = essais()
+    sorties['fenetres'] = fenetres(); sorties['rangs'] = rangs(sorties['fenetres']); sorties['essais'] = essais(); sorties['paires'] = paires()
     sorties['eloignement'] = eloignement(k); print(f'éloignement fait · {time.time() - t0:.0f} s', flush=True)
     R = {(r.groupe, r.modele): json.loads(r.reglages) for r in lire('reglages').itertuples()}
     taches = [(g, m, R[(g, m)], k[(k.groupe == g) & (k.jeu == 'train')], k[(k.groupe == g) & (k.jeu == 'test')]) for g in GROUPES for m in MODELES]

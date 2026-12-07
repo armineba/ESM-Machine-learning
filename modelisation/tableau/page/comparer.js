@@ -3,7 +3,7 @@
   const P = () => T.p();
   const jeu = () => (P().j === 'avant' ? 'avant' : 'test');
   const signe = (v) => (v > 0 ? '+' : '') + T.f(v);
-  const COURTS = { voisin: 'Jour proche', lineaire: 'Linéaire', ridge: 'Ridge', elastic: 'Elastic', huber: 'Huber', poly2: 'Poly. 2', splines: 'Splines', knn: 'k voisins', svr: 'SVR', gp: 'Proc. gauss.', arbre: 'Arbre', foret: 'Forêt', extra: 'Extra-Trees', gbm: 'Grad. boost.', hgb: 'Boost. histo.', mlp: 'Réseau', melange: 'Mélange' };
+  const COURTS = { voisin: 'Jour proche', lineaire: 'Linéaire', ridge: 'Ridge', elastic: 'Elastic', huber: 'Huber', poly2: 'Poly. 2', splines: 'Splines', knn: 'k voisins', svr: 'SVR', gp: 'Proc. gauss.', arbre: 'Arbre', foret: 'Forêt', extra: 'Extra-Trees', gbm: 'Grad. boost.', hgb: 'Boost. histo.', mlp: 'Réseau' };
   const CRITERES = ['Régime connu', 'Régime à venir', 'Pire jour sur dix', 'Biais', 'Surapprentissage', 'Perte à venir', 'Irrégularité', 'Intervalle à 90 %', 'Mémoire', 'Temps', 'Rang moyen'];
   const COUL_PUITS = { W02: 0, W03: 1, W05: 2 };
   T.COURTS = COURTS;
@@ -135,10 +135,10 @@
   /* ---------- duel de deux modèles */
   T.dessin('duel-tuiles', ['paires', 'modeles'], (el, pa, modeles) => {
     const g = P().g, j = jeu(), { a, b } = duo(modeles), r = pa.find((p) => p.groupe === g && p.jeu === j && ((p.a === a.modele && p.b === b.modele) || (p.a === b.modele && p.b === a.modele)));
-    if (!r) return el.replaceChildren('Le duel porte sur deux des quinze modèles de base : choisissez-en un autre que le mélange ou un repère.');
+    if (!r) return el.replaceChildren('Le duel porte sur deux des quinze modèles : choisissez-en un autre qu’un repère.');
     const na = r.a === a.modele ? a.nom : b.nom, nb = r.a === a.modele ? b.nom : a.nom, t = (nom, champ, texte, note) => T.tuile(nom, 'paires', champ, r.cle, texte, note);
     el.replaceChildren(t(na, 'mae_a', T.f(r.mae_a), 'psi d’erreur'), t(nb, 'mae_b', T.f(r.mae_b), 'psi d’erreur'), t('Écart', 'ecart', signe(r.ecart), 'psi, de ' + signe(r.ecart_bas) + ' à ' + signe(r.ecart_haut) + ' : ' + r.lecture.replace('a gagne', na + ' gagne').replace('b gagne', nb + ' gagne')),
-      t('Journées gagnées', 'part_a', T.f(r.part_a, 0) + ' %', 'par ' + na), t('Résidus corrélés à', 'correlation', T.f(r.correlation, 2), 'plus c’est bas, plus ils se complètent'), t('Leur moyenne', 'mae_duo', T.f(r.mae_duo), 'psi : ' + (r.gain_duo > 0 ? T.f(r.gain_duo) + ' de mieux que le meilleur des deux' : 'pas mieux que le meilleur des deux')));
+      t('Journées gagnées', 'part_a', T.f(r.part_a, 0) + ' %', 'par ' + na), t('Résidus corrélés à', 'correlation', T.f(r.correlation, 2), 'près de 1 : ils se trompent les mêmes jours'));
   });
   T.dessin('duel', ['pred', 'modeles'], (el, pred, modeles) => {
     const g = P().g, j = jeu(), { a, b } = duo(modeles);

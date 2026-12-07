@@ -90,7 +90,7 @@ def main():
     corps = re.sub(r'<meta[^>]*>\s*|<link[^>]*>\s*', '', corps)
     donnees = json.dumps(sources(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     html = ['<!DOCTYPE html>', '<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
-            '<title>Puits ESP : modèles, renforts, R² et conclusion</title>', '<style>' + JETONS + lire('style.css') + '</style></head><body>',
+            '<title>Puits ESP : modèles, surapprentissage et conclusion</title>', '<style>' + JETONS + lire('style.css') + '</style></head><body>',
             '<div id="dash-root">' + corps + '</div>', '<script>' + open(D3, encoding='utf-8').read() + '</script>',
             '<script>window.__SOURCES = ' + donnees + ';</script>', '<script>' + MOTEUR.replace('__PARAMS__', json.dumps(PARAMS)) + '</script>']
     html += ['<script>' + lire(s) + '</script>' for s in scripts]

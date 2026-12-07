@@ -56,7 +56,7 @@
       { k: 'compromis_nom' }, { k: 'compromis_test', ...psi }, { k: 'compromis_avant', ...psi }, { k: 'voisin_test', ...psi }, { k: 'voisin_avant', ...psi }]));
 
   /* ---------- Classement */
-  const FORMES = { 'linéaire': d3.symbolCircle, 'voisinage': d3.symbolTriangle, 'arbres': d3.symbolSquare, 'réseau': d3.symbolDiamond, 'mélange': d3.symbolStar, 'repère': d3.symbolCross };
+  const FORMES = { 'linéaire': d3.symbolCircle, 'voisinage': d3.symbolTriangle, 'arbres': d3.symbolSquare, 'réseau': d3.symbolDiamond, 'repère': d3.symbolCross };
   const legendeFamilles = () => [...Object.entries(FORMES).map(([f, sy]) => ({ nom: f === 'repère' ? 'repère sans modèle' : f, couleur: f === 'repère' ? 'var(--cds-chart-muted)' : 'var(--color-fg)', symbole: sy })), { nom: 'en gris : battu sur les deux mesures', couleur: 'var(--cds-chart-muted)' }];
   T.dessin('compromis', ['modeles'], (el, modeles) => {
     const g = P().g, pts = modeles.filter((r) => r.groupe === g && r.modele !== 'constante'), choisi = T.modele(modeles).modele;
@@ -92,7 +92,7 @@
   /* ---------- Variables */
   T.dessin('importance', ['importance', 'modeles'], (el, imp, modeles) => {
     const mo = T.modele(modeles), rows = imp.filter((r) => r.groupe === mo.groupe && r.modele === mo.modele).sort((a, b) => b.hausse_mae - a.hausse_mae);
-    if (!rows.length) return el.replaceChildren('Ce choix n’a pas de variables propres : prenez un des seize modèles.');
+    if (!rows.length) return el.replaceChildren('Ce choix n’a pas de variables propres : prenez un des quinze modèles.');
     T.barresH(el, rows.map((r) => ({ label: r.variable, v: +r.hausse_mae, err: +r.ecart_type })), {
       xTitre: 'hausse de l’erreur de test, psi', aria: 'Hausse de l’erreur de test quand on brouille chaque variable, modèle ' + mo.nom,
       bulle: (r) => [[r.label], ['psi de plus quand la variable est brouillée', T.f(r.v)], ['psi d’écart-type sur 20 tirages', T.f(r.err)]],
@@ -101,13 +101,13 @@
   T.dessin('apprentissage', ['apprentissage', 'modeles'], (el, app, modeles) => {
     const mo = T.modele(modeles), du = app.filter((r) => r.groupe === mo.groupe), noms = new Map(modeles.filter((r) => r.groupe === mo.groupe).map((r) => [r.modele, r.nom]));
     const series = d3.groups(du, (r) => r.modele).map(([m, rs]) => ({ nom: noms.get(m), accent: m === mo.modele, couleur: T.c(0), pts: rs.sort((a, b) => a.journees - b.journees).map((r) => [+r.journees, +r.mae_test]) }));
-    if (!series.some((s) => s.accent)) return el.replaceChildren('Ce choix n’a pas de courbe d’apprentissage : prenez un des seize modèles.');
+    if (!series.some((s) => s.accent)) return el.replaceChildren('Ce choix n’a pas de courbe d’apprentissage : prenez un des quinze modèles.');
     const haut = d3.quantile(du.map((r) => +r.mae_test).sort(d3.ascending), 0.97);
     T.courbes(el, series, { fin: true, domaineY: [0, haut * 1.1], xTitre: 'journées d’apprentissage', yTitre: 'erreur de test, psi', unite: ' psi', titreBulle: (v) => T.f(v, 0) + ' journées', aria: 'Erreur de test selon le nombre de journées d’apprentissage, modèle ' + mo.nom });
   });
   T.dessin('dependance', ['dependance', 'modeles'], (el, dep, modeles) => {
     const mo = T.modele(modeles), du = dep.filter((r) => r.groupe === mo.groupe && r.modele === mo.modele);
-    if (!du.length) return el.replaceChildren('Ce choix n’a pas de variables propres : prenez un des seize modèles.');
+    if (!du.length) return el.replaceChildren('Ce choix n’a pas de variables propres : prenez un des quinze modèles.');
     const dom = d3.extent(du, (r) => +r.effet_whp), blocs = d3.groups(du, (r) => r.variable).map(([v, rs]) => ({ v, rs, graph: T.el('div', { class: 'tb-graph' }) }));
     el.replaceChildren(...blocs.map((b) => T.el('div', {}, T.el('div', { class: 'tb-mini-titre', text: b.v }), b.graph)));
     for (const b of blocs) T.courbes(b.graph, [{ nom: 'effet sur la WHP prédite', couleur: T.c(0), pts: b.rs.map((r) => [+r.x, +r.effet_whp]) }], { h: 170, points: false, zero: true, domaineY: [Math.min(dom[0], -1), Math.max(dom[1], 1)], ticksY: 4, ticksX: 3, unite: ' psi', titreBulle: (v) => b.v + ' = ' + T.f(v, 0), aria: 'Effet de ' + b.v + ' sur la WHP prédite, modèle ' + mo.nom });

@@ -1,21 +1,22 @@
-# Modélisation de la WHP — seize modèles par regroupement, et nos choix à l'épreuve
+# Modélisation de la WHP — quinze modèles par regroupement, un modèle retenu, et nos choix à l'épreuve
 
 Suite du jeu de données (`data/dataset/`). Trois regroupements issus de l'arbitrage : **A** = W01, **B** = W02 + W03 + W05, **C** = W04.
 
-Ouvrir `tableau_de_bord.html` dans un navigateur : fichier autonome, aucune installation. Neuf onglets : classement, comparer, surapprentissage, diagnostic d'un modèle (résidus, loi, dispersion, mémoire, intervalles), variables, renforts, nos choix à l'épreuve, méthode et limites, conclusion.
+Ouvrir `tableau_de_bord.html` dans un navigateur : fichier autonome, aucune installation. Huit onglets : classement, comparer, surapprentissage, diagnostic d'un modèle (résidus, loi, dispersion, mémoire, intervalles), variables, nos choix à l'épreuve, méthode et limites, conclusion.
+
+Chaque modèle est essayé seul : aucun assemblage de modèles, aucun échange entre regroupements.
 
 ```bash
-python modelisation/entrainer.py      # 4 min  : 16 modèles + 2 repères par regroupement, réglés sur la validation
+python modelisation/entrainer.py      # 4 min  : 15 modèles + 2 repères par regroupement, réglés sur la validation
 python modelisation/diagnostics.py    # 30 s   : résidus, tests statistiques, intervalles
 python modelisation/variables.py      # 2 min  : importance, effets, courbes d'apprentissage, redondance
 python modelisation/preuves.py        # 4 min  : chaque choix contre ses alternatives
-python modelisation/comparaisons.py   # 2 min  : fenêtres, rangs, réglages, capteurs, éloignement
-python modelisation/renforts.py       # 6 min  : assemblages, hybrides, duos, mémoire
-python modelisation/transferts.py     # 5 min  : un regroupement aidé par un autre, puits jamais vu
+python modelisation/comparaisons.py   # 2 min  : fenêtres, rangs, réglages, capteurs, éloignement, modèles deux à deux
 python modelisation/surapprentissage.py   # 6 min : hasard, embargo, cible brouillée, complexité
-python modelisation/marche_stricte.py     # 10 min : marche avant où réglages et choix ne voient que le passé
-python modelisation/marche_stricte_suite.py   # 5 s : intervalles, choix d'après les tours passés, recalage strict
+python modelisation/marche_stricte.py     # 10 min : marche avant où les réglages ne voient que le passé
+python modelisation/marche_stricte_suite.py   # 5 s : intervalles, modèle choisi d'après les tours passés
 python modelisation/marche_brute.py   # 2 min  : marche avant sur toutes les journées brutes
+python modelisation/bascule.py        # 5 s    : panne de jauge, règle de doute, face à une règle sans apprentissage
 python modelisation/exporter.py       # sources du tableau de bord
 python modelisation/tableau/construire.py   # assemble tableau_de_bord.html
 ```
@@ -25,18 +26,17 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 | Fichier | Rôle |
 |---|---|
 | `commun.py` | lecture du jeu, préparation (vides, constante par installation), retour à la WHP, plis de la marche avant |
-| `zoo.py` | le catalogue : 16 modèles en 5 familles, et leurs grilles de réglages |
+| `zoo.py` | le catalogue : 15 modèles en 4 familles, et leurs grilles de réglages |
 | `entrainer.py` | réglage sur la validation, mesure sur le test et en marche avant |
 | `diagnostics.py` | loi des résidus, homoscédasticité, indépendance, biais, intervalles |
 | `variables.py` | importance par permutation, dépendances partielles, courbes d'apprentissage, corrélations |
 | `preuves.py` | étapes, cible, constante, 15 regroupements, variables, filtres, W03 après août 1993, recalage |
-| `comparaisons.py` | erreur par fenêtre, dix critères et leurs rangs, coût d'un mauvais réglage, capteurs bruités ou figés, éloignement du domaine d'apprentissage |
-| `renforts.py` | un modèle renforcé par un autre : assemblages, duos, hybrides sur les résidus, correction par le dernier résidu mesuré |
-| `transferts.py` | un regroupement renforcé par un autre : fusion, modèle donneur, puits jamais vu |
+| `comparaisons.py` | erreur par fenêtre, dix critères et leurs rangs, coût d'un mauvais réglage, capteurs bruités ou figés, éloignement du domaine d'apprentissage, modèles deux à deux |
 | `surapprentissage.py` | tirage au hasard, embargo, cible brouillée, courbes de complexité : le modèle surapprend-il ? |
-| `marche_stricte.py` | marche avant stricte : à chaque tour, réglages et choix des modèles refaits avec le passé seul |
-| `marche_stricte_suite.py` | intervalles à 95 %, modèle choisi d'après les tours passés, recalage sur la dernière WHP mesurée face à sa simple recopie |
+| `marche_stricte.py` | marche avant stricte : à chaque tour, réglages refaits avec le passé seul |
+| `marche_stricte_suite.py` | intervalles à 95 %, et ce que vaut le fait de suivre le modèle le plus précis sur les tours passés |
 | `marche_brute.py` | marche avant sur les journées brutes : filtre applicable le jour même, pompe en marche, journées que chaque règle écarte |
+| `bascule.py` | panne de jauge : dernière WHP gardée, dernière perte de charge gardée (sans apprentissage), Huber seul, Huber recalé ; règle de doute et ses seuils |
 | `resultats/` | toutes les sorties, en CSV |
 | `tableau/page/` | la page (structure, style, scripts) ; `tableau/construire.py` l'assemble |
 
@@ -58,7 +58,7 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 | C · W04 | Extra-Trees, 7,7 psi | Huber, 20,9 psi | Gradient boosting, 8,6 / 25,5 | 16,7 / 34,1 |
 
 - **Aucun modèle ne gagne sur les deux mesures.** Les modèles souples (arbres, voisins, réseau) sont les plus précis dans les régimes connus ; les modèles linéaires tiennent mieux dans le régime à venir.
-- **Les résidus ne sont ni gaussiens, ni de dispersion constante, ni indépendants** : les trois hypothèses sont rejetées pour les 54 cas (18 modèles ou repères × 3 regroupements). Le biais, lui, n'est rejeté qu'une fois. Les intervalles sont donc construits sur des quantiles observés et des fenêtres entières tirées au sort.
+- **Les résidus ne sont ni gaussiens, ni de dispersion constante, ni indépendants** : les trois hypothèses sont rejetées pour les 51 cas (17 modèles ou repères × 3 regroupements). Le biais, lui, n'est rejeté qu'une fois. Les intervalles sont donc construits sur des quantiles observés et des fenêtres entières tirées au sort.
 - **En marche avant, l'essentiel de l'erreur est un décalage de niveau.** Une fois le niveau recalé sur les 7 premiers jours de la fenêtre, une simple constante fait 8,5 psi sur B, autant que les meilleurs modèles.
 
 ### Et le R² ?
@@ -71,13 +71,13 @@ D'où le R² « au-delà de la constante » : la part de ce que la constante lai
 |---|---|---|---|---|---|
 | A · W01 | Constante par installation | 0,799 | 0,656 | 0,672 | 0 / 0 |
 | A · W01 | Splines additives | 0,988 | 0,983 | 0,884 | 0,95 / 0,65 |
+| A · W01 | Huber | 0,962 | 0,967 | 0,793 | 0,90 / 0,37 |
 | B · W02, W03, W05 | Constante par installation | 0,920 | 0,917 | 0,869 | 0 / 0 |
 | B · W02, W03, W05 | k plus proches voisins | 1,000 | 0,998 | 0,971 | 0,98 / 0,78 |
 | B · W02, W03, W05 | Huber | 0,995 | 0,992 | 0,975 | 0,90 / 0,81 |
-| B · W02, W03, W05 | Moyenne des 3 meilleurs | | 0,999 | 0,987 | |
 | C · W04 | Constante par installation | 0,623 | 0,623 | 0,510 | 0 / 0 |
 | C · W04 | Gradient boosting | 0,998 | 0,979 | 0,892 | 0,94 / 0,78 |
-| C · W04 | Empilement | | 0,979 | 0,938 | |
+| C · W04 | Huber | 0,963 | 0,947 | 0,924 | 0,86 / 0,84 |
 
 Un bon R² ne prouve pas l'absence de surapprentissage. Trois garde-fous : réglages choisis sur la validation et test lu une seule fois ; écart entre
 apprentissage et test ; et surtout la marche avant, où le modèle prédit 200 jours qu'il n'a pas vus. C'est là que le surapprentissage se voit : les modèles
@@ -106,23 +106,20 @@ La précision à annoncer est donc celle de la marche avant dès que le puits pe
 ### Les réglages avaient-ils vu la suite ? (`marche_stricte.py`, `marche_stricte_suite.py`)
 
 Oui : ils sont choisis une fois, sur une validation qui couvre tout l'historique. La marche avant stricte les rechoisit à chaque tour
-sur les seules journées antérieures à la fenêtre prédite, et refait de même tout choix de modèles. Erreurs en psi, régime à venir.
+sur les seules journées antérieures à la fenêtre prédite. Erreurs en psi, régime à venir.
 
-| Recette | A · W01 | B · W02, W03, W05 | C · W04 |
+| | A · W01 | B · W02, W03, W05 | C · W04 |
 |---|---|---|---|
 | Huber, réglages vus une fois → stricts | 19,5 → 19,7 | 11,3 → 10,4 | 20,9 → 23,0 |
-| Moyenne des quinze modèles | 17,7 → 19,4 | 8,7 → 9,7 | 24,4 → 26,5 |
-| Médiane des quinze modèles | 21,1 → 23,3 | 9,7 → 9,9 | 24,0 → 24,7 |
-| Moyenne des 3 meilleurs de la validation | 12,2 → 24,9 | 9,0 → 16,2 | 27,9 → 34,0 |
-| Modèle seul le plus précis sur les tours déjà joués | 22,3 | 15,0 | 26,9 |
-| Intervalle à 95 % de Huber strict | 3,9 à 44,6 | 6,7 à 14,3 | 13,6 à 37,1 |
+| Intervalle à 95 % de Huber strict | 3,9 à 44,6 | 6,7 à 14,4 | 13,8 à 37,1 |
 | R² de Huber strict | 0,793 | 0,979 | 0,880 |
+| Modèle le plus précis sur les tours déjà joués | 22,6 | 15,1 | 26,6 |
+| Constante seule | 20,4 | 29,5 | 60,4 |
 
-- **Les réglages ne cachaient rien** : sur B, les modèles seuls bougent de −1,8 à +1,9 psi.
-- **Choisir des modèles d'après leurs notes est fragile** : la moyenne des 3 meilleurs devait ses 9,0 psi sur B à un choix qui avait vu la suite.
-  Refait avec le passé seul, il retient une fois la polynomiale, qui s'emballe : 16,2 psi. Choisir le modèle seul le plus précis sur les tours déjà joués ne vaut pas mieux.
-- **Huber et la moyenne des quinze font jeu égal** : écart de −0,3 psi sur A (de −3,1 à 1,9), −0,7 sur B (de −3,8 à 2,4), +3,4 sur C (de −0,1 à 6,8). Aucun n'est établi.
-- **W01** : 19,4 à 19,7 psi, contre 20,4 pour la constante seule. Sans mesure récente, W01 n'est pas prédit de façon fiable.
+- **Les réglages ne cachaient rien** : sur B, les modèles bougent de −1,8 à +1,9 psi.
+- **Huber est le plus précis en protocole strict** sur B et sur W04, à égalité avec les meilleurs sur W01.
+- **Suivre « le meilleur du moment » ne marche pas** : prendre à chaque tour le modèle le plus précis sur les tours déjà joués fait moins bien qu'un modèle fixé à l'avance.
+- **W01** : 19,7 psi, contre 20,4 pour la constante seule. Sans mesure récente, W01 n'est pas prédit de façon fiable.
 
 ### Et sur les journées brutes ? (`marche_brute.py`)
 
@@ -161,60 +158,46 @@ Deux modèles de référence à réglages fixes (ridge, rigide ; boosting par hi
 | W03 après août 1993 écarté | À nuancer | Avec une constante recalée sur 30 jours, le modèle rigide fait 8,8 psi sur les 120 jours suivants, puis décroche |
 | Découpage glissant | Confirmé | Chronologique : 13 psi d'écart entre validation et test ; glissant : 0,7 |
 
-## Renforts
+## Le jour où la jauge tombe en panne (`bascule.py`)
 
-Tout ce qui se choisit (membres, poids, dosage) se choisit sur la validation ; la mesure se fait sur le test et en marche avant.
-La référence est le modèle seul retenu sur la validation. Un écart est dit établi quand son intervalle à 95 % exclut zéro.
+Chaque journée de la marche avant stricte est tour à tour le jour de la panne. Quatre valeurs peuvent alors s'afficher :
+la dernière WHP mesurée, gardée telle quelle ; la dernière perte de charge connue, gardée telle quelle et appliquée aux autres jauges du jour
+(WHP = Pd − dernière perte de colonne, ou FLP + dernière perte à la duse sur W01), sans aucun apprentissage ; Huber seul ; Huber recalé sur l'écart
+constaté le dernier jour où la jauge marchait. Erreurs en psi.
 
-**Un modèle renforcé par un autre** (`renforts.py`)
-
-| Regroupement | Référence (connu / à venir) | Meilleur renfort du protocole ordinaire | Connu | À venir | Tient en protocole strict ? |
+| Regroupement | Jours après la panne | WHP gardée | Perte de charge gardée | Huber seul | Huber recalé |
 |---|---|---|---|---|---|
-| A · W01 | Polynomiale de degré 2, 6,6 / 22,2 | Moyenne des 3 meilleurs | 6,0 | 12,2 | Non : 24,9 |
-| B · W02, W03, W05 | k plus proches voisins, 3,9 / 12,2 | Moyenne des 3 meilleurs (k voisins, réseau, Extra-Trees) | 3,1 | 9,0 | Non : 16,2 |
-| C · W04 | Extra-Trees, 7,7 / 27,8 | Empilement (linéaire, réseau, gradient boosting, Extra-Trees) | 8,5 | 19,8 | Non refait ; la moyenne des 3 meilleurs y passe de 27,9 à 34,0 |
+| A · W01 | 7 | 13,9 | 5,1 | 20,4 | 5,6 |
+| A · W01 | 28 | 30,2 | 8,5 | 21,2 | 10,2 |
+| A · W01 | 100 | 43,5 | 15,7 | 19,3 | 16,7 |
+| B · W02, W03, W05 | 7 | 6,6 | 3,2 | 10,5 | 3,7 |
+| B · W02, W03, W05 | 28 | 17,3 | 5,4 | 10,9 | 5,1 |
+| B · W02, W03, W05 | 100 | 18,1 | 11,2 | 18,9 | 11,7 |
+| C · W04 | 7 | 10,5 | 11,0 | 22,9 | 10,8 |
+| C · W04 | 28 | 17,8 | 17,9 | 22,7 | 13,5 |
+| C · W04 | 100 | 30,6 | 26,6 | 23,5 | 15,8 |
 
-- Les recettes qui **choisissent** leurs membres ou leurs poids sur la validation ne sont pas retenues : ce choix avait vu la suite (voir plus haut).
-- La seule qui ne choisit rien, la **moyenne des quinze modèles**, tient : 4,6 psi en régime connu et 9,7 en régime à venir strict sur B.
-- Un modèle souple appris sur les résidus d'un modèle linéaire aide W04 en régime à venir (Huber + k voisins : 17,9 psi, protocole ordinaire) mais coûte en régime connu.
-- Le renfort le plus fort est la **dernière WHP mesurée** : prédiction recalée = dernière mesure + variation prédite par le modèle depuis. Rien n'est appris.
-  Le bon repère est la simple recopie de cette mesure. Marche avant stricte, Huber, psi :
-
-| Regroupement | Sans mesure | Veille : recopiée / recalé | 7 jours : recopiée / recalé | 28 jours : recopiée / recalé |
-|---|---|---|---|---|
-| A · W01 | 20,4 | 5,4 / 4,0 | 13,9 / 5,6 | 30,2 / 10,2 |
-| B · W02, W03, W05 | 10,5 | 2,1 / 3,0 | 6,6 / 3,7 | 17,3 / 5,1 |
-| C · W04 | 22,9 | 3,6 / 7,4 | 10,5 / 10,8 | 17,8 / 13,5 |
-
-  Si la mesure date d'hier, la recopier suffit sur B et sur W04. Le modèle recalé prend l'avantage quand elle vieillit : établi dès la veille sur W01,
-  à partir de 5 jours sur B, à 28 jours seulement sur W04. C'est un modèle recalé, fait pour combler les trous d'une jauge, pas un capteur virtuel pur.
-
-**Un regroupement renforcé par un autre** (`transferts.py`)
-
-- Sur 134 comparaisons (cible, donneur, méthode, sonde, mesure), 49 nuisent, 78 ne changent rien d'établi, 7 aident, dont 5 de moins de 1 psi.
-- Fusionner W02, W03 et W05 avec W01 fait passer le modèle rigide de W01 de 12,7 à 83,9 psi. Le modèle d'un donneur appliqué tel quel échoue presque partout.
-- Seule aide utile : des journées de W04 pesant 0,2 dans le modèle rigide de B, de 12,6 à 10,7 psi en régime à venir.
-- Puits jamais vu, 30 journées d'historique, modèle rigide, formule de la colonne : le modèle des autres puits recalé sur le niveau du nouveau
-  fait mieux que son niveau seul sur W02, W03 et W04 (100 journées suivantes : 3,1 contre 6,3 ; 43,4 contre 56,0 ; 22,4 contre 45,9), pas sur W05 (11,5 contre 2,2).
-
-**Capteurs** (`comparaisons.py`) : un Pd figé coûte environ 90 psi sur B, un FLP figé environ 48 psi sur W01 ; avec 5 psi de bruit sur les pressions,
-k plus proches voisins passe de 3,9 à 6,1 psi sur B. L'erreur suit l'éloignement du domaine d'apprentissage.
+- **Le gros du gain vient des autres jauges, pas de l'apprentissage** : garder la dernière perte de charge plutôt que la dernière WHP ramène l'erreur de 17,3 à 5,4 psi sur B à quatre semaines.
+- **Sur B et sur W01, Huber recalé ne fait pas mieux que cette règle simple.** Sur W04, il fait mieux à partir de la deuxième semaine, et deux fois mieux à cent jours.
+- **Huber seul fait moins bien que la WHP gardée pendant deux à trois semaines.** Il ne sert que sans aucune mesure récente : 10,4 psi contre 29,5 pour la constante sur B, 23,0 contre 60,4 sur W04.
+- **Règle de doute** : écart = mesure − témoin − écart habituel (médiane de J−21 à J−7) ; doute si l'écart dépasse le seuil deux jours de suite.
+  Avec un seuil de 15 psi sur B : 1,8 fausse alerte par an, dérive de 5 psi par jour vue en 6 jours. La règle simple fait un témoin aussi bon que Huber.
+  Une jauge figée n'est vue que lorsque le puits bouge ; dans l'historique, la WHP relevée reste identique deux jours de suite une fois sur cinq.
 
 ## Conclusion
 
 Note de référence : la marche avant stricte.
 
-- **Sans aucune mesure de WHP en service** : Huber seul, réappris sur tout l'historique du regroupement. Environ 10 psi sur B (de 7 à 14), 23 sur W04 (de 14 à 37),
-  20 sur W01 (de 4 à 45, à peine mieux que la constante). La moyenne des quinze modèles fait jeu égal, sans rien avoir à choisir, au prix de quinze modèles à maintenir.
-- **Avec une jauge qui a des trous** : Huber recalé sur la dernière WHP mesurée. Sur B, 3,7 psi avec une mesure de 7 jours, 5,1 avec une mesure de 28 jours.
-  Mesure de la veille : la recopier suffit sur B et sur W04.
-- **Ne pas choisir « le meilleur du moment »** : les deux façons de choisir d'après des notes échouent en protocole strict.
-- **On garde** trois regroupements sans fusion, la cible physique, la constante par installation, le nettoyage du jeu d'apprentissage.
-- **On change** : la marche avant stricte comme note annoncée ; un seul modèle linéaire robuste par regroupement, recalé dès qu'une mesure existe ;
-  des alarmes plutôt qu'une prédiction sur les journées perturbées, sur Pd ou FLP figé et loin du domaine d'apprentissage ; variables à revoir (Pi, Freq ou Rate sur W01, courant du variateur sur B).
-- **Corrigé depuis la première version** : elle recommandait la moyenne des 3 meilleurs sur B (9,0 psi) et un empilement sur W04. Ces recettes choisissaient
-  leurs membres sur une validation qui couvre tout l'historique ; elles sont retirées.
-- **Reste incertain** : W01 sans mesure ; le choix de Huber lui-même, fait en regardant ces résultats (sa note peut être un peu optimiste, celle de la moyenne des quinze non) ;
+- **Un modèle par regroupement : Huber**, seul, réappris sur tout l'historique. Environ 10 psi sur B (de 7 à 14), 23 sur W04 (de 14 à 37),
+  20 sur W01 (de 4 à 45, à peine mieux que la constante).
+- **En régime connu**, des modèles plus souples font mieux (k plus proches voisins : 3,9 psi sur B contre 7,3) ; ils perdent cet avantage dès que la période est nouvelle.
+- **Ne pas suivre « le meilleur du moment »** : un modèle fixé à l'avance tient mieux.
+- **Pendant une panne de jauge**, le modèle doit être comparé à la règle simple de la perte de charge gardée, pas à la WHP figée.
+  Il ne la dépasse que sur W04. Son gain propre : fournir un niveau quand aucune mesure récente n'existe.
+- **On garde** trois regroupements, la cible physique, la constante par installation, le nettoyage du jeu d'apprentissage.
+- **On change** : la marche avant stricte comme note annoncée ; des alarmes plutôt qu'une prédiction sur les journées perturbées,
+  sur Pd ou FLP figé et loin du domaine d'apprentissage ; variables à revoir (Pi, Freq ou Rate sur W01, courant du variateur sur B).
+- **Reste incertain** : W01 sans mesure ; le choix de Huber, fait en regardant ces résultats ; pourquoi W04 est le seul puits où le modèle bat la règle simple ;
   un seul historique, de 1986 à 1996.
 
 ## Limites

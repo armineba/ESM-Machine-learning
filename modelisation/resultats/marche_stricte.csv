@@ -14,7 +14,6 @@ B,extra,Extra-Trees,4621,13.336,12.071,0.963,0.969,-1.264
 B,gbm,Gradient boosting,4621,12.938,12.986,0.962,0.964,0.048
 B,hgb,Boosting par histogrammes,4621,13.367,13.126,0.963,0.962,-0.241
 B,mlp,Réseau de neurones,4621,13.941,12.161,0.948,0.957,-1.779
-B,top3,Moyenne des 3 meilleurs,4621,9.01,16.193,0.987,0.742,7.183
 A,lineaire,Régression linéaire,932,23.229,23.229,0.77,0.77,0.0
 A,ridge,Ridge,932,23.032,24.802,0.771,0.691,1.77
 A,elastic,Elastic Net,932,22.087,24.835,0.768,0.692,2.748
@@ -30,7 +29,6 @@ A,extra,Extra-Trees,932,22.397,22.771,0.748,0.736,0.375
 A,gbm,Gradient boosting,932,18.319,27.104,0.878,0.66,8.785
 A,hgb,Boosting par histogrammes,932,25.759,25.274,0.685,0.686,-0.486
 A,mlp,Réseau de neurones,932,41.396,46.62,-0.132,-0.187,5.224
-A,top3,Moyenne des 3 meilleurs,932,12.245,24.859,0.944,0.71,12.615
 C,lineaire,Régression linéaire,2497,25.251,25.25,0.884,0.884,-0.0
 C,ridge,Ridge,2497,22.204,23.332,0.92,0.897,1.129
 C,elastic,Elastic Net,2497,23.765,25.28,0.902,0.893,1.515
@@ -46,4 +44,3 @@ C,extra,Extra-Trees,2497,27.845,28.255,0.873,0.86,0.41
 C,gbm,Gradient boosting,2497,25.487,25.856,0.892,0.89,0.368
 C,hgb,Boosting par histogrammes,2497,38.977,35.222,0.785,0.808,-3.755
 C,mlp,Réseau de neurones,2497,25.331,25.521,0.88,0.878,0.19
-C,top3,Moyenne des 3 meilleurs,2497,27.946,33.983,0.877,0.674,6.037

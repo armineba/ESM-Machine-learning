@@ -1,4 +1,4 @@
-"""Entraîne seize modèles et deux repères pour chacun des trois regroupements de puits.
+"""Entraîne quinze modèles et deux repères pour chacun des trois regroupements de puits.
 
     python modelisation/entrainer.py             # tout : une quinzaine de minutes sur 2 cœurs
     python modelisation/entrainer.py --rapide    # essai : quatre modèles, marche avant allégée
@@ -112,19 +112,12 @@ def main():
         pred['voisin'] = dict(ident='voisin', reglages={}, essais=[], temps_fit=0, temps_pred=0, train=tr.WHP_psig.to_numpy(),
                               **{j: vers_whp(g, d, voisin(tr, d, c['cible'], prep.niveau_de(d))) for j, d in (('val', va), ('test', te))})
         val_de = {i: macro(np.abs(pred[i]['val'] - va.WHP_psig.to_numpy()), va.Well) for i in pred}
-        # mélange : moyenne du meilleur modèle linéaire et du meilleur modèle à arbres, choisis sur la validation
-        membres = [min((i for i in MODELES if famille(i) == f), key=val_de.get) for f in ('linéaire', 'arbres') if any(famille(i) == f for i in MODELES)]
-        pred['melange'] = dict(ident='melange', reglages=dict(membres=membres), essais=[], temps_fit=sum(pred[i]['temps_fit'] for i in membres),
-                               temps_pred=sum(pred[i]['temps_pred'] for i in membres),
-                               **{j: np.mean([pred[i][j] for i in membres], axis=0) for j in ('train', 'val', 'test')})
-        val_de['melange'] = macro(np.abs(pred['melange']['val'] - va.WHP_psig.to_numpy()), va.Well)
         print(f'{g} réglages faits · {time.time() - t0:.0f} s', flush=True)
         # 2. marche avant, réglages figés
         plis = plis_marche_avant(kg)
         if RAPIDE:
             plis = plis[::4]
         ma = dict(Parallel(n_jobs=2)(delayed(marche_avant)(g, i, pred[i]['reglages'], kg, plis) for i in ['constante', 'voisin'] + MODELES))
-        ma['melange'] = pd.concat([ma[i] for i in membres], axis=1).mean(axis=1)
         evalues = ma['constante'].notna()
         print(f'{g} marche avant faite ({len(plis)} plis, {int(evalues.sum())} journées) · {time.time() - t0:.0f} s', flush=True)
         # 3. sorties

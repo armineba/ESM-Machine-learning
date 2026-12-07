@@ -186,17 +186,6 @@ A,mlp,test,W01,homoscedasticite,levene_temps,Levene (première moitié / seconde
 A,mlp,test,W01,independance,ljung_box,Ljung-Box (10 retards),996.2893,0.0,rejetée
 A,mlp,test,W01,independance,durbin_watson,Durbin-Watson,0.3387,0.0,rejetée
 A,mlp,test,W01,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-1.0624,0.3053,non rejetée
-A,melange,test,W01,normalite,shapiro,Shapiro-Wilk,0.6203,0.0,rejetée
-A,melange,test,W01,normalite,dagostino,D'Agostino-Pearson,112.2196,0.0,rejetée
-A,melange,test,W01,normalite,jarque_bera,Jarque-Bera,579.1741,0.0,rejetée
-A,melange,test,W01,normalite,anderson,Anderson-Darling,25.3791,0.001,rejetée
-A,melange,test,W01,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),68.2211,0.0,rejetée
-A,melange,test,W01,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.4228,0.0,rejetée
-A,melange,test,W01,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),89.4003,0.0,rejetée
-A,melange,test,W01,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),26.7381,0.0,rejetée
-A,melange,test,W01,independance,ljung_box,Ljung-Box (10 retards),925.428,0.0,rejetée
-A,melange,test,W01,independance,durbin_watson,Durbin-Watson,0.348,0.0,rejetée
-A,melange,test,W01,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-1.0114,0.3278,non rejetée
 A,constante,avant,W01,normalite,shapiro,Shapiro-Wilk,0.5258,0.0,rejetée
 A,constante,avant,W01,normalite,dagostino,D'Agostino-Pearson,450.8764,0.0,rejetée
 A,constante,avant,W01,normalite,jarque_bera,Jarque-Bera,1711.962,0.0,rejetée
@@ -384,17 +373,6 @@ A,mlp,avant,W01,homoscedasticite,levene_temps,Levene (première moitié / second
 A,mlp,avant,W01,independance,ljung_box,Ljung-Box (10 retards),8116.0552,0.0,rejetée
 A,mlp,avant,W01,independance,durbin_watson,Durbin-Watson,0.0592,0.0,rejetée
 A,mlp,avant,W01,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",1.6039,0.1328,non rejetée
-A,melange,avant,W01,normalite,shapiro,Shapiro-Wilk,0.8202,0.0,rejetée
-A,melange,avant,W01,normalite,dagostino,D'Agostino-Pearson,210.3283,0.0,rejetée
-A,melange,avant,W01,normalite,jarque_bera,Jarque-Bera,627.671,0.0,rejetée
-A,melange,avant,W01,normalite,anderson,Anderson-Darling,78.0653,0.001,rejetée
-A,melange,avant,W01,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),532.6332,0.0,rejetée
-A,melange,avant,W01,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.5513,0.0,rejetée
-A,melange,avant,W01,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),135.053,0.0,rejetée
-A,melange,avant,W01,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),427.0689,0.0,rejetée
-A,melange,avant,W01,independance,ljung_box,Ljung-Box (10 retards),7475.6608,0.0,rejetée
-A,melange,avant,W01,independance,durbin_watson,Durbin-Watson,0.115,0.0,rejetée
-A,melange,avant,W01,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-1.1594,0.2566,non rejetée
 B,constante,test,W02,normalite,shapiro,Shapiro-Wilk,0.9085,0.0034,rejetée
 B,constante,test,W02,normalite,dagostino,D'Agostino-Pearson,14.1311,0.0009,rejetée
 B,constante,test,W02,normalite,jarque_bera,Jarque-Bera,19.0497,0.0001,rejetée
@@ -582,17 +560,6 @@ B,mlp,test,W02,homoscedasticite,levene_temps,Levene (première moitié / seconde
 B,mlp,test,W02,independance,ljung_box,Ljung-Box (10 retards),6.6656,0.7566,non rejetée
 B,mlp,test,W02,independance,durbin_watson,Durbin-Watson,1.4273,0.0775,non rejetée
 B,mlp,test,W02,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.4846,0.6329,non rejetée
-B,melange,test,W02,normalite,shapiro,Shapiro-Wilk,0.8929,0.0012,rejetée
-B,melange,test,W02,normalite,dagostino,D'Agostino-Pearson,10.3073,0.0058,rejetée
-B,melange,test,W02,normalite,jarque_bera,Jarque-Bera,19.1743,0.0001,rejetée
-B,melange,test,W02,normalite,anderson,Anderson-Darling,1.6025,0.001,rejetée
-B,melange,test,W02,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),8.802,0.1172,non rejetée
-B,melange,test,W02,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.1474,0.3641,non rejetée
-B,melange,test,W02,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),1.5269,0.4744,non rejetée
-B,melange,test,W02,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),1.1733,0.2856,non rejetée
-B,melange,test,W02,independance,ljung_box,Ljung-Box (10 retards),25.3789,0.0047,rejetée
-B,melange,test,W02,independance,durbin_watson,Durbin-Watson,1.5998,0.2174,non rejetée
-B,melange,test,W02,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-3.1255,0.0044,rejetée
 B,constante,test,W03,normalite,shapiro,Shapiro-Wilk,0.8841,0.0,rejetée
 B,constante,test,W03,normalite,dagostino,D'Agostino-Pearson,1256.249,0.0,rejetée
 B,constante,test,W03,normalite,jarque_bera,Jarque-Bera,32.0367,0.0,rejetée
@@ -780,17 +747,6 @@ B,mlp,test,W03,homoscedasticite,levene_temps,Levene (première moitié / seconde
 B,mlp,test,W03,independance,ljung_box,Ljung-Box (10 retards),63.1583,0.0,rejetée
 B,mlp,test,W03,independance,durbin_watson,Durbin-Watson,1.4396,0.0,rejetée
 B,mlp,test,W03,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",3.7332,0.0003,rejetée
-B,melange,test,W03,normalite,shapiro,Shapiro-Wilk,0.8177,0.0,rejetée
-B,melange,test,W03,normalite,dagostino,D'Agostino-Pearson,48.1685,0.0,rejetée
-B,melange,test,W03,normalite,jarque_bera,Jarque-Bera,419.7652,0.0,rejetée
-B,melange,test,W03,normalite,anderson,Anderson-Darling,23.9569,0.001,rejetée
-B,melange,test,W03,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),89.8621,0.0,rejetée
-B,melange,test,W03,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.1585,0.0036,rejetée
-B,melange,test,W03,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),0.9539,0.8041,non rejetée
-B,melange,test,W03,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),43.6524,0.0,rejetée
-B,melange,test,W03,independance,ljung_box,Ljung-Box (10 retards),1139.7985,0.0,rejetée
-B,melange,test,W03,independance,durbin_watson,Durbin-Watson,0.5839,0.0,rejetée
-B,melange,test,W03,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.4711,0.6394,non rejetée
 B,constante,test,W05,normalite,shapiro,Shapiro-Wilk,0.8852,0.0,rejetée
 B,constante,test,W05,normalite,dagostino,D'Agostino-Pearson,78.7211,0.0,rejetée
 B,constante,test,W05,normalite,jarque_bera,Jarque-Bera,139.5215,0.0,rejetée
@@ -978,17 +934,6 @@ B,mlp,test,W05,homoscedasticite,levene_temps,Levene (première moitié / seconde
 B,mlp,test,W05,independance,ljung_box,Ljung-Box (10 retards),1019.9992,0.0,rejetée
 B,mlp,test,W05,independance,durbin_watson,Durbin-Watson,0.7484,0.0,rejetée
 B,mlp,test,W05,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.0498,0.9604,non rejetée
-B,melange,test,W05,normalite,shapiro,Shapiro-Wilk,0.9826,0.0002,rejetée
-B,melange,test,W05,normalite,dagostino,D'Agostino-Pearson,4.9588,0.0838,non rejetée
-B,melange,test,W05,normalite,jarque_bera,Jarque-Bera,6.2374,0.0442,douteuse
-B,melange,test,W05,normalite,anderson,Anderson-Darling,2.0679,0.001,rejetée
-B,melange,test,W05,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),38.2315,0.0,rejetée
-B,melange,test,W05,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.263,0.0,rejetée
-B,melange,test,W05,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),1.66,0.0059,rejetée
-B,melange,test,W05,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),0.5131,0.4743,non rejetée
-B,melange,test,W05,independance,ljung_box,Ljung-Box (10 retards),1100.0617,0.0,rejetée
-B,melange,test,W05,independance,durbin_watson,Durbin-Watson,0.6958,0.0,rejetée
-B,melange,test,W05,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.5574,0.5789,non rejetée
 B,constante,test,tous,normalite,shapiro,Shapiro-Wilk,0.9416,0.0,rejetée
 B,constante,test,tous,normalite,dagostino,D'Agostino-Pearson,33.9597,0.0,rejetée
 B,constante,test,tous,normalite,jarque_bera,Jarque-Bera,37.9059,0.0,rejetée
@@ -1193,18 +1138,6 @@ B,mlp,test,tous,homoscedasticite,levene_puits,Levene (entre puits),2.8586,0.058,
 B,mlp,test,tous,independance,ljung_box,Ljung-Box (10 retards),396.6915,0.0,rejetée
 B,mlp,test,tous,independance,durbin_watson,Durbin-Watson,1.2501,0.0,rejetée
 B,mlp,test,tous,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",2.9403,0.0035,rejetée
-B,melange,test,tous,normalite,shapiro,Shapiro-Wilk,0.7967,0.0,rejetée
-B,melange,test,tous,normalite,dagostino,D'Agostino-Pearson,143.6908,0.0,rejetée
-B,melange,test,tous,normalite,jarque_bera,Jarque-Bera,3268.0599,0.0,rejetée
-B,melange,test,tous,normalite,anderson,Anderson-Darling,41.1023,0.001,rejetée
-B,melange,test,tous,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),185.3999,0.0,rejetée
-B,melange,test,tous,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.0973,0.0081,rejetée
-B,melange,test,tous,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),0.1353,0.0,rejetée
-B,melange,test,tous,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),37.9587,0.0,rejetée
-B,melange,test,tous,homoscedasticite,levene_puits,Levene (entre puits),19.9354,0.0,rejetée
-B,melange,test,tous,independance,ljung_box,Ljung-Box (10 retards),2341.3993,0.0,rejetée
-B,melange,test,tous,independance,durbin_watson,Durbin-Watson,0.6166,0.0,rejetée
-B,melange,test,tous,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.3955,0.6931,non rejetée
 B,constante,avant,W02,normalite,shapiro,Shapiro-Wilk,0.9445,0.0025,rejetée
 B,constante,avant,W02,normalite,dagostino,D'Agostino-Pearson,7.5591,0.0228,douteuse
 B,constante,avant,W02,normalite,jarque_bera,Jarque-Bera,7.4254,0.0244,douteuse
@@ -1392,17 +1325,6 @@ B,mlp,avant,W02,homoscedasticite,levene_temps,Levene (première moitié / second
 B,mlp,avant,W02,independance,ljung_box,Ljung-Box (10 retards),82.2671,0.0,rejetée
 B,mlp,avant,W02,independance,durbin_watson,Durbin-Watson,0.8537,0.0,rejetée
 B,mlp,avant,W02,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.2899,0.7749,non rejetée
-B,melange,avant,W02,normalite,shapiro,Shapiro-Wilk,0.9766,0.1787,non rejetée
-B,melange,avant,W02,normalite,dagostino,D'Agostino-Pearson,3.2532,0.1966,non rejetée
-B,melange,avant,W02,normalite,jarque_bera,Jarque-Bera,3.1388,0.2082,non rejetée
-B,melange,avant,W02,normalite,anderson,Anderson-Darling,0.5961,0.2,non rejetée
-B,melange,avant,W02,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),13.4468,0.0195,douteuse
-B,melange,avant,W02,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,-0.1106,0.345,non rejetée
-B,melange,avant,W02,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),0.8977,0.7937,non rejetée
-B,melange,avant,W02,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),0.8941,0.3475,non rejetée
-B,melange,avant,W02,independance,ljung_box,Ljung-Box (10 retards),25.2329,0.0049,rejetée
-B,melange,avant,W02,independance,durbin_watson,Durbin-Watson,1.317,0.0033,rejetée
-B,melange,avant,W02,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-4.4858,0.0001,rejetée
 B,constante,avant,W03,normalite,shapiro,Shapiro-Wilk,0.9531,0.0,rejetée
 B,constante,avant,W03,normalite,dagostino,D'Agostino-Pearson,237.8212,0.0,rejetée
 B,constante,avant,W03,normalite,jarque_bera,Jarque-Bera,102.423,0.0,rejetée
@@ -1590,17 +1512,6 @@ B,mlp,avant,W03,homoscedasticite,levene_temps,Levene (première moitié / second
 B,mlp,avant,W03,independance,ljung_box,Ljung-Box (10 retards),19070.2342,0.0,rejetée
 B,mlp,avant,W03,independance,durbin_watson,Durbin-Watson,0.0507,0.0,rejetée
 B,mlp,avant,W03,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.7139,0.4814,non rejetée
-B,melange,avant,W03,normalite,shapiro,Shapiro-Wilk,0.3045,0.0,rejetée
-B,melange,avant,W03,normalite,dagostino,D'Agostino-Pearson,3222.3777,0.0,rejetée
-B,melange,avant,W03,normalite,jarque_bera,Jarque-Bera,1209973.455,0.0,rejetée
-B,melange,avant,W03,normalite,anderson,Anderson-Darling,505.2766,0.001,rejetée
-B,melange,avant,W03,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),48.5871,0.0,rejetée
-B,melange,avant,W03,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,-0.0352,0.0987,non rejetée
-B,melange,avant,W03,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),0.0128,0.0,rejetée
-B,melange,avant,W03,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),76.6516,0.0,rejetée
-B,melange,avant,W03,independance,ljung_box,Ljung-Box (10 retards),10363.8088,0.0,rejetée
-B,melange,avant,W03,independance,durbin_watson,Durbin-Watson,0.5483,0.0,rejetée
-B,melange,avant,W03,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-3.5258,0.0005,rejetée
 B,constante,avant,W05,normalite,shapiro,Shapiro-Wilk,0.9161,0.0,rejetée
 B,constante,avant,W05,normalite,dagostino,D'Agostino-Pearson,230.5428,0.0,rejetée
 B,constante,avant,W05,normalite,jarque_bera,Jarque-Bera,349.1552,0.0,rejetée
@@ -1788,17 +1699,6 @@ B,mlp,avant,W05,homoscedasticite,levene_temps,Levene (première moitié / second
 B,mlp,avant,W05,independance,ljung_box,Ljung-Box (10 retards),18401.7039,0.0,rejetée
 B,mlp,avant,W05,independance,durbin_watson,Durbin-Watson,0.1275,0.0,rejetée
 B,mlp,avant,W05,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",1.6759,0.0979,non rejetée
-B,melange,avant,W05,normalite,shapiro,Shapiro-Wilk,0.9339,0.0,rejetée
-B,melange,avant,W05,normalite,dagostino,D'Agostino-Pearson,641.2967,0.0,rejetée
-B,melange,avant,W05,normalite,jarque_bera,Jarque-Bera,5789.2821,0.0,rejetée
-B,melange,avant,W05,normalite,anderson,Anderson-Darling,31.4232,0.001,rejetée
-B,melange,avant,W05,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),129.7283,0.0,rejetée
-B,melange,avant,W05,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.0697,0.0007,rejetée
-B,melange,avant,W05,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),3.3127,0.0,rejetée
-B,melange,avant,W05,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),0.0428,0.8361,non rejetée
-B,melange,avant,W05,independance,ljung_box,Ljung-Box (10 retards),13470.5844,0.0,rejetée
-B,melange,avant,W05,independance,durbin_watson,Durbin-Watson,0.3181,0.0,rejetée
-B,melange,avant,W05,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.7834,0.4343,non rejetée
 B,constante,avant,tous,normalite,shapiro,Shapiro-Wilk,0.9474,0.0,rejetée
 B,constante,avant,tous,normalite,dagostino,D'Agostino-Pearson,34.557,0.0,rejetée
 B,constante,avant,tous,normalite,jarque_bera,Jarque-Bera,46.4635,0.0,rejetée
@@ -2003,18 +1903,6 @@ B,mlp,avant,tous,homoscedasticite,levene_puits,Levene (entre puits),264.2049,0.0
 B,mlp,avant,tous,independance,ljung_box,Ljung-Box (10 retards),39742.0267,0.0,rejetée
 B,mlp,avant,tous,independance,durbin_watson,Durbin-Watson,0.0582,0.0,rejetée
 B,mlp,avant,tous,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",1.0797,0.2841,non rejetée
-B,melange,avant,tous,normalite,shapiro,Shapiro-Wilk,0.2079,0.0,rejetée
-B,melange,avant,tous,normalite,dagostino,D'Agostino-Pearson,8214.4697,0.0,rejetée
-B,melange,avant,tous,normalite,jarque_bera,Jarque-Bera,11184621.6951,0.0,rejetée
-B,melange,avant,tous,normalite,anderson,Anderson-Darling,1208.0286,0.001,rejetée
-B,melange,avant,tous,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),75.323,0.0,rejetée
-B,melange,avant,tous,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,-0.1797,0.0,rejetée
-B,melange,avant,tous,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),0.0017,0.0,rejetée
-B,melange,avant,tous,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),84.4609,0.0,rejetée
-B,melange,avant,tous,homoscedasticite,levene_puits,Levene (entre puits),83.9509,0.0,rejetée
-B,melange,avant,tous,independance,ljung_box,Ljung-Box (10 retards),22190.7615,0.0,rejetée
-B,melange,avant,tous,independance,durbin_watson,Durbin-Watson,0.5375,0.0,rejetée
-B,melange,avant,tous,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-3.4111,0.0007,rejetée
 C,constante,test,W04,normalite,shapiro,Shapiro-Wilk,0.8604,0.0,rejetée
 C,constante,test,W04,normalite,dagostino,D'Agostino-Pearson,73.9446,0.0,rejetée
 C,constante,test,W04,normalite,jarque_bera,Jarque-Bera,114.1881,0.0,rejetée
@@ -2202,17 +2090,6 @@ C,mlp,test,W04,homoscedasticite,levene_temps,Levene (première moitié / seconde
 C,mlp,test,W04,independance,ljung_box,Ljung-Box (10 retards),753.2707,0.0,rejetée
 C,mlp,test,W04,independance,durbin_watson,Durbin-Watson,0.3239,0.0,rejetée
 C,mlp,test,W04,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",-0.6953,0.4918,non rejetée
-C,melange,test,W04,normalite,shapiro,Shapiro-Wilk,0.6961,0.0,rejetée
-C,melange,test,W04,normalite,dagostino,D'Agostino-Pearson,258.6662,0.0,rejetée
-C,melange,test,W04,normalite,jarque_bera,Jarque-Bera,5202.516,0.0,rejetée
-C,melange,test,W04,normalite,anderson,Anderson-Darling,29.5269,0.001,rejetée
-C,melange,test,W04,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),95.9123,0.0,rejetée
-C,melange,test,W04,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.2759,0.0,rejetée
-C,melange,test,W04,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),10.0762,0.0,rejetée
-C,melange,test,W04,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),16.1076,0.0001,rejetée
-C,melange,test,W04,independance,ljung_box,Ljung-Box (10 retards),816.6206,0.0,rejetée
-C,melange,test,W04,independance,durbin_watson,Durbin-Watson,0.372,0.0,rejetée
-C,melange,test,W04,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",0.025,0.9802,non rejetée
 C,constante,avant,W04,normalite,shapiro,Shapiro-Wilk,0.9851,0.0,rejetée
 C,constante,avant,W04,normalite,dagostino,D'Agostino-Pearson,24.4504,0.0,rejetée
 C,constante,avant,W04,normalite,jarque_bera,Jarque-Bera,24.9409,0.0,rejetée
@@ -2400,14 +2277,3 @@ C,mlp,avant,W04,homoscedasticite,levene_temps,Levene (première moitié / second
 C,mlp,avant,W04,independance,ljung_box,Ljung-Box (10 retards),12359.1973,0.0,rejetée
 C,mlp,avant,W04,independance,durbin_watson,Durbin-Watson,0.266,0.0,rejetée
 C,mlp,avant,W04,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",3.7702,0.0002,rejetée
-C,melange,avant,W04,normalite,shapiro,Shapiro-Wilk,0.9466,0.0,rejetée
-C,melange,avant,W04,normalite,dagostino,D'Agostino-Pearson,312.5229,0.0,rejetée
-C,melange,avant,W04,normalite,jarque_bera,Jarque-Bera,705.4457,0.0,rejetée
-C,melange,avant,W04,normalite,anderson,Anderson-Darling,36.8111,0.001,rejetée
-C,melange,avant,W04,homoscedasticite,breusch_pagan,Breusch-Pagan (entrées),645.2014,0.0,rejetée
-C,melange,avant,W04,homoscedasticite,spearman,Spearman |résidu| ~ WHP prédite,0.0625,0.0018,rejetée
-C,melange,avant,W04,homoscedasticite,goldfeld_quandt,Goldfeld-Quandt (tiers haut / tiers bas),4.6526,0.0,rejetée
-C,melange,avant,W04,homoscedasticite,levene_temps,Levene (première moitié / seconde moitié),30.277,0.0,rejetée
-C,melange,avant,W04,independance,ljung_box,Ljung-Box (10 retards),16918.1834,0.0,rejetée
-C,melange,avant,W04,independance,durbin_watson,Durbin-Watson,0.148,0.0,rejetée
-C,melange,avant,W04,biais,moyenne_nulle,"Moyenne nulle (t, jours voisins pris en compte)",3.0391,0.0031,rejetée

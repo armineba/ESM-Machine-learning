@@ -1,4 +1,4 @@
-"""Le catalogue des modèles : seize modèles de régression en cinq familles, plus deux repères sans modèle.
+"""Le catalogue des modèles : quinze modèles de régression en quatre familles, plus deux repères sans modèle.
 
 Chaque entrée : identifiant -> (nom affiché, famille, fabrique, grille de réglages).
 La fabrique reçoit la liste des colonnes d'entrée et les réglages, et rend un estimateur scikit-learn.
@@ -95,8 +95,7 @@ CATALOGUE = {
             dict(hidden_layer_sizes=[(16,), (32, 16)], alpha=[0.001, 0.1, 1])),
 }
 REPERES = {'constante': ('Constante par installation', 'repère'), 'voisin': ('Jour connu le plus proche', 'repère')}
-MELANGE = ('melange', 'Mélange linéaire + arbres', 'mélange')
-ORDRE = ['constante', 'voisin'] + list(CATALOGUE) + ['melange']
+ORDRE = ['constante', 'voisin'] + list(CATALOGUE)
 
 
 def reglages_possibles(ident):
@@ -109,8 +108,8 @@ def fabriquer(ident, cols, reglages):
 
 
 def nom(ident):
-    return CATALOGUE[ident][0] if ident in CATALOGUE else REPERES[ident][0] if ident in REPERES else MELANGE[1]
+    return CATALOGUE[ident][0] if ident in CATALOGUE else REPERES[ident][0]
 
 
 def famille(ident):
-    return CATALOGUE[ident][1] if ident in CATALOGUE else REPERES[ident][1] if ident in REPERES else MELANGE[2]
+    return CATALOGUE[ident][1] if ident in CATALOGUE else REPERES[ident][1]
