@@ -137,7 +137,7 @@
     const g = P().g, j = jeu(), { a, b } = duo(modeles), r = pa.find((p) => p.groupe === g && p.jeu === j && ((p.a === a.modele && p.b === b.modele) || (p.a === b.modele && p.b === a.modele)));
     if (!r) return el.replaceChildren('Le duel porte sur deux des quinze modèles : choisissez-en un autre qu’un repère.');
     const na = r.a === a.modele ? a.nom : b.nom, nb = r.a === a.modele ? b.nom : a.nom, t = (nom, champ, texte, note) => T.tuile(nom, 'paires', champ, r.cle, texte, note);
-    el.replaceChildren(t(na, 'mae_a', T.f(r.mae_a), 'psi d’erreur'), t(nb, 'mae_b', T.f(r.mae_b), 'psi d’erreur'), t('Écart', 'ecart', signe(r.ecart), 'psi, de ' + signe(r.ecart_bas) + ' à ' + signe(r.ecart_haut) + ' : ' + r.lecture.replace('a gagne', na + ' gagne').replace('b gagne', nb + ' gagne')),
+    el.replaceChildren(t(na, 'mae_a', T.f(r.mae_a) + T.pc(r.mae_a, g), 'psi d’erreur'), t(nb, 'mae_b', T.f(r.mae_b) + T.pc(r.mae_b, g), 'psi d’erreur'), t('Écart', 'ecart', signe(r.ecart) + T.pc(r.ecart, g), 'psi, de ' + signe(r.ecart_bas) + ' à ' + signe(r.ecart_haut) + ' : ' + r.lecture.replace('a gagne', na + ' gagne').replace('b gagne', nb + ' gagne')),
       t('Journées gagnées', 'part_a', T.f(r.part_a, 0) + ' %', 'par ' + na), t('Résidus corrélés à', 'correlation', T.f(r.correlation, 2), 'près de 1 : ils se trompent les mêmes jours'));
   });
   T.dessin('duel', ['pred', 'modeles'], (el, pred, modeles) => {

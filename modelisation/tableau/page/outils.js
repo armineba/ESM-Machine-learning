@@ -4,6 +4,10 @@
   const nf = (d) => new Intl.NumberFormat('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const F = [nf(0), nf(1), nf(2), nf(3)];
   T.f = (v, d = 1) => (v == null || v === '' || !isFinite(v) ? '—' : F[d].format(+v));
+  /* Une erreur en psi, dite aussi en % de la WHP médiane du regroupement (source « niveaux »). */
+  T.ref = (g) => { const s = dash.data('niveaux'), r = s.status === 'ok' ? s.data.find((x) => x.cle === g) : null; return r ? +r.whp_ref : NaN; };
+  T.pc = (v, g) => { const ref = T.ref(g || T.p().g); return v == null || v === '' || !isFinite(v) || !isFinite(ref) ? '' : ' (' + T.f(100 * Math.abs(v) / ref, 1) + ' %)'; };
+  const nombre = (t) => parseFloat(String(t).replace(/\s/g, '').replace(',', '.').replace('−', '-'));
   const fr = d3.timeFormatLocale({ dateTime: '%A %e %B %Y', date: '%d/%m/%Y', time: '%H:%M:%S', periods: ['', ''], days: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], shortDays: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
     months: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], shortMonths: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] });
   T.temps = (d) => fr.utcFormat(d3.utcMonth(d) < d ? '%e %b' : d3.utcYear(d) < d ? '%b' : '%Y')(d);
@@ -47,7 +51,7 @@
     return {
       noeud: b,
       montre(evt, lignes) {
-        b.replaceChildren(...lignes.map(([a, v]) => (v === undefined ? T.el('div', { class: 'tb-bulle-titre', text: a }) : T.el('div', {}, T.el('strong', { text: v }), ' ' + a))));
+        b.replaceChildren(...lignes.map(([a, v]) => (v === undefined ? T.el('div', { class: 'tb-bulle-titre', text: a }) : /^psi[ ,]/.test(a) && !/cumul/.test(a) && isFinite(nombre(v)) ? T.el('div', {}, T.el('strong', { text: v }), ' psi' + T.pc(nombre(v)) + a.slice(3)) : T.el('div', {}, T.el('strong', { text: v }), ' ' + a))));
         b.hidden = false;
         const r = el.getBoundingClientRect();
         let x = evt.clientX - r.left + 14, y = evt.clientY - r.top + 14;

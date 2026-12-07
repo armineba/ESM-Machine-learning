@@ -37,7 +37,8 @@
     if (src.status !== 'ok') return void (el.textContent = '—');
     const [k, v] = el.dataset.where.split('=');
     const r = src.data.find((x) => String(x[k]) === v), val = r ? r[el.dataset.field] : null;
-    el.textContent = val == null ? '—' : typeof val === 'number' || /^-?[0-9]/.test(val) ? T.f(val, +(el.dataset.fmt || 1)) : val;
+    const pct = el.dataset.pct;      // « t » : dans une phrase, avec l'unité ; « c » : dans une case de tableau
+    el.textContent = val == null ? '—' : typeof val === 'number' || /^-?[0-9]/.test(val) ? T.f(val, +(el.dataset.fmt || 1)) + (pct ? (pct === 't' ? ' psi' : '') + T.pc(val, v.charAt(0)) : '') : val;
   });
 
   /* ---------- listes de choix qui dépendent du regroupement */
@@ -49,7 +50,7 @@
   });
 
   /* ---------- synthèse des trois regroupements */
-  const psi = { num: 1, f: (v) => T.f(v) };
+  const psi = { num: 1, f: (v, r) => T.f(v) + T.pc(v, r && r.groupe) };
   const r2 = { num: 1, f: (v) => T.f(v, 3) };
   T.dessin('synthese', ['synthese'], (tb, rows) =>
     T.table(tb, rows.map((r) => ({ ...r, cle: r.groupe })), [{ k: 'groupe' }, { k: 'puits' }, { k: 'connu_nom' }, { k: 'connu_test', ...psi }, { k: 'avenir_nom' }, { k: 'avenir_avant', ...psi },

@@ -33,7 +33,7 @@
       const v = T.el('span', { class: 'tb-tuile-val', 'data-source': src, 'data-field': champ, 'data-where': 'cle=' + k, text: fmt(r[champ]) });
       return T.el('div', { class: 'tb-tuile' }, T.el('span', { class: 'tb-tuile-nom', text: nom }), v, T.el('span', { class: 'tb-tuile-note', text: note || '' }));
     };
-    const psi = (v) => T.f(v), pc = (v) => T.f(v, 0) + ' %';
+    const psi = (v) => T.f(v) + T.pc(v), pc = (v) => T.f(v, 0) + ' %';
     el.replaceChildren(
       tuile('Erreur absolue moyenne', 'par_puits', 'mae', a, psi, 'psi, sur ' + T.f(a.n, 0) + ' journées'),
       tuile('Erreur médiane', 'par_puits', 'mediane_abs', a, psi, 'psi : une journée sur deux fait mieux'),

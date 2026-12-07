@@ -2,7 +2,7 @@
 
 Suite du jeu de données (`data/dataset/`). Trois regroupements issus de l'arbitrage : **A** = W01, **B** = W02 + W03 + W05, **C** = W04.
 
-Ouvrir `tableau_de_bord.html` dans un navigateur : fichier autonome, aucune installation. Huit onglets : classement, comparer, surapprentissage, diagnostic d'un modèle (résidus, loi, dispersion, mémoire, intervalles), variables, nos choix à l'épreuve, méthode et limites, conclusion.
+Ouvrir `tableau_de_bord.html` dans un navigateur : fichier autonome, aucune installation. Neuf onglets : classement, comparer, réglages, surapprentissage, diagnostic d'un modèle (résidus, loi, dispersion, mémoire, intervalles), variables, nos choix à l'épreuve, méthode et limites, conclusion.
 
 Chaque modèle est essayé seul : aucun assemblage de modèles, aucun échange entre regroupements.
 
@@ -45,9 +45,24 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 1. Chaque modèle prédit la **cible physique** de son regroupement (WHP − FLP pour A, Pd − WHP pour B et C), après retrait d'une constante par puits et par installation apprise sur l'apprentissage seul.
 2. Les réglages sont choisis sur la **validation** ; le modèle est ensuite mesuré une fois sur le **test** du découpage glissant (régime connu).
 3. Les mêmes réglages sont rejoués en **marche avant** (régime à venir) : on apprend sur tout ce qui précède une fenêtre de 200 jours, on prédit la fenêtre. Rien n'est réglé sur la marche avant.
-4. Erreur = écart absolu moyen sur la WHP, en psi ; dans B, chaque puits pèse autant.
+4. Erreur = écart absolu moyen sur la WHP, en psi ; dans B, chaque puits pèse autant. Les pourcentages rapportent cette erreur à la WHP médiane
+   du regroupement : 199 psi pour W01, 272 pour B, 392 pour W04. Calculée jour par jour, l'erreur relative moyenne de Huber est de 7,2 %, 5,0 % et 6,2 %.
 5. Réserve sur le point 3 : la validation qui sert aux réglages couvre tout l'historique, donc des journées postérieures à certaines fenêtres prédites.
    La **marche avant stricte** refait tout avec le passé seul. C'est la note à annoncer.
+
+## Réglages (hyperparamètres)
+
+Un réglage est ce qu'on choisit pour le modèle avant qu'il apprenne (un frein, un nombre de voisins, une profondeur d'arbre), par opposition à ce qu'il apprend seul.
+
+1. **Une grille par modèle** (`zoo.py`) : une courte liste de valeurs par réglage, espacées d'un facteur 10 pour les freins. Toutes les combinaisons sont essayées :
+   110 essais par regroupement pour les quinze modèles (6 pour Huber, 18 pour le SVR). La régression linéaire n'a aucun réglage ; le processus gaussien règle son noyau lui-même.
+2. **Chaque combinaison apprend** sur les journées d'apprentissage et **est notée sur la validation** (28 journées par fenêtre de 200), par l'erreur absolue moyenne sur la WHP, chaque puits pesant autant.
+3. **La meilleure est gardée**, une par modèle et par regroupement (`resultats/reglages.csv` ; tous les essais dans `resultats/essais.csv`).
+4. **Le test n'est lu qu'ensuite**, une fois. La marche avant stricte refait toute la recherche à chaque tour avec le passé seul.
+
+Huber retenu : seuil `epsilon` 1,35 et frein `alpha` 0,001 sur W01 ; 2,0 et 0,001 sur B ; 1,35 et 1 sur W04. Sur B, le seuil ne change presque rien (8,20 contre 8,21 psi en validation),
+le frein compte (15,7 psi avec un frein de 100). Refaite à chaque tour, la recherche désigne un réglage voisin la plupart du temps, et la note ne bouge pas (11,3 → 10,4 psi) :
+l'erreur forme un plateau autour du bon réglage. L'onglet Réglages du tableau de bord détaille chaque réglage de chaque modèle.
 
 ## Résultats
 
@@ -110,11 +125,11 @@ sur les seules journées antérieures à la fenêtre prédite. Erreurs en psi, r
 
 | | A · W01 | B · W02, W03, W05 | C · W04 |
 |---|---|---|---|
-| Huber, réglages vus une fois → stricts | 19,5 → 19,7 | 11,3 → 10,4 | 20,9 → 23,0 |
-| Intervalle à 95 % de Huber strict | 3,9 à 44,6 | 6,7 à 14,4 | 13,8 à 37,1 |
+| Huber, réglages vus une fois → stricts | 19,5 → 19,7 (9,9 %) | 11,3 → 10,4 (3,8 %) | 20,9 → 23,0 (5,9 %) |
+| Intervalle à 95 % de Huber strict | 3,9 à 44,6 (2,0 à 22,5 %) | 6,7 à 14,4 (2,5 à 5,3 %) | 13,8 à 37,1 (3,5 à 9,5 %) |
 | R² de Huber strict | 0,793 | 0,979 | 0,880 |
-| Modèle le plus précis sur les tours déjà joués | 22,6 | 15,1 | 26,6 |
-| Constante seule | 20,4 | 29,5 | 60,4 |
+| Modèle le plus précis sur les tours déjà joués | 22,6 (11,4 %) | 15,1 (5,6 %) | 26,6 (6,8 %) |
+| Constante seule | 20,4 (10,3 %) | 29,5 (10,9 %) | 60,4 (15,4 %) |
 
 - **Les réglages ne cachaient rien** : sur B, les modèles bougent de −1,8 à +1,9 psi.
 - **Huber est le plus précis en protocole strict** sur B et sur W04, à égalité avec les meilleurs sur W01.
@@ -177,7 +192,7 @@ constaté le dernier jour où la jauge marchait. Erreurs en psi.
 | C · W04 | 28 | 17,8 | 17,9 | 22,7 | 13,5 |
 | C · W04 | 100 | 30,6 | 26,6 | 23,5 | 15,8 |
 
-- **Le gros du gain vient des autres jauges, pas de l'apprentissage** : garder la dernière perte de charge plutôt que la dernière WHP ramène l'erreur de 17,3 à 5,4 psi sur B à quatre semaines.
+- **Le gros du gain vient des autres jauges, pas de l'apprentissage** : garder la dernière perte de charge plutôt que la dernière WHP ramène l'erreur de 17,3 psi (6,4 %) à 5,4 psi (2,0 %) sur B à quatre semaines.
 - **Sur B et sur W01, Huber recalé ne fait pas mieux que cette règle simple.** Sur W04, il fait mieux à partir de la deuxième semaine, et deux fois mieux à cent jours.
 - **Huber seul fait moins bien que la WHP gardée pendant deux à trois semaines.** Il ne sert que sans aucune mesure récente : 10,4 psi contre 29,5 pour la constante sur B, 23,0 contre 60,4 sur W04.
 - **Règle de doute** : écart = mesure − témoin − écart habituel (médiane de J−21 à J−7) ; doute si l'écart dépasse le seuil deux jours de suite.
@@ -188,8 +203,8 @@ constaté le dernier jour où la jauge marchait. Erreurs en psi.
 
 Note de référence : la marche avant stricte.
 
-- **Un modèle par regroupement : Huber**, seul, réappris sur tout l'historique. Environ 10 psi sur B (de 7 à 14), 23 sur W04 (de 14 à 37),
-  20 sur W01 (de 4 à 45, à peine mieux que la constante).
+- **Un modèle par regroupement : Huber**, seul, réappris sur tout l'historique. Environ 10 psi (4 %) sur B, entre 7 et 14 (3 à 5 %) ;
+  23 psi (6 %) sur W04, entre 14 et 37 (4 à 9 %) ; 20 psi (10 %) sur W01, entre 4 et 45 (2 à 23 %), à peine mieux que la constante.
 - **En régime connu**, des modèles plus souples font mieux (k plus proches voisins : 3,9 psi sur B contre 7,3) ; ils perdent cet avantage dès que la période est nouvelle.
 - **Ne pas suivre « le meilleur du moment »** : un modèle fixé à l'avance tient mieux.
 - **Pendant une panne de jauge**, le modèle doit être comparé à la règle simple de la perte de charge gardée, pas à la WHP figée.

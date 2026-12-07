@@ -70,8 +70,10 @@ def main():
         t[c] = t[c].round(1)
     t['compromis'] = ((t.mae_test + t.mae_avant) / 2).round(1)
     t['r2_cible_test'] = t.r2_cible_test.round(2)
-    t['ic_test'] = ['de ' + f'{a:.1f} à {b:.1f}'.replace('.', ',') for a, b in zip(t.test_bas, t.test_haut)]
-    t['ic_avant'] = ['de ' + f'{a:.1f} à {b:.1f}'.replace('.', ',') for a, b in zip(t.avant_bas, t.avant_haut)]
+    med = pd.read_csv(os.path.join(RACINE, 'data', 'DB_ESP_clean.csv')).groupby('Well').WHP_psig.median(); ref = {g: float(np.mean([med[w] for w in c['puits']])) for g, c in GROUPES.items()}
+    ic_txt = lambda a, b, g: ('de ' + f'{a:.1f} à {b:.1f}' + f' ({100 * a / ref[g]:.1f} à {100 * b / ref[g]:.1f} %)').replace('.', ',')      # en psi, puis en % de la WHP médiane
+    t['ic_test'] = [ic_txt(a, b, g) for a, b, g in zip(t.test_bas, t.test_haut, t.groupe)]
+    t['ic_avant'] = [ic_txt(a, b, g) for a, b, g in zip(t.avant_bas, t.avant_haut, t.groupe)]
     t['role'] = ''; t['pareto'] = False; syn = []
     for g, tg in t.groupby('groupe'):
         vrais = tg[~tg.famille.isin(['repère'])]
@@ -235,6 +237,16 @@ def suite():
     cx = lire('complexite'); cx['mae'] = cx.mae.round(1); cx['valeur'] = cx.valeur.astype(int).astype(str)
     cx.insert(0, 'cle', cx.groupe + '-' + cx.modele + '-' + cx.rang.astype(str) + '-' + cx.jeu.map(slug)); assert cx.cle.is_unique
     ecrire('complexite', cx, ['surapprentissage.py'], 'data/dataset, modelisation/resultats/reglages.csv')
+    # ------------------------------------------------------------------ niveaux de WHP : pour dire une erreur en % (psi / WHP médiane du regroupement)
+    med = pd.read_csv(os.path.join(RACINE, 'data', 'DB_ESP_clean.csv')).groupby('Well').WHP_psig.median()
+    nv = [dict(cle=g, groupe=g, puits=' + '.join(c['puits']), whp_ref=round(float(np.mean([med[w] for w in c['puits']])), 1)) for g, c in GROUPES.items()]
+    nv += [dict(cle=w, groupe=g, puits=w, whp_ref=round(float(med[w]), 1)) for g, c in GROUPES.items() for w in c['puits']]
+    ecrire('niveaux', pd.DataFrame(nv), ['exporter.py'], 'data/DB_ESP_clean.csv')
+    REF = {d['cle']: d['whp_ref'] for d in nv}
+    # ------------------------------------------------------------------ chaque réglage essayé
+    ed = lire('essais'); ed = ed[ed.essais > 1].copy(); ed['mae_val'] = ed.mae_val.round(2); ed['rang'] = ed.groupby(['groupe', 'modele']).mae_val.rank(method='first').astype(int)
+    ed.insert(0, 'cle', ed.groupe + '-' + ed.modele + '-' + ed.reglages.map(slug)); assert ed.cle.is_unique
+    ecrire('essais_detail', ed[['cle', 'groupe', 'modele', 'nom', 'reglages', 'mae_val', 'temps_s', 'retenu', 'rang']], ['entrainer.py'], 'data/dataset')
     # ------------------------------------------------------------------ les modèles deux à deux
     pa = arrondir(lire('paires'), ['mae_a', 'mae_b', 'ecart', 'ecart_bas', 'ecart_haut']); pa['part_a'] = pa.part_a.round(0).astype(int); pa['correlation'] = pa.correlation.round(2)
     pa.insert(0, 'cle', pa.groupe + '-' + pa.jeu + '-' + pa.a + '-' + pa.b); ecrire('paires', pa, ['comparaisons.py'], pred)
@@ -245,7 +257,7 @@ def suite():
     ms[['mae_ordinaire', 'mae_stricte']] = ms[['mae_ordinaire', 'mae_stricte']].round(1); ms[['r2_ordinaire', 'r2_stricte']] = ms[['r2_ordinaire', 'r2_stricte']].round(3)
     ms['ecart'] = (ms.mae_stricte - ms.mae_ordinaire).round(1); ms.insert(0, 'cle', ms.groupe + '-' + ms.modele); assert ms.cle.is_unique
     ms = ms.merge(iv[['groupe', 'modele', 'bas', 'haut']], on=['groupe', 'modele'], how='left')
-    ms['ic_stricte'] = ['' if pd.isna(a_) else 'de ' + f'{a_:.1f} à {b_:.1f}'.replace('.', ',') for a_, b_ in zip(ms.bas, ms.haut)]; ms[['bas', 'haut']] = ms[['bas', 'haut']].round(1)
+    ms['ic_stricte'] = ['' if pd.isna(a_) else ('de ' + f'{a_:.1f} à {b_:.1f}' + f' ({100 * a_ / REF[g_]:.1f} à {100 * b_ / REF[g_]:.1f} %)').replace('.', ',') for a_, b_, g_ in zip(ms.bas, ms.haut, ms.groupe)]; ms[['bas', 'haut']] = ms[['bas', 'haut']].round(1)
     ecrire('marche_stricte', ms, ['marche_stricte.py', 'marche_stricte_suite.py'], 'data/dataset, modelisation/resultats/predictions_<A|B|C>.csv')
     mb = lire('marche_brute'); mb[['mae', 'mediane']] = mb[['mae', 'mediane']].round(1); mb['r2'] = mb.r2.round(3)
     mb.insert(0, 'cle', mb.groupe + '-' + mb.modele + '-' + mb.population.map(slug)); assert mb.cle.is_unique
