@@ -1,16 +1,18 @@
-// decor_site.js : le site. Cinq plateformes de puits, un appareil de reprise sur W01, lignes, installation centrale, relief, végétation.
+// decor_site.js : le site. Cinq plateformes de puits identiques, chacune avec son arbre de vannes et son mât de service, lignes, installation centrale, relief, végétation.
 // Le décor est découpé en morceaux (une plateforme, l'installation, des cases de rochers et d'herbe) pour ne dessiner que ce qui se voit.
 'use strict';
-function appareil(g, lum, lampes) {             // appareil de reprise : camion porteur, mât de 30 m, plancher de travail, parc à tiges
-  const RV = [.72, .07, .05], JA = [.88, .62, .05], TG = [.42, .36, .30];
+function appareil(g, lum, lampes) {             // mât de service de 30 m sur son camion porteur, dressé derrière l'arbre de vannes ; parc à tiges
+  const RV = [.72, .07, .05], JA = [.88, .62, .05], TG = [.42, .36, .30], DZ = -1.65, ANG = .151;
+  g.pousse(M.tr(0, 0, DZ));
   g.mat(SOMBRE, .55, .6, 1).pousse(M.tr(0, 1.25, -9.2)).boite(2.5, .4, 12.6, .05, 1).tire();
   for (const z of [-3.9, -5.4, -6.9, -12.4, -13.9]) for (const sx of [1, -1]) { g.pousse(M.mul(M.tr(sx * 1.02, .62, z), sx > 0 ? versX : versMoinsX)); g.mat([.03, .03, .032], .85, 0, 3).tour([[.3, 0], [.54, 0], [.62, .08], [.62, .34], [.54, .42], [.3, .42]], 28); g.mat([.6, .6, .62], .4, 1, 1).tour([[0, .3], [.3, .3], [.3, .36], [.12, .40], [0, .40]], 20); g.tire(); }
   g.mat(BLANC, .45, 0, 0).pousse(M.tr(0, 2.45, -14.4)).boite(2.5, 2.0, 2.1, .12, 3).tire(); g.mat([.04, .06, .08], .08, 0, 0).pousse(M.tr(0, 2.85, -15.46)).boite(2.1, .85, .04, .01, 1).tire(); for (const sx of [1, -1]) g.pousse(M.tr(sx * 1.255, 2.85, -14.5)).boite(.03, .8, 1.3, .01, 1).tire();
   g.mat(JA, .45, 0, 0).pousse(M.tr(0, 2.35, -11.2)).boite(2.4, 1.8, 3.4, .08, 3).tire(); g.mat(SOMBRE, .5, .7, 1); for (const sx of [-.8, .8]) g.pousse(M.tr(sx, 3.25, -12.2)).cyl(.075, 1.5, 12).tire();
   g.mat(SOMBRE, .5, .8, 1).pousse(M.mul(M.tr(-.75, 2.25, -7.2), versX)).tour([[0, 0], [.75, 0], [.75, .06], [.5, .06], [.5, 1.44], [.75, 1.44], [.75, 1.5], [0, 1.5]], 36).tire(); g.mat(JA, .45, 0, 0); for (const sx of [-.95, .95]) g.pousse(M.tr(sx, 2.1, -7.2)).boite(.18, 1.7, 2.0, .04, 1).tire();
   for (const [x, z] of [[1.75, -4.4], [-1.75, -4.4], [1.75, -12.6], [-1.75, -12.6]]) { g.mat(JA, .45, 0, 0).pousse(M.tr(x, .85, z)).boite(.3, 1.2, .3, .04, 1).tire(); g.mat(SOMBRE, .6, .8, 1).pousse(M.tr(x, 0, z)).cyl(.34, .12, 20).tire(); g.pousse(M.tr(x * .78, 1.25, z)).boite(.9, .2, .25, .03, 1).tire(); }
-  // mât incliné au-dessus du puits
-  const MT = M.mul(M.tr(0, 1.8, -2.95), M.rx(.092)), mt = p => M.pt(MT, p);
+  g.tire();
+  // mât incliné : son sommet arrive à l'aplomb du puits
+  const MT = M.mul(M.tr(0, 1.8, -2.95 + DZ), M.rx(ANG)), mt = p => M.pt(MT, p);
   g.pousse(MT); g.mat(BLANC, .45, 0, 0); treillis(g, 0, 16.5, 2.0, 1.5, .078, .032, 1.5); g.mat(RV, .45, 0, 0); treillis(g, 15.2, 30.6, 1.56, 1.14, .062, .028, 1.4);
   g.mat(JA, .45, 0, 0).pousse(M.tr(0, 30.75, .1)).boite(2.3, .3, 1.9, .04, 1).tire(); g.mat(SOMBRE, .45, .8, 1); for (const sx of [-.3, .3]) g.pousse(M.mul(M.tr(sx - .06, 31.45, .55), versX)).cyl(.52, .12, 32, .02).tire();
   g.mat(JA, .5, 0, 0).tube(coudes([[-1.1, 31.9, -.8], [1.1, 31.9, -.8], [1.1, 31.9, 1.0], [-1.1, 31.9, 1.0], [-1.1, 31.9, -.8]], .1), .025, 6); for (const [x, z] of [[-1.1, -.8], [1.1, -.8], [1.1, 1.0], [-1.1, 1.0]]) g.tube([[x, 30.9, z], [x, 31.9, z]], .025, 6);
@@ -20,22 +22,16 @@ function appareil(g, lum, lampes) {             // appareil de reprise : camion 
   g.tire();
   lum.m = M.mul(g.m, MT); lum.mat([1, .06, .03], .5, 0, 4).pousse(M.tr(0, 33.1, -.5)).sphere(.14, 16).tire(); for (const yy of [11, 23]) lum.mat([.9, .95, 1], .45, 0, 4).pousse(M.tr(0, yy - .12, .82)).boite(.6, .02, .24, .004, 1).tire();
   lampes.push({ p: M.pt(g.m, mt([0, 11, 1.2])), k: .006, c: [.85, .92, 1.0], f: 2.2 });
-  g.mat([.75, .75, .78], .25, 1, 1); for (const sx of [-.9, .9]) g.tube([[sx, 1.7, -5.6], mt([sx, 7, -.75])], .09, 12);
-  // moufle, crochet, tige en cours de remontée, câbles
-  const B = [0, 13.5, .25]; g.mat(JA, .45, 0, 0).pousse(M.tr(B[0], B[1], B[2])).boite(.6, 1.3, .4, .08, 2).tire(); g.mat(SOMBRE, .45, .8, 1).pousse(M.tr(0, B[1] - 1.0, B[2])).tour([[0, 0], [.12, 0], [.16, .2], [.1, .4], [0, .4]], 20).tire(); for (const sx of [-.22, .22]) g.tube([[sx, B[1] - .9, B[2]], [sx * .7, B[1] - 2.6, B[2]]], .03, 8);
-  g.mat(SOMBRE, .45, .8, 1).pousse(M.tr(0, B[1] - 2.85, B[2])).boite(.5, .3, .32, .05, 1).tire(); g.mat(TG, .5, .8, 1).tube([[0, B[1] - 2.8, B[2]], [0, 3.2, 0]], .05, 12);
-  g.mat(NOIR, .5, .6, 3); const cr = mt([0, 31.4, .55]); for (let k = 0; k < 6; k++) { const dx = -.25 + k * .1; g.tube([[cr[0] + dx, cr[1], cr[2]], [B[0] + dx, B[1] + .65, B[2]]], .011, 5); } g.tube([mt([0, 31.4, -.2]), [0, 2.9, -7.0]], .011, 5);
-  g.mat(TG, .5, .8, 1); for (let k = 0; k < 9; k++) for (const sx of [1, -1]) for (const r of [0, 1]) g.tube([[sx * (.38 + k * .1), 3.95, 1.0 + r * .12], [sx * (.38 + k * .095), 19.9, .55 + r * .12]], .042, 8, true);
-  // plancher de travail, escalier, glissière et passerelle à tiges
-  const PY = 3.9; g.mat(SOMBRE, .6, .8, 1).pousse(M.tr(0, PY, .35)).boite(4.6, .12, 4.4, .02, 1).tire(); g.pousse(M.tr(0, PY + .06, 0)).cyl(.5, .06, 28).tire();
-  for (const [x, z] of [[-2.2, -1.75], [2.2, -1.75], [-2.2, 2.45], [2.2, 2.45]]) poteau(g, x, z, PY, .09, JA);
-  g.mat(JA, .5, 0, 0); for (const [a, b] of [[[-2.2, 0, -1.75], [-2.2, PY, 2.45]], [[2.2, PY, -1.75], [2.2, 0, 2.45]], [[-2.2, 0, -1.75], [2.2, PY, -1.75]]]) g.tube([a, b], .04, 6);
-  for (const L of [[[2.3, -1.85], [-2.3, -1.85], [-2.3, 2.55], [-.6, 2.55]], [[.6, 2.55], [2.3, 2.55], [2.3, .9]]]) { for (const h of [.55, 1.1]) g.tube(coudes(L.map(q => [q[0], PY + h, q[1]]), .08), h > 1 ? .028 : .02, 6); for (const q of echant(L.map(q => [q[0], 0, q[1]]), 1.1)) g.tube([[q[0], PY, q[2]], [q[0], PY + 1.1, q[2]]], .022, 6); }
-  for (const sz of [-.45, .45]) g.tube([[2.3, PY, -.9 + sz], [6.2, .1, -.9 + sz]], .04, 6).tube([[2.3, PY + 1.0, -.9 + sz], [6.2, 1.1, -.9 + sz]], .025, 6); g.mat(SOMBRE, .6, .8, 1); for (let k = 1; k < 14; k++) g.pousse(M.tr(2.3 + k * .28, PY - k * .272, -.9)).boite(.26, .03, .9, .008, 1).tire();
-  g.mat(SOMBRE, .55, .8, 1).pousse(M.mul(M.tr(0, PY / 2 + .45, 4.75), M.rx(.72))).boite(.9, .08, 5.6, .02, 1).tire(); g.pousse(M.tr(0, .95, 11.3)).boite(1.3, .1, 9, .02, 1).tire(); for (const z of [7.6, 11.3, 15]) for (const sx of [-.5, .5]) poteau(g, sx, z, .95, .045, SOMBRE);
-  for (const x of [-13, -8]) g.mat(SOMBRE, .55, .8, 1).pousse(M.tr(x, .45, 8)).boite(.25, .9, 6.2, .03, 1).tire(); g.mat(TG, .5, .8, 1); for (let c = 0; c < 2; c++) for (let k = 0; k < 18 - c; k++) g.tube([[-15.4, .97 + c * .115, 5.3 + k * .3 + c * .15], [-5.6, .97 + c * .115, 5.3 + k * .3 + c * .15]], .058, 10, true);
-  const top = mt([0, 30.6, 0]); for (const [x, z] of [[15.5, 13], [-15.5, 13.5], [15.5, -14.5], [-16.5, -14.5]]) { g.mat(NOIR, .5, .6, 3).tube([[top[0] + Math.sign(x) * .8, top[1], top[2]], [x, .3, z]], .016, 5); g.mat(BETON, .9, 0, 2).pousse(M.tr(x, .2, z)).boite(.8, .5, .8, .04, 1).tire(); }
-  return { sommet: M.pt(g.m, mt([0, 33.5, 0])), plancher: M.pt(g.m, [0, PY + 1.5, 0]) };
+  g.mat([.75, .75, .78], .25, 1, 1); for (const sx of [-.9, .9]) g.tube([[sx, 1.7, -5.6 + DZ], mt([sx, 7, -.75])], .09, 12);
+  // moufle et crochet au repos, câbles
+  const cr = mt([0, 31.4, .55]), B = [0, 16.5, cr[2]]; g.mat(JA, .45, 0, 0).pousse(M.tr(B[0], B[1], B[2])).boite(.6, 1.3, .4, .08, 2).tire(); g.mat(SOMBRE, .45, .8, 1).pousse(M.tr(0, B[1] - 1.0, B[2])).tour([[0, 0], [.12, 0], [.16, .2], [.1, .4], [0, .4]], 20).tire(); for (const sx of [-.22, .22]) g.tube([[sx, B[1] - .9, B[2]], [sx * .7, B[1] - 2.6, B[2]]], .03, 8);
+  g.mat(SOMBRE, .45, .8, 1).pousse(M.tr(0, B[1] - 2.85, B[2])).boite(.5, .3, .32, .05, 1).tire();
+  g.mat(NOIR, .5, .6, 3); for (let k = 0; k < 6; k++) { const dx = -.25 + k * .1; g.tube([[cr[0] + dx, cr[1], cr[2]], [B[0] + dx, B[1] + .65, B[2]]], .011, 5); } g.tube([mt([0, 31.4, -.2]), [0, 2.9, -7.0 + DZ]], .011, 5);
+  // parc à tiges
+  for (const x of [-15.5, -10.5]) g.mat(SOMBRE, .55, .8, 1).pousse(M.tr(x, .45, 12)).boite(.25, .9, 6.2, .03, 1).tire(); g.mat(TG, .5, .8, 1); for (let c = 0; c < 2; c++) for (let k = 0; k < 18 - c; k++) g.tube([[-17.6, .97 + c * .115, 9.4 + k * .3 + c * .15], [-8.4, .97 + c * .115, 9.4 + k * .3 + c * .15]], .058, 10, true);
+  // haubans
+  const top = mt([0, 30.6, 0]); for (const [x, z] of [[15.5, 13], [-17.9, 15.9], [15.5, -17.5], [-16.5, -17.5]]) { g.mat(NOIR, .5, .6, 3).tube([[top[0] + Math.sign(x) * .8, top[1], top[2]], [x, .3, z]], .016, 5); g.mat(BETON, .9, 0, 2).pousse(M.tr(x, .2, z)).boite(.8, .5, .8, .04, 1).tire(); }
+  return { sommet: M.pt(g.m, mt([0, 33.5, 0])) };
 }
 
 function construireSite() {
@@ -49,10 +45,9 @@ function construireSite() {
   const rz = nouveau(); rz.mat(PISTE, .95, 0, 5); ruban(rz, [[-1500, 0, RZ + 40], [-700, 0, RZ + 6], [-300, 0, RZ], [300, 0, RZ], [700, 0, RZ - 10], [1500, 0, RZ - 60]], 7.5);
   for (const p of Object.values(PUITS)) ruban(rz, [[p[0] + 5, 0, p[2] + 13], [p[0] + 5, 0, RZ]], 5.5, .07); ruban(rz, [[-32, 0, RZ], [-32, 0, 122]], 6.5, .07);
   for (const n of NOMS) {
-    const g = nouveau(), p = PUITS[n], O = [p[0], HP, p[2]], rig = n === 'W01', k = NOMS.indexOf(n); g.fin = nouveau(120); g.mat(GRAVIER, .95, 0, 5).pousse(M.tr(p[0], -.03, p[2])).boite(38, .5, 34, .22, 3).tire();
-    g.pousse(M.tr(O[0], O[1], O[2])); const R = tete(g, rig); let A = null;
-    if (rig) A = appareil(g, lum, lampes);
-    else {
+    const g = nouveau(), p = PUITS[n], O = [p[0], HP, p[2]], k = NOMS.indexOf(n); g.fin = nouveau(120); g.mat(GRAVIER, .95, 0, 5).pousse(M.tr(p[0], -.03, p[2] - 3.5)).boite(38, .5, 41, .22, 3).tire();
+    g.pousse(M.tr(O[0], O[1], O[2])); const R = tete(g), A = appareil(g, lum, lampes);
+    {
       for (const [bx, bz] of [[2.1, 2.1], [-2.1, 2.1]]) { g.mat(JAUNE, .5, 0, 0).pousse(M.tr(bx, 0, bz)).tour([[0, 0], [.07, 0], [.07, 1.0], [.05, 1.05], [0, 1.05]], 16).tire(); g.mat(NOIR, .5, 0, 0).pousse(M.tr(bx, .55, bz)).cyl(.072, .14, 16).tire(); }
       passerelle(g); g.pousse(M.tr(5.2, 0, -5.2)); cuve(g); g.tire();
       // boîte de jonction, chemin de câbles, câble de la pompe, liaison de la jauge
@@ -61,13 +56,13 @@ function construireSite() {
       g.mat(NOIR, .6, 0, 3).tube(coudes([[-7, 1.0, -6.8], [-7, .68, -6.7], [-3.1, .68, -3.6], [-3.0, 1.1, -3.45]], .2), .035, 10).tube(coudes([[-3.0, 1.1, -3.3], [-2.9, .12, -3.0], [-.6, .12, -3.0], [0, .12, R.cable[2] - .9], [0, R.cable[1] + .25, R.cable[2] - .35], R.cable], .22), .032, 10);
       g.mat([.5, .5, .52], .4, 1, 1).tube(coudes([R.jauge, [R.jauge[0] - .3, R.jauge[1] - .1, R.jauge[2] - .5], [-.9, 1.95, -1.2], [-1.6, 1.95, -2.9], [-2.9, 1.5, -3.3]], .15), .012, 6);
     }
-    g.pousse(M.tr(-10, 0, -8)); cabine(g); g.tire(); g.pousse(M.tr(-16.2, 0, -8)); transfo(g); g.tire(); g.pousse(M.mul(M.tr(13, 0, -11), M.ry(2.4))); lampadaire(g, 7, lum, lampes); g.tire();
+    g.pousse(M.tr(-10, 0, -8)); cabine(g); g.tire(); g.pousse(M.tr(-16.2, 0, -8)); transfo(g); g.tire();
     // feu d'état de la jauge
-    const F = rig ? [-3.6, 3.6] : [-2.3, 2.3]; poteau(g, F[0], F[1], 2.9, .035); g.mat(SOMBRE, .5, .5, 0).pousse(M.tr(F[0], 2.9, F[1])).cyl(.07, .06, 16).tire(); const fg = new Geo(); fg.mat([1, 1, 1], .1, 0, 4).pousse(M.tr(O[0] + F[0], O[1] + 2.96, O[2] + F[1])).tour([[0, 0], [.06, 0], [.06, .16], [.045, .19], [0, .19]], 20).tire(); feux[n] = fg;
+    const F = [-2.3, 2.3]; poteau(g, F[0], F[1], 2.9, .035); g.mat(SOMBRE, .5, .5, 0).pousse(M.tr(F[0], 2.9, F[1])).cyl(.07, .06, 16).tire(); const fg = new Geo(); fg.mat([1, 1, 1], .1, 0, 4).pousse(M.tr(O[0] + F[0], O[1] + 2.96, O[2] + F[1])).tour([[0, 0], [.06, 0], [.06, .16], [.045, .19], [0, .19]], 20).tire(); feux[n] = fg;
     for (const sx of [-.8, .8]) poteau(g, 11 + sx, 15.6, 2.0, .035); g.mat(BLANC, .5, 0, 6).pousse(M.tr(11, 1.55, 15.65)).plaque(1.9, .95, UV(k * 400, 0, 400, 200)).tire(); g.mat(SOMBRE, .5, .5, 0).pousse(M.tr(11, 1.55, 15.62)).boite(1.96, 1.01, .03, .01, 1).tire();
     g.tire();
     // ligne de production : descente de la duse, départ vers le collecteur
-    const xm = (k - 2) * 1.1, zc = 40 + k * .9, S = R.sortie, deb = rig ? [S] : [S, [S[0], .5, S[2]]];
+    const xm = (k - 2) * 1.1, zc = 40 + k * .9, S = R.sortie, deb = [S, [S[0], .5, S[2]]];
     const ch = coudes([...deb, [9, .5, 0], [9, .5, 15.5], [9, .5, zc - p[2]], [xm - p[0], .5, zc - p[2]], [xm - p[0], .5, RZ - 7 - p[2]], [xm - p[0], -.9, RZ - 5 - p[2]], [xm - p[0], -.9, RZ + 5 - p[2]], [xm - p[0], .5, RZ + 7 - p[2]], [xm - p[0], .5, 126.5 - p[2]], [xm - p[0], 1.15, 127.5 - p[2]]], .35);
     rz.pousse(M.tr(O[0], O[1], O[2])); rz.mat(ACIER, .34, 1, 1).tube(ch, .085, 14, true); rz.pousse(M.tr(S[0] + 2.0, .5, 0)); rz.pousse(versX); joint(rz, .15, .03, 8); rz.tire(); rz.pousse(M.mul(M.tr(.5, 0, 0), M.sc(.8))); mano(rz); rz.tire(); rz.tire();
     rz.mat(BETON, .9, 0, 2); let acc = 0; for (let i = 1; i < ch.length; i++) { acc += len(sub(ch[i], ch[i - 1])); if (acc > 6.5 && Math.abs(ch[i][1] - .5) < .01) { acc = 0; rz.pousse(M.tr(ch[i][0], -.04, ch[i][2])).boite(.5, .9, .5, .03, 1).tire(); } }

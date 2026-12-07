@@ -57,6 +57,29 @@ def habituel(r, t):
     v = r[max(0, t - 21):t - 6]; return float(np.median(v)) if len(v) >= 7 else np.nan
 
 
+def methode():
+    """Ce que montre la partie « méthode » du film : regroupements, entrées, effectifs, réglages, notes des quinze modèles."""
+    me = pd.read_csv(os.path.join(SORTIE, 'metriques.csv')); ms = pd.read_csv(os.path.join(SORTIE, 'marche_stricte.csv')); es = pd.read_csv(os.path.join(SORTIE, 'essais.csv'))
+    pr = pd.read_csv(os.path.join(SORTIE, 'preuves.csv')); pr = pr[(pr.preuve == 'regroupement') & (pr.sonde == 'rigide') & (pr.jeu == 'test') & (pr.puits == 'tous')].set_index('retenu')
+    noms = me[['modele', 'nom', 'famille']].drop_duplicates().set_index('modele'); tous = me[me.puits == 'tous']
+    t = tous[tous.jeu == 'test'].set_index(['groupe', 'modele']).mae; n = tous[tous.modele == 'huber'].set_index(['groupe', 'jeu']).n; k = charger(); G = {}
+    for g in 'ABC':
+        s = ms[ms.groupe == g].set_index('modele').mae_stricte; o = ms[ms.groupe == g].set_index('modele').mae_ordinaire; c = GROUPES[g]['cible']
+        # repère sans modèle, en régime à venir : la médiane passée de la cible, par puits et par installation
+        P = pd.read_csv(os.path.join(SORTIE, f'marche_stricte_predictions_{g}.csv'), parse_dates=['Date']); d = k[k.groupe == g][['Well', 'Date', c, 'installation']]; P = P.merge(d, on=['Well', 'Date'], how='left'); e = []
+        for (w, f), x in P.groupby(['Well', 'fenetre']):
+            passe = d[(d.Well == w) & (d.Date < x.Date.min())]
+            for i, y in x.groupby('installation'):
+                q = passe[passe.installation == i]; e.append(pd.DataFrame({'Well': w, 'e': (y[c] - (q[c].median() if len(q) else passe[c].median())).abs()}))
+        cst = float(pd.concat(e).groupby('Well').e.mean().mean())
+        G[g] = dict(puits=GROUPES[g]['puits'], entrees=GROUPES[g]['entrees'], ref=REF[g], n={j: int(n[g, j]) for j in ('train', 'val', 'test')}, predites=int(ms[ms.groupe == g].journees.iloc[0]),
+                    modeles=[dict(cle=m, test=round(float(t[g, m]), 1), stricte=round(float(s[m]), 1), ordinaire=round(float(o[m]), 1)) for m in s.sort_values().index],
+                    constante=dict(test=round(float(t[g, 'constante']), 1), stricte=round(cst, 1)),
+                    grille=[dict(reglages=r.reglages, mae=round(float(r.mae_val), 2), retenu=r.retenu == 'oui') for r in es[(es.groupe == g) & (es.modele == 'huber')].itertuples()])
+    return dict(noms={m: [noms.nom[m], noms.famille[m]] for m in noms.index}, groupes=G, essais=int((es.groupe == 'B').sum()), lignes=9469, gardees=int(len(k)),
+                regroupement=dict(retenu=round(float(pr.mae[True]), 1), par_puits=round(float(pr.mae[True] - pr.ecart[True]), 1), un_seul=round(float(pr.mae[False]), 1)))
+
+
 def main():
     pan = pd.read_csv(os.path.join(SORTIE, 'bascule_pannes.csv')).set_index(['groupe', 'jours'])
     det = pd.read_csv(os.path.join(SORTIE, 'bascule_detection.csv')).set_index(['groupe', 'temoin', 'seuil', 'panne'])
@@ -102,13 +125,14 @@ def main():
     brut = pd.read_csv(os.path.join(MOD, '..', 'data', 'DB_ESP_clean.csv')); brut['huile'] = brut.Rate * (1 - brut.BSW / 100); med = brut.groupby('Well')[['WHP_psig', 'huile']].median()
     modele = {g: dict(mae=round(float(ms.mae_stricte[g, 'huber']), 1), pc=pc(ms.mae_stricte[g, 'huber'], g), r2=round(float(ms.r2_stricte[g, 'huber']), 3)) for g in 'ABC'}
     out = dict(scenarios=S, modele=modele, puits={w: dict(whp=round(float(med.WHP_psig[w])), huile=int(round(med.huile[w], -1))) for w in med.index},
-               sans_mesure=dict(B=[modele['B']['mae'], 29.5], C=[modele['C']['mae'], 60.4]))
+               sans_mesure=dict(B=[modele['B']['mae'], 29.5], C=[modele['C']['mae'], 60.4]), methode=methode())
     json.dump(out, open(os.path.join(ICI, 'donnees.json'), 'w'), ensure_ascii=False)
     open(os.path.join(ICI, 'donnees.js'), 'w').write('const DONNEES=' + json.dumps(out, ensure_ascii=False) + ';')
     for nom, s in S.items():
         fin = s.get('fin', s['jours']) - 1
         print(nom, s['puits'], s['jours'], 'jours |', {a: s[a][fin] for a in ('vraie', 'figee', 'regle', 'virtuel') if a in s and s[a][fin] is not None}, {a: v for a, v in s.items() if not isinstance(v, list)})
     print(modele, out['puits'])
+    m = out['methode']; print({g: (v['n'], v['predites'], v['constante'], v['modeles'][0], [x['mae'] for x in v['grille']]) for g, v in m['groupes'].items()}, m['regroupement'], m['essais'], m['gardees'])
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 'use strict';
 const PUITS = { W01: [-170, 0, 20], W02: [-85, 0, -15], W03: [0, 0, -28], W04: [85, 0, -15], W05: [170, 0, 20] }, NOMS = Object.keys(PUITS);
 const USINE = [0, 0, 150], HP = .22;
-const PLATS = [...Object.values(PUITS).map(p => [p[0], p[2], 27]), [USINE[0], USINE[2], 52]];
+const PLATS = [...Object.values(PUITS).map(p => [p[0], p[2] - 3.5, 31]), [USINE[0], USINE[2], 52]];
 const ROUGE = [.58, .06, .04], ACIER = [.66, .67, .70], SOMBRE = [.20, .21, .23], NOIR = [.03, .03, .035], JAUNE = [.86, .56, .04], BETON = [.50, .48, .45], BLANC = [.74, .73, .70], BLEU = [.07, .20, .46], GRAVIER = [.40, .365, .32], PISTE = [.42, .33, .245];
 const versX = M.rz(-Math.PI / 2), versMoinsX = M.rz(Math.PI / 2), versZ = M.rx(Math.PI / 2), TAU = Math.PI * 2;
 const hach = (x, z) => { const n = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return n - Math.floor(n); };
