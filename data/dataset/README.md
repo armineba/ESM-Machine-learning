@@ -54,7 +54,7 @@ niveau = train.groupby(['Well', 'installation']).cible_colonne.median()
 | `fenetre` | numéro de la fenêtre glissante dans le puits, croissant avec le temps |
 | `jours_frontiere` | distance en jours à la journée la plus proche de l'autre côté de la frontière apprentissage / évaluation |
 
-Les pressions entrent par leurs différences : la constante ajoutée aux pressions de chaque puits (62 à 135 psi) s'y annule.
+Les pressions entrent par leurs différences : la constante ajoutée aux pressions de chaque puits (35 à 135 psi) s'y annule.
 
 ## Filtres
 

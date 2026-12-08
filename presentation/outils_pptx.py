@@ -1,0 +1,229 @@
+"""Briques du PowerPoint : ouvrir le modèle sans ses diapositives, puis cartes, textes, pastilles, graphiques natifs et tableaux
+dans le style du modèle (Calibri, bleu 006EB9, cartes arrondies sans contour)."""
+import copy, os
+from pptx import Presentation
+from pptx.util import Inches, Pt, Emu
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_LABEL_POSITION
+from pptx.chart.data import CategoryChartData, XyChartData
+from pptx.oxml.ns import qn
+from lxml import etree
+
+BLEU, SOMBRE, GRIS, VERT, ORANGE, ROUGE = '006EB9', '243746', '595959', '7AA300', 'E87722', 'C0392B'
+BLEU_CLAIR, GRIS_CLAIR, GRILLE, FLECHE = '9CC3E6', 'A6A6A6', 'D9D9D9', 'BFBFBF'
+T_BLEU, T_BLEU2, T_GRIS, T_VERT, T_ORANGE, T_ROUGE = 'E6F1F8', 'F2F7FB', 'F3F3F3', 'EEF5DC', 'FDEFE3', 'FBE9E7'
+POLICE = 'Calibri'
+rgb = lambda h: RGBColor.from_string(h)
+NB = ' '                                        # espace insécable : un nombre ne quitte pas son unité
+
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+
+
+def modele_vide(chemin=None):
+    chemin = chemin or os.path.join(ICI, 'modele.pptx')            # le modèle de l'école, à déposer ici (non versé au dépôt)
+    p = Presentation(chemin); ids = p.slides._sldIdLst
+    for sld in list(ids):
+        p.part.drop_rel(sld.rId); ids.remove(sld)
+    return p
+
+
+# ---------------------------------------------------------------- texte
+def r(texte, sz=11, c=SOMBRE, b=False, i=False, lien=None):
+    return dict(t=texte, sz=sz, c=c, b=b, i=i, lien=lien)
+
+
+def para(*runs, align=None, apres=0, avant=0):
+    return dict(runs=list(runs), align=align, apres=apres, avant=avant)
+
+
+ALIGN = dict(l=PP_ALIGN.LEFT, c=PP_ALIGN.CENTER, r=PP_ALIGN.RIGHT)
+ANCRE = dict(t=MSO_ANCHOR.TOP, m=MSO_ANCHOR.MIDDLE, b=MSO_ANCHOR.BOTTOM)
+
+
+def remplir(tf, paras, align='l', ancre='t', marge=36576):
+    tf.word_wrap = True; tf.auto_size = MSO_AUTO_SIZE.NONE; tf.vertical_anchor = ANCRE[ancre]
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(marge)
+    if isinstance(paras, (str, dict)):
+        paras = [paras]
+    for k, pa in enumerate(paras):
+        if isinstance(pa, str):
+            pa = para(r(pa))
+        elif 'runs' not in pa:
+            pa = para(pa)
+        p = tf.paragraphs[0] if k == 0 else tf.add_paragraph()
+        p.alignment = ALIGN[pa['align'] or align]
+        if pa['apres']: p.space_after = Pt(pa['apres'])
+        if pa['avant']: p.space_before = Pt(pa['avant'])
+        for ru in pa['runs']:
+            x = p.add_run(); x.text = ru['t']; f = x.font; f.name = POLICE; f.size = Pt(ru['sz']); f.bold = ru['b']; f.italic = ru['i']; f.color.rgb = rgb(ru['c'])
+            if ru['lien']: x.hyperlink.address = ru['lien']
+
+
+def texte(s, x, y, w, h, paras, align='l', ancre='t', nom=None):
+    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)); remplir(tb.text_frame, paras, align, ancre)
+    if nom: tb.name = nom
+    return tb
+
+
+# ---------------------------------------------------------------- formes
+def forme(s, genre, x, y, w, h, fond, contour=None, nom=None):
+    sh = s.shapes.add_shape(genre, Inches(x), Inches(y), Inches(w), Inches(h))
+    st = sh._element.find(qn('p:style'))                    # comme dans le modèle : aucune référence au thème, donc ni ombre ni contour hérités
+    if st is not None: sh._element.remove(st)
+    if fond is None: sh.fill.background()
+    else: sh.fill.solid(); sh.fill.fore_color.rgb = rgb(fond)
+    if contour: sh.line.color.rgb = rgb(contour); sh.line.width = Pt(1)
+    else: sh.line.fill.background()
+    if nom: sh.name = nom
+    return sh
+
+
+def carte(s, x, y, w, h, fond=T_BLEU, contour=None, rayon=.08, nom=None):
+    sh = forme(s, MSO_SHAPE.ROUNDED_RECTANGLE, x, y, w, h, fond, contour, nom); sh.adjustments[0] = rayon
+    return sh
+
+
+def carte_texte(s, x, y, w, h, paras, fond=T_BLEU, contour=None, align='l', ancre='t', dx=.10, dy=.06, nom=None):
+    carte(s, x, y, w, h, fond, contour, nom=nom)
+    return texte(s, x + dx, y + dy, w - 2 * dx, h - 2 * dy, paras, align, ancre)
+
+
+def pastille(s, x, y, d, libelle, fond=BLEU, sz=11):
+    sh = forme(s, MSO_SHAPE.OVAL, x, y, d, d, fond); remplir(sh.text_frame, para(r(str(libelle), sz, 'FFFFFF', b=True)), 'c', 'm', marge=0)
+    return sh
+
+
+def fleche(s, x, y, w, h, fond=FLECHE, genre=MSO_SHAPE.RIGHT_ARROW):
+    return forme(s, genre, x, y, w, h, fond)
+
+
+def bloc(s, x, y, w, h, fond, libelle=None, sz=10.5, c='FFFFFF', b=True, rayon=.12):
+    """Petit bloc plein avec un mot au milieu (barres apprentissage / validation / test)."""
+    sh = carte(s, x, y, w, h, fond, rayon=rayon)
+    if libelle: remplir(sh.text_frame, para(r(libelle, sz, c, b=b)), 'c', 'm', marge=0)
+    return sh
+
+
+def image(s, chemin, x, y, w=None, h=None, nom=None, alt=None):
+    pic = s.shapes.add_picture(chemin, Inches(x), Inches(y), Inches(w) if w else None, Inches(h) if h else None)
+    if nom: pic.name = nom
+    if alt: pic._element.xpath('./p:nvPicPr/p:cNvPr')[0].set('descr', alt)
+    return pic
+
+
+# ---------------------------------------------------------------- graphiques natifs
+def habiller(chart, legende=True, sz=10):
+    chart.font.size = Pt(sz); chart.font.name = POLICE; chart.font.color.rgb = rgb(GRIS); chart.has_title = False
+    chart.has_legend = bool(legende)
+    if legende:
+        chart.legend.position = XL_LEGEND_POSITION.TOP; chart.legend.include_in_layout = False; chart.legend.font.size = Pt(sz); chart.legend.font.color.rgb = rgb(GRIS)
+    return chart
+
+
+def axe(ax, titre=None, grille=False, mini=None, maxi=None, pas=None, fmt=None, visible=True, sz=10):
+    ax.has_major_gridlines = bool(grille); ax.has_minor_gridlines = False
+    if grille:
+        ax.major_gridlines.format.line.color.rgb = rgb(GRILLE); ax.major_gridlines.format.line.width = Pt(.5)
+    ax.format.line.color.rgb = rgb(FLECHE); ax.format.line.width = Pt(.75)
+    ax.tick_labels.font.size = Pt(sz); ax.tick_labels.font.color.rgb = rgb(GRIS); ax.tick_labels.font.name = POLICE
+    if mini is not None: ax.minimum_scale = mini
+    if maxi is not None: ax.maximum_scale = maxi
+    if pas is not None: ax.major_unit = pas
+    if fmt: ax.tick_labels.number_format = fmt; ax.tick_labels.number_format_is_linked = False
+    ax.visible = visible
+    if titre:
+        ax.has_title = True; tf = ax.axis_title.text_frame; tf.text = titre; f = tf.paragraphs[0].runs[0].font; f.size = Pt(sz); f.bold = False; f.color.rgb = rgb(GRIS); f.name = POLICE
+    return ax
+
+
+def barres(s, x, y, w, h, categories, series, couleurs, horizontal=True, ecart=45, etiquettes=None, legende=False, axe_valeurs=None, nom=None, sz=10, maxi=None):
+    """series : [(nom, valeurs)] ; etiquettes : {indice de série: [textes]} pour écrire « 10.4 (3.8 %) » au bout de chaque barre."""
+    cd = CategoryChartData(); cd.categories = categories
+    for n, v in series: cd.add_series(n, v)
+    gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED if horizontal else XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd); ch = habiller(gf.chart, legende, sz)
+    if nom: gf.name = nom
+    pl = ch.plots[0]; pl.gap_width = ecart; pl.overlap = -8 if len(series) > 1 else 0; pl.vary_by_categories = False
+    for k, se in enumerate(pl.series):
+        col = couleurs[k]
+        if isinstance(col, str):
+            se.format.fill.solid(); se.format.fill.fore_color.rgb = rgb(col)
+        else:
+            se.format.fill.solid(); se.format.fill.fore_color.rgb = rgb(col[0])
+            for i, c in enumerate(col):
+                pt = se.points[i]; pt.format.fill.solid(); pt.format.fill.fore_color.rgb = rgb(c)
+        se.format.line.fill.background(); se.invert_if_negative = False
+        if etiquettes and k in etiquettes:
+            for i, t in enumerate(etiquettes[k]):
+                dl = se.points[i].data_label; dl.position = XL_LABEL_POSITION.OUTSIDE_END; tf = dl.text_frame; tf.text = t
+                f = tf.paragraphs[0].runs[0].font; f.size = Pt(sz); f.color.rgb = rgb(SOMBRE); f.name = POLICE
+    axe(ch.category_axis, sz=sz); ch.category_axis.format.line.color.rgb = rgb(FLECHE)
+    ca = ch.category_axis._element; sk = etree.Element(qn('c:tickLblSkip')); sk.set('val', '1'); apres = ca.find(qn('c:noMultiLvlLbl'))      # une étiquette par barre, sans en sauter
+    (apres.addprevious(sk) if apres is not None else ca.append(sk))
+    axe(ch.value_axis, titre=axe_valeurs, grille=True, mini=0, maxi=maxi, sz=sz); ch.value_axis.format.line.fill.background()
+    return ch
+
+
+def nuage(s, x, y, w, h, series, legende=True, x_titre=None, y_titre=None, x_min=None, x_max=None, x_pas=None, y_min=None, y_max=None, y_pas=None, x_fmt=None, y_fmt=None, log_x=False, nom=None, sz=10):
+    """series : [dict(nom, points=[[x, y]], couleur, taille=4 ou 0, trait=largeur en points ou 0, tirets=False)]"""
+    cd = XyChartData()
+    for se in series:
+        ser = cd.add_series(se['nom'])
+        for px, py in se['points']: ser.add_data_point(px, py)
+    gf = s.shapes.add_chart(XL_CHART_TYPE.XY_SCATTER, Inches(x), Inches(y), Inches(w), Inches(h), cd); ch = habiller(gf.chart, legende, sz)
+    if nom: gf.name = nom
+    for se, o in zip(ch.plots[0].series, series):
+        col = rgb(o['couleur']); se.smooth = False
+        if o.get('trait'):
+            se.format.line.color.rgb = col; se.format.line.width = Pt(o['trait'])
+            if o.get('tirets'): se.format.line.dash_style = 4          # MSO_LINE.DASH
+        else:
+            se.format.line.fill.background()
+        if o.get('taille', 4):
+            se.marker.style = XL_MARKER_STYLE.CIRCLE; se.marker.size = o.get('taille', 4); se.marker.format.fill.solid(); se.marker.format.fill.fore_color.rgb = col; se.marker.format.line.fill.background()
+        else:
+            se.marker.style = XL_MARKER_STYLE.NONE
+    ax = axe(ch.category_axis, x_titre, True, x_min, x_max, x_pas, x_fmt, sz=sz); ay = axe(ch.value_axis, y_titre, True, y_min, y_max, y_pas, y_fmt, sz=sz)
+    ax.tick_label_position = XL_TICK_LABEL_POSITION.LOW; ay.tick_label_position = XL_TICK_LABEL_POSITION.LOW
+    if log_x:
+        sc = ax._element.find(qn('c:scaling')); lb = etree.SubElement(sc, qn('c:logBase')); lb.set('val', '10'); sc.remove(lb); sc.insert(0, lb)
+    return ch
+
+
+# ---------------------------------------------------------------- tableaux
+def tableau(s, x, y, largeurs, lignes, h_ligne=.30, entete=BLEU, sz=10.5, fonds=None, gras=None, align=None, nom=None):
+    """lignes[0] = en-tête. fonds : {n° de ligne: couleur} ; gras : {(ligne, colonne)} ; align : liste par colonne ('l', 'c', 'r')."""
+    nl, nc = len(lignes), len(largeurs)
+    gf = s.shapes.add_table(nl, nc, Inches(x), Inches(y), Inches(sum(largeurs)), Inches(h_ligne * nl)); tb = gf.table
+    if nom: gf.name = nom
+    tb.first_row = True; tb.horz_banding = False
+    for j, w in enumerate(largeurs): tb.columns[j].width = Inches(w)
+    for i in range(nl):
+        tb.rows[i].height = Inches(h_ligne)
+        for j in range(nc):
+            c = tb.cell(i, j); c.fill.solid(); c.fill.fore_color.rgb = rgb(entete if i == 0 else (fonds or {}).get(i, T_BLEU2 if i % 2 else 'FFFFFF'))
+            c.margin_left = c.margin_right = Emu(54864); c.margin_top = c.margin_bottom = Emu(18288); c.vertical_anchor = MSO_ANCHOR.MIDDLE
+            v = lignes[i][j]; tf = c.text_frame; tf.word_wrap = True; p = tf.paragraphs[0]; p.alignment = ALIGN[(align or ['l'] + ['r'] * (nc - 1))[j]]
+            x_ = p.add_run(); x_.text = str(v); f = x_.font; f.name = POLICE; f.size = Pt(sz); f.bold = i == 0 or (gras is not None and (i, j) in gras); f.color.rgb = rgb('FFFFFF' if i == 0 else SOMBRE)
+    return tb
+
+
+# ---------------------------------------------------------------- diapositives
+def sans_corps(s):
+    """Retire les espaces réservés de texte que la diapositive n'utilise pas (le modèle les retire aussi)."""
+    for ph in list(s.placeholders):
+        if ph.placeholder_format.idx not in (0,) and ph.placeholder_format.type is not None and ph.placeholder_format.idx != 12:
+            ph._element.getparent().remove(ph._element)
+
+
+def numero(s):
+    """Recopie le numéro de diapositive de la mise en page (python-pptx ne le pose pas)."""
+    for ph in s.slide_layout.placeholders:
+        if ph.placeholder_format.idx == 12:
+            el = copy.deepcopy(ph._element); s.shapes._spTree.append(el); return el
+
+
+def notes(s, t):
+    s.notes_slide.notes_text_frame.text = t
