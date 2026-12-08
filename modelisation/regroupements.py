@@ -84,17 +84,19 @@ def ecarts(T, e, e_ref, puits, reps=2000, graine=0):
         x = pd.concat([e[jeu], e_ref[jeu]], axis=1, keys=['a', 'r']).dropna(); x = x[T.loc[x.index, 'Well'].isin(puits)]
         if len(x) == 0:
             continue
-        info = T.loc[x.index, ['Well', 'fenetre']]; tot = None; obs = np.zeros(3)
+        info = T.loc[x.index, ['Well', 'fenetre']]; tot = None; obs = np.zeros(3); mse_b, mse_o = [], []       # par puits : erreur quadratique moyenne (option, référence)
         for p in puits:
             m = (info.Well == p).to_numpy(); f = info.fenetre.to_numpy()[m]; fen = np.unique(f)
             A = np.array([[(x.a.to_numpy()[m][f == v] ** 2).sum(), (x.r.to_numpy()[m][f == v] ** 2).sum(), (f == v).sum()] for v in fen])
             t = rng.integers(0, len(fen), (reps, len(fen))); B = A[t].sum(axis=1)                    # reps x 3 : somme des carrés (option, référence), journées
             d = np.sqrt(B[:, 0] / B[:, 2]) - np.sqrt(B[:, 1] / B[:, 2]); o = A.sum(axis=0)
             lignes.append(dict(jeu=jeu, puits=p, ecart_rmse=float(np.sqrt(o[0] / o[2]) - np.sqrt(o[1] / o[2])), ecart_bas=float(np.quantile(d, .025)), ecart_haut=float(np.quantile(d, .975)), fenetres=len(fen)))
-            tot = B if tot is None else tot + B; obs = obs + o
+            tot = B if tot is None else tot + B; obs = obs + o; mse_b.append(B[:, :2] / B[:, 2:]); mse_o.append(o[:2] / o[2])
         if len(puits) > 1:
             d = np.sqrt(tot[:, 0] / tot[:, 2]) - np.sqrt(tot[:, 1] / tot[:, 2])
             lignes.append(dict(jeu=jeu, puits='tous', ecart_rmse=float(np.sqrt(obs[0] / obs[2]) - np.sqrt(obs[1] / obs[2])), ecart_bas=float(np.quantile(d, .025)), ecart_haut=float(np.quantile(d, .975)), fenetres=np.nan))
+            mb, mo = np.mean(mse_b, axis=0), np.mean(mse_o, axis=0); d = np.sqrt(mb[:, 0]) - np.sqrt(mb[:, 1])                    # chaque puits pesant autant
+            lignes.append(dict(jeu=jeu, puits='tous_egal', ecart_rmse=float(np.sqrt(mo[0]) - np.sqrt(mo[1])), ecart_bas=float(np.quantile(d, .025)), ecart_haut=float(np.quantile(d, .975)), fenetres=np.nan))
     return lignes
 
 

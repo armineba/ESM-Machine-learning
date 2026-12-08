@@ -280,7 +280,6 @@ def suite():
     rp = lire('regroupements'); c3 = ['mae', 'rmse', 'ecart_rmse', 'ecart_bas', 'ecart_haut']; rp[c3] = rp[c3].round(1); rp['r2'] = rp.r2.round(3)
     rp['lecture'] = np.where(rp.retenu, 'regroupement retenu', np.where((rp.ecart_bas == 0) & (rp.ecart_haut == 0), 'identique au regroupement retenu', np.where(rp.fenetres <= 2, 'trop peu de fenêtres pour conclure',
                     np.where(rp.ecart_bas > 0, 'fait pire que le regroupement retenu', np.where(rp.ecart_haut < 0, 'fait mieux que le regroupement retenu', 'écart non établi')))))
-    rp.loc[rp.puits == 'tous_egal', 'lecture'] = ''
     rp.insert(0, 'cle', rp.partition.str.replace(' | ', '_', regex=False).str.replace('+', '-', regex=False) + '.' + rp.sonde + '.' + rp.jeu + '.' + rp.puits); assert rp.cle.is_unique
     ecrire('regroupements', rp.drop(columns='fenetres'), ['regroupements.py', 'preuves.py'], 'DB_ESP_wells.csv, data/dataset, data/DB_ESP_clean.csv')
 
