@@ -4,9 +4,10 @@ import copy, os
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+from pptx.enum.dml import MSO_LINE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR, MSO_AUTO_SIZE
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_LABEL_POSITION
+from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION, XL_MARKER_STYLE, XL_TICK_LABEL_POSITION, XL_TICK_MARK
 from pptx.chart.data import CategoryChartData, XyChartData
 from pptx.oxml.ns import qn
 from lxml import etree
@@ -114,6 +115,23 @@ def image(s, chemin, x, y, w=None, h=None, nom=None, alt=None):
     return pic
 
 
+def trait(s, x1, y1, x2, y2, couleur=GRIS, ep=1.0, tirets=False, nom=None):
+    """Un trait droit (repère, ligne de rappel), sans style de thème."""
+    cx = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    st = cx._element.find(qn('p:style'))
+    if st is not None: cx._element.remove(st)
+    cx.line.color.rgb = rgb(couleur); cx.line.width = Pt(ep)
+    if tirets: cx.line.dash_style = MSO_LINE.DASH
+    if nom: cx.name = nom
+    return cx
+
+
+def point(s, x, y, d=.13, fond=BLEU, contour='FFFFFF', nom=None):
+    """Un repère rond posé sur une image, centré sur (x, y)."""
+    sh = forme(s, MSO_SHAPE.OVAL, x - d / 2, y - d / 2, d, d, fond, contour, nom); sh.line.width = Pt(1.25)
+    return sh
+
+
 # ---------------------------------------------------------------- graphiques natifs
 def habiller(chart, legende=True, sz=10):
     chart.font.size = Pt(sz); chart.font.name = POLICE; chart.font.color.rgb = rgb(GRIS); chart.has_title = False
@@ -139,13 +157,13 @@ def axe(ax, titre=None, grille=False, mini=None, maxi=None, pas=None, fmt=None, 
     return ax
 
 
-def barres(s, x, y, w, h, categories, series, couleurs, horizontal=True, ecart=45, etiquettes=None, legende=False, axe_valeurs=None, nom=None, sz=10, maxi=None):
+def barres(s, x, y, w, h, categories, series, couleurs, horizontal=True, ecart=45, etiquettes=None, legende=False, axe_valeurs=None, nom=None, sz=10, maxi=None, mini=0, pas=None, fmt=None, recouvrement=-8):
     """series : [(nom, valeurs)] ; etiquettes : {indice de série: [textes]} pour écrire « 10.4 (3.8 %) » au bout de chaque barre."""
     cd = CategoryChartData(); cd.categories = categories
     for n, v in series: cd.add_series(n, v)
     gf = s.shapes.add_chart(XL_CHART_TYPE.BAR_CLUSTERED if horizontal else XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(x), Inches(y), Inches(w), Inches(h), cd); ch = habiller(gf.chart, legende, sz)
     if nom: gf.name = nom
-    pl = ch.plots[0]; pl.gap_width = ecart; pl.overlap = -8 if len(series) > 1 else 0; pl.vary_by_categories = False
+    pl = ch.plots[0]; pl.gap_width = ecart; pl.overlap = recouvrement if len(series) > 1 else 0; pl.vary_by_categories = False
     for k, se in enumerate(pl.series):
         col = couleurs[k]
         if isinstance(col, str):
@@ -162,7 +180,39 @@ def barres(s, x, y, w, h, categories, series, couleurs, horizontal=True, ecart=4
     axe(ch.category_axis, sz=sz); ch.category_axis.format.line.color.rgb = rgb(FLECHE)
     ca = ch.category_axis._element; sk = etree.Element(qn('c:tickLblSkip')); sk.set('val', '1'); apres = ca.find(qn('c:noMultiLvlLbl'))      # une étiquette par barre, sans en sauter
     (apres.addprevious(sk) if apres is not None else ca.append(sk))
-    axe(ch.value_axis, titre=axe_valeurs, grille=True, mini=0, maxi=maxi, sz=sz); ch.value_axis.format.line.fill.background()
+    axe(ch.value_axis, titre=axe_valeurs, grille=True, mini=mini, maxi=maxi, pas=pas, fmt=fmt, sz=sz); ch.value_axis.format.line.fill.background()
+    if mini is not None and mini < 0: ch.category_axis.tick_label_position = XL_TICK_LABEL_POSITION.LOW      # les noms restent en bas quand une barre descend sous zéro
+    return ch
+
+
+def lignes(s, x, y, w, h, categories, series, legende=True, x_titre=None, y_titre=None, y_min=None, y_max=None, y_pas=None, y_fmt=None, axe_y=True, grille=True, etiquettes=None, dessous=(), noms_en_bas=False, dates=None, nom=None, sz=10):
+    """Courbes sur des catégories. series : [dict(nom, valeurs (None = trou), couleur, trait=2, taille=5 ou 0, tirets=False)] ; etiquettes : {indice de série: [textes ou None]} ;
+    dessous : rangs des points dont l'étiquette passe sous le point ; noms_en_bas : les catégories restent au pied du graphique quand l'axe descend sous zéro ;
+    dates : format des graduations (« mmm ») quand les catégories sont des dates, une graduation par mois ; trait=0 : des points sans trait."""
+    cd = CategoryChartData(); cd.categories = categories
+    for se in series: cd.add_series(se['nom'], se['valeurs'])
+    gf = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Inches(x), Inches(y), Inches(w), Inches(h), cd); ch = habiller(gf.chart, legende, sz)
+    if nom: gf.name = nom
+    for k, (se, o) in enumerate(zip(ch.plots[0].series, series)):
+        col = rgb(o['couleur']); se.smooth = False
+        if o.get('trait', 2): se.format.line.color.rgb = col; se.format.line.width = Pt(o.get('trait', 2))
+        else: se.format.line.fill.background()
+        if o.get('tirets'): se.format.line.dash_style = MSO_LINE.DASH
+        if o.get('taille', 5):
+            se.marker.style = XL_MARKER_STYLE.CIRCLE; se.marker.size = o.get('taille', 5); se.marker.format.fill.solid(); se.marker.format.fill.fore_color.rgb = col; se.marker.format.line.fill.background()
+        else:
+            se.marker.style = XL_MARKER_STYLE.NONE
+        if etiquettes and k in etiquettes:
+            for i, t in enumerate(etiquettes[k]):
+                if t is None: continue
+                dl = se.points[i].data_label; dl.position = XL_LABEL_POSITION.BELOW if i in dessous else XL_LABEL_POSITION.ABOVE; tf = dl.text_frame; tf.text = t
+                f = tf.paragraphs[0].runs[0].font; f.size = Pt(sz); f.color.rgb = rgb(SOMBRE); f.name = POLICE
+    ax = axe(ch.category_axis, x_titre, sz=sz); ay = axe(ch.value_axis, y_titre, grille, y_min, y_max, y_pas, y_fmt, visible=axe_y, sz=sz); ay.format.line.fill.background()
+    if noms_en_bas: ax.tick_label_position = XL_TICK_LABEL_POSITION.LOW; ax.major_tick_mark = XL_TICK_MARK.NONE
+    if dates:
+        ax.tick_labels.number_format = dates; ax.tick_labels.number_format_is_linked = False; el = ax._element; base = el.find(qn('c:baseTimeUnit'))
+        for balise, v in (('c:majorTimeUnit', 'months'), ('c:majorUnit', '1')):                         # une graduation par mois
+            x_ = etree.Element(qn(balise)); x_.set('val', v); base.addnext(x_)
     return ch
 
 

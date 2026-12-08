@@ -82,7 +82,43 @@ ba = pd.read_csv(S + 'bascule_pannes.csv')
 D['panne'] = {g: dict(jours=[int(j) for j in ba[ba.groupe == g].jours], **{c: [ar(v) for v in ba[ba.groupe == g][c]] for c in ('figee', 'physique', 'modele', 'recale')}) for g in 'ABC'}
 bd = pd.read_csv(S + 'bascule_detection.csv'); D['detection'] = bd[(bd.groupe == 'B') & (bd.seuil == 15)].to_dict('records')
 mb = pd.read_csv(S + 'marche_brute.csv'); D['marche_brute_colonnes'] = mb.columns.tolist(); D['marche_brute'] = mb.head(14).to_dict('records')
+# ---------------------------------------------------------------- la grandeur physique (analyse d'arbitrage) : profils de pression, colonne et WHP, ce qui pilote la WHP
+arb = json.load(open(R + 'arbitrage/arbitrage_data.json'))['physique']
+D['physique'] = {w: dict(n=x['n'], pd_valide=x['pd_valide'], colonne=x['colonne'], whp_med=x['whp_med'], et_colonne=ar(x['et_colonne']), et_whp=ar(x['et_whp']), suit_pompe=x['suit_pompe'], suit_ligne=x['suit_ligne'],
+                         eau=round(float(x['loi_eau']), 1), bsw=[x['bsw_p5'], x['bsw_p95']], profil=[x['cascade'][k] for k in ('pi', 'pd', 'whp', 'flp')]) for w, x in arb['puits'].items()}
+an = lambda t: round(pd.Timestamp(t).year + (pd.Timestamp(t).dayofyear - 1) / 365.25, 3)
+def morceaux(t, v):
+    """Une courbe par période continue : on coupe aux trous de plus de 60 jours et aux valeurs absentes."""
+    out, cur, prec = [], [], None
+    for ti, vi in zip(t, v):
+        if vi is None or (prec is not None and (pd.Timestamp(ti) - prec).days > 60):
+            if len(cur) > 1: out.append(cur)
+            cur = []
+        if vi is not None: cur.append([an(ti), ar(vi)]); prec = pd.Timestamp(ti)
+    if len(cur) > 1: out.append(cur)
+    return out
+D['colonne_whp'] = {}
+for w, x in arb['series'].items():
+    ok = [not e for e in x['excl']]; t = [a_ for a_, o in zip(x['t'], ok) if o]; m_w, m_c = arb['puits'][w]['whp_med'], arb['puits'][w]['colonne']
+    D['colonne_whp'][w] = dict(whp=morceaux(t, [v - m_w if v is not None else None for v, o in zip(x['whp'], ok) if o]), col=morceaux(t, [v - m_c if v is not None else None for v, o in zip(x['col'], ok) if o]))
+# ---------------------------------------------------------------- le découpage réel : périodes d'apprentissage, de validation et de test de chaque puits
+from commun import charger
+k = charger().sort_values(['Well', 'Date']); D['decoupage'] = {}
+for w, x in k.groupby('Well'):
+    runs, deb, prec, jeu = [], None, None, None
+    for d_, j in zip(x.Date, x.jeu):
+        if jeu is None or j != jeu or (d_ - prec).days > 30:
+            if jeu is not None: runs.append([an(deb), an(prec + pd.Timedelta(days=1)), jeu])
+            deb, jeu = d_, j
+        prec = d_
+    runs.append([an(deb), an(prec + pd.Timedelta(days=1)), jeu]); D['decoupage'][w] = runs
+# ---------------------------------------------------------------- ce que fait un réglage : arbre de décision sur B, erreur selon la profondeur
+cx = pd.read_csv(S + 'complexite.csv'); cx = cx[(cx.groupe == 'B') & (cx.modele == 'arbre')].pivot_table(index=['rang', 'valeur'], columns='jeu', values='mae').reset_index()
+D['complexite'] = dict(parametre='max_depth', valeurs=[int(v) for v in cx.valeur], train=[ar(v) for v in cx['apprentissage']], val=[ar(v) for v in cx['validation']], test=[ar(v) for v in cx['test']], avant=[ar(v) for v in cx['marche avant']])
+rgl = pd.read_csv(S + 'reglages.csv'); D['reglage_arbre_B'] = rgl[(rgl.groupe == 'B') & (rgl.modele == 'arbre')].reglages.iloc[0]
+# ---------------------------------------------------------------- ce que retirent les règles, sur quatre mois réels de W05 (fenêtre du rapport sur le jeu de données)
+jr = pd.read_csv(R + 'data/dataset/graphiques/journees_reperees.csv', parse_dates=['date']); z = jr[jr.zoom == 1].sort_values('date')
+sel = lambda codes: [ar(v) if (c in codes and pd.notna(v)) else None for c, v in zip(z.code.fillna(''), z.whp)]
+D['exemple_nettoyage'] = dict(puits=z.puits.iloc[0], dates=[str(d.date()) for d in z.date], gardee=sel(['']), arret=sel(['E2', 'E6']), partielle=sel(['E7']), pd=sel(['E8']),
+                              autres=int((~z.code.fillna('').isin(['', 'E2', 'E6', 'E7', 'E8'])).sum()), retirees=int(z.code.notna().sum()))
 json.dump(D, open(os.path.join(ICI, 'donnees_ppt.json'), 'w'), ensure_ascii=False, indent=1, default=str)
-print(json.dumps({k: D[k] for k in ('brut', 'filtres', 'huber', 'ic', 'residus', 'tests_rejetes', 'regroupements', 'rang_retenu', 'w01', 'grille', 'retenus', 'surapprentissage', 'hasard_knn', 'detection', 'n', 'predites', 'w02_test')}, ensure_ascii=False, default=str)[:6500])
-for g in 'ABC': print(g, [(x['nom'][:14], x['mae_test'], x['mae_strict'], x['rmse_strict']) for x in sorted(D['modeles'][g], key=lambda x: x['mae_strict'])][:17])
-print({g: {k: [v[i] for i in (4, 8, 10)] for k, v in D['panne'][g].items()} for g in 'ABC'})
