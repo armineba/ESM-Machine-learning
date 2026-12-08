@@ -38,7 +38,7 @@
     const [k, v] = el.dataset.where.split('=');
     const r = src.data.find((x) => String(x[k]) === v), val = r ? r[el.dataset.field] : null;
     const pct = el.dataset.pct;      // « t » : dans une phrase, avec l'unité ; « c » : dans une case de tableau
-    el.textContent = val == null ? '—' : typeof val === 'number' || /^-?[0-9]/.test(val) ? T.f(val, +(el.dataset.fmt || 1)) + (pct ? (pct === 't' ? ' psi' : '') + T.pc(val, v.charAt(0)) : '') : val;
+    el.textContent = val == null ? '—' : typeof val === 'number' || /^-?[0-9]/.test(val) ? T.f(val, +(el.dataset.fmt || 1)) + (pct ? (pct === 't' ? ' psi' : '') + T.pc(val, el.dataset.ref || v.charAt(0)) : '') : val;
   });
 
   /* ---------- listes de choix qui dépendent du regroupement */

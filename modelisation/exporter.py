@@ -113,6 +113,7 @@ def main():
     for c in ('part_5', 'part_10', 'part_20'):
         pp[c] = pp[c].round(0).astype(int)
     pp[['r2', 'r2_cible']] = pp[['r2', 'r2_cible']].round(3)
+    pp = pp.merge(lire('mesures_completes')[['groupe', 'modele', 'jeu', 'puits', 'r2_ajuste']], on=['groupe', 'modele', 'jeu', 'puits'], how='left'); pp['r2_ajuste'] = pp.r2_ajuste.round(3)
     pp.insert(0, 'cle', pp.groupe + '-' + pp.modele + '-' + pp.jeu + '-' + pp.puits)
     ecrire('par_puits', pp, ['entrainer.py', 'diagnostics.py'], 'modelisation/resultats/predictions_<A|B|C>.csv')
     r = lire('residus')
@@ -241,6 +242,7 @@ def suite():
     med = pd.read_csv(os.path.join(RACINE, 'data', 'DB_ESP_clean.csv')).groupby('Well').WHP_psig.median()
     nv = [dict(cle=g, groupe=g, puits=' + '.join(c['puits']), whp_ref=round(float(np.mean([med[w] for w in c['puits']])), 1)) for g, c in GROUPES.items()]
     nv += [dict(cle=w, groupe=g, puits=w, whp_ref=round(float(med[w]), 1)) for g, c in GROUPES.items() for w in c['puits']]
+    nv.append(dict(cle='W02-W05', groupe='', puits='W02 + W03 + W04 + W05', whp_ref=round(float(np.mean([med[w] for w in ('W02', 'W03', 'W04', 'W05')])), 1)))
     ecrire('niveaux', pd.DataFrame(nv), ['exporter.py'], 'data/DB_ESP_clean.csv')
     REF = {d['cle']: d['whp_ref'] for d in nv}
     # ------------------------------------------------------------------ chaque réglage essayé
@@ -271,6 +273,16 @@ def suite():
     bd['vue_28j'] = 100 - bd.non_detectee_28j; bd[['delai_median', 'delai_p90']] = bd[['delai_median', 'delai_p90']].round(0)
     bd.insert(0, 'cle', bd.groupe + '-' + bd.temoin.map(slug) + '-' + bd.seuil.astype(str) + '-' + bd.panne.map(slug)); assert bd.cle.is_unique
     ecrire('bascule_detection', bd, ['marche_stricte.py', 'bascule.py'], strict)
+    # ------------------------------------------------------------------ RMSE et R² ajusté, puits par puits ; RMSE selon la façon de regrouper
+    mc = lire('mesures_completes'); mc[['mae', 'rmse', 'biais']] = mc[['mae', 'rmse', 'biais']].round(1); mc[['r2', 'r2_ajuste']] = mc[['r2', 'r2_ajuste']].round(3)
+    mc['ordre'] = mc.modele.map({i: n for n, i in enumerate(ORDRE)}); mc.insert(0, 'cle', mc.groupe + '-' + mc.modele + '-' + mc.jeu + '-' + mc.puits); assert mc.cle.is_unique
+    ecrire('mesures_completes', mc, ['mesures_completes.py', 'entrainer.py', 'marche_stricte.py'], pred + ', ' + strict + ', modelisation/resultats/metriques.csv')
+    rp = lire('regroupements'); c3 = ['mae', 'rmse', 'ecart_rmse', 'ecart_bas', 'ecart_haut']; rp[c3] = rp[c3].round(1); rp['r2'] = rp.r2.round(3)
+    rp['lecture'] = np.where(rp.retenu, 'regroupement retenu', np.where((rp.ecart_bas == 0) & (rp.ecart_haut == 0), 'identique au regroupement retenu', np.where(rp.fenetres <= 2, 'trop peu de fenêtres pour conclure',
+                    np.where(rp.ecart_bas > 0, 'fait pire que le regroupement retenu', np.where(rp.ecart_haut < 0, 'fait mieux que le regroupement retenu', 'écart non établi')))))
+    rp.loc[rp.puits == 'tous_egal', 'lecture'] = ''
+    rp.insert(0, 'cle', rp.partition.str.replace(' | ', '_', regex=False).str.replace('+', '-', regex=False) + '.' + rp.sonde + '.' + rp.jeu + '.' + rp.puits); assert rp.cle.is_unique
+    ecrire('regroupements', rp.drop(columns='fenetres'), ['regroupements.py', 'preuves.py'], 'DB_ESP_wells.csv, data/dataset, data/DB_ESP_clean.csv')
 
 if __name__ == '__main__':
     main()

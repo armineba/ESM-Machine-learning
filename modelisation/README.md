@@ -17,6 +17,8 @@ python modelisation/marche_stricte.py     # 10 min : marche avant où les régla
 python modelisation/marche_stricte_suite.py   # 5 s : intervalles, modèle choisi d'après les tours passés
 python modelisation/marche_brute.py   # 2 min  : marche avant sur toutes les journées brutes
 python modelisation/bascule.py        # 5 s    : panne de jauge, règle de doute, face à une règle sans apprentissage
+python modelisation/mesures_completes.py   # 5 s : RMSE et R² ajusté, puits par puits et pour le regroupement, dans chaque note
+python modelisation/regroupements.py  # 1 min  : RMSE de chaque puits selon la façon de regrouper
 python modelisation/exporter.py       # sources du tableau de bord
 python modelisation/tableau/construire.py   # assemble tableau_de_bord.html
 ```
@@ -37,6 +39,8 @@ Bibliothèques : `numpy`, `pandas`, `scipy`, `scikit-learn`, `joblib`. La page a
 | `marche_stricte_suite.py` | intervalles à 95 %, et ce que vaut le fait de suivre le modèle le plus précis sur les tours passés |
 | `marche_brute.py` | marche avant sur les journées brutes : filtre applicable le jour même, pompe en marche, journées que chaque règle écarte |
 | `bascule.py` | panne de jauge : dernière WHP gardée, dernière perte de charge gardée (sans apprentissage), Huber seul, Huber recalé ; règle de doute et ses seuils |
+| `mesures_completes.py` | RMSE, R² et R² ajusté de chaque modèle, par puits et pour le regroupement, dans chaque note ; écart de RMSE à Huber |
+| `regroupements.py` | RMSE de chaque puits et du tout pour les 15 façons de regrouper W02 à W05, et pour W01 seul ou avec les autres |
 | `resultats/` | toutes les sorties, en CSV |
 | `tableau/page/` | la page (structure, style, scripts) ; `tableau/construire.py` l'assemble |
 
@@ -98,6 +102,52 @@ Un bon R² ne prouve pas l'absence de surapprentissage. Trois garde-fous : régl
 apprentissage et test ; et surtout la marche avant, où le modèle prédit 200 jours qu'il n'a pas vus. C'est là que le surapprentissage se voit : les modèles
 souples retiennent les régimes déjà vus (SVR : de 0,96 à 0,44 au-delà de la constante ; réseau de neurones : de 0,99 à 0,60), les modèles linéaires
 tiennent mieux (Huber : de 0,90 à 0,81).
+
+### RMSE et R² ajusté, puits par puits (`mesures_completes.py`)
+
+La RMSE est la racine de la moyenne des erreurs au carré, en psi : elle pèse plus lourd les grosses erreurs que l'erreur absolue moyenne.
+Le R² ajusté corrige le R² du nombre de colonnes données au modèle : 1 − (1 − R²) × (n − 1) / (n − p − 1), avec n journées notées et p colonnes
+(les entrées, plus les indicateurs de valeur manquante et de puits : 7 pour A, 8 pour B, 11 pour C). Tout est dans `resultats/mesures_completes.csv`,
+pour chaque modèle, chaque note (apprentissage, validation, test, marche avant, marche avant stricte) et chaque puits.
+
+Huber, marche avant stricte (les deux dernières colonnes : test du découpage glissant) :
+
+| Périmètre | Journées notées | Erreur absolue moyenne | RMSE | R² | R² ajusté | RMSE, régime connu | R² ajusté, régime connu |
+|---|---|---|---|---|---|---|---|
+| A · W01 | 932 | 19,7 (9,9 %) | **37,8 (19,0 %)** | 0,793 | 0,791 | 16,9 (8,5 %) | 0,965 |
+| B · W02 | 75 | 1,8 (0,7 %) | **2,6 (1,0 %)** | 0,990 | 0,989 | 6,5 (2,4 %) | 0,855 |
+| B · W03 | 2 196 | 20,4 (7,5 %) | **30,8 (11,3 %)** | 0,971 | 0,971 | 19,3 (7,1 %) | 0,989 |
+| B · W05 | 2 350 | 9,0 (3,3 %) | **14,1 (5,2 %)** | 0,982 | 0,982 | 5,6 (2,1 %) | 0,997 |
+| B, toutes journées réunies | 4 621 | 14,3 (5,3 %) | **23,5 (8,7 %)** | 0,979 | 0,978 | 13,7 (5,0 %) | 0,992 |
+| B, chaque puits pesant autant | 4 621 | 10,4 (3,8 %) | **19,6 (7,2 %)** | — | — | 12,2 (4,5 %) | — |
+| C · W04 | 2 497 | 23,0 (5,9 %) | **36,9 (9,4 %)** | 0,880 | 0,879 | 23,4 (6,0 %) | 0,946 |
+
+Les pourcentages rapportent l'erreur à la WHP médiane du regroupement. Le R² d'un puits ne compte que les variations de ce puits.
+
+- **Deux façons de dire l'erreur de B.** L'erreur affichée partout ailleurs fait peser chaque puits autant : 10,4 psi (3,8 %).
+  Toutes journées réunies, elle est de 14,3 psi (5,3 %), parce que W03, le moins bien prédit, a 2 196 journées notées et W02, le mieux prédit, 75 seulement.
+- **W03 est le puits difficile de B** : sa RMSE est plus du double de celle de W05, et vaut 19 % de sa propre WHP médiane (160 psi).
+- **Pour Huber, la RMSE vaut de 1,6 à 1,9 fois l'erreur absolue moyenne** (1,25 pour des erreurs gaussiennes) : quelques journées très mal prédites pèsent lourd.
+- **Le R² ajusté suit le R² à la troisième décimale** : des centaines de journées pour une dizaine de colonnes. Il ne décroche que là où les journées manquent :
+  sur W02 en régime connu (40 journées), 0,885 devient 0,855. Sur des journées jamais vues, le R² est déjà une mesure honnête : la correction n'y est qu'une convention.
+
+Les plus petites RMSE en marche avant stricte, et la place de Huber :
+
+| Regroupement | Rang en RMSE | Modèle | RMSE, toutes journées réunies | RMSE moins celle de Huber, intervalle à 95 % | R² ajusté |
+|---|---|---|---|---|---|
+| A · W01 | 1 | Polynomiale, degré 2 | 37,1 (18,7 %) | −0,7 psi, de −5,3 à +5,3 : non établi | 0,799 |
+| A · W01 | 2 | Huber (robuste) | 37,8 (19,0 %) | modèle retenu | 0,791 |
+| A · W01 | 3 | Arbre de décision | 38,0 (19,1 %) | +0,2 psi, de −1,9 à +4,0 : non établi | 0,789 |
+| B · W02, W03, W05 | 1 | Huber (robuste) | 23,5 (8,7 %) | modèle retenu | 0,978 |
+| B · W02, W03, W05 | 2 | Ridge | 25,2 (9,3 %) | +1,8 psi, de −0,9 à +4,9 : non établi | 0,975 |
+| B · W02, W03, W05 | 3 | Elastic Net | 26,6 (9,8 %) | +3,2 psi, de −0,9 à +6,4 : non établi | 0,972 |
+| C · W04 | 1 | Ridge | 34,2 (8,7 %) | −2,8 psi, de −7,8 à +3,0 : non établi | 0,897 |
+| C · W04 | 2 | Elastic Net | 34,8 (8,9 %) | −2,1 psi, de −8,7 à +5,3 : non établi | 0,893 |
+| C · W04 | 3 | Gradient boosting | 35,4 (9,0 %) | −1,6 psi, de −16,1 à +11,1 : non établi | 0,889 |
+| C · W04 | 5 | Huber (robuste) | 36,9 (9,4 %) | modèle retenu | 0,879 |
+
+- **Avec la RMSE, Huber reste premier sur B, mais il est deuxième sur W01 et cinquième sur W04.** Aucun de ces écarts n'est établi (l'intervalle contient zéro) :
+  le choix de Huber tient, mais Ridge ferait aussi bien. Huber minimise une erreur proche de l'erreur absolue, Ridge l'erreur au carré : chacun est en tête sur sa propre mesure.
 
 ### Le modèle surapprend-il ? (`surapprentissage.py`)
 
@@ -164,7 +214,8 @@ Deux modèles de référence à réglages fixes (ridge, rigide ; boosting par hi
 | Colonne (Pd − WHP) plutôt que duse (WHP − FLP) | Confirmé pour B | Modèle souple : 4,8 psi contre 32,4 |
 | Constante par puits et par installation | Confirmé pour B | Sans constante, modèle rigide : de 8,1 à 81,3 psi |
 | W04 à part | Confirmé | Le regrouper coûte de 1 à 9 psi au modèle rigide |
-| W02 + W03 + W05 ensemble | Équivalent à un modèle par puits | Moins d'un psi d'écart, deux modèles au lieu de quatre |
+| W02 + W03 + W05 ensemble | Jamais pire qu'un modèle par puits de façon établie | Régime connu : moins d'un psi d'écart. Régime à venir : la plus petite RMSE des 15 regroupements |
+| W01 à part | Confirmé | Appris avec les autres puits, un modèle linéaire s'effondre sur W01 |
 | BSW, Choke, FLP | Confirmé | Sans BSW sur W04 : de 14,7 à 32,3 psi ; sans Choke sur W01 : de 12,7 à 27,7 psi |
 | Pi | À revoir | Aucun gain établi ; sur W01, le retirer améliore la marche avant |
 | Freq et Rate sur W01 | À revoir | Corrélées à 0,96 : une des deux suffit |
@@ -172,6 +223,31 @@ Deux modèles de référence à réglages fixes (ridge, rigide ; boosting par hi
 | Filtres | Confirmé pour mesurer juste, peu d'effet pour apprendre | Le modèle se trompe plusieurs fois plus sur une journée écartée que sur une journée gardée |
 | W03 après août 1993 écarté | À nuancer | Avec une constante recalée sur 30 jours, le modèle rigide fait 8,8 psi sur les 120 jours suivants, puis décroche |
 | Découpage glissant | Confirmé | Chronologique : 13 psi d'écart entre validation et test ; glissant : 0,7 |
+
+### Les regroupements ont-ils du sens ? La RMSE de chaque puits et du tout (`regroupements.py`)
+
+Même épreuve que le regroupement ci-dessus (les 15 façons de regrouper W02 à W05, entrées du modèle B), lue en RMSE, puits par puits puis toutes
+journées réunies, avec en plus le modèle retenu lui-même : Huber, réglages rechoisis sur la validation pour chaque ensemble de puits.
+Pourcentages : part de la WHP médiane des quatre puits (302 psi). Écart positif : fait pire que le regroupement retenu.
+
+| Note | Façon de regrouper | W02 | W03 | W04 | W05 | Toutes journées réunies | Écart au regroupement retenu, intervalle à 95 % |
+|---|---|---|---|---|---|---|---|
+| Régime à venir | W02+W03+W05 \| W04 (retenu) | 2,8 (0,9 %) | 33,4 (11,1 %) | 31,2 (10,3 %) | 14,6 (4,8 %) | **27,5 (9,1 %)** | — |
+| Régime à venir | Un modèle par puits | 3,2 (1,1 %) | 53,0 (17,6 %) | 31,2 (10,3 %) | 12,3 (4,1 %) | **35,5 (11,8 %)** | +8,0 psi, de −3,9 à +21,1 : non établi |
+| Régime à venir | Un seul modèle | 4,3 (1,4 %) | 23,9 (7,9 %) | 111,4 (36,9 %) | 10,6 (3,5 %) | **67,6 (22,4 %)** | +40,1 psi, de +1,2 à +80,0 : fait pire |
+| Régime connu | W02+W03+W05 \| W04 (retenu) | 6,5 (2,2 %) | 19,3 (6,4 %) | 24,2 (8,0 %) | 5,6 (1,9 %) | **18,0 (6,0 %)** | — |
+| Régime connu | Un modèle par puits | 5,7 (1,9 %) | 18,1 (6,0 %) | 24,2 (8,0 %) | 5,0 (1,7 %) | **17,5 (5,8 %)** | −0,4 psi, de −1,3 à +0,2 : non établi |
+| Régime connu | Un seul modèle | 6,2 (2,1 %) | 17,2 (5,7 %) | 33,4 (11,1 %) | 10,6 (3,5 %) | **22,4 (7,4 %)** | +4,5 psi, de +0,8 à +9,4 : fait pire |
+
+- **En régime à venir, le regroupement retenu a la plus petite RMSE des quinze**, pour Huber comme pour les deux modèles de référence.
+- **C'est W03 qui gagne à être regroupé** (de 53,0 à 33,4 psi en régime à venir) ; W05 y perd un peu. L'écart d'ensemble avec un modèle par puits n'est pas établi : il tient à quelques fenêtres de W03.
+- **W04 doit rester à part** : appris avec les trois autres, sa RMSE passe de 31,2 à 111,4 psi en régime à venir, et l'écart est établi.
+- **En régime connu, la façon de regrouper compte peu** : le regroupement retenu est 5e sur 15 avec Huber, 7e avec le modèle rigide, 13e avec le modèle souple,
+  où deux regroupements qui mettent W02 avec W04 font mieux d'environ 1 psi de façon établie.
+- **W02 ne permet pas de conclure** : 40 journées de test, une seule fenêtre de marche avant (75 journées).
+- **W01 doit rester seul.** Sans Pd, la seule cible qu'il puisse partager est WHP − FLP. Appris avec les quatre autres puits sur cette cible, Huber passe sur W01
+  de 16,9 psi (8,5 %) à 101,0 psi (50,9 %) en régime connu, et de 37,8 psi (19,0 %) à 161,6 psi (81,4 %) en régime à venir.
+  Le modèle souple, qui sépare les puits de lui-même, n'y gagne rien d'établi.
 
 ## Le jour où la jauge tombe en panne (`bascule.py`)
 
@@ -205,6 +281,8 @@ Note de référence : la marche avant stricte.
 
 - **Un modèle par regroupement : Huber**, seul, réappris sur tout l'historique. Environ 10 psi (4 %) sur B, entre 7 et 14 (3 à 5 %) ;
   23 psi (6 %) sur W04, entre 14 et 37 (4 à 9 %) ; 20 psi (10 %) sur W01, entre 4 et 45 (2 à 23 %), à peine mieux que la constante.
+- **En RMSE**, Huber fait 23,5 psi (8,7 %) sur B toutes journées réunies (premier), 36,9 psi (9,4 %) sur W04 (cinquième) et 37,8 psi (19,0 %) sur W01 (deuxième) ;
+  aucun modèle ne fait mieux de façon établie. R² ajusté : 0,978, 0,879 et 0,791.
 - **En régime connu**, des modèles plus souples font mieux (k plus proches voisins : 3,9 psi sur B contre 7,3) ; ils perdent cet avantage dès que la période est nouvelle.
 - **Ne pas suivre « le meilleur du moment »** : un modèle fixé à l'avance tient mieux.
 - **Pendant une panne de jauge**, le modèle doit être comparé à la règle simple de la perte de charge gardée, pas à la WHP figée.

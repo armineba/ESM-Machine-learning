@@ -48,6 +48,8 @@
 .tb-table td { padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
 .tb-table td:first-child { min-width: 130px; }
 .tb-table .tb-fixe { white-space: nowrap; }
+.tb-table .tb-ecart { min-width: 210px; }
+.tb-serre th.tb-num { white-space: normal; min-width: 5.5em; }
 .tb-table tr:last-child td { border-bottom: 0; }
 .tb-table .tb-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tb-ligne-accent td { font-weight: var(--cds-font-weight-medium); }
