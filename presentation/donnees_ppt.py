@@ -135,4 +135,15 @@ for g in 'ABC':
         for _ in range(100):
             t0 = time.perf_counter(); vers_whp(g, un, m.predict(prep.X(un)) + prep.niveau_de(un)); tj.append(time.perf_counter() - t0)
     D['temps'][g] = dict(jours=len(kg), ajustement_ms=round(1000 * float(np.median(ta)), 1), jour_ms=round(1000 * float(np.median(tj)), 1))
+# ---------------------------------------------------------------- le nettoyage, règle par règle (ordre d'application) : journées retirées par règle et par étape
+cas = pd.read_csv(R + 'data/dataset/graphiques/cascade.csv'); D['cascade'] = dict(regles={r.code: int(r.journees) for r in cas.itertuples()}, etapes={int(e): int(x.journees.sum()) for e, x in cas.groupby('etape')})
+# ---------------------------------------------------------------- le choix des variables : trois jeux candidats essayés sur chaque regroupement (analyse d'arbitrage), modèle sonde linéaire et arbres
+opt = json.load(open(R + 'arbitrage/arbitrage_data.json'))['variables']['options']; D['variables'] = {}
+for g, cle in (('A', 'W01'), ('B', 'W02+W03+W05'), ('C', 'W04')):
+    o = opt[cle]
+    D['variables'][g] = dict(conseil=o['conseil'], jeux={j: dict(variables=o[j]['vars'], **{s_ + '_' + p_: ar(o[j][s_]['ecart'][p_]['macro']) for s_ in ('rigide', 'souple') for p_ in ('blocs', 'avant')},
+                                                                  ecart_rigide_avant=[ar(o[j]['rigide']['ecart']['avant']['d'])] + [ar(v) for v in o[j]['rigide']['ecart']['avant']['ic']]) for j in ('E', 'H', 'X')})
+# ---------------------------------------------------------------- résidus de Huber sur B, marche avant stricte : autocorrélation selon le retard (moyenne des puits, comme rho1)
+Sb = pd.read_csv(S + 'marche_stricte_predictions_B.csv', parse_dates=['Date']).sort_values(['Well', 'Date'])
+D['acf'] = [[r_, round(float(np.mean([pd.Series((x.huber - x.WHP_psig).to_numpy()).autocorr(r_) for _, x in Sb.groupby('Well') if len(x) > 30])), 2)] for r_ in range(1, 15)]
 json.dump(D, open(os.path.join(ICI, 'donnees_ppt.json'), 'w'), ensure_ascii=False, indent=1, default=str)

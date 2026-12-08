@@ -216,8 +216,13 @@ def lignes(s, x, y, w, h, categories, series, legende=True, x_titre=None, y_titr
     return ch
 
 
+COTE = dict(r=XL_LABEL_POSITION.RIGHT, l=XL_LABEL_POSITION.LEFT, t=XL_LABEL_POSITION.ABOVE, b=XL_LABEL_POSITION.BELOW, c=XL_LABEL_POSITION.CENTER)
+
+
 def nuage(s, x, y, w, h, series, legende=True, x_titre=None, y_titre=None, x_min=None, x_max=None, x_pas=None, y_min=None, y_max=None, y_pas=None, x_fmt=None, y_fmt=None, log_x=False, nom=None, sz=10):
-    """series : [dict(nom, points=[[x, y]], couleur, taille=4 ou 0, trait=largeur en points ou 0, tirets=False)]"""
+    """series : [dict(nom, points=[[x, y]], couleur, taille=4 ou 0, trait=largeur en points ou 0, tirets=False,
+    etiquettes=[texte ou None par point], positions=['r', 'l', 't' ou 'b' par point], gras=False, italique=False, c_etiq=couleur du texte)]"""
+    series = sorted(series, key=lambda se: -len(se['points']))          # la plus longue série d'abord : LibreOffice n'affiche pas une série plus courte placée avant une plus longue
     cd = XyChartData()
     for se in series:
         ser = cd.add_series(se['nom'])
@@ -235,6 +240,10 @@ def nuage(s, x, y, w, h, series, legende=True, x_titre=None, y_titre=None, x_min
             se.marker.style = XL_MARKER_STYLE.CIRCLE; se.marker.size = o.get('taille', 4); se.marker.format.fill.solid(); se.marker.format.fill.fore_color.rgb = col; se.marker.format.line.fill.background()
         else:
             se.marker.style = XL_MARKER_STYLE.NONE
+        for i, t in enumerate(o.get('etiquettes') or []):                       # un nom à côté de son point
+            if not t: continue
+            dl = se.points[i].data_label; dl.position = COTE[(o.get('positions') or ['r'] * (i + 1))[i]]; tf = dl.text_frame; tf.text = t
+            f = tf.paragraphs[0].runs[0].font; f.size = Pt(o.get('sz_etiq', sz)); f.color.rgb = rgb(o.get('c_etiq', SOMBRE)); f.name = POLICE; f.bold = bool(o.get('gras')); f.italic = bool(o.get('italique'))
     ax = axe(ch.category_axis, x_titre, True, x_min, x_max, x_pas, x_fmt, sz=sz); ay = axe(ch.value_axis, y_titre, True, y_min, y_max, y_pas, y_fmt, sz=sz)
     ax.tick_label_position = XL_TICK_LABEL_POSITION.LOW; ay.tick_label_position = XL_TICK_LABEL_POSITION.LOW
     if log_x:
@@ -258,6 +267,49 @@ def tableau(s, x, y, largeurs, lignes, h_ligne=.30, entete=BLEU, sz=10.5, fonds=
             v = lignes[i][j]; tf = c.text_frame; tf.word_wrap = True; p = tf.paragraphs[0]; p.alignment = ALIGN[(align or ['l'] + ['r'] * (nc - 1))[j]]
             x_ = p.add_run(); x_.text = str(v); f = x_.font; f.name = POLICE; f.size = Pt(sz); f.bold = i == 0 or (gras is not None and (i, j) in gras); f.color.rgb = rgb('FFFFFF' if i == 0 else SOMBRE)
     return tb
+
+
+# ---------------------------------------------------------------- animation au clic
+def groupe(s, nom=None):
+    """Un groupe de formes : ce qu'on y pose (carte, pastille, texte) apparaît d'un bloc au clic."""
+    g = s.shapes.add_group_shape()
+    if nom: g.name = nom
+    return g
+
+
+def animer(s, clics, duree=350):
+    """Fait apparaître des formes au clic, en fondu. clics = [[formes du 1er clic], [formes du 2e clic], …] ; hors diaporama
+    (vue normale, PDF) tout est visible, c'est l'état final. Effet « Fondu » de PowerPoint, écrit comme PowerPoint l'écrit."""
+    P = 'http://schemas.openxmlformats.org/presentationml/2006/main'; n = [2]
+
+    def suivant():
+        n[0] += 1; return n[0]
+
+    def effet(forme, premier):
+        i1, i2, i3 = suivant(), suivant(), suivant(); sp = forme.shape_id
+        return (f'<p:par><p:cTn id="{i1}" presetID="10" presetClass="entr" presetSubtype="0" fill="hold" grpId="0" nodeType="{"clickEffect" if premier else "withEffect"}">'
+                f'<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+                f'<p:set><p:cBhvr><p:cTn id="{i2}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl>'
+                f'<p:attrNameLst><p:attrName>style.visibility</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set>'
+                f'<p:animEffect transition="in" filter="fade"><p:cBhvr><p:cTn id="{i3}" dur="{duree}"/><p:tgtEl><p:spTgt spid="{sp}"/></p:tgtEl></p:cBhvr></p:animEffect>'
+                f'</p:childTnLst></p:cTn></p:par>')
+
+    pas = ''
+    for formes in clics:
+        i1, i2 = suivant(), suivant()
+        pas += (f'<p:par><p:cTn id="{i1}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst><p:childTnLst>'
+                f'<p:par><p:cTn id="{i2}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>'
+                + ''.join(effet(f, k == 0) for k, f in enumerate(formes)) + '</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>')
+    xml = (f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>'
+           f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq"><p:childTnLst>{pas}</p:childTnLst></p:cTn>'
+           f'<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
+           f'<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>'
+           f'</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
+    sld = s._element
+    for vieux in sld.findall(qn('p:timing')): sld.remove(vieux)
+    t = etree.fromstring(xml); ext = sld.find(qn('p:extLst'))
+    (ext.addprevious(t) if ext is not None else sld.append(t))
+    return t
 
 
 # ---------------------------------------------------------------- diapositives
