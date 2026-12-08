@@ -121,4 +121,18 @@ jr = pd.read_csv(R + 'data/dataset/graphiques/journees_reperees.csv', parse_date
 sel = lambda codes: [ar(v) if (c in codes and pd.notna(v)) else None for c, v in zip(z.code.fillna(''), z.whp)]
 D['exemple_nettoyage'] = dict(puits=z.puits.iloc[0], dates=[str(d.date()) for d in z.date], gardee=sel(['']), arret=sel(['E2', 'E6']), partielle=sel(['E7']), pd=sel(['E8']),
                               autres=int((~z.code.fillna('').isin(['', 'E2', 'E6', 'E7', 'E8'])).sum()), retirees=int(z.code.notna().sum()))
+# ---------------------------------------------------------------- le temps de réponse du modèle retenu : l'ajuster sur tout l'historique, puis prédire une journée, des relevés à la WHP
+import time, warnings
+from commun import Preparation, GROUPES, vers_whp
+from zoo import fabriquer
+rh = pd.read_csv(S + 'reglages.csv'); rh = rh[rh.modele == 'huber'].set_index('groupe'); D['temps'] = dict(coeurs=os.cpu_count())
+for g in 'ABC':
+    c = GROUPES[g]; kg = k[k.groupe == g]; r_ = json.loads(rh.loc[g, 'reglages']); un = kg.iloc[[-1]]; ta, tj = [], []
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        for _ in range(5):
+            t0 = time.perf_counter(); prep = Preparation(c['entrees'], c['cible']).fit(kg); X = prep.X(kg); m = fabriquer('huber', X.columns, r_).fit(X, prep.y(kg)); ta.append(time.perf_counter() - t0)
+        for _ in range(100):
+            t0 = time.perf_counter(); vers_whp(g, un, m.predict(prep.X(un)) + prep.niveau_de(un)); tj.append(time.perf_counter() - t0)
+    D['temps'][g] = dict(jours=len(kg), ajustement_ms=round(1000 * float(np.median(ta)), 1), jour_ms=round(1000 * float(np.median(tj)), 1))
 json.dump(D, open(os.path.join(ICI, 'donnees_ppt.json'), 'w'), ensure_ascii=False, indent=1, default=str)

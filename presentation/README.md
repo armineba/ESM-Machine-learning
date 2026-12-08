@@ -1,6 +1,6 @@
 # Présentation du projet (PowerPoint)
 
-19 diapositives en anglais, pour 15 à 20 minutes, construites sur le modèle de l'école. Le fil directeur tient en six étapes, rappelées en haut de chaque diapositive :
+20 diapositives en anglais, pour 15 à 20 minutes, construites sur le modèle de l'école. Le fil directeur tient en six étapes, rappelées en haut de chaque diapositive :
 le problème et les données, le nettoyage, la physique et le regroupement des puits, la façon de juger, les modèles et leurs résultats, l'usage et les limites.
 
 ```bash
@@ -12,7 +12,7 @@ python presentation/construire_ppt.py     # écrit « ESP wellhead pressure - ML
 |---|---|
 | `donnees_ppt.py` | tous les chiffres du PowerPoint viennent de là ; aucun n'est tapé à la main dans les diapositives, sauf ceux repris tels quels des README |
 | `outils_pptx.py` | cartes, pastilles, textes, graphiques natifs et tableaux dans le style du modèle |
-| `construire_ppt.py` | les 19 diapositives et leurs notes d'orateur |
+| `construire_ppt.py` | les 20 diapositives et leurs notes d'orateur |
 | `film_tete.jpg`, `film_pompe.jpg` | la tête de puits et la pompe de fond, tirées de la cinématique (vue en coupe) : le portrait du puits et de ses capteurs, diapositive 3 |
 | `film_champ.jpg`, `film_cinq.jpg` | les cinq puits dans la cinématique : diapositive 8 (étiquetés à la couleur de leur modèle) et dernière diapositive |
 
@@ -30,6 +30,7 @@ Chaque sujet est montré par les données qui le portent, reprises des rapports 
 | 9. Les regroupements | RMSE de chaque puits et du tout, pour trois façons de regrouper | `modelisation/resultats/regroupements.csv` |
 | 10. Un test honnête | le découpage réel, période par période, de chaque puits | `data/dataset/*_train.csv`, `_val.csv`, `_test.csv` |
 | 11. Les réglages | erreur d'un arbre selon sa profondeur, puis la grille de Huber | `modelisation/resultats/complexite.csv`, `essais.csv` |
+| 17. L'idée de fond | une échelle de temps : le modèle répond en millisecondes (mesuré par `donnees_ppt.py`), une simulation physique complète en jours (ordre de grandeur, non calculée dans le projet) | `donnees_ppt.py` |
 
 Les images de la cinématique montrent un décor inventé, sans échelle ; elles sont créditées sur les diapositives.
 

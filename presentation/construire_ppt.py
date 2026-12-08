@@ -2,7 +2,7 @@
     python presentation/donnees_ppt.py && python presentation/construire_ppt.py
 Le modèle (modele.pptx) est à déposer dans ce dossier ; il n'est pas versé au dépôt.
 """
-import datetime, json, os, sys
+import datetime, json, math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ICI)
 from outils_pptx import *
 
@@ -61,7 +61,7 @@ s = prs.slides.add_slide(L_SOMMAIRE); sans_corps(s); numero(s)
 texte(s, .60, 1.20, 8.80, .36, para(r('One question runs through this deck: ', 12, BLEU, b=True), r('can a model stand in for the wellhead-pressure gauge, and when should we not trust it?', 12, SOMBRE)), ancre='m')
 PLAN = [('The problem and the data', 'Five ESP wells, one target: the wellhead pressure (WHP)'), ('From raw data to a clean dataset', '9,469 daily records, physical rules, nothing hidden'),
         ('Physics-based features and well grouping', 'Pressure differences; three models for five wells'), ('A fair test', 'Known regime vs future regime; no random split'),
-        ('Models, tuning and results', '15 models, grid search, MAE, RMSE, R², residuals'), ('Use, limits and key points', 'A virtual sensor, and what we do not claim')]
+        ('Models, tuning and results', '15 models, grid search, MAE, RMSE, R², residuals'), ('Use, limits and key points', 'An answer in real time, and what we do not claim')]
 for k, (t, d) in enumerate(PLAN):
     x, y = (.60, 5.05)[k % 2], 1.70 + 1.08 * (k // 2)
     carte(s, x, y, 4.25, .95, T_BLEU); pastille(s, x + .18, y + .285, .38, k + 1, sz=13)
@@ -71,7 +71,8 @@ notes(s, 'Six steps, and the same six appear at the top of every slide so you al
 # ================================================================ 3. Le problème : un puits ESP, ses capteurs de pression, celui qu'on prédit
 s = diapo('The problem: an ESP well and one pressure to predict', 0, ('Goal:', 'a pressure in psi we can stand behind, not a leaderboard score. First, look at the data.'),
           'An ESP well is a well with an electric submersible pump at the bottom: it is on the lower image, the wellhead on the upper one. Four pressure gauges sit along the path of the fluid: pump intake, pump discharge, wellhead and flowline. '
-          'The pump frequency, the choke opening, the liquid rate and the water cut are also read every day. We predict the wellhead pressure, WHP. Why: if that gauge fails we still want a value, and if a gauge drifts we want a witness to compare it with. '
+          'The pump frequency, the choke opening, the liquid rate and the water cut are also read every day. We predict the wellhead pressure, WHP. Why a model: a full physical simulation of a well takes days of computation, where a trained model answers at once, fast enough to help steer the well. '
+          'It also gives a value the day the gauge fails, and a witness to compare a drifting gauge with. '
           'The two images are stills from the 3D film we made of the wells: the scenery is invented and nothing is to scale.')
 LI = 1.86; EI = LI / 940; Y1 = 1.22; H1 = 660 * EI; Y2 = Y1 + H1 + .18; H2 = 740 * EI          # deux images de la cinématique, l'une au-dessus de l'autre : la tête de puits, puis la pompe au fond
 image(s, os.path.join(ICI, 'film_tete.jpg'), .60, Y1, LI, H1, 'Wellhead (3D film)', 'Still from the project’s 3D film: the wellhead valve tree on the ground and the tubing going down')
@@ -86,8 +87,8 @@ for sigle, nom_, role, img, (px, py), yc in CAPTEURS:                           
     carte(s, 2.85, yc, 2.75, .50, ORANGE if cible else T_BLEU, nom=f'Label {sigle}')
     texte(s, 2.93, yc, 2.60, .50, [para(r(sigle + '  ', 12.5, 'FFFFFF' if cible else BLEU, b=True), r(nom_, 10.5, 'FFFFFF' if cible else SOMBRE, b=cible)), para(r(role, 9.5, 'FFFFFF' if cible else GRIS))], ancre='m')
 carte_texte(s, 2.85, 3.80, 2.75, .62, [para(r('Also read every day', 10, GRIS, b=True)), para(r('pump frequency, choke opening, liquid rate, water cut (BSW)', 10, SOMBRE))], T_GRIS, ancre='m')
-bloc_titre(s, 5.85, 1.22, 3.55, .88, 'The question', 'Can a model stand in for the WHP gauge, and when should we not trust it?', T_ORANGE, ORANGE, sz=11)
-bloc_titre(s, 5.85, 2.22, 3.55, 1.08, 'Why predict WHP?', 'A virtual sensor the day the gauge fails, and a witness to tell a drifting gauge from a changing well.', T_VERT, VERT, sz=11)
+bloc_titre(s, 5.85, 1.22, 3.55, .84, 'The question', 'Can a model stand in for the WHP gauge, and when should we not trust it?', T_ORANGE, ORANGE, sz=11)
+bloc_titre(s, 5.85, 2.16, 3.55, 1.24, 'Why a model?', 'A full physical simulation takes days of computation; a trained model answers at once. It can help steer the well, stand in for a silent gauge, and witness a drifting one.', T_VERT, VERT, sz=11)
 for (g, p_), x, w in zip([('9,469', 'daily records'), ('5 wells', 'W01 to W05'), ('1986 – 1996', '29 columns per day')], (5.85, 6.85, 7.90), (1.00, 1.05, 1.50)):
     texte(s, x, 3.52, w, .46, para(r(g, 19, BLEU, b=True)), 'c', 'm'); texte(s, x, 3.98, w, .30, para(r(p_, 10, GRIS)), 'c')
 
@@ -318,9 +319,9 @@ nuage(s, 6.50, 1.20, 2.95, 2.85, [dict(nom='Residuals', points=D['qq'], couleur=
       legende=False, x_titre='Theoretical quantiles N(0,1)', y_titre='Standardised residuals', x_min=-4, x_max=4, x_pas=2, y_min=-8, y_max=8, y_pas=2, nom='QQ plot')
 texte(s, 6.55, 4.05, 2.90, .40, para(r('QQ-plot: on the line in the middle, both tails far off', 10, GRIS, i=True)))
 
-# ================================================================ 16. À quoi sert le modèle
+# ================================================================ 16. Un scénario : le jour où la jauge tombe en panne
 PA = D['panne']; i7, i28, i100 = (PA['B']['jours'].index(j) for j in (7, 28, 100)); det = [d for d in D['detection'] if d['temoin'] == 'Huber' and '5 psi' in d['panne']][0]
-s = diapo('What the model is for: the day the gauge fails', 5, ('Honest answer:', 'on B and W01 a simple physical rule does as well. The model earns its place on W04, and when no recent reading exists.'),
+s = diapo('Scenario: the day the gauge fails', 5, ('Honest answer:', 'on B and W01 a simple physical rule does as well. The model earns its place on W04, and when no recent reading exists.'),
           'Every day of the walk-forward is in turn the day the WHP gauge fails; we then look at the error after 1 to 150 days for four possible displays. Keeping the last measured WHP gets bad quickly. '
           'Keeping the last pressure loss and applying it to today’s other gauges is a physical rule with no learning, and it is already very good. The model re-anchored on the last valid reading matches that rule on B and beats it on W04 after two weeks. '
           'The same residual is used as a witness to detect a drifting gauge.')
@@ -336,7 +337,31 @@ bloc_titre(s, 6.60, 1.22, 2.80, 1.10, 'Most of the gain is physics', f"On B afte
 bloc_titre(s, 6.60, 2.40, 2.80, 1.10, 'The model adds on W04', f"After 100 days: {psi(PA['C']['recale'][i100], 'C')}, vs {psi(PA['C']['physique'][i100], 'C')} for the physical rule and {psi(PA['C']['figee'][i100], 'C')} for the frozen value.", T_VERT, VERT, sz=10)
 bloc_titre(s, 6.60, 3.58, 2.80, .86, 'A drifting gauge: seen in 6 days', f"5 psi/day drift, {psi(15, 'B')} threshold, {det['fausses_alertes_par_an']:.1f} false alarms a year (B).", T_GRIS, GRIS, sz=10)
 
-# ================================================================ 17. Pièges
+# ================================================================ 17. L'idée de fond : pas faire mieux que la physique, répondre en temps réel
+TP = D['temps']; t_jour = max(TP[g]['jour_ms'] for g in 'ABC'); t_fit = max(TP[g]['ajustement_ms'] for g in 'ABC'); duree = lambda ms: f'{ms:.0f}{NB}ms' if ms < 1000 else f'{ms / 1000:.1f}{NB}s'
+s = diapo('The point: not to beat physics, but to answer in real time', 5, ('In one sentence:', 'physics to understand the well and to design the model; the model to answer in real time.'),
+          'This is the idea behind the whole project, beyond the scenario of the failed gauge. We are not trying to be better than physics. A full physical simulation of a well, with finite elements, is the reference, '
+          'but one run takes days of computation, so it cannot follow a well day by day. A trained model gives the pressure in a few milliseconds at every new reading, which is what piloting needs. '
+          f"On our machine one prediction takes about {t_jour:.0f} milliseconds and refitting the model on the whole history about {t_fit:.0f}. Careful with the word physics: the one-line rule of the previous slide is also instant, "
+          'but it needs a recent reading and it drifts; the slow physics is the full simulation. Two things we did not do, and we say so: we ran no physical simulation ourselves, so we compare no accuracy with one, '
+          'and we did not test the model in a control loop. Our model also reads the other gauges: it is an instant estimator, not a what-if simulator.')
+texte(s, .60, 1.20, 8.80, .42, para(r('The aim is not to be better than physics. ', 11, BLEU, b=True), r('A full physical simulation of a well (finite elements, not the one-line rule of the previous slide) is the reference, '
+                                                                                                          'but each run costs days of computation. Once trained, the model answers at once.', 11, SOMBRE)), ancre='m')
+XT, UT, YA = .95, (9.05 - .95) / 9, 2.64; xt = lambda sec: XT + (math.log10(sec) + 3) * UT                # une échelle de temps logarithmique, de la milliseconde à dix jours
+trait(s, XT, YA, 9.05, YA, FLECHE, 1.5, nom='Time axis')
+for sec, lib in [(1e-3, '1 ms'), (1, '1 s'), (60, '1 min'), (3600, '1 hour'), (86400, '1 day'), (864000, '10 days')]:
+    trait(s, xt(sec), YA - .09, xt(sec), YA + .09, FLECHE, 1, nom=f'Tick {lib}'); texte(s, xt(sec) - .45, YA + .17, .90, .22, para(r(lib, 9.5, GRIS)), 'c', 'm')
+xm1, xm2 = xt(min(TP[g]['jour_ms'] for g in 'ABC') / 1000), xt(t_fit / 1000)
+carte(s, xm1 - .06, YA - .15, max(xm2 - xm1, .10) + .12, .30, BLEU, rayon=.5, nom='Trained model: time to answer')
+carte(s, xt(86400), YA - .15, xt(864000) - xt(86400), .30, T_ORANGE, contour=ORANGE, rayon=.5, nom='Physical simulation: time per run')
+texte(s, .60, 1.66, 4.40, .62, [para(r(f'≈ {duree(t_jour)}', 18, BLEU, b=True), r('  per day predicted', 11, SOMBRE)), para(r('Trained model (Huber)', 10, BLEU, b=True), r(f' · ≈ {duree(t_fit)} to refit on all the history', 10, GRIS))], ancre='m')
+texte(s, 5.00, 1.66, 4.40, .62, [para(r('days', 18, ORANGE, b=True), r('  per run', 11, SOMBRE)), para(r('Full physical simulation (finite elements)', 10, ORANGE, b=True), r(' · order of magnitude, not run by us', 10, GRIS))], 'r', 'm')
+texte(s, 3.30, YA - .40, 3.90, .22, para(r('millions of times slower  →', 10, GRIS, i=True)), 'c', 'm')
+bloc_titre(s, .60, 3.12, 2.83, 1.32, 'Physics stays the reference', 'It explains the well, and it designed our model: the target (the column loss) and the inputs come from it. But a full simulation is too slow to follow a well day by day.', T_BLEU, BLEU, sz_t=11.5, sz=10)
+bloc_titre(s, 3.585, 3.12, 2.83, 1.32, 'The model answers in real time', f"A pressure at every new reading: fast enough to help steer the well, or to stand in for a silent gauge. Future-regime error: {psi(h['B'], 'B')} on B, {psi(h['C'], 'C')} on W04, {psi(h['A'], 'A')} on W01.", T_VERT, VERT, sz_t=11.5, sz=10)
+bloc_titre(s, 6.57, 3.12, 2.83, 1.32, 'What we did not do', f"No physical simulation was run, no control loop tested: the speed is measured ({TP['coeurs']} CPU cores), accuracy against a simulation is not. The model reads the other gauges: it estimates, it is not a what-if simulator.", T_ORANGE, ORANGE, sz_t=11.5, sz=10)
+
+# ================================================================ 18. Pièges
 s = diapo('Pitfalls, and how we de-risked them', 5, ('Garbage in = garbage out:', 'our biggest gains came from cleaning and physics, not from the algorithm.'),
           'The six pitfalls of the course, and what we did about each in this project. The two that mattered most were overfitting, handled by the strict walk-forward, and data leakage, handled by learning levels and tuning on the past only and opening the test once.')
 PIEGES = [('Overfitting', ROUGE, 'a flexible model shines on days that look like its training days', 'two scores; the strict walk-forward is the one we announce'),
@@ -350,37 +375,41 @@ for k, (t, col, risque, fait) in enumerate(PIEGES):
     texte(s, x + .55, y + .07, 2.20, .40, para(r(t, 12.5, SOMBRE, b=True)), ancre='m')
     texte(s, x + .12, y + .50, 2.62, 1.02, [para(r('Risk: ', 10.5, GRIS, b=True), r(risque, 10.5, GRIS), apres=3), para(r('What we did: ', 10.5, VERT, b=True), r(fait, 10.5, SOMBRE))])
 
-# ================================================================ 18. Limites et suites
+# ================================================================ 19. Limites et suites
 hb = [x for x in H if x['nom'].startswith('B overall')]; w3 = [x for x in H if x['nom'] == 'W03'][0]
 s = diapo('Limits and next steps', 5, ('Kept simple on purpose:', 'no stacking, no blending. One readable model per grouping.'),
           'What we do not claim. On W01 the model is barely better than a constant, so without a recent reading W01 is not reliably predicted. The headline 10 psi on B gives each well the same weight; pooled over days it is 14. '
-          'Disturbed days cannot be predicted and should raise an alarm instead. And we have one dataset and one history; Huber was chosen after seeing these results, so it should be confirmed on new wells.')
+          'Disturbed days cannot be predicted and should raise an alarm instead. We have one dataset and one history; Huber was chosen after seeing these results, so it should be confirmed on new wells. '
+          'And we ran no physical simulation: we measured how fast the model answers, not how its accuracy compares with a simulation.')
 L1 = [('W01 is not really predicted: ', f"{psi(h['A'], 'A')} with Huber, {psi(c0['A'], 'A')} with no model."),
       ('The headline on B depends on the weighting: ', f"{psi(hb[1]['mae'], 'B')} with each well weighing the same, {psi(hb[0]['mae'], 'B')} with all days pooled."),
       ('W03 is the hard well; W02 is too short: ', f"RMSE {psi(w3['rmse'], 'B')} on W03; 75 scored days on W02."),
       ('Disturbed days are not predictable: ', f"{psi(50.4, 'B')} on B when the pump discharge is off its norm. Flag them."),
-      ('One dataset, one history (1986 – 1996): ', 'and Huber was chosen after seeing these results.')]
+      ('One dataset, one history (1986 – 1996): ', 'and Huber was chosen after seeing these results.'),
+      ('No physical simulation was run: ', 'the model’s speed is measured, its accuracy against a simulation is not.')]
 carte(s, .60, 1.22, 5.05, 3.20, T_ORANGE, rayon=.04); texte(s, .74, 1.30, 4.77, .34, para(r('What we do not claim', 13, ORANGE, b=True)), ancre='m')
-texte(s, .74, 1.70, 4.77, 2.68, [para(r(a, 11, SOMBRE, b=True), r(b, 11, SOMBRE), apres=8) for a, b in L1])
+texte(s, .74, 1.68, 4.77, 2.72, [para(r(a, 10.5, SOMBRE, b=True), r(b, 10.5, SOMBRE), apres=6) for a, b in L1])
 L2 = ['Raise an alarm on disturbed days instead of predicting them', 'Re-anchor on the last valid reading; retrain when each 200-day window closes', 'Revisit the inputs: Pi, Freq or Rate on W01; drive current on B', 'Test on wells the model has never seen']
 carte(s, 5.80, 1.22, 3.60, 3.20, T_VERT, rayon=.04); texte(s, 5.94, 1.30, 3.32, .34, para(r('Next steps', 13, VERT, b=True)), ancre='m')
 for k, t in enumerate(L2):
     pastille(s, 5.96, 1.84 + .64 * k, .30, k + 1, VERT, 10.5); texte(s, 6.36, 1.74 + .64 * k, 2.94, .50, para(r(t, 11, SOMBRE)), ancre='m')
 
-# ================================================================ 19. Points clés
+# ================================================================ 20. Points clés
 s = prs.slides.add_slide(L_CLES); sans_corps(s); numero(s)
 CLES = [('Data first: ', f'{tot:,} raw days, {gard:,} kept; every removal has a physical rule'), ('Physics before algorithms: ', 'predict a pressure loss, not the pressure'),
         ('Judge on the future regime: ', 'strict walk-forward, never a random split'), ('Simple wins when the well changes: ', f"Huber, {psi(h['B'], 'B')} on B, {psi(h['C'], 'C')} on W04, {psi(h['A'], 'A')} on W01"),
+        ('Not better than physics, faster: ', 'an answer in milliseconds, where a full simulation takes days'),
         ('Say what is not established: ', 'W01, W02, and where a physical rule does as well as the model')]
 for k, (a, b) in enumerate(CLES):
-    y = 1.32 + .60 * k; pastille(s, .60, y + .08, .36, k + 1, sz=12); texte(s, 1.10, y, 4.25, .54, para(r(a, 11.5, SOMBRE, b=True), r(b, 11.5, SOMBRE)), ancre='m')
-texte(s, .60, 4.42, 4.60, .40, para(r('Thank you – questions?', 14, BLEU, b=True)), ancre='m')
+    y = 1.28 + .52 * k; pastille(s, .60, y + .07, .34, k + 1, sz=12); texte(s, 1.08, y, 4.27, .48, para(r(a, 11, SOMBRE, b=True), r(b, 11, SOMBRE)), ancre='m')
+texte(s, .60, 4.46, 4.60, .38, para(r('Thank you – questions?', 14, BLEU, b=True)), ancre='m')
 image(s, os.path.join(ICI, 'film_cinq.jpg'), 5.55, 1.32, w=3.85, nom='Five wells', alt='The five wells and the gathering facility as rendered in the project’s 3D film, at dusk')
 texte(s, 5.55, 2.95, 3.85, .26, para(r('Our five wells in the project’s 3D film (invented scenery)', 10, GRIS, i=True)))
 carte(s, 5.55, 3.28, 3.85, 1.56, T_BLEU); texte(s, 5.67, 3.32, 3.61, .30, para(r('To go further', 12, BLEU, b=True)), ancre='m')
 texte(s, 5.67, 3.62, 3.61, 1.20, [para(r('Dashboard, every figure: ', 10.5, SOMBRE, b=True), r('claude.ai/artifact/1tWVqQBNnq6HDAXTzgLQpU', 10.5, BLEU, lien='https://claude.ai/artifact/1tWVqQBNnq6HDAXTzgLQpU'), apres=3),
       para(r('3D film of the project: ', 10.5, SOMBRE, b=True), r('claude.ai/artifact/XMtHkWWLBDCmJDCwNtSRxw', 10.5, BLEU, lien='https://claude.ai/artifact/XMtHkWWLBDCmJDCwNtSRxw'), apres=3),
       para(r('Code and data: ', 10.5, SOMBRE, b=True), r('github.com/armineba/ESM-Machine-learning', 10.5, BLEU, lien='https://github.com/armineba/ESM-Machine-learning'), r(', branch DATA', 10.5, SOMBRE))])
-notes(s, 'Five points to remember. Data first, physics before algorithms, judge on the future regime, simple wins when the well changes, and say what is not established. The dashboard has every figure behind these slides.')
+notes(s, 'Six points to remember. Data first, physics before algorithms, judge on the future regime, simple wins when the well changes. The point is not to beat physics but to answer in real time, where a full simulation takes days. '
+         'And say what is not established. The dashboard has every figure behind these slides.')
 
 prs.save(SORTIE); print('écrit :', SORTIE, len(prs.slides), 'diapositives')
