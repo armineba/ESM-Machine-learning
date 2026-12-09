@@ -5,7 +5,7 @@ le problème et les données, le nettoyage, la physique et le regroupement des p
 
 ```bash
 python presentation/images_qualite.py     # images de la diapositive animée sur la qualité des données (qualite_*.png, qualite.json)
-python presentation/images_exploration.py # pair plot des quatre pressions, brut puis nettoyé (exploration_brut.png, exploration_net.png, exploration.json)
+python presentation/images_exploration.py # les deux panneaux du pair plot qu'on commente, brut puis nettoyé (exploration_pd_brut.png, exploration_pd_net.png, exploration_flp_net.png, exploration.json)
 python presentation/donnees_ppt.py        # rassemble chiffres et séries dans donnees_ppt.json, depuis data/, arbitrage/ et modelisation/resultats/
 python presentation/construire_ppt.py     # écrit « ESP wellhead pressure - ML project.pptx »
 ```
@@ -16,7 +16,7 @@ python presentation/construire_ppt.py     # écrit « ESP wellhead pressure - ML
 | `outils_pptx.py` | cartes, pastilles, textes, graphiques natifs et tableaux dans le style du modèle |
 | `construire_ppt.py` | les 24 diapositives et leurs notes d'orateur |
 | `images_qualite.py` | dessine `qualite_brut.png` (toutes les journées brutes, une bande par puits) et `qualite_etape1.png` à `4` (les journées retirées par chaque étape, en rouge sur fond transparent) ; `qualite.json` en donne le cadre |
-| `images_exploration.py` | dessine le pair plot de Pd, Pi, pression de ligne et WHP, une couleur par puits, deux fois sur les mêmes axes : `exploration_brut.png` (les 9 469 journées d'origine ; en rouge, les journées retirées et les valeurs de Pd effacées) et `exploration_net.png` (les journées gardées) ; `exploration.json` en donne le cadre |
+| `images_exploration.py` | dessine en grand les deux panneaux du pair plot des pressions qu'on commente, une couleur par puits : WHP face à Pd sur les 9 469 journées d'origine (`exploration_pd_brut.png` ; en rouge, les journées retirées et les valeurs de Pd effacées), le même sur les journées gardées (`exploration_pd_net.png`, mêmes axes), et WHP face à la pression de ligne sur les journées gardées (`exploration_flp_net.png`) ; `exploration.json` donne le cadre du tracé, les bornes des axes et la place du « mur rouge » |
 | `film_tete.jpg`, `film_pompe.jpg` | la tête de puits sur son site (manomètre en tête, duse, ligne de production et son manomètre) et la pompe de fond en coupe, tirées de la cinématique : le portrait du puits et de ses capteurs, diapositive 3. La WHP est pointée avant la duse, la pression de ligne après |
 | `film_champ.jpg`, `film_cinq.jpg` | les cinq puits dans la cinématique : diapositive 11 (étiquetés à la couleur de leur modèle) et dernière diapositive |
 
@@ -29,7 +29,7 @@ Chaque sujet est montré par les données qui le portent, reprises des rapports 
 |---|---|---|
 | 5. Qualité des données (animée) | toutes les journées brutes ; à chaque clic, une étape du nettoyage et ses journées retirées en rouge ; à la fin, la vue d'ensemble | `data/dataset/graphiques/serie_gardee.csv`, `journees_reperees.csv`, `cascade.csv` |
 | 6. De près | quatre mois de W05 en 1991, journées gardées et journées retirées | `journees_reperees.csv` |
-| 7. Le pair plot, avant et après nettoyage | à gauche le brut, avec en rouge ce que le nettoyage retire ou efface (le « mur rouge » : la jauge de sortie de pompe de W01, qui lit la pression d'entrée pendant deux ans) ; à droite le net, mêmes axes, et deux panneaux à lire : une droite montante par puits (WHP face à Pd), un plancher (WHP jamais sous la pression de ligne) | `DB_ESP_wells.csv` et les règles de `data/dataset/construire_dataset.py` |
+| 7. Le pair plot, avant et après nettoyage | trois panneaux en grand, une lecture sous chacun : WHP face à Pd en brut (le « mur rouge » : la jauge de sortie de pompe de W01, qui lit la pression d'entrée pendant deux ans), le même après nettoyage (une droite montante par puits ; en pointillé, la droite ajustée tous puits confondus), WHP face à la pression de ligne après nettoyage (un plancher : la WHP ne passe jamais dessous) | `DB_ESP_wells.csv` et les règles de `data/dataset/construire_dataset.py` |
 | 8. Les corrélations | corrélation de Spearman de chaque variable avec la WHP, calculée dans chaque puits sur les journées gardées (bleu : monte avec la WHP ; orange : descend) | journées gardées de `construire_dataset.py` |
 | 9. La grandeur physique | le profil de pression Pi → Pd → WHP → ligne de chaque puits, la perte de la colonne en gras | `arbitrage/arbitrage_data.json` |
 | 10. Colonne et WHP | la WHP et la colonne de W05 autour de leur médiane, puis les écarts-types des cinq puits | idem |
@@ -47,7 +47,7 @@ Chaque sujet est montré par les données qui le portent, reprises des rapports 
 La diapositive 5 s'anime au clic (effet « Fondu » de PowerPoint, écrit par `animer()` dans `outils_pptx.py`) ; hors diaporama, tout est visible : c'est la vue d'ensemble.
 Ses images sont des PNG et non des graphiques natifs : 9 469 points par image, et des calques qui doivent se superposer au pixel près.
 
-Les diapositives 7 et 8 reprennent le premier regard du carnet `data_preparation.ipynb` (pair plots, corrélations de Spearman par puits). Le pair plot est montré avant et après nettoyage, un point par journée, sans tirage ; les corrélations sont calculées sur les journées gardées.
+Les diapositives 7 et 8 reprennent le premier regard du carnet `data_preparation.ipynb` (pair plots, corrélations de Spearman par puits). Du pair plot, la diapositive ne garde que les deux panneaux qu'on commente (entier, ses panneaux sont illisibles à cette taille), avant et après nettoyage, un point par journée, sans tirage ; les corrélations sont calculées sur les journées gardées.
 Une corrélation n'y est qu'une piste : le regroupement et le choix des entrées sont jugés plus loin, sur des erreurs.
 Les étiquettes de données des graphiques ne passent jamais à la ligne (`word_wrap = False`) : PowerPoint coupait sinon « 1,485 » en deux sur les petits graphiques.
 

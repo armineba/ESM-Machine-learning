@@ -153,44 +153,38 @@ bloc_titre(s, 6.25, 1.30, 3.15, .88, 'A physical reason, written down', 'Eleven 
 bloc_titre(s, 6.25, 2.36, 3.15, .88, 'Rules do not look at the target', 'They read the pump current and Pd, not WHP.', T_BLEU, BLEU, sz_t=12.5, sz=11)
 bloc_titre(s, 6.25, 3.42, 3.15, .88, 'Blank, do not invent', 'An impossible value is blanked, the day kept.', T_ORANGE, ORANGE, sz_t=12.5, sz=11)
 
-# ================================================================ 7. Le pair plot, avant et après nettoyage : ce que le brut cache (une jauge morte), ce que le net montre (une droite par puits, un plancher)
-EXP = D['exploration']; pe = EXP['pente']; quatre = [pe[w] for w in ('W02', 'W03', 'W04', 'W05')]; tous = EXP['tous']; JG = EXP['jauge']; CAD = json.load(open(os.path.join(ICI, 'exploration.json')))['cadre']
-sc = lambda v: f'{v:+.2f}'.replace('-', '−'); rho_net = EXP['corr']['Pd_psia']['W01']; an_jauge = {1: 'one', 2: 'two', 3: 'three'}[round((datetime.date.fromisoformat(JG['fin']) - datetime.date.fromisoformat(JG['debut'])).days / 365.25)]
+# ================================================================ 7. Le pair plot, avant et après nettoyage : seuls les deux panneaux qu'on commente, en grand (WHP face à Pd en brut puis en net, WHP face à FLP en net)
+EXP = D['exploration']; pe = EXP['pente']; quatre = [pe[w] for w in ('W02', 'W03', 'W04', 'W05')]; tous = EXP['tous']; JG = EXP['jauge']; GEO = json.load(open(os.path.join(ICI, 'exploration.json')))
+sc = lambda v: f'{v:+.2f}'.replace('-', '−'); rho_net = EXP['corr']['Pd_psia']['W01']
+an_jauge = {1: 'one', 2: 'two', 3: 'three'}[round((datetime.date.fromisoformat(JG['fin']) - datetime.date.fromisoformat(JG['debut'])).days / 365.25)]
 s = diapo('The pair plot, before and after cleaning', 2, ('Clean first, then read per well:', 'raw, a dead gauge rules the picture; clean, each well draws its own line: WHP = Pd − a gap.'),
-          'The first thing we do on any dataset is a pair plot: here the four pressures crossed two by two, one colour per well, one dot per day. We show it twice, on the same axes. '
-          f"On the left, the raw file, {EXP['jours_bruts']:,} days; in red, what the cleaning removes or blanks. Look at the red wall: from October 1991 to the end of its history, {an_jauge} years, the discharge gauge of W01 reads the intake pressure, as if the pump added nothing. "
+          'The first thing we do on any dataset is a pair plot: the four pressures crossed two by two, one colour per well, one dot per day. At the size of a slide its panels are too small to read, so here are the two that carry the message, enlarged. '
+          f"Left and middle, the same panel, WHP against Pd, before and after cleaning, on the same axes. On the left, the raw file, {EXP['jours_bruts']:,} days; in red, what the cleaning removes or blanks. "
+          f"Look at the red wall: from October 1991 to the end of its history, {an_jauge} years, the discharge gauge of W01 reads the intake pressure, as if the pump added nothing. "
           f"Left in, it makes WHP and Pd look opposed on W01: a rank correlation of {sc(EXP['rho_w01_brut'])}. Once those {JG['jours']} readings are blanked, it is {sc(rho_net)}, over the {EXP['jours_pd']['W01']} days where the gauge works. "
           'The red dust around the clouds is the disturbed days: stops, partial runs, and the other installation of W03. '
-          f"On the right, the same plot after cleaning, {EXP['jours']:,} days: each well is a tidy cloud. Panel one, WHP against Pd: each well draws its own rising line, slope {min(quatre):.2f} to {max(quatre):.2f} on W02 to W05, when all wells pooled give {tous['pente']:.2f}. "
+          f"In the middle, after cleaning, {EXP['jours']:,} days: each well draws its own rising line, slope {min(quatre):.2f} to {max(quatre):.2f} on W02 to W05. The dashed line is the fit on all wells pooled: slope {tous['pente']:.2f}. "
           'So WHP is Pd minus a gap that moves little: the next slides are about that gap. W04, in green, bends: it will need its own model. '
-          'Panel two, WHP against the flowline pressure: no day falls under the dashed line, WHP is never below FLP, and W01, in orange, sits on that floor: its story is the choke, not the pump. '
-          f"Last reading, on the diagonal: each well has its own level. The name of the well alone explains {EXP['part_du_puits']['Pi_psia']} percent of the variance of Pi and {EXP['part_du_puits']['Pd_psia']} percent of Pd. "
+          'On the right, WHP against the flowline pressure, after cleaning: no day falls under the dashed line, WHP is never below FLP, and W01, in orange, sits on that floor: its story is the choke, not the pump. '
+          f"One more reading from the full pair plot: each well has its own level. The name of the well alone explains {EXP['part_du_puits']['Pi_psia']} percent of the variance of Pi and {EXP['part_du_puits']['Pd_psia']} percent of Pd. "
           'A pooled reading would learn which well it is, not the physics: from here on, we read well by well.')
-# --- à gauche, en petit : le brut, avec en rouge ce que le nettoyage retire ou efface
-BX, BY, BW, BH = .60, 1.46, CAD['brut']['largeur'], CAD['brut']['hauteur']
-texte(s, BX, 1.20, BW, .26, para(r('Raw: ', 11, ROUGE, b=True), r(f"{EXP['jours_bruts']:,} days", 11, SOMBRE, b=True)), ancre='m')
-image(s, os.path.join(ICI, 'exploration_brut.png'), BX, BY, BW, BH, 'Pair plot of the raw data',
-      'Pair plot of Pd, Pi, FLP and WHP on the raw data, one colour per well; in red, the days removed and the readings blanked by the cleaning: a red vertical wall at one value of Pd, and red dots scattered around every cloud')
-texte(s, BX + 1.62, BY + .10, BW - 1.62, .44, [para(r('● ', 10, ROUGE), r('removed or blanked', 9.5, GRIS)), para(r('by the cleaning', 9.5, GRIS))], 'r', 'm')
-cb = CAD['brut']; b_pd = json.load(open(os.path.join(ICI, 'exploration.json')))['bornes']['Pd_psia']; x_mur = BX + (cb['g0'] + (EXP['jauge']['pd_mediane'] - b_pd[0]) / (b_pd[1] - b_pd[0]) * (cb['pas_x'] - cb['ex'])) * BW
-mur = carte(s, x_mur - .075, BY + (1 - cb['b0'] - 2 * cb['pas_y'] + cb['ey']) * BH - .03, .15, (2 * cb['pas_y'] - cb['ey']) * BH + .04, None, ROUGE, rayon=.3, nom='The red wall'); mur.line.width = Pt(1.25)
-bloc_titre(s, BX, BY + BH + .10, BW, 4.42 - (BY + BH + .10), 'The red wall: a dead gauge',
-           [f"On W01, the Pd gauge reads Pi for {an_jauge} years.", f"Its WHP–Pd correlation: {sc(EXP['rho_w01_brut'])} raw, {sc(rho_net)} clean.", 'Red dust: stops, partial runs, another installation.'], T_ROUGE, ROUGE, sz_t=12, sz=10.5)
-# --- à droite, en grand : après nettoyage, mêmes axes ; deux panneaux à lire
-NX, NY, NW, NH = 4.05, 1.46, CAD['net']['largeur'], CAD['net']['hauteur']; cn = CAD['net']
-texte(s, NX, 1.20, 2.60, .26, para(r('After cleaning: ', 11, BLEU, b=True), r(f"{EXP['jours']:,} days", 11, SOMBRE, b=True)), ancre='m')
-texte(s, NX + 2.40, 1.20, NW - 2.40, .26, para(*[x_ for k_, w in enumerate(PUITS) for x_ in (r('● ', 10, COUL[w]), r(w + ('   ' if k_ < 4 else ''), 9.5, GRIS))]), 'r', 'm')
-image(s, os.path.join(ICI, 'exploration_net.png'), NX, NY, NW, NH, 'Pair plot after cleaning',
-      'The same pair plot after cleaning, same axes: each well forms its own tidy cloud; in the panel of WHP against Pd each well draws its own rising line, and in the panel of WHP against FLP no day falls under the line WHP = FLP')
-def panneau(i, k):                                                        # cadre du panneau (ligne i, colonne k) de l'image de droite, en pouces
-    return (NX + (cn['g0'] + k * cn['pas_x']) * NW, NY + (1 - cn['b0'] - (3 - i) * cn['pas_y'] - (cn['pas_y'] - cn['ey'])) * NH, (cn['pas_x'] - cn['ex']) * NW, (cn['pas_y'] - cn['ey']) * NH)
-LECT = [(1, (3, 0), 'hg', 'One rising line per well', f"slope {min(quatre):.2f} to {max(quatre):.2f}; pooled: {tous['pente']:.2f}"), (2, (3, 2), 'bd', 'A floor: WHP never under FLP', 'W01 sits on it: its story is the choke')]
-cx = NX + (cn['g0'] + 2 * cn['pas_x']) * NW + .04; cw = 9.40 - cx                                  # les deux lectures tiennent dans le coin vide du triangle
-for n_, (i, k), coin, titre_, detail in LECT:
-    px, py, pw, ph_ = panneau(i, k); cad = forme(s, MSO_SHAPE.RECTANGLE, px - .03, py - .03, pw + .06, ph_ + .06, None, ORANGE, f'Panel {n_}'); cad.line.width = Pt(1.75)
-    pastille(s, px + .02 if coin == 'hg' else px + pw - .22, py + .02 if coin == 'hg' else py + ph_ - .22, .20, n_, ORANGE, 9)        # la pastille est posée dans un coin sans données
-    y = 1.48 + .64 * (n_ - 1); carte(s, cx, y, cw, .58, T_ORANGE, nom=f'Reading {n_}'); pastille(s, cx + .09, y + .17, .24, n_, ORANGE, 10)
-    texte(s, cx + .40, y, cw - .45, .58, [para(r(titre_, 10.5, SOMBRE, b=True)), para(r(detail, 9.5, GRIS))], ancre='m')
+PW, PH = GEO['taille']; PY = 1.48; PXS = [.60, .60 + PW + (8.80 - 3 * PW) / 2, 9.40 - PW]; CY = PY + PH + .08; cg = GEO['cadre']
+texte(s, PXS[0], 1.20, 1.60, .26, para(r('Raw: ', 11, ROUGE, b=True), r(f"{EXP['jours_bruts']:,} days", 11, SOMBRE, b=True)), ancre='m')
+texte(s, PXS[0] + 1.20, 1.20, PW - 1.20, .26, para(r('● ', 10, ROUGE), r('removed or blanked', 9.5, GRIS)), 'r', 'm')
+texte(s, PXS[1], 1.20, PW, .26, para(r('After cleaning: ', 11, BLEU, b=True), r(f"{EXP['jours']:,} days", 11, SOMBRE, b=True)), ancre='m')
+texte(s, PXS[2], 1.20, PW, .26, para(*[x_ for k_, w in enumerate(PUITS) for x_ in (r('● ', 10, COUL[w]), r(w + ('   ' if k_ < 4 else ''), 9.5, GRIS))]), 'r', 'm')
+PANNEAUX = [('exploration_pd_brut.png', 'WHP against Pd, raw data', 'WHP against Pd on the raw data, one colour per well; in red, the days removed and the Pd readings blanked by the cleaning: a red vertical wall near 2,100 psia and red dots scattered around every cloud',
+             'The red wall: a dead gauge', [f"W01’s Pd gauge reads Pi for {an_jauge} years.", f"Its WHP–Pd correlation is {sc(EXP['rho_w01_brut'])} with those readings, {sc(rho_net)} once they are blanked."], T_ROUGE, ROUGE),
+            ('exploration_pd_net.png', 'WHP against Pd, after cleaning', 'The same panel after cleaning, same axes: each well draws its own rising line; the dashed line, fitted on all wells pooled, is almost flat',
+             'One rising line per well', [f"W02 to W05: slope {min(quatre):.2f} to {max(quatre):.2f}.", f"- - -  all wells pooled: {tous['pente']:.2f}."], T_BLEU, BLEU),
+            ('exploration_flp_net.png', 'WHP against FLP, after cleaning', 'WHP against the flowline pressure after cleaning: no day falls under the dashed line WHP = FLP, and the days of W01 lie along it',
+             'A floor: WHP never under FLP', ['W01 sits on it: its story is the choke, not the pump.'], T_BLEU, BLEU)]
+for x, (fichier, nom_, alt_, titre_, lignes_, fond_, coul_) in zip(PXS, PANNEAUX):
+    image(s, os.path.join(ICI, fichier), x, PY, PW, PH, nom_, alt_); bloc_titre(s, x, CY, PW, 4.42 - CY, titre_, lignes_, fond_, coul_, sz_t=12, sz=10.5)
+# le « mur rouge » : un cadre fin autour des valeurs de Pd que lit la jauge morte
+bx, by = GEO['bornes']['Pd_psia'], GEO['bornes']['WHP_psig']; mx, my = GEO['mur']['pd'], GEO['mur']['whp']
+en_x = lambda v: PXS[0] + (cg['gauche'] + (v - bx[0]) / (bx[1] - bx[0]) * cg['largeur']) * PW; en_y = lambda v: PY + (1 - cg['bas'] - (v - by[0]) / (by[1] - by[0]) * cg['hauteur']) * PH
+mur = carte(s, en_x(mx[0]) - .05, en_y(my[1]) - .05, en_x(mx[1]) - en_x(mx[0]) + .10, en_y(my[0]) - en_y(my[1]) + .10, None, ROUGE, rayon=.3, nom='The red wall'); mur.line.width = Pt(1.25)
 
 # ================================================================ 8. Les corrélations avec la cible, puits par puits : un tableau coloré et trois lectures
 CO = EXP['corr']; RS = EXP['ressemblance']; LIGNES_C = [('Pd_psia', 'Pump discharge (Pd)'), ('Pi_psia', 'Pump intake (Pi)'), ('FLP_psig', 'Flowline pressure (FLP)'), ('Freq', 'Pump frequency'), ('Rate', 'Liquid rate'), ('Choke', 'Choke opening'), ('BSW', 'Water cut')]
