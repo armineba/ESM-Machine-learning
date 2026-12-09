@@ -147,16 +147,20 @@ for g, cle in (('A', 'W01'), ('B', 'W02+W03+W05'), ('C', 'W04')):
 Sb = pd.read_csv(S + 'marche_stricte_predictions_B.csv', parse_dates=['Date']).sort_values(['Well', 'Date'])
 D['acf'] = [[r_, round(float(np.mean([pd.Series((x.huber - x.WHP_psig).to_numpy()).autocorr(r_) for _, x in Sb.groupby('Well') if len(x) > 30])), 2)] for r_ in range(1, 15)]
 # ---------------------------------------------------------------- premier regard sur les relations (journées gardées) : la WHP face à Pd, les corrélations avec la cible, ce qu'explique le nom du puits
-from images_exploration import gardees, echantillon
-kg_ = gardees(); V8 = ['WHP_psig', 'FLP_psig', 'Choke', 'Freq', 'Pi_psia', 'Pd_psia', 'Rate', 'BSW']; PU = sorted(kg_.Well.unique()); ech_ = echantillon(kg_)
+from images_exploration import gardees, jours
+kg_ = gardees(); V8 = ['WHP_psig', 'FLP_psig', 'Choke', 'Freq', 'Pi_psia', 'Pd_psia', 'Rate', 'BSW']; PU = sorted(kg_.Well.unique()); jb_ = jours()
 def part_du_puits(v):
     x = kg_[v].dropna(); p_ = kg_.Well[x.index]; return float(100 * ((x.groupby(p_).transform('mean') - x.mean()) ** 2).sum() / ((x - x.mean()) ** 2).sum())
 pp = kg_[['Well', 'Pd_psia', 'WHP_psig']].dropna(); a_, b_ = np.polyfit(pp.Pd_psia, pp.WHP_psig, 1); haut_ = np.triu_indices(len(V8), 1)
 tab = {w: g[V8].corr(method='spearman') for w, g in kg_.groupby('Well')}; tri = {w: t.to_numpy()[haut_] for w, t in tab.items()}
 def ressemblance(u, v):
     ok = ~(np.isnan(u) | np.isnan(v)); return float(np.corrcoef(u[ok], v[ok])[0, 1])
-D['exploration'] = dict(jours=int(len(kg_)), par_puits=400,
-    whp_pd={w: [[ar(x), ar(y)] for x, y in ech_.loc[ech_.Well == w, ['Pd_psia', 'WHP_psig']].dropna().to_numpy()] for w in PU},
+# le brut face au net : la jauge de sortie de pompe de W01 lit la pression d'entrée alors que la pompe tourne ; ces valeurs sont effacées, la journée gardée
+jauge_ = jb_[(jb_.regle == '') & ~jb_.ok_Pd_psia]; w01_ = jb_[jb_.Well == 'W01']; rouge_ = jb_.dropna(subset=['Pd_psia', 'WHP_psig']); duse_ = kg_.WHP_psig - kg_.FLP_psig
+D['exploration'] = dict(jours=int(len(kg_)), jours_bruts=int(len(jb_)),
+    jauge=dict(jours=int(len(jauge_)), puits=sorted(jauge_.Well.unique()), debut=str(jauge_.Date.min().date()), fin=str(jauge_.Date.max().date()), ecart_pd_pi=round(float((jauge_.Pd_psia - jauge_.Pi_psia).median()), 0), pd_mediane=round(float(jauge_.Pd_psia.median()), 0)),
+    rho_w01_brut=round(float(w01_[['Pd_psia', 'WHP_psig']].corr(method='spearman').iloc[0, 1]), 2), jours_w01_brut=int(w01_[['Pd_psia', 'WHP_psig']].dropna().shape[0]),
+    rouges_whp_pd=int((~(rouge_.ok_Pd_psia & rouge_.ok_WHP_psig)).sum()), duse_min=round(float(duse_.min()), 1), duse_negative_brut=int(((jb_.WHP_psig - jb_.FLP_psig) < 0).sum()),
     pente={w: round(float(np.polyfit(g.Pd_psia, g.WHP_psig, 1)[0]), 2) for w, g in pp.groupby('Well')}, jours_pd={w: int(len(g)) for w, g in pp.groupby('Well')},
     tous=dict(pente=round(float(a_), 2), ordonnee=round(float(b_), 1), rho=round(float(pp[['Pd_psia', 'WHP_psig']].corr(method='spearman').iloc[0, 1]), 2), x=[ar(pp.Pd_psia.quantile(.005)), ar(pp.Pd_psia.quantile(.995))]),
     corr={v: {w: round(float(tab[w].loc[v, 'WHP_psig']), 2) for w in PU} for v in V8[1:]}, part_du_puits={v: round(part_du_puits(v)) for v in V8},
