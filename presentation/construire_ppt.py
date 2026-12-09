@@ -72,21 +72,23 @@ notes(s, 'Six steps, and the same six appear at the top of every slide so you al
 # ================================================================ 3. Le problème : un puits ESP, ses capteurs de pression, celui qu'on prédit
 s = diapo('The problem: an ESP well and one pressure to predict', 0, ('Goal:', 'a pressure in psi we can stand behind, not a leaderboard score. First, look at the data.'),
           'An ESP well is a well with an electric submersible pump at the bottom: it is on the lower image, the wellhead on the upper one. Four pressure gauges sit along the path of the fluid: pump intake, pump discharge, wellhead and flowline. '
+          'At the surface, the wellhead pressure is read on the tree, before the choke, the yellow valve on its side; the flowline pressure is read on the line, after the choke. What the choke takes is the difference between the two. '
           'The pump frequency, the choke opening, the liquid rate and the water cut are also read every day. We predict the wellhead pressure, WHP. Why a model: a full physical simulation of a well takes days of computation, where a trained model answers at once, fast enough to help steer the well. '
           'It also gives a value the day the gauge fails, and a witness to compare a drifting gauge with. '
           'The two images are stills from the 3D film we made of the wells: the scenery is invented and nothing is to scale.')
-LI = 1.86; EI = LI / 940; Y1 = 1.22; H1 = 660 * EI; Y2 = Y1 + H1 + .18; H2 = 740 * EI          # deux images de la cinématique, l'une au-dessus de l'autre : la tête de puits, puis la pompe au fond
-image(s, os.path.join(ICI, 'film_tete.jpg'), .60, Y1, LI, H1, 'Wellhead (3D film)', 'Still from the project’s 3D film: the wellhead valve tree on the ground and the tubing going down')
-image(s, os.path.join(ICI, 'film_pompe.jpg'), .60, Y2, LI, H2, 'Downhole pump (3D film)', 'Still from the project’s 3D film: the electric submersible pump at the bottom of the well')
+LI = 2.70; Y1 = 1.22; E1 = LI / 1233; H1 = 804 * E1; E2 = LI / 940; H2 = 435 * E2; Y2 = Y1 + H1 + .18   # deux images de la cinématique : la tête de puits avec sa duse et sa ligne, puis la pompe au fond
+image(s, os.path.join(ICI, 'film_tete.jpg'), .60, Y1, LI, H1, 'Wellhead, choke and flowline (3D film)', 'Still from the project’s 3D film: the wellhead valve tree with its pressure gauge on top, the yellow choke on its side, and the flowline leaving along the ground with its own gauge')
+image(s, os.path.join(ICI, 'film_pompe.jpg'), .60, Y2, LI, H2, 'Downhole pump (3D film)', 'Still from the project’s 3D film: the electric submersible pump at the bottom of the well, its discharge at the top and its intake below')
 texte(s, .60, Y1 + H1 - .01, LI, .20, para(r('tubing · not to scale', 9, GRIS, i=True)), 'c', 'm')
-texte(s, .60, Y2 + H2 + .02, 2.20, .22, para(r('Stills from our 3D film (invented scenery)', 8.5, GRIS, i=True)))
-CAPTEURS = [('WHP', 'wellhead pressure', 'the target', 1, (468.5, 82), 1.22), ('FLP', 'flowline pressure', 'downstream of the choke', 1, (612, 222), 1.80),
-            ('Pd', 'pump discharge pressure', 'leaving the pump', 2, (487, 52), 2.64), ('Pi', 'pump intake pressure', 'reaching the pump', 2, (470, 333), 3.22)]
-for sigle, nom_, role, img, (px, py), yc in CAPTEURS:                                              # un repère sur l'image, un trait, l'étiquette du capteur
-    cible = sigle == 'WHP'; col = ORANGE if cible else BLEU; x0, y0 = .60 + px * EI, (Y1 if img == 1 else Y2) + py * EI
-    trait(s, x0, y0, 2.85, yc + .25, col, 1.25, nom=f'Leader {sigle}'); point(s, x0, y0, .13, col, nom=f'Gauge {sigle}')
-    carte(s, 2.85, yc, 2.75, .50, ORANGE if cible else T_BLEU, nom=f'Label {sigle}')
-    texte(s, 2.93, yc, 2.60, .50, [para(r(sigle + '  ', 12.5, 'FFFFFF' if cible else BLEU, b=True), r(nom_, 10.5, 'FFFFFF' if cible else SOMBRE, b=cible)), para(r(role, 9.5, 'FFFFFF' if cible else GRIS))], ancre='m')
+# un repère sur l'image, un trait, une étiquette : les quatre capteurs, et la duse qui sépare les deux mesures de surface
+REPERES = [('WHP', 'wellhead pressure', 'the target · before the choke', 1, (275, 100), 1.26, ORANGE), ('Choke', '', 'it takes WHP − FLP', 1, (416, 321), 1.88, GRIS),
+           ('FLP', 'flowline pressure', 'after the choke', 1, (782, 739), 2.50, BLEU), ('Pd', 'pump discharge', 'pressure leaving the pump', 2, (487, 52), 3.08, BLEU), ('Pi', 'pump intake', 'pressure reaching the pump', 2, (470, 333), 3.66, BLEU)]
+for sigle, nom_, role, img, (px, py), yc, col in REPERES:
+    cible = sigle == 'WHP'; duse = sigle == 'Choke'; e = E1 if img == 1 else E2; x0, y0 = .60 + px * e, (Y1 if img == 1 else Y2) + py * e
+    trait(s, x0, y0, 3.55, yc + .24, col, 1.5, nom=f'Leader {sigle}'); point(s, x0, y0, .15, col, nom=f'Marker {sigle}')
+    carte(s, 3.55, yc, 2.05, .48, ORANGE if cible else T_GRIS if duse else T_BLEU, nom=f'Label {sigle}')
+    texte(s, 3.62, yc, 1.92, .48, [para(r(sigle + '  ', 11 if duse else 12.5, 'FFFFFF' if cible else GRIS if duse else BLEU, b=True), r(nom_, 10.5, 'FFFFFF' if cible else SOMBRE, b=cible)), para(r(role, 9.5, 'FFFFFF' if cible else GRIS))], ancre='m')
+texte(s, 3.55, 4.17, 2.05, .26, para(r('Stills from our 3D film (invented scenery)', 8.5, GRIS, i=True)), ancre='m')
 bloc_titre(s, 5.85, 1.22, 3.55, .88, 'The question', 'Can a model stand in for the WHP gauge, and when should we not trust it?', T_ORANGE, ORANGE, sz_t=12.5, sz=11)
 bloc_titre(s, 5.85, 2.22, 3.55, .88, 'Why a model?', 'A physical simulation takes days of computation; a trained model answers at once.', T_VERT, VERT, sz_t=12.5, sz=11)
 for (g, p_), x, w in zip([('9,469', 'daily records'), ('5 wells', 'W01 to W05'), ('1986 – 1996', '29 columns per day')], (5.85, 6.85, 7.90), (1.00, 1.05, 1.50)):

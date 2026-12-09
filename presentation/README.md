@@ -15,7 +15,7 @@ python presentation/construire_ppt.py     # écrit « ESP wellhead pressure - ML
 | `outils_pptx.py` | cartes, pastilles, textes, graphiques natifs et tableaux dans le style du modèle |
 | `construire_ppt.py` | les 22 diapositives et leurs notes d'orateur |
 | `images_qualite.py` | dessine `qualite_brut.png` (toutes les journées brutes, une bande par puits) et `qualite_etape1.png` à `4` (les journées retirées par chaque étape, en rouge sur fond transparent) ; `qualite.json` en donne le cadre |
-| `film_tete.jpg`, `film_pompe.jpg` | la tête de puits et la pompe de fond, tirées de la cinématique (vue en coupe) : le portrait du puits et de ses capteurs, diapositive 3 |
+| `film_tete.jpg`, `film_pompe.jpg` | la tête de puits sur son site (manomètre en tête, duse, ligne de production et son manomètre) et la pompe de fond en coupe, tirées de la cinématique : le portrait du puits et de ses capteurs, diapositive 3. La WHP est pointée avant la duse, la pression de ligne après |
 | `film_champ.jpg`, `film_cinq.jpg` | les cinq puits dans la cinématique : diapositive 8 (étiquetés à la couleur de leur modèle) et dernière diapositive |
 
 Le modèle de l'école (`modele.pptx`) est à déposer dans ce dossier : ni lui ni le PowerPoint produit ne sont versés au dépôt.
