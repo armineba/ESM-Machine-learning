@@ -1,10 +1,11 @@
 # Présentation du projet (PowerPoint)
 
-22 diapositives en anglais, pour 15 à 20 minutes, construites sur le modèle de l'école. Le fil directeur tient en six étapes, rappelées en haut de chaque diapositive :
+24 diapositives en anglais, pour 15 à 20 minutes, construites sur le modèle de l'école. Le fil directeur tient en six étapes, rappelées en haut de chaque diapositive :
 le problème et les données, le nettoyage, la physique et le regroupement des puits, la façon de juger, les modèles et leurs résultats, l'usage et les limites.
 
 ```bash
 python presentation/images_qualite.py     # images de la diapositive animée sur la qualité des données (qualite_*.png, qualite.json)
+python presentation/images_exploration.py # pair plot des quatre pressions, une couleur par puits (exploration_pairplot.png)
 python presentation/donnees_ppt.py        # rassemble chiffres et séries dans donnees_ppt.json, depuis data/, arbitrage/ et modelisation/resultats/
 python presentation/construire_ppt.py     # écrit « ESP wellhead pressure - ML project.pptx »
 ```
@@ -13,10 +14,11 @@ python presentation/construire_ppt.py     # écrit « ESP wellhead pressure - ML
 |---|---|
 | `donnees_ppt.py` | tous les chiffres du PowerPoint viennent de là ; aucun n'est tapé à la main dans les diapositives, sauf ceux repris tels quels des README |
 | `outils_pptx.py` | cartes, pastilles, textes, graphiques natifs et tableaux dans le style du modèle |
-| `construire_ppt.py` | les 22 diapositives et leurs notes d'orateur |
+| `construire_ppt.py` | les 24 diapositives et leurs notes d'orateur |
 | `images_qualite.py` | dessine `qualite_brut.png` (toutes les journées brutes, une bande par puits) et `qualite_etape1.png` à `4` (les journées retirées par chaque étape, en rouge sur fond transparent) ; `qualite.json` en donne le cadre |
+| `images_exploration.py` | dessine `exploration_pairplot.png` : Pd, Pi, pression de ligne et WHP croisées deux à deux sur les journées gardées, 400 journées au plus par puits, comme dans `data_preparation.ipynb` |
 | `film_tete.jpg`, `film_pompe.jpg` | la tête de puits sur son site (manomètre en tête, duse, ligne de production et son manomètre) et la pompe de fond en coupe, tirées de la cinématique : le portrait du puits et de ses capteurs, diapositive 3. La WHP est pointée avant la duse, la pression de ligne après |
-| `film_champ.jpg`, `film_cinq.jpg` | les cinq puits dans la cinématique : diapositive 8 (étiquetés à la couleur de leur modèle) et dernière diapositive |
+| `film_champ.jpg`, `film_cinq.jpg` | les cinq puits dans la cinématique : diapositive 11 (étiquetés à la couleur de leur modèle) et dernière diapositive |
 
 Le modèle de l'école (`modele.pptx`) est à déposer dans ce dossier : ni lui ni le PowerPoint produit ne sont versés au dépôt.
 Bibliothèques : `python-pptx`, `pandas`, `numpy`, `scipy`.
@@ -27,21 +29,27 @@ Chaque sujet est montré par les données qui le portent, reprises des rapports 
 |---|---|---|
 | 5. Qualité des données (animée) | toutes les journées brutes ; à chaque clic, une étape du nettoyage et ses journées retirées en rouge ; à la fin, la vue d'ensemble | `data/dataset/graphiques/serie_gardee.csv`, `journees_reperees.csv`, `cascade.csv` |
 | 6. De près | quatre mois de W05 en 1991, journées gardées et journées retirées | `journees_reperees.csv` |
-| 7. La grandeur physique | le profil de pression Pi → Pd → WHP → ligne de chaque puits, la perte de la colonne en gras | `arbitrage/arbitrage_data.json` |
-| 8. Colonne et WHP | la WHP et la colonne de W05 autour de leur médiane, puis les écarts-types des cinq puits | idem |
-| 9. Trois comportements | part de l'erreur d'une constante retirée par « suit la pompe » et « suit la ligne » | idem |
-| 10. Les regroupements | RMSE de chaque puits et du tout, pour trois façons de regrouper | `modelisation/resultats/regroupements.csv` |
-| 11. Le choix des variables | quelles entrées pour quel modèle, puis l'erreur des trois jeux candidats sur A et sur B | `arbitrage/arbitrage_data.json` (essais de variables) |
-| 12. Un test honnête | le découpage réel, période par période, de chaque puits | `data/dataset/*_train.csv`, `_val.csv`, `_test.csv` |
-| 13. Les réglages | erreur d'un arbre selon sa profondeur, puis la méthode en trois étapes (la grille de Huber est dite dans les notes) | `complexite.csv`, `essais.csv` |
-| 14. La carte des modèles | chaque modèle placé selon son erreur en régime connu (abscisse) et en régime à venir (ordonnée), sur B, W04 et W01 | `metriques.csv`, `marche_stricte.csv` |
-| 15. Le surapprentissage | l'erreur de quatre modèles quand l'épreuve se durcit, de l'apprentissage à la marche avant | `surapprentissage.csv` |
-| 16. Le modèle retenu | MAE, RMSE et R² de Huber, puits par puits | `mesures_completes.csv` |
-| 17. Les résidus | une hypothèse, un graphique : variance, autocorrélation selon le retard, droite de Henry | `marche_stricte_predictions_B.csv`, `tests.csv` |
-| 19. L'idée de fond | une échelle de temps : le modèle répond en millisecondes (mesuré par `donnees_ppt.py`), une simulation physique complète en jours (ordre de grandeur, non calculée dans le projet) | `donnees_ppt.py` |
+| 7. Le pair plot | les quatre pressions croisées deux à deux, une couleur par puits ; à droite, le panneau à lire (WHP face à Pd) en grand, avec la droite ajustée tous puits confondus | journées gardées de `data/dataset/construire_dataset.py` |
+| 8. Les corrélations | corrélation de Spearman de chaque variable avec la WHP, calculée dans chaque puits (bleu : monte avec la WHP ; orange : descend) | idem |
+| 9. La grandeur physique | le profil de pression Pi → Pd → WHP → ligne de chaque puits, la perte de la colonne en gras | `arbitrage/arbitrage_data.json` |
+| 10. Colonne et WHP | la WHP et la colonne de W05 autour de leur médiane, puis les écarts-types des cinq puits | idem |
+| 11. Trois comportements | part de l'erreur d'une constante retirée par « suit la pompe » et « suit la ligne » | idem |
+| 12. Les regroupements | RMSE de chaque puits et du tout, pour trois façons de regrouper | `modelisation/resultats/regroupements.csv` |
+| 13. Le choix des variables | quelles entrées pour quel modèle, puis l'erreur des trois jeux candidats sur A et sur B | `arbitrage/arbitrage_data.json` (essais de variables) |
+| 14. Un test honnête | le découpage réel, période par période, de chaque puits | `data/dataset/*_train.csv`, `_val.csv`, `_test.csv` |
+| 15. Les réglages | erreur d'un arbre selon sa profondeur, puis la méthode en trois étapes (la grille de Huber est dite dans les notes) | `complexite.csv`, `essais.csv` |
+| 16. La carte des modèles | chaque modèle placé selon son erreur en régime connu (abscisse) et en régime à venir (ordonnée), sur B, W04 et W01 | `metriques.csv`, `marche_stricte.csv` |
+| 17. Le surapprentissage | l'erreur de quatre modèles quand l'épreuve se durcit, de l'apprentissage à la marche avant | `surapprentissage.csv` |
+| 18. Le modèle retenu | MAE, RMSE et R² de Huber, puits par puits | `mesures_completes.csv` |
+| 19. Les résidus | une hypothèse, un graphique : variance, autocorrélation selon le retard, droite de Henry | `marche_stricte_predictions_B.csv`, `tests.csv` |
+| 21. L'idée de fond | une échelle de temps : le modèle répond en millisecondes (mesuré par `donnees_ppt.py`), une simulation physique complète en jours (ordre de grandeur, non calculée dans le projet) | `donnees_ppt.py` |
 
 La diapositive 5 s'anime au clic (effet « Fondu » de PowerPoint, écrit par `animer()` dans `outils_pptx.py`) ; hors diaporama, tout est visible : c'est la vue d'ensemble.
 Ses images sont des PNG et non des graphiques natifs : 9 469 points par image, et des calques qui doivent se superposer au pixel près.
+
+Les diapositives 7 et 8 reprennent le premier regard du carnet `data_preparation.ipynb` (pair plots, corrélations de Spearman par puits), refait sur les journées gardées par le nettoyage.
+Une corrélation n'y est qu'une piste : le regroupement et le choix des entrées sont jugés plus loin, sur des erreurs.
+Les étiquettes de données des graphiques ne passent jamais à la ligne (`word_wrap = False`) : PowerPoint coupait sinon « 1,485 » en deux sur les petits graphiques.
 
 Les images de la cinématique montrent un décor inventé, sans échelle ; elles sont créditées sur les diapositives.
 

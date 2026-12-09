@@ -61,7 +61,7 @@ notes(s, 'Our project in one sentence: can a model stand in for the wellhead-pre
 s = prs.slides.add_slide(L_SOMMAIRE); sans_corps(s); numero(s)
 texte(s, .60, 1.20, 8.80, .36, para(r('One question runs through this deck: ', 12, BLEU, b=True), r('can a model stand in for the wellhead-pressure gauge, and when should we not trust it?', 12, SOMBRE)), ancre='m')
 PLAN = [('The problem and the data', 'Five ESP wells, one target: the wellhead pressure (WHP)'), ('From raw data to a clean dataset', '9,469 daily records, physical rules, nothing hidden'),
-        ('Physics, well grouping and inputs', 'The column loss, three models for five wells, inputs chosen by the physics'), ('A fair test', 'Known regime vs future regime; no random split'),
+        ('Physics, well grouping and inputs', 'Pair plot and correlations, the column loss, three models for five wells'), ('A fair test', 'Known regime vs future regime; no random split'),
         ('Models, tuning and results', '15 models on one map, overfitting checked, MAE, RMSE, R², residuals'), ('Use, limits and key points', 'An answer in real time, and what we do not claim')]
 for k, (t, d) in enumerate(PLAN):
     x, y = (.60, 5.05)[k % 2], 1.70 + 1.08 * (k // 2)
@@ -153,10 +153,54 @@ bloc_titre(s, 6.25, 1.30, 3.15, .88, 'A physical reason, written down', 'Eleven 
 bloc_titre(s, 6.25, 2.36, 3.15, .88, 'Rules do not look at the target', 'They read the pump current and Pd, not WHP.', T_BLEU, BLEU, sz_t=12.5, sz=11)
 bloc_titre(s, 6.25, 3.42, 3.15, .88, 'Blank, do not invent', 'An impossible value is blanked, the day kept.', T_ORANGE, ORANGE, sz_t=12.5, sz=11)
 
-# ================================================================ 7. La grandeur physique : la perte de charge de la colonne
+# ================================================================ 7. Premier regard sur les relations : le pair plot des quatre pressions, et le panneau à lire (WHP face à Pd)
+EXP = D['exploration']; pe = EXP['pente']; quatre = [pe[w] for w in ('W02', 'W03', 'W04', 'W05')]; tous = EXP['tous']
+s = diapo('A first look at the relations: the pair plot', 2, ('Read it per well, not pooled:', 'mixed together, the wells hide the relation; inside a well, WHP follows Pd.'),
+          'The first thing we do on any dataset: a pair plot. Here the four pressures, on the days kept by the cleaning, at most 400 days per well so that no well hides the others, one colour per well. '
+          'On the diagonal, how each well spreads over one variable; below it, one dot per day. Two things to read. '
+          f"First, each well forms its own cloud: the name of the well alone explains {EXP['part_du_puits']['Pi_psia']} percent of the variance of Pi and {EXP['part_du_puits']['Pd_psia']} percent of Pd, but only {EXP['part_du_puits']['WHP_psig']} percent of WHP. "
+          f"Second, the framed panel, WHP against Pd, enlarged on the right. All wells pooled, the fitted line is almost flat: slope {tous['pente']:.2f}, rank correlation {tous['rho']:.2f}. "
+          f"Inside each well the dots line up: slope {min(quatre):.2f} to {max(quatre):.2f} on W02 to W05, and {pe['W01']:.2f} on W01, over the {EXP['jours_pd']['W01']} days where its Pd gauge works. "
+          'A pooled reading would say Pd is nearly useless, when it is the best lead we have. So from here on, everything is read well by well.')
+PPX, PPY, PPW, PPH = .60, 1.46, 5.50, 2.96
+texte(s, .60, 1.20, 5.50, .26, para(r('Pair plot of the four pressures, after cleaning', 11, BLEU, b=True)), ancre='m')
+image(s, os.path.join(ICI, 'exploration_pairplot.png'), PPX, PPY, PPW, PPH, 'Pair plot of the four pressures by well',
+      'Pair plot of Pd, Pi, FLP and WHP on the kept days, one colour per well: each well forms its own cloud, and in the panel of WHP against Pd each well draws its own rising line')
+# la légende des puits tient dans le coin vide du triangle
+texte(s, 3.05, 1.62, 3.00, .24, para(*[x_ for k_, w in enumerate(PUITS) for x_ in (r('● ', 10, COUL[w]), r(w + ('   ' if k_ < 4 else ''), 9.5, GRIS))]), 'r', 'm')
+texte(s, 3.55, 1.86, 2.50, .40, [para(r('one dot = one kept day', 9, GRIS, i=True)), para(r(f"up to {EXP['par_puits']} days per well", 9, GRIS, i=True))], 'r', 'm')
+cadre = forme(s, MSO_SHAPE.RECTANGLE, PPX + .085 * PPW - .04, PPY + (1 - .135 - .186) * PPH - .04, .210 * PPW + .08, .186 * PPH + .08, None, ORANGE, 'Panel to read: WHP against Pd'); cadre.line.width = Pt(1.75)
+texte(s, 6.25, 1.20, 3.15, .26, para(r('The framed panel: ', 11, ORANGE, b=True), r('WHP against Pd', 11, SOMBRE, b=True)), ancre='m')
+ser = [dict(nom=w, points=EXP['whp_pd'][w][::max(1, len(EXP['whp_pd'][w]) // 130)], couleur=COUL[w], taille=3) for w in PUITS]
+ser.append(dict(nom='All wells pooled', points=[[x_, round(tous['ordonnee'] + tous['pente'] * x_, 1)] for x_ in tous['x']], couleur=GRIS, taille=0, trait=1.75, tirets=True))
+nuage(s, 6.10, 1.44, 3.36, 2.08, ser, legende=False, x_titre='Pd, psia', y_titre='WHP, psig', x_min=1500, x_max=3000, x_pas=500, x_fmt='#,##0', y_min=0, y_max=800, y_pas=200, nom='WHP against Pd by well, with the fit on all wells pooled', sz=9)
+carte_texte(s, 6.25, 3.58, 3.15, .84, [para(r('Inside a well  ', 10.5, BLEU, b=True), r(f'slope {min(quatre):.2f} to {max(quatre):.2f} (W02 to W05)', 10.5, SOMBRE), apres=5),
+                                       para(r('- - -  All wells pooled  ', 10.5, GRIS, b=True), r(f"slope {tous['pente']:.2f}", 10.5, SOMBRE))], T_BLEU2, ancre='m')
+
+# ================================================================ 8. Les corrélations avec la cible, puits par puits : un tableau coloré et trois lectures
+CO = EXP['corr']; RS = EXP['ressemblance']; LIGNES_C = [('Pd_psia', 'Pump discharge (Pd)'), ('Pi_psia', 'Pump intake (Pi)'), ('FLP_psig', 'Flowline pressure (FLP)'), ('Freq', 'Pump frequency'), ('Rate', 'Liquid rate'), ('Choke', 'Choke opening'), ('BSW', 'Water cut')]
+sc = lambda v: f'{v:+.2f}'.replace('-', '−'); autres = [RS['W01'][w] for w in PUITS[1:]]; entre4 = [RS[u][v] for a_, u in enumerate(PUITS[1:]) for v in PUITS[1:][a_ + 1:]]
+pd_ = [CO['Pd_psia'][w] for w in PUITS]; eau4 = [CO['BSW'][w] for w in PUITS[1:]]
+s = diapo('Correlations with the target, well by well', 2, ('A lead, not a proof:', 'Pd is the common lever and W01 a case apart. Both are tested on errors, next.'),
+          'Second reflex: the correlations with the target. This is Spearman’s rank correlation, computed inside each well on the kept days, because a pooled figure would mostly measure the difference of level between wells. '
+          'Blue means the variable rises with WHP, orange that it falls when WHP rises; the darker, the stronger. '
+          f"First row: Pd goes with WHP in every well, from {min(pd_):.2f} on W04 to {max(pd_):.2f} on W02. Below, it depends on the well: the water cut is at plus {CO['BSW']['W01']:.2f} on W01 and between minus {min(abs(v) for v in eau4):.2f} and minus {max(abs(v) for v in eau4):.2f} on the four others, and the choke opening changes sign too. "
+          f"And W01 does not look like the others: its WHP follows the flowline pressure, at {CO['FLP_psig']['W01']:.2f}, and ignores the pump frequency and the liquid rate. "
+          f"If we compare the whole correlation tables of two wells, W01 resembles the others at {sc(min(autres))} to {sc(max(autres))}, when the four others resemble each other at {sc(min(entre4))} to {sc(max(entre4))}. "
+          'A correlation is a lead, not a proof, and it says nothing about what still holds in the future regime. We keep two hypotheses, Pd as the lever and W01 apart, and we test them on errors in the next slides.')
+texte(s, .60, 1.20, 5.40, .26, para(r('Spearman correlation with WHP, inside each well', 11, BLEU, b=True)), ancre='m')
+texte(s, .60, 1.44, 5.40, .22, para(r('■ ', 10, BLEU), r('rises with WHP     ', 9.5, GRIS), r('■ ', 10, ORANGE), r('falls when WHP rises     ', 9.5, GRIS), r('darker = stronger', 9.5, GRIS, i=True)), ancre='m')
+chaleur(s, .60, 1.72, [n_ for _, n_ in LIGNES_C], PUITS, [[CO[v][w] for w in PUITS] for v, _ in LIGNES_C], w_nom=2.05, w_cel=.67, h_entete=.30, h_ligne=.34, sz=10.5, nom='Spearman correlation with WHP, per well')
+LECTURES = [('Pd goes with WHP in every well', f"From {sc(min(pd_))} (W04) to {sc(max(pd_))} (W02).", T_BLEU, BLEU),
+            ('The rest depends on the well', f"Water cut: {sc(CO['BSW']['W01'])} on W01, {sc(max(eau4))} to {sc(min(eau4))} elsewhere.", T_ORANGE, ORANGE),
+            ('W01 stands apart', f"WHP follows the flowline ({sc(CO['FLP_psig']['W01'])}), not the pump: frequency {sc(CO['Freq']['W01'])}, rate {sc(CO['Rate']['W01'])}.", T_GRIS, GRIS)]
+for k, (t, d, f, c) in enumerate(LECTURES):
+    bloc_titre(s, 6.25, 1.30 + 1.06 * k, 3.15, .88, t, d, f, c, sz_t=12.5, sz=11)
+
+# ================================================================ 9. La grandeur physique : la perte de charge de la colonne
 PH = D['physique']; PUITS = ['W01', 'W02', 'W03', 'W04', 'W05']
 s = diapo('One physical quantity to compare the wells: the column loss', 2, ('Why it matters:', 'Pd is measured, so knowing the column loss is knowing WHP:  WHP = Pd − column loss.'),
-          'Before any model, one physical quantity. Follow the fluid on each small chart: the pump lifts the pressure from Pi to Pd, the tubing column takes most of it back between the pump and the wellhead, and the choke takes the rest down to the flowline. '
+          'The pair plot showed WHP following Pd inside each well; the physics says why, with one quantity. Follow the fluid on each small chart: the pump lifts the pressure from Pi to Pd, the tubing column takes most of it back between the pump and the wellhead, and the choke takes the rest down to the flowline. '
           'The bold segment is the column loss, Pd minus WHP: the weight of the fluid above the pump, plus friction. It is between about 1,300 and 2,400 psi depending on the well, far larger than WHP itself. '
           'Since Pd is measured, a model that knows the column loss gives WHP by a subtraction. On W01 the medians only cover the 41 percent of days where the Pd gauge works. '
           'For questions: Pi and Pd are in psia, WHP and FLP in psig, and a constant offset of 35 to 135 psi is added to each well’s pressures; both cancel in a difference.')
@@ -170,7 +214,7 @@ for k, w in enumerate(PUITS):                                                   
     texte(s, x, 3.42, LW, .36, para(r(f"{PH[w]['colonne']:,}", 18, SOMBRE, b=True), r(f'{NB}psi', 10.5, GRIS)), 'c', 'm'); texte(s, x, 3.76, LW, .26, para(r('column loss', 10, GRIS)), 'c', 'm')
 texte(s, .60, 4.16, 8.80, .26, para(r(f"Median pressures. On W01, over the {PH['W01']['pd_valide']}{NB}% of days where its Pd gauge works.", 9.5, GRIS, i=True)), ancre='m')
 
-# ================================================================ 8. La colonne bouge peu là où la WHP bouge beaucoup : une série, puis les écarts-types
+# ================================================================ 10. La colonne bouge peu là où la WHP bouge beaucoup : une série, puis les écarts-types
 CW = D['colonne_whp']; rap = [PH[w]['et_whp'] / PH[w]['et_colonne'] for w in ('W02', 'W03', 'W05')]
 s = diapo('The column loss moves little where WHP moves a lot', 2, ('So we predict the column loss:', f"on a probe model the future-regime error goes from {psi(47.9, 'CINQ')} to {psi(25.1, 'CINQ')}."),
           'How do we know the column loss is the right thing to predict? Look at how each quantity moves around its own median. On W05 the wellhead pressure swings by hundreds of psi while the column loss stays almost flat. '
@@ -188,7 +232,7 @@ carte_texte(s, 6.25, 3.42, 3.15, 1.00, [para(r('W02, W03, W05  ', 10.5, BLEU, b=
                                         para(r('W04  ', 10.5, VERT, b=True), r(f"both move: {PH['W04']['et_whp']:.0f} vs {PH['W04']['et_colonne']:.0f}{NB}psi", 10.5, SOMBRE), apres=4),
                                         para(r('W01  ', 10.5, ORANGE, b=True), r(f"the reverse: {PH['W01']['et_whp']:.0f} vs {PH['W01']['et_colonne']:.0f}{NB}psi", 10.5, SOMBRE))], T_BLEU2, ancre='m')
 
-# ================================================================ 9. Trois comportements, trois modèles
+# ================================================================ 11. Trois comportements, trois modèles
 n = D['n']; tt = lambda g: n[g]['train'] + n[g]['val'] + n[g]['test']; pct = lambda v: f'{v}{NB}%'.replace('-', '−')
 s = diapo('Three behaviours, three models', 2, ('Next question:', 'does each well really gain from its group? Look at the RMSE well by well.'),
           'Each well’s behaviour in one chart. Two one-line rules: WHP equals Pd minus a constant, the well follows its pump; WHP equals the flowline pressure plus a constant, the well follows its flowline. '
@@ -212,7 +256,7 @@ for k, (g, puits, c, fond, pourquoi, cible) in enumerate(GROUPES):
     texte(s, x + .46, 3.62, 2.30, .36, para(r(puits, 12, SOMBRE, b=True)), ancre='m')
     texte(s, x + .12, 3.98, 2.62, .42, para(r(pourquoi + ' → predicts ', 10.5, SOMBRE), r(cible, 10.5, SOMBRE, b=True)), ancre='m')
 
-# ================================================================ 10. Les regroupements tiennent-ils ? RMSE de chaque puits et d'ensemble
+# ================================================================ 12. Les regroupements tiennent-ils ? RMSE de chaque puits et d'ensemble
 RG = D['regroupements']['avant']; rr, un, tous = RG; RT = D['regroupements']['test']; rang = D['rang_retenu']['huber']['test']; rang = {1: '1st', 2: '2nd', 3: '3rd'}.get(rang, f'{rang}th')
 CLE = ['W02', 'W03', 'W04', 'W05', 'tous']; CAT = ['W02', 'W03', 'W04', 'W05', 'Overall, all days pooled']
 s = diapo('Does the grouping hold? RMSE per well and overall', 2, ('Honest limit:', f"the gap to one model per well, {psi(un['ecart'][0], 'Q')}, is not established: 95{NB}% interval [{sg(un['ecart'][1])}; {sg(un['ecart'][2])}]."),
@@ -228,7 +272,7 @@ bloc_titre(s, 6.35, 1.30, 3.05, .90, 'Best of the 15 groupings', f"in the future
 bloc_titre(s, 6.35, 2.36, 3.05, .90, 'W04 must stay apart', f"Merged with the others: {psi(tous['W04'], 'Q')}, vs {psi(rr['W04'], 'Q')}.", T_BLEU, BLEU, sz_t=12.5, sz=11)
 bloc_titre(s, 6.35, 3.42, 3.05, .90, 'W03 gains from its group', f"{psi(un['W03'], 'Q')} alone, {psi(rr['W03'], 'Q')} in the group.", T_BLEU, BLEU, sz_t=12.5, sz=11)
 
-# ================================================================ 11. Le choix des variables : pas les mêmes entrées, parce que pas la même physique (exemple de A et de B)
+# ================================================================ 13. Le choix des variables : pas les mêmes entrées, parce que pas la même physique (exemple de A et de B)
 VA = D['variables']; CG = (ORANGE, BLEU, VERT); ea, eb = VA['A']['jeux']['E']['ecart_rigide_avant'], VA['B']['jeux']['E']['ecart_rigide_avant']
 s = diapo('Variable selection: different physics, different inputs', 2, ('Same candidates, opposite verdicts:', 'pump frequency and liquid rate help W01, and hurt B. The physics differs, so do the inputs.'),
           'How did we choose the inputs? The same three candidate sets were tried on every grouping: the essential ones, pressures, water cut and choke; the same plus pump frequency and liquid rate; and the same plus wellhead temperature and drive current. '
@@ -259,7 +303,7 @@ for k, (g, c, fond, cible, phys, garde, haut) in enumerate(PAN):                
            nom=f'Variable sets tried on model {g}', sz=9)
 texte(s, 3.95, 4.16, 5.45, .26, para(r('Future-regime error of a linear probe model, psi (%). Coloured: the set we kept. * pressures, water cut, choke.', 9, GRIS, i=True)), ancre='m')
 
-# ================================================================ 12. Un test honnête : le découpage réel, puis la marche avant
+# ================================================================ 14. Un test honnête : le découpage réel, puis la marche avant
 DC = D['decoupage']; P_ = D['predites']; hk = D['hasard_knn']; JEU = dict(train=BLEU, val=VERT, test=ORANGE)
 s = diapo('A fair test: two questions, two scores', 3, ('The score we announce:', 'strict walk-forward. Baseline to beat: a constant per well and installation, i.e. no model.'),
           'Two different questions. Known regime: this is the real split, well by well. Each 200-day window gives 70 percent of its days to training, 15 to validation and 15 to test, so every period of the history is trained on and tested on. '
@@ -283,7 +327,7 @@ for k in range(3):
     y = 3.66 + .21 * k; w = 1.60 + 1.10 * k; bloc(s, .60, y, w, .15, BLEU, rayon=.3); bloc(s, .60 + w + .04, y, 1.00, .15, ORANGE, rayon=.3)
 texte(s, 5.90, 3.62, 3.50, .62, para(r('Strict walk-forward: ', 10.5, SOMBRE, b=True), r('at every round, refit and retune on the past only.', 10.5, SOMBRE)), ancre='m')
 
-# ================================================================ 13. Quinze candidats, réglés de la même façon : ce que fait un réglage, comment on le choisit
+# ================================================================ 15. Quinze candidats, réglés de la même façon : ce que fait un réglage, comment on le choisit
 CX = D['complexite']; G = {(float(x['reglages'].split(',')[0].split(':')[1]), float(x['reglages'].split(':')[2])): x['mae'] for x in D['grille']}
 s = diapo('Fifteen candidates, tuned the same way', 4, ('Fair comparison:', 'same days, same protocol and same tuning effort for every model.'),
           'Fifteen models in four families. Six linear ones: linear regression, ridge, elastic net, Huber, a polynomial and splines. Three with neighbours and kernels: k-nearest neighbours, SVR and a Gaussian process. '
@@ -306,7 +350,7 @@ PAS = [f"A short grid per model: {D['essais']} trials per grouping", 'Each trial
 for k, t in enumerate(PAS):
     pastille(s, 6.35, 2.50 + .60 * k, .32, k + 1, sz=11); texte(s, 6.77, 2.42 + .60 * k, 2.63, .48, para(r(t, 11, SOMBRE)), ancre='m')
 
-# ================================================================ 14. Régime connu contre régime à venir : la carte qui situe chaque modèle
+# ================================================================ 16. Régime connu contre régime à venir : la carte qui situe chaque modèle
 h = {g: M[g]['huber']['mae_strict'] for g in 'ABC'}; c0 = {g: M[g]['constante']['mae_strict'] for g in 'ABC'}
 FAMILLES = [('linéaire', 'Linear', BLEU), ('arbres', 'Trees', VERT), ('voisinage', 'Neighbours & kernels', BLEU_CLAIR), ('réseau', 'Neural network', SOMBRE)]
 COURT_M = dict(huber='Huber', ridge='Ridge', lineaire='Linear regression', elastic='Elastic Net', poly2='Polynomial', splines='Splines', knn='k-NN', svr='SVR', gp='Gaussian process', arbre='Decision tree', foret='Random forest',
@@ -349,7 +393,7 @@ for k, (g, nomg, bx, by, pas_, lib) in enumerate([('C', 'W04', (6, 16), (22, 38)
     y = 1.42 + 1.50 * k; texte(s, 6.35, y, 3.05, .24, para(r(f'{nomg}  ', 11, SOMBRE, b=True), r(lib, 10, GRIS)), ancre='m')
     carte_modeles(s, g, 6.20, y + .20, 3.25, 1.28, bx, by, pas=pas_, sz=8, nom=f'Map of the models on {nomg}')
 
-# ================================================================ 15. Pourquoi les modèles souples décrochent : plus l'épreuve est stricte, plus ils perdent
+# ================================================================ 17. Pourquoi les modèles souples décrochent : plus l'épreuve est stricte, plus ils perdent
 SU = D['surapprentissage']['modeles']; melange = min(v[5] for v in SU.values())
 s = diapo('Why flexible models slip: they remember neighbouring days', 4, ('That is why', 'we announce the strict walk-forward, and why a simple model is the safe choice.'),
           'Is that overfitting to noise? We checked. From left to right the test days look less and less like the training days. On the training days a flexible model is almost perfect. On a random split or on our rolling blocks it is still at 3 to 4 psi. '
@@ -365,7 +409,7 @@ texte(s, .60, 4.16, 5.60, .26, para(r('From left to right, the test days look le
 bloc_titre(s, 6.35, 1.66, 3.05, 1.02, 'Not noise', f"With a shuffled target every model falls to {psi(melange, 'B')} or worse.", T_VERT, VERT, sz_t=12.5, sz=11)
 bloc_titre(s, 6.35, 2.86, 3.05, 1.24, 'Memory of neighbouring days', f"60-day embargo: Extra-Trees goes from {psi(SU['Extra-Trees'][2], 'B')} to {psi(SU['Extra-Trees'][3], 'B')}. Huber stays at {psi(SU['Huber (robust)'][3], 'B')}.", T_ORANGE, ORANGE, sz_t=12.5, sz=11)
 
-# ================================================================ 16. Le modèle retenu, puits par puits : MAE, RMSE et R²
+# ================================================================ 18. Le modèle retenu, puits par puits : MAE, RMSE et R²
 H = D['huber']; HP = {x['nom']: x for x in H}; ordre = ['W01', 'W02', 'W03', 'W05', 'W04']; a_, c_ = M['A'], M['C']
 s = diapo('The retained model: Huber, well by well', 4, ('Why Huber:', 'linear (weights you can read), robust (one bad reading weighs little), first in MAE when the regime changes.'),
           'The retained model, well by well, in the future regime. Two bars per well: MAE, the typical error, and RMSE, which punishes the large ones; R squared is written next to each well. W02 and W05 are well predicted, W03 and W04 are the hard wells, '
@@ -382,7 +426,7 @@ bloc_titre(s, 6.35, 1.30, 3.05, .90, 'MAE: first on all three', f"B: {psi(h['B']
 bloc_titre(s, 6.35, 2.36, 3.05, .90, 'RMSE: first on B only', 'Second on W01, fifth on W04; no gap established.', T_ORANGE, ORANGE, sz_t=12.5, sz=11)
 bloc_titre(s, 6.35, 3.42, 3.05, .90, 'Adjusted R² = R²', 'to the third decimal.', T_BLEU, BLEU, sz_t=12.5, sz=11)
 
-# ================================================================ 17. Les résidus : trois hypothèses, un graphique chacune
+# ================================================================ 19. Les résidus : trois hypothèses, un graphique chacune
 R_ = D['residus']['B']; TR = D['tests_rejetes']
 s = diapo('Checking the residuals: three assumptions, three rejections', 4, ('So, no Gaussian intervals:', 'ours come from observed quantiles and from whole 200-day windows drawn at random.'),
           'The residuals of Huber on B, in the future regime. Three classical assumptions, one chart each, and all three are rejected. Left: the variance is not constant, the spread of the residuals changes with the level of the pressure. '
@@ -403,7 +447,7 @@ texte(s, 3.95, 3.95, 2.50, .20, para(r('Days apart', 9, GRIS)), 'c', 'm')
 nuage(s, 6.47, 2.08, 2.98, 2.10, [dict(nom='Residuals', points=D['qq'], couleur=BLEU, taille=3), dict(nom='Gaussian', points=[[-4, -4], [4, 4]], couleur=ORANGE, taille=0, trait=1.5)],
       legende=False, x_titre='Gaussian quantiles', y_titre='Standardised residuals', x_min=-4, x_max=4, x_pas=2, y_min=-8, y_max=8, y_pas=2, nom='QQ plot of the residuals', sz=9)
 
-# ================================================================ 18. Un scénario : le jour où la jauge tombe en panne
+# ================================================================ 20. Un scénario : le jour où la jauge tombe en panne
 PA = D['panne']; i7, i28, i100 = (PA['B']['jours'].index(j) for j in (7, 28, 100)); det = [d for d in D['detection'] if d['temoin'] == 'Huber' and '5 psi' in d['panne']][0]
 s = diapo('Scenario: the day the gauge fails', 5, ('Honest answer:', 'on B and W01 a simple physical rule does as well. The model earns its place on W04, and when no recent reading exists.'),
           'Every day of the walk-forward is in turn the day the WHP gauge fails; we then look at the error after 1 to 150 days for four possible displays. Keeping the last measured WHP gets bad quickly. '
@@ -420,7 +464,7 @@ bloc_titre(s, 6.60, 1.30, 2.80, .96, 'Most of the gain is physics', f"B, after 4
 bloc_titre(s, 6.60, 2.38, 2.80, .96, 'The model adds on W04', f"After 100 days: {psi(PA['C']['recale'][i100], 'C')}, vs {psi(PA['C']['physique'][i100], 'C')} for the rule.", T_VERT, VERT, sz_t=12, sz=10.5)
 bloc_titre(s, 6.60, 3.46, 2.80, .96, 'A drifting gauge', 'A drift of 5 psi a day is seen in 6 days.', T_GRIS, GRIS, sz_t=12, sz=10.5)
 
-# ================================================================ 19. L'idée de fond : pas faire mieux que la physique, répondre en temps réel
+# ================================================================ 21. L'idée de fond : pas faire mieux que la physique, répondre en temps réel
 TP = D['temps']; t_jour = max(TP[g]['jour_ms'] for g in 'ABC'); t_fit = max(TP[g]['ajustement_ms'] for g in 'ABC'); duree = lambda ms: f'{ms:.0f}{NB}ms' if ms < 1000 else f'{ms / 1000:.1f}{NB}s'
 s = diapo('The point: not to beat physics, but to answer in real time', 5, ('In one sentence:', 'physics to understand the well and to design the model; the model to answer in real time.'),
           'This is the idea behind the whole project, beyond the scenario of the failed gauge. We are not trying to be better than physics. A full physical simulation of a well, with finite elements, is the reference, '
@@ -442,7 +486,7 @@ bloc_titre(s, .60, 3.42, 2.83, .90, 'Physics stays the reference', 'It designed 
 bloc_titre(s, 3.585, 3.42, 2.83, .90, 'The model answers in real time', 'A pressure at every new reading, to help steer the well.', T_VERT, VERT, sz_t=12, sz=10.5)
 bloc_titre(s, 6.57, 3.42, 2.83, .90, 'What we did not do', 'No simulation was run, no control loop was tested.', T_ORANGE, ORANGE, sz_t=12, sz=10.5)
 
-# ================================================================ 20. Pièges
+# ================================================================ 22. Pièges
 s = diapo('Pitfalls, and how we de-risked them', 5, ('Garbage in = garbage out:', 'our biggest gains came from cleaning and physics, not from the algorithm.'),
           'The six pitfalls of the course, and what we did about each. Overfitting: a flexible model shines on days that look like its training days; we give two scores and announce the strict walk-forward. '
           'Data leakage: the target or the future slips into training; the target is never an input, levels and tuning come from the past only, and the test is opened once. '
@@ -456,7 +500,7 @@ for k, (t, col, fait) in enumerate(PIEGES):
     x, y = .60 + 2.985 * (k % 3), 1.34 + 1.50 * (k // 3); carte(s, x, y, 2.83, 1.28, T_BLEU2, nom=f'Pitfall {k + 1}'); pastille(s, x + .14, y + .14, .36, k + 1, col)
     texte(s, x + .60, y + .12, 2.15, .40, para(r(t, 12.5, SOMBRE, b=True)), ancre='m'); texte(s, x + .14, y + .62, 2.58, .56, para(r(fait, 11, SOMBRE)), ancre='m')
 
-# ================================================================ 21. Limites et suites
+# ================================================================ 23. Limites et suites
 hb = [x for x in H if x['nom'].startswith('B overall')]; w3 = [x for x in H if x['nom'] == 'W03'][0]
 s = diapo('Limits and next steps', 5, ('Kept simple on purpose:', 'no stacking, no blending. One readable model per grouping.'),
           'What we do not claim. On W01 the model is barely better than a constant, so without a recent reading W01 is not reliably predicted. The headline 10 psi on B gives each well the same weight; pooled over days it is 14. '
@@ -475,7 +519,7 @@ carte(s, 5.80, 1.22, 3.60, 3.20, T_VERT, rayon=.04); texte(s, 5.96, 1.34, 3.28, 
 for k, t in enumerate(L2):
     pastille(s, 5.98, 1.98 + .78 * k, .32, k + 1, VERT, 11); texte(s, 6.42, 1.88 + .78 * k, 2.86, .52, para(r(t, 11.5, SOMBRE)), ancre='m')
 
-# ================================================================ 22. Points clés
+# ================================================================ 24. Points clés
 s = prs.slides.add_slide(L_CLES); sans_corps(s); numero(s)
 CLES = [('Data first: ', 'every removed day has a physical rule'), ('Physics before algorithms: ', 'predict a pressure loss, not the pressure'),
         ('Judge on the future regime: ', 'strict walk-forward, never a random split'), ('Simple wins when the well changes: ', f"Huber, {psi(h['B'], 'B')} on B"),

@@ -175,7 +175,7 @@ def barres(s, x, y, w, h, categories, series, couleurs, horizontal=True, ecart=4
         se.format.line.fill.background(); se.invert_if_negative = False
         if etiquettes and k in etiquettes:
             for i, t in enumerate(etiquettes[k]):
-                dl = se.points[i].data_label; dl.position = XL_LABEL_POSITION.OUTSIDE_END; tf = dl.text_frame; tf.text = t
+                dl = se.points[i].data_label; dl.position = XL_LABEL_POSITION.OUTSIDE_END; tf = dl.text_frame; tf.text = t; tf.word_wrap = False
                 f = tf.paragraphs[0].runs[0].font; f.size = Pt(sz); f.color.rgb = rgb(SOMBRE); f.name = POLICE
     axe(ch.category_axis, sz=sz); ch.category_axis.format.line.color.rgb = rgb(FLECHE)
     ca = ch.category_axis._element; sk = etree.Element(qn('c:tickLblSkip')); sk.set('val', '1'); apres = ca.find(qn('c:noMultiLvlLbl'))      # une étiquette par barre, sans en sauter
@@ -205,7 +205,7 @@ def lignes(s, x, y, w, h, categories, series, legende=True, x_titre=None, y_titr
         if etiquettes and k in etiquettes:
             for i, t in enumerate(etiquettes[k]):
                 if t is None: continue
-                dl = se.points[i].data_label; dl.position = XL_LABEL_POSITION.BELOW if i in dessous else XL_LABEL_POSITION.ABOVE; tf = dl.text_frame; tf.text = t
+                dl = se.points[i].data_label; dl.position = XL_LABEL_POSITION.BELOW if i in dessous else XL_LABEL_POSITION.ABOVE; tf = dl.text_frame; tf.text = t; tf.word_wrap = False
                 f = tf.paragraphs[0].runs[0].font; f.size = Pt(sz); f.color.rgb = rgb(SOMBRE); f.name = POLICE
     ax = axe(ch.category_axis, x_titre, sz=sz); ay = axe(ch.value_axis, y_titre, grille, y_min, y_max, y_pas, y_fmt, visible=axe_y, sz=sz); ay.format.line.fill.background()
     if noms_en_bas: ax.tick_label_position = XL_TICK_LABEL_POSITION.LOW; ax.major_tick_mark = XL_TICK_MARK.NONE
@@ -242,7 +242,7 @@ def nuage(s, x, y, w, h, series, legende=True, x_titre=None, y_titre=None, x_min
             se.marker.style = XL_MARKER_STYLE.NONE
         for i, t in enumerate(o.get('etiquettes') or []):                       # un nom à côté de son point
             if not t: continue
-            dl = se.points[i].data_label; dl.position = COTE[(o.get('positions') or ['r'] * (i + 1))[i]]; tf = dl.text_frame; tf.text = t
+            dl = se.points[i].data_label; dl.position = COTE[(o.get('positions') or ['r'] * (i + 1))[i]]; tf = dl.text_frame; tf.text = t; tf.word_wrap = False
             f = tf.paragraphs[0].runs[0].font; f.size = Pt(o.get('sz_etiq', sz)); f.color.rgb = rgb(o.get('c_etiq', SOMBRE)); f.name = POLICE; f.bold = bool(o.get('gras')); f.italic = bool(o.get('italique'))
     ax = axe(ch.category_axis, x_titre, True, x_min, x_max, x_pas, x_fmt, sz=sz); ay = axe(ch.value_axis, y_titre, True, y_min, y_max, y_pas, y_fmt, sz=sz)
     ax.tick_label_position = XL_TICK_LABEL_POSITION.LOW; ay.tick_label_position = XL_TICK_LABEL_POSITION.LOW
@@ -266,6 +266,30 @@ def tableau(s, x, y, largeurs, lignes, h_ligne=.30, entete=BLEU, sz=10.5, fonds=
             c.margin_left = c.margin_right = Emu(54864); c.margin_top = c.margin_bottom = Emu(18288); c.vertical_anchor = MSO_ANCHOR.MIDDLE
             v = lignes[i][j]; tf = c.text_frame; tf.word_wrap = True; p = tf.paragraphs[0]; p.alignment = ALIGN[(align or ['l'] + ['r'] * (nc - 1))[j]]
             x_ = p.add_run(); x_.text = str(v); f = x_.font; f.name = POLICE; f.size = Pt(sz); f.bold = i == 0 or (gras is not None and (i, j) in gras); f.color.rgb = rgb('FFFFFF' if i == 0 else SOMBRE)
+    return tb
+
+
+def chaleur(s, x, y, noms, colonnes, valeurs, w_nom=2.0, w_cel=.64, h_entete=.30, h_ligne=.34, sz=10.5, pos=BLEU, neg=ORANGE, nom=None):
+    """Tableau coloré de corrélations. valeurs[i][j] entre −1 et +1 (None = case vide) ; bleu = positif, orange = négatif,
+    d'autant plus soutenu que la valeur est forte ; près de zéro, la case reste presque blanche."""
+    nl, nc = len(noms) + 1, len(colonnes) + 1
+    gf = s.shapes.add_table(nl, nc, Inches(x), Inches(y), Inches(w_nom + w_cel * len(colonnes)), Inches(h_entete + h_ligne * len(noms))); tb = gf.table
+    if nom: gf.name = nom
+    tb.first_row = True; tb.horz_banding = False; tb.columns[0].width = Inches(w_nom)
+    for j in range(1, nc): tb.columns[j].width = Inches(w_cel)
+    melange = lambda c, t: ''.join(f'{round(255 + (int(c[k:k + 2], 16) - 255) * t):02X}' for k in (0, 2, 4))
+    canal = lambda u: u / 12.92 if u <= .04045 else ((u + .055) / 1.055) ** 2.4
+    lum = lambda c: sum(k_ * canal(int(c[k:k + 2], 16) / 255) for k_, k in zip((.2126, .7152, .0722), (0, 2, 4)))
+    contraste = lambda a, b: (max(lum(a), lum(b)) + .05) / (min(lum(a), lum(b)) + .05)
+    for i in range(nl):
+        tb.rows[i].height = Inches(h_entete if i == 0 else h_ligne)
+        for j in range(nc):
+            c = tb.cell(i, j); c.fill.solid(); c.margin_left = c.margin_right = Emu(54864); c.margin_top = c.margin_bottom = Emu(18288); c.vertical_anchor = MSO_ANCHOR.MIDDLE
+            v = None if i == 0 or j == 0 else valeurs[i - 1][j - 1]; fort = v is not None and abs(v) >= .6
+            fond = 'FFFFFF' if v is None else melange(pos if v >= 0 else neg, .08 + .82 * min(1, abs(v))); c.fill.fore_color.rgb = rgb(fond)
+            t = colonnes[j - 1] if (i == 0 and j) else noms[i - 1] if (j == 0 and i) else '' if v is None else f'{v:+.2f}'.replace('-', '−')
+            tf = c.text_frame; tf.word_wrap = j == 0; p_ = tf.paragraphs[0]; p_.alignment = ALIGN['l' if j == 0 else 'c']
+            x_ = p_.add_run(); x_.text = t; f = x_.font; f.name = POLICE; f.size = Pt(sz); f.bold = i == 0 or fort; f.color.rgb = rgb(SOMBRE if i == 0 or j == 0 or contraste(fond, SOMBRE) >= contraste(fond, 'FFFFFF') else 'FFFFFF')
     return tb
 
 

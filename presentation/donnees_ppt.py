@@ -146,4 +146,19 @@ for g, cle in (('A', 'W01'), ('B', 'W02+W03+W05'), ('C', 'W04')):
 # ---------------------------------------------------------------- résidus de Huber sur B, marche avant stricte : autocorrélation selon le retard (moyenne des puits, comme rho1)
 Sb = pd.read_csv(S + 'marche_stricte_predictions_B.csv', parse_dates=['Date']).sort_values(['Well', 'Date'])
 D['acf'] = [[r_, round(float(np.mean([pd.Series((x.huber - x.WHP_psig).to_numpy()).autocorr(r_) for _, x in Sb.groupby('Well') if len(x) > 30])), 2)] for r_ in range(1, 15)]
+# ---------------------------------------------------------------- premier regard sur les relations (journées gardées) : la WHP face à Pd, les corrélations avec la cible, ce qu'explique le nom du puits
+from images_exploration import gardees, echantillon
+kg_ = gardees(); V8 = ['WHP_psig', 'FLP_psig', 'Choke', 'Freq', 'Pi_psia', 'Pd_psia', 'Rate', 'BSW']; PU = sorted(kg_.Well.unique()); ech_ = echantillon(kg_)
+def part_du_puits(v):
+    x = kg_[v].dropna(); p_ = kg_.Well[x.index]; return float(100 * ((x.groupby(p_).transform('mean') - x.mean()) ** 2).sum() / ((x - x.mean()) ** 2).sum())
+pp = kg_[['Well', 'Pd_psia', 'WHP_psig']].dropna(); a_, b_ = np.polyfit(pp.Pd_psia, pp.WHP_psig, 1); haut_ = np.triu_indices(len(V8), 1)
+tab = {w: g[V8].corr(method='spearman') for w, g in kg_.groupby('Well')}; tri = {w: t.to_numpy()[haut_] for w, t in tab.items()}
+def ressemblance(u, v):
+    ok = ~(np.isnan(u) | np.isnan(v)); return float(np.corrcoef(u[ok], v[ok])[0, 1])
+D['exploration'] = dict(jours=int(len(kg_)), par_puits=400,
+    whp_pd={w: [[ar(x), ar(y)] for x, y in ech_.loc[ech_.Well == w, ['Pd_psia', 'WHP_psig']].dropna().to_numpy()] for w in PU},
+    pente={w: round(float(np.polyfit(g.Pd_psia, g.WHP_psig, 1)[0]), 2) for w, g in pp.groupby('Well')}, jours_pd={w: int(len(g)) for w, g in pp.groupby('Well')},
+    tous=dict(pente=round(float(a_), 2), ordonnee=round(float(b_), 1), rho=round(float(pp[['Pd_psia', 'WHP_psig']].corr(method='spearman').iloc[0, 1]), 2), x=[ar(pp.Pd_psia.quantile(.005)), ar(pp.Pd_psia.quantile(.995))]),
+    corr={v: {w: round(float(tab[w].loc[v, 'WHP_psig']), 2) for w in PU} for v in V8[1:]}, part_du_puits={v: round(part_du_puits(v)) for v in V8},
+    ressemblance={u: {v: round(ressemblance(tri[u], tri[v]), 2) for v in PU} for u in PU})
 json.dump(D, open(os.path.join(ICI, 'donnees_ppt.json'), 'w'), ensure_ascii=False, indent=1, default=str)
