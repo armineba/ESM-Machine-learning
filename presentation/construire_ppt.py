@@ -154,17 +154,19 @@ bloc_titre(s, 6.25, 2.36, 3.15, .88, 'Rules do not look at the target', 'They re
 bloc_titre(s, 6.25, 3.42, 3.15, .88, 'Blank, do not invent', 'An impossible value is blanked, the day kept.', T_ORANGE, ORANGE, sz_t=12.5, sz=11)
 
 # ================================================================ 7. Le pair plot, avant et après nettoyage : seuls les deux panneaux qu'on commente, en grand (WHP face à Pd en brut puis en net, WHP face à FLP en net)
-EXP = D['exploration']; pe = EXP['pente']; quatre = [pe[w] for w in ('W02', 'W03', 'W04', 'W05')]; tous = EXP['tous']; JG = EXP['jauge']; GEO = json.load(open(os.path.join(ICI, 'exploration.json')))
+EXP = D['exploration']; pe = EXP['pente']; trois = [pe[w] for w in ('W02', 'W03', 'W05')]; tous = EXP['tous']; JG = EXP['jauge']; GEO = json.load(open(os.path.join(ICI, 'exploration.json')))
 sc = lambda v: f'{v:+.2f}'.replace('-', '−'); rho_net = EXP['corr']['Pd_psia']['W01']
 an_jauge = {1: 'one', 2: 'two', 3: 'three'}[round((datetime.date.fromisoformat(JG['fin']) - datetime.date.fromisoformat(JG['debut'])).days / 365.25)]
-s = diapo('The pair plot, before and after cleaning', 2, ('Clean first, then read per well:', 'raw, a dead gauge rules the picture; clean, each well draws its own line: WHP = Pd − a gap.'),
+s = diapo('The pair plot, before and after cleaning', 2, ('Clean first, then read per well:', 'raw, a dead gauge rules the picture; clean, each well follows its own line.'),
           'The first thing we do on any dataset is a pair plot: the four pressures crossed two by two, one colour per well, one dot per day. At the size of a slide its panels are too small to read, so here are the two that carry the message, enlarged. '
           f"Left and middle, the same panel, WHP against Pd, before and after cleaning, on the same axes. On the left, the raw file, {EXP['jours_bruts']:,} days; in red, what the cleaning removes or blanks. "
           f"Look at the red wall: from October 1991 to the end of its history, {an_jauge} years, the discharge gauge of W01 reads the intake pressure, as if the pump added nothing. "
           f"Left in, it makes WHP and Pd look opposed on W01: a rank correlation of {sc(EXP['rho_w01_brut'])}. Once those {JG['jours']} readings are blanked, it is {sc(rho_net)}, over the {EXP['jours_pd']['W01']} days where the gauge works. "
           'The red dust around the clouds is the disturbed days: stops, partial runs, and the other installation of W03. '
-          f"In the middle, after cleaning, {EXP['jours']:,} days: each well draws its own rising line, slope {min(quatre):.2f} to {max(quatre):.2f} on W02 to W05. The dashed line is the fit on all wells pooled: slope {tous['pente']:.2f}. "
-          'So WHP is Pd minus a gap that moves little: the next slides are about that gap. W04, in green, bends: it will need its own model. '
+          f"In the middle, the same panel after cleaning, {EXP['jours']:,} days. Three wells, W02, W03 and W05, each draw a line; the thin dark lines are their own fits, one per well: slope {min(trois):.2f} to {max(trois):.2f}. "
+          'In plain words: a hundred psi more at the pump discharge gives eighty to a hundred more at the wellhead. The three lines are parallel but shifted: WHP is Pd minus a gap, and each well has its own gap. The next slides are about that gap. '
+          f"W04, in green, bends, and W01, in orange, barely moves over the {EXP['jours_pd']['W01']} days where its gauge works: both will need their own model. "
+          f"This is also why we never read the wells pooled: a single line fitted through all five would be almost flat, slope {tous['pente']:.2f}, and would say that Pd tells nothing. "
           'On the right, WHP against the flowline pressure, after cleaning: no day falls under the dashed line, WHP is never below FLP, and W01, in orange, sits on that floor: its story is the choke, not the pump. '
           f"One more reading from the full pair plot: each well has its own level. The name of the well alone explains {EXP['part_du_puits']['Pi_psia']} percent of the variance of Pi and {EXP['part_du_puits']['Pd_psia']} percent of Pd. "
           'A pooled reading would learn which well it is, not the physics: from here on, we read well by well.')
@@ -175,8 +177,8 @@ texte(s, PXS[1], 1.20, PW, .26, para(r('After cleaning: ', 11, BLEU, b=True), r(
 texte(s, PXS[2], 1.20, PW, .26, para(*[x_ for k_, w in enumerate(PUITS) for x_ in (r('● ', 10, COUL[w]), r(w + ('   ' if k_ < 4 else ''), 9.5, GRIS))]), 'r', 'm')
 PANNEAUX = [('exploration_pd_brut.png', 'WHP against Pd, raw data', 'WHP against Pd on the raw data, one colour per well; in red, the days removed and the Pd readings blanked by the cleaning: a red vertical wall near 2,100 psia and red dots scattered around every cloud',
              'The red wall: a dead gauge', [f"W01’s Pd gauge reads Pi for {an_jauge} years.", f"Its WHP–Pd correlation is {sc(EXP['rho_w01_brut'])} with those readings, {sc(rho_net)} once they are blanked."], T_ROUGE, ROUGE),
-            ('exploration_pd_net.png', 'WHP against Pd, after cleaning', 'The same panel after cleaning, same axes: each well draws its own rising line; the dashed line, fitted on all wells pooled, is almost flat',
-             'One rising line per well', [f"W02 to W05: slope {min(quatre):.2f} to {max(quatre):.2f}.", f"- - -  all wells pooled: {tous['pente']:.2f}."], T_BLEU, BLEU),
+            ('exploration_pd_net.png', 'WHP against Pd, after cleaning', 'The same panel after cleaning, same axes: W02, W03 and W05 each lie along their own rising line, drawn as a thin dark line; the three lines are parallel but shifted; W04 bends and W01 stays in a small cloud',
+             'Each well follows its own line', [f"W02, W03, W05: slope {min(trois):.2f} to {max(trois):.2f}.", 'Parallel, shifted: WHP = Pd − a gap.'], T_BLEU, BLEU),
             ('exploration_flp_net.png', 'WHP against FLP, after cleaning', 'WHP against the flowline pressure after cleaning: no day falls under the dashed line WHP = FLP, and the days of W01 lie along it',
              'A floor: WHP never under FLP', ['W01 sits on it: its story is the choke, not the pump.'], T_BLEU, BLEU)]
 for x, (fichier, nom_, alt_, titre_, lignes_, fond_, coul_) in zip(PXS, PANNEAUX):
