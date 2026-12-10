@@ -51,6 +51,10 @@ D['predites'] = {g: int(ms[ms.groupe == g].journees.iloc[0]) for g in 'ABC'}
 es = pd.read_csv(S + 'essais.csv'); D['essais'] = int((es.groupe == 'B').sum())
 D['grille'] = [dict(reglages=r.reglages, mae=round(float(r.mae_val), 2), retenu=r.retenu == 'oui') for r in es[(es.groupe == 'B') & (es.modele == 'huber')].itertuples()]
 D['retenus'] = {g: es[(es.groupe == g) & (es.modele == 'huber') & (es.retenu == 'oui')].reglages.iloc[0] for g in 'ABC'}
+# la grille de Huber dans chaque regroupement : pour chaque couple (seuil epsilon, pénalité alpha), l'erreur de validation ; le couple retenu est le plus bas
+def lire_reglages(t): return {k.strip(): float(v) for k, v in (x.split(':') for x in t.split(','))}
+D['grilles'] = {g: [dict(lire_reglages(r.reglages), mae=round(float(r.mae_val), 3), retenu=r.retenu == 'oui') for r in es[(es.groupe == g) & (es.modele == 'huber')].itertuples()] for g in 'ABC'}
+D['essais_par_modele'] = {m: int(n) for m, n in es[es.groupe == 'B'].groupby('modele', sort=False).size().items()}
 # ---------------------------------------------------------------- surapprentissage (B)
 su = pd.read_csv(S + 'surapprentissage.csv'); su = su[su.groupe == 'B']
 ep = [('Train', 'apprentissage', 0), ('Random split', 'hasard', 0), ('Test (rolling blocks)', 'test', 0), ('60-day embargo', 'embargo', 60), ('Walk-forward', 'marche avant', 0), ('Shuffled target', 'permutation', 0)]

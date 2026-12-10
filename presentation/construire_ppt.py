@@ -368,7 +368,7 @@ s = diapo('Fifteen candidates, tuned the same way', 4, ('Fair comparison:', 'sam
 for k, (t, combien) in enumerate([('Linear', 6), ('Neighbours & kernels', 3), ('Trees', 5), ('Neural network', 1)]):
     sh = carte(s, .60 + 2.23 * k, 1.22, 2.11, .42, T_BLEU2, rayon=.3, nom=f'Family {t}'); remplir(sh.text_frame, para(r(t, 11.5, BLEU, b=True), r(f'    {combien}', 11.5, SOMBRE, b=True)), 'c', 'm', marge=0)
 texte(s, .60, 1.66, 8.80, .22, para(r('15 models in four families, plus 2 baselines with no model', 9.5, GRIS, i=True)), 'c', 'm')
-texte(s, .60, 2.02, 5.45, .26, para(r('What a setting does: ', 11, BLEU, b=True), r('a decision tree on B, MAE (psi) against its depth', 10, GRIS)), ancre='m')
+texte(s, .60, 2.02, 5.45, .26, para(r('What a hyperparameter does: ', 11, BLEU, b=True), r('a decision tree on B, MAE (psi) against its depth', 10, GRIS)), ancre='m')
 texte(s, .60, 2.26, 5.45, .22, para(r('▬ ', 10, BLEU), r('training   ', 9.5, GRIS), r('▬ ', 10, VERT), r('validation   ', 9.5, GRIS), r('▬ ', 10, ORANGE), r('test   ', 9.5, GRIS), r('▬ ▬ ', 10, SOMBRE), r('future regime', 9.5, GRIS)), ancre='m')
 lignes(s, .45, 2.48, 5.60, 1.70, [str(v) for v in CX['valeurs']], [dict(nom='Training', valeurs=CX['train'], couleur=BLEU, trait=2, taille=4), dict(nom='Validation', valeurs=CX['val'], couleur=VERT, trait=2, taille=4),
        dict(nom='Test', valeurs=CX['test'], couleur=ORANGE, trait=2, taille=4), dict(nom='Future regime', valeurs=CX['avant'], couleur=SOMBRE, trait=2, taille=4, tirets=True)], legende=False, y_min=0, y_max=25, y_pas=5, nom='Decision tree on B: error against depth', sz=9)
@@ -378,48 +378,72 @@ PAS = [f"A short grid per model: {D['essais']} trials per grouping", 'Each trial
 for k, t in enumerate(PAS):
     pastille(s, 6.35, 2.50 + .60 * k, .32, k + 1, sz=11); texte(s, 6.77, 2.42 + .60 * k, 2.63, .48, para(r(t, 11, SOMBRE)), ancre='m')
 
-# ================================================================ 16. Régime connu contre régime à venir : la carte qui situe chaque modèle
+# ================================================================ 16. Régime connu contre régime à venir : une seule carte pour les trois regroupements, au clic (A, puis B, puis C), puis la grille des hyperparamètres de Huber
 h = {g: M[g]['huber']['mae_strict'] for g in 'ABC'}; c0 = {g: M[g]['constante']['mae_strict'] for g in 'ABC'}
-FAMILLES = [('linéaire', 'Linear', BLEU), ('arbres', 'Trees', VERT), ('voisinage', 'Neighbours & kernels', BLEU_CLAIR), ('réseau', 'Neural network', SOMBRE)]
-COURT_M = dict(huber='Huber', ridge='Ridge', lineaire='Linear regression', elastic='Elastic Net', poly2='Polynomial', splines='Splines', knn='k-NN', svr='SVR', gp='Gaussian process', arbre='Decision tree', foret='Random forest',
-               extra='Extra-Trees', gbm='Gradient boosting', hgb='Hist. grad. boosting', mlp='Neural network')
-
-
-def carte_modeles(s, g, x, y, w, h_, bx, by, pos=None, coins=None, x_titre=None, y_titre=None, sz=9, pas=(1, 1), nom=None):
-    """Chaque modèle placé selon son erreur en régime connu (abscisse) et en régime à venir (ordonnée). pos : côté du nom de chaque modèle
-    (None = seul Huber est nommé) ; coins : les quatre légendes de quadrant ; en pointillé, la médiane des quinze modèles sur chaque axe."""
-    mods = [m for m in D['modeles'][g] if m['cle'] != 'constante']; dans = lambda m: bx[0] <= m['mae_test'] <= bx[1] and by[0] <= m['mae_strict'] <= by[1]
-    mx, my = sorted(m['mae_test'] for m in mods)[len(mods) // 2], sorted(m['mae_strict'] for m in mods)[len(mods) // 2]
-    ser = []; cst = D['modeles'][g][[m['cle'] for m in D['modeles'][g]].index('constante')]
-    for f, nomf, col in FAMILLES:
-        pts = [m for m in mods if m['famille'] == f and m['cle'] != 'huber' and dans(m)]
-        if pts: ser.append(dict(nom=nomf, points=[[m['mae_test'], m['mae_strict']] for m in pts], couleur=col, taille=8 if pos else 6, etiquettes=[COURT_M[m['cle']] if pos else None for m in pts], positions=[(pos or {}).get(m['cle'], 'r') for m in pts], sz_etiq=sz))
-    hb = M[g]['huber']; ser.append(dict(nom='Huber (retained)', points=[[hb['mae_test'], hb['mae_strict']]], couleur=ORANGE, taille=11 if pos else 9, etiquettes=['Huber'], positions=[(pos or {}).get('huber', 'r')], gras=True, sz_etiq=sz + (1 if pos else 0)))
-    ser += [dict(nom='Median, known regime', points=[[mx, by[0]], [mx, by[1]]], couleur=GRIS_CLAIR, taille=0, trait=1, tirets=True), dict(nom='Median, future regime', points=[[bx[0], my], [bx[1], my]], couleur=GRIS_CLAIR, taille=0, trait=1, tirets=True)]
-    if by[0] <= cst['mae_strict'] <= by[1] and pos is None:
-        ser.append(dict(nom='No model', points=[[bx[0], cst['mae_strict']], [bx[0] + .55 * (bx[1] - bx[0]), cst['mae_strict']], [bx[1], cst['mae_strict']]], couleur=ROUGE, taille=0, trait=1, etiquettes=[None, 'no model', None], positions=['t', 't', 't'], c_etiq=ROUGE, italique=True, sz_etiq=sz))
-    if coins:
-        d = (.012 * (bx[1] - bx[0]), .06 * (by[1] - by[0])); P4 = [[bx[0] + d[0], by[1] - d[1]], [bx[0] + d[0], by[0] + 1.6 * d[1]], [bx[1] - d[0], by[0] + 1.6 * d[1]], [bx[1] - d[0], by[1] - d[1]]]
-        ser.append(dict(nom='Quadrants', points=P4, couleur=GRIS, taille=0, trait=0, etiquettes=coins, positions=['r', 'r', 'l', 'l'], c_etiq=GRIS, italique=True, sz_etiq=sz))
-    return nuage(s, x, y, w, h_, ser, legende=False, x_titre=x_titre, y_titre=y_titre, x_min=bx[0], x_max=bx[1], x_pas=pas[0], y_min=by[0], y_max=by[1], y_pas=pas[1], nom=nom, sz=sz)
-
-
-mB = M['B']; meil = min((m for m in D['modeles']['B'] if m['cle'] != 'constante'), key=lambda m: m['mae_test'])
-s = diapo('Known regime vs future regime: where each model stands', 4, ('Reading the map:', 'left = accurate on known days; low = accurate once the well has changed. Huber is the lowest point on all three.'),
-          'One map instead of two rankings. Each dot is a model. To the left, it is accurate in the known regime, on the test days of the rolling split. Lower, it is accurate in the future regime, the strict walk-forward. The dotted lines are the medians of the fifteen models, '
-          'so the four corners read: good on known days only, good in both, good in the future only, good in neither. '
-          'On B the flexible models, the neural network, k-nearest neighbours and the tree ensembles, are far to the left: about 3 to 4 psi on known days. But once the well changes they all climb to 12 psi or more, and Huber, a plain linear model, is the lowest point at about 10 psi. '
-          'On W04 the picture is the same, sharper: the linear models are the low ones. On W01 every model sits at the level of no model at all. So the model we keep is the one that stays low on the three maps, not the one that is furthest left. '
-          'Honest note: on B the lead of Huber over the best flexible models is about 1.5 psi, and that gap is not established.')
-texte(s, .60, 1.20, 8.80, .24, para(r('● ', 10, BLEU), r('linear   ', 9.5, GRIS), r('● ', 10, VERT), r('trees   ', 9.5, GRIS), r('● ', 10, BLEU_CLAIR), r('neighbours & kernels   ', 9.5, GRIS), r('● ', 10, SOMBRE), r('neural network   ', 9.5, GRIS),
-                                    r('● ', 11, ORANGE), r('Huber, retained   ', 9.5, GRIS), r('┄ ', 10, GRIS_CLAIR), r('median of the 15 models', 9.5, GRIS)), ancre='m')
-POS_B = dict(mlp='l', knn='b', extra='t', foret='r', gbm='l', hgb='r', arbre='r', svr='r', huber='r', ridge='r', lineaire='r', splines='r', elastic='l')
-carte_modeles(s, 'B', .45, 1.42, 5.75, 2.78, (1, 11), (10, 15), POS_B, ['good on known days only', 'good in both regimes', 'good in the future only', 'good in neither'],
-              x_titre='Known regime: MAE on B, psi', y_titre='Future regime: MAE on B, psi', nom='Map of the models on B')
-texte(s, .60, 4.18, 5.55, .26, para(r(f"1 psi = {100 / REF['B']:.2f}{NB}% of B’s median WHP. Off the map, higher up: Gaussian process, polynomial, no model.", 9, GRIS, i=True)), ancre='m')
-for k, (g, nomg, bx, by, pas_, lib) in enumerate([('C', 'W04', (6, 16), (22, 38), (2, 4), 'same picture, sharper'), ('A', 'W01', (4, 13), (19, 28), (3, 3), 'everyone at the level of no model')]):
-    y = 1.42 + 1.50 * k; texte(s, 6.35, y, 3.05, .24, para(r(f'{nomg}  ', 11, SOMBRE, b=True), r(lib, 10, GRIS)), ancre='m')
-    carte_modeles(s, g, 6.20, y + .20, 3.25, 1.28, bx, by, pas=pas_, sz=8, nom=f'Map of the models on {nomg}')
+FAMILLES = [('linéaire', 'linear', BLEU), ('arbres', 'trees', VERT), ('voisinage', 'neighbours & kernels', BLEU_CLAIR), ('réseau', 'neural network', SOMBRE)]; C_FAM = {f: c for f, _, c in FAMILLES}
+en_pc = lambda g, v: 100 * v / REF[g]; ptm = lambda v: f'{v:.1f}'                                  # les deux axes en % de la WHP médiane du regroupement : les trois regroupements se comparent
+P16 = {g: {m['cle']: (en_pc(g, m['mae_test']), en_pc(g, m['mae_strict'])) for m in D['modeles'][g] if m['cle'] != 'constante'} for g in 'ABC'}
+fut = {g: sorted(v[1] for v in P16[g].values()) for g in 'ABC'}; avance = {g: fut[g][1] - fut[g][0] for g in 'ABC'}; assert all(min(P16[g], key=lambda k: P16[g][k][1]) == 'huber' for g in 'ABC')
+souples = ('knn', 'svr', 'foret', 'extra', 'gbm', 'hgb', 'mlp'); GR = D['grilles']; ret = {g: next(c for c in GR[g] if c['retenu']) for g in 'ABC'}
+s = diapo('Known regime vs future regime: where each model stands', 4, ('Reading the map:', 'left = accurate on known days; low = accurate once the well has changed. Huber is the lowest of each grouping.'),
+          'This slide is animated: four clicks. One map instead of rankings. Each mark is one model on one grouping. To the left, it is accurate in the known regime, on the test days of the rolling split; lower, it is accurate in the future regime, the strict walk-forward. '
+          'Both errors are in percent of the median wellhead pressure of the grouping, so the three groupings share one map. The colour is the family of the model, the shape is the grouping. '
+          f"Click one, the stars: A, well W01. Its flexible models are accurate on known days, {ptm(min(P16['A'][k][0] for k in souples))} to {ptm(max(P16['A'][k][0] for k in souples))} percent, but in the future regime every model lands between {ptm(fut['A'][0])} and {ptm(fut['A'][-2])} percent. "
+          f"The dashed red line is no model at all, {ptm(en_pc('A', c0['A']))} percent: nobody does clearly better. Huber is the lowest, at {ptm(P16['A']['huber'][1])} percent. The neural network is off the map, at {ptm(P16['A']['mlp'][1])} percent. "
+          f"Click two, the squares: B, the three wells that follow their Pd line. It is the lowest band of the map. The flexible models are far to the left, {ptm(min(P16['B'][k][0] for k in souples))} to {ptm(max(P16['B'][k][0] for k in souples))} percent on known days, "
+          f"but once the well changes they climb, and Huber, a plain linear model, is the lowest point at {ptm(P16['B']['huber'][1])} percent. "
+          f"Click three, the circles: C, well W04. Same picture: the low points are linear models, Huber at {ptm(P16['C']['huber'][1])} percent. "
+          'So the model we keep is the one that stays low for the three groupings, not the one that is furthest left: Huber, three times. '
+          f"Honest note: its lead over the runner-up is small, {avance['B']:.1f} point on B and almost nothing on A and C, and those gaps are not established. "
+          'Click four: how each of those points was tuned. Every model has hyperparameters. Huber has two: the penalty alpha and the threshold epsilon. We try every combination of a short grid, six here, score each one on validation, and keep the lowest: the framed cells. '
+          f"Alpha drives the error, epsilon far less. The setting kept is not the same everywhere: alpha {ret['A']['alpha']:g} on A and B, {ret['C']['alpha']:g} on C. "
+          f"The recipe is the same for the fifteen models: {D['essais']} trials per grouping, and in the strict walk-forward the whole search is redone at every round.")
+texte(s, .60, 1.20, 5.45, .24, para(*[x_ for _, n_, c_ in FAMILLES for x_ in (r('● ', 10, c_), r(n_ + '   ', 9.5, GRIS))], r('● ', 11, ORANGE), r('Huber, retained', 9.5, GRIS)), ancre='m', nom='Families')
+# --- les axes, dessinés à la main : les marques et le repère restent alignés quel que soit le lecteur
+X0, X1, Y0, Y1 = 1.12, 5.95, 1.52, 3.98; BX, BY = (.8, 6.8), (3.0, 14.6)
+fx = lambda v: X0 + (v - BX[0]) / (BX[1] - BX[0]) * (X1 - X0); fy = lambda v: Y1 - (v - BY[0]) / (BY[1] - BY[0]) * (Y1 - Y0)
+axes = groupe(s, 'Axes')
+for v in range(1, 7): trait(axes, fx(v), Y0, fx(v), Y1, GRILLE, .5); texte(axes, fx(v) - .30, Y1 + .02, .60, .20, para(r(f'{v}', 9, GRIS)), 'c', 'm')
+for v in range(4, 15, 2): trait(axes, X0, fy(v), X1, fy(v), GRILLE, .5); texte(axes, X0 - .52, fy(v) - .10, .46, .20, para(r(f'{v}', 9, GRIS)), 'r', 'm')
+trait(axes, X0, Y1, X1, Y1, GRIS_CLAIR, .75); trait(axes, X0, Y0, X0, Y1, GRIS_CLAIR, .75)
+texte(s, X0, 4.19, X1 - X0, .24, para(r('← more accurate     ', 9, GRIS, i=True), r('Known regime: MAE, % of median WHP', 9.5, GRIS)), 'c', 'm', nom='X axis')
+ty = texte(s, .72 - (Y1 - Y0) / 2, (Y0 + Y1) / 2 - .12, Y1 - Y0, .24, para(r('← more accurate     ', 9, GRIS, i=True), r('Future regime: MAE, %', 9.5, GRIS)), 'c', 'm', nom='Y axis'); ty.rotation = 270
+# --- une marque par modèle : la forme dit le regroupement, la couleur la famille ; Huber en orange, plus gros, nommé
+FORME = dict(A=MSO_SHAPE.STAR_5_POINT, B=MSO_SHAPE.RECTANGLE, C=MSO_SHAPE.OVAL); DIAM = dict(A=.18, B=.115, C=.125)
+def marque(cible, g, x, y, couleur, k=1.0):
+    d = DIAM[g] * k; sh = forme(cible, FORME[g], x - d / 2, y - d / 2, d, d, couleur, 'FFFFFF'); sh.line.width = Pt(.5); return sh
+ETIQ = dict(A=('W01', (4.55, 13.9)), B=('W02, W03, W05', (4.15, 4.3)), C=('W04', (4.15, 7.4))); COTE_H = dict(A='l', B='r', C='r'); grp = {}
+for g in 'ABC':
+    grp[g] = groupe(s, f'Models of {g}')
+    if g == 'A':                                                          # le niveau « sans modèle » de A, et le modèle hors carte
+        trait(grp[g], fx(1.9), fy(en_pc('A', c0['A'])), fx(6.2), fy(en_pc('A', c0['A'])), ROUGE, 1, True); texte(grp[g], fx(6.2) + .02, fy(en_pc('A', c0['A'])) - .10, .62, .20, para(r('no model', 8.5, ROUGE, i=True)), ancre='m')
+        texte(grp[g], X0 + .04, Y0, 1.55, .32, [para(r('↑ off the map: the neural', 8.5, GRIS, i=True)), para(r(f"network on A, {ptm(P16['A']['mlp'][1])} %", 8.5, GRIS, i=True))], ancre='t')
+    for cle, (x, y) in sorted(P16[g].items(), key=lambda kv: kv[0] == 'huber'):
+        if BX[0] <= x <= BX[1] and BY[0] <= y <= BY[1]: marque(grp[g], g, fx(x), fy(y), ORANGE if cle == 'huber' else C_FAM[M[g][cle]['famille']], 1.45 if cle == 'huber' else 1)
+    hx, hy = fx(P16[g]['huber'][0]), fy(P16[g]['huber'][1])
+    if COTE_H[g] == 'r': texte(grp[g], hx + .09, hy - .07, .60, .20, para(r('Huber', 9.5, SOMBRE, b=True)), 'l', 'm')
+    else: texte(grp[g], hx - .71, hy - .10, .60, .20, para(r('Huber', 9.5, SOMBRE, b=True)), 'r', 'm')
+    nom_, (ex, ey) = ETIQ[g]; marque(grp[g], g, fx(ex), fy(ey), GRIS, 1.1); texte(grp[g], fx(ex) + .10, fy(ey) - .11, 1.75, .22, para(r(f'{g}  ', 10.5, SOMBRE, b=True), r(nom_, 9.5, GRIS)), 'l', 'm')
+# --- à droite, au dernier clic : la grille des hyperparamètres de Huber, dans chaque regroupement
+pan = groupe(s, 'Hyperparameters: the grid of Huber'); GX, GY = 6.30, 1.46; ALPHAS, EPS = [0.001, 1, 100], [1.35, 2.0]
+texte(pan, GX, GY, 3.10, .26, para(r('Hyperparameters of Huber: the grid', 11, BLEU, b=True)), ancre='m')
+texte(pan, GX, GY + .25, 3.10, .20, para(r('validation MAE, % of median WHP · ', 9, GRIS), r('▢', 9, ORANGE, b=True), r(' kept', 9, GRIS)), ancre='m')
+vals = [en_pc(g, c['mae']) for g in 'ABC' for c in GR[g]]; v0, v1 = min(vals), max(vals); CX = [GX + 1.14 + .66 * k for k in range(3)]; CW, CHT = .62, .25
+melange = lambda t: ''.join(f'{round(255 + (int(BLEU[k:k + 2], 16) - 255) * t):02X}' for k in (0, 2, 4))
+for k, a_ in enumerate(ALPHAS): texte(pan, CX[k] - .04, GY + .50, CW + .08, .20, para(r(f'α = {a_:g}', 9, GRIS, b=True)), 'c', 'm')
+ligne = 0
+for gi, g in enumerate('ABC'):
+    for e_ in EPS:
+        y = GY + .74 + .27 * ligne + .06 * gi; ligne += 1
+        if e_ == EPS[0]: marque(pan, g, GX + .09, y + CHT / 2, GRIS, 1.0); texte(pan, GX + .18, y, .30, CHT, para(r(g, 10.5, SOMBRE, b=True)), 'l', 'm')
+        texte(pan, GX + .44, y, .68, CHT, para(r(f'ε = {e_}', 9, GRIS)), 'l', 'm')
+        for k, a_ in enumerate(ALPHAS):
+            c = next(c for c in GR[g] if c['epsilon'] == e_ and c['alpha'] == a_); v = en_pc(g, c['mae']); t = (v - v0) / (v1 - v0)
+            cel = carte(pan, CX[k], y, CW, CHT, melange(.06 + .62 * t), ORANGE if c['retenu'] else None, rayon=.18)
+            if c['retenu']: cel.line.width = Pt(1.75)
+            texte(pan, CX[k], y, CW, CHT, para(r(f'{v:.1f}', 9.5, 'FFFFFF' if t > .62 else SOMBRE, b=c['retenu'])), 'c', 'm')
+texte(pan, GX, 3.97, 3.10, .45, [para(r('α, the penalty, drives the error; ε, the threshold, far less.', 9.5, SOMBRE), apres=2), para(r(f"Same recipe for the 15 models: {D['essais']} trials per grouping.", 9.5, SOMBRE))], ancre='t')
+animer(s, [[grp['A']], [grp['B']], [grp['C']], [pan]])
 
 # ================================================================ 17. Pourquoi les modèles souples décrochent : plus l'épreuve est stricte, plus ils perdent
 SU = D['surapprentissage']['modeles']; melange = min(v[5] for v in SU.values())

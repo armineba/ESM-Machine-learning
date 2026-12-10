@@ -37,14 +37,15 @@ Chaque sujet est montré par les données qui le portent, reprises des rapports 
 | 12. Les regroupements | RMSE de chaque puits et du tout, pour trois façons de regrouper | `modelisation/resultats/regroupements.csv` |
 | 13. Le choix des variables | quelles entrées pour quel modèle, puis l'erreur des trois jeux candidats sur A et sur B | `arbitrage/arbitrage_data.json` (essais de variables) |
 | 14. Un test honnête | le découpage réel, période par période, de chaque puits | `data/dataset/*_train.csv`, `_val.csv`, `_test.csv` |
-| 15. Les réglages | erreur d'un arbre selon sa profondeur, puis la méthode en trois étapes (la grille de Huber est dite dans les notes) | `complexite.csv`, `essais.csv` |
-| 16. La carte des modèles | chaque modèle placé selon son erreur en régime connu (abscisse) et en régime à venir (ordonnée), sur B, W04 et W01 | `metriques.csv`, `marche_stricte.csv` |
+| 15. Les réglages | ce que fait un hyperparamètre (erreur d'un arbre selon sa profondeur), puis la méthode en trois étapes ; la grille de Huber est montrée à la diapositive suivante | `complexite.csv`, `essais.csv` |
+| 16. La carte des modèles | une seule carte pour les trois regroupements, animée en quatre clics : chaque modèle placé selon son erreur en régime connu (abscisse) et en régime à venir (ordonnée), en % de la WHP médiane du regroupement ; la forme dit le regroupement (étoile A, carré B, rond C), la couleur la famille, Huber en orange ; au dernier clic, la grille des hyperparamètres de Huber (erreur de validation de chaque couple epsilon, alpha, le couple retenu encadré) | `metriques.csv`, `marche_stricte.csv`, `essais.csv` |
 | 17. Le surapprentissage | l'erreur de quatre modèles quand l'épreuve se durcit, de l'apprentissage à la marche avant | `surapprentissage.csv` |
 | 18. Le modèle retenu | MAE, RMSE et R² de Huber, puits par puits | `mesures_completes.csv` |
 | 19. Les résidus | une hypothèse, un graphique : variance, autocorrélation selon le retard, droite de Henry | `marche_stricte_predictions_B.csv`, `tests.csv` |
 | 21. L'idée de fond | une échelle de temps : le modèle répond en millisecondes (mesuré par `donnees_ppt.py`), une simulation physique complète en jours (ordre de grandeur, non calculée dans le projet) | `donnees_ppt.py` |
 
-Les diapositives 5 et 7 s'animent au clic (effet « Fondu » de PowerPoint, écrit par `animer()` dans `outils_pptx.py`). Hors diaporama, on voit l'état final : pour la 5, la vue d'ensemble avec tout le rouge ; pour la 7, les journées gardées et les deux lectures, car l'image nette recouvre le brut et le rouge.
+Les diapositives 5, 7 et 16 s'animent au clic (effet « Fondu » de PowerPoint, écrit par `animer()` dans `outils_pptx.py`). Hors diaporama, on voit l'état final : pour la 5, la vue d'ensemble avec tout le rouge ; pour la 7, les journées gardées et les deux lectures, car l'image nette recouvre le brut et le rouge ; pour la 16, les trois regroupements et la grille.
+La carte de la diapositive 16 est dessinée avec des formes (axes compris) et non un graphique natif : chaque regroupement est un groupe de formes, qu'on fait apparaître au clic.
 Leurs images sont des PNG et non des graphiques natifs : 9 469 points par image, et des calques qui doivent se superposer au pixel près.
 
 Les diapositives 7 et 8 reprennent le premier regard du carnet `data_preparation.ipynb` (pair plots, corrélations de Spearman par puits). Du pair plot, la diapositive ne garde que les deux panneaux qu'on commente (entier, ses panneaux sont illisibles à cette taille), avant et après nettoyage, un point par journée, sans tirage ; les corrélations sont calculées sur les journées gardées.
