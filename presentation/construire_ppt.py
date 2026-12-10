@@ -528,12 +528,13 @@ texte(s, .60, 1.24, 4.40, .80, [para(r(f'≈ {duree(t_jour)}', 26, BLEU, b=True)
 texte(s, 5.00, 1.24, 4.40, .80, [para(r('days', 26, ORANGE, b=True), r('  per run', 12, SOMBRE)), para(r('Full physical simulation (finite elements)', 11, ORANGE, b=True), r(' · not run by us', 10, GRIS))], 'r', 'm')
 XT, UT, YA = .95, (9.05 - .95) / 9, 2.66; xt = lambda sec: XT + (math.log10(sec) + 3) * UT                # une échelle de temps logarithmique, de la milliseconde à dix jours
 trait(s, XT, YA, 9.05, YA, FLECHE, 1.5, nom='Time axis')
-for sec, lib in [(1e-3, '1 ms'), (1, '1 s'), (60, '1 min'), (3600, '1 hour'), (86400, '1 day'), (864000, '10 days')]:
+for sec, lib in [(1e-3, '1 ms'), (1e-2, '10 ms'), (1e-1, '100 ms'), (1, '1 s'), (60, '1 min'), (3600, '1 hour'), (86400, '1 day'), (864000, '10 days')]:
     trait(s, xt(sec), YA - .10, xt(sec), YA + .10, FLECHE, 1, nom=f'Tick {lib}'); texte(s, xt(sec) - .45, YA + .20, .90, .24, para(r(lib, 10, GRIS)), 'c', 'm')
 xm1, xm2 = xt(min(TP[g]['jour_ms'] for g in 'ABC') / 1000), xt(t_fit / 1000)
 carte(s, xm1 - .06, YA - .18, max(xm2 - xm1, .10) + .12, .36, BLEU, rayon=.5, nom='Trained model: time to answer')
+texte(s, (xm1 + xm2) / 2 - 1.25, YA - .46, 2.50, .24, para(r(f'predict ≈ {duree(t_jour)} · refit ≈ {duree(t_fit)}', 10, BLEU, b=True)), 'c', 'm', nom='Trained model: times')   # la pastille nommée : la graduation « 1 ms » n'est que le début de l'échelle
 carte(s, xt(86400), YA - .18, xt(864000) - xt(86400), .36, T_ORANGE, contour=ORANGE, rayon=.5, nom='Physical simulation: time per run')
-texte(s, 3.30, YA - .44, 3.90, .24, para(r('millions of times slower  →', 10.5, GRIS, i=True)), 'c', 'm')
+texte(s, 3.90, YA - .44, 3.90, .24, para(r('millions of times slower  →', 10.5, GRIS, i=True)), 'c', 'm')
 bloc_titre(s, .60, 3.42, 2.83, .90, 'Physics stays the reference', 'It designed the model: its target and its inputs.', T_BLEU, BLEU, sz_t=12, sz=10.5)
 bloc_titre(s, 3.585, 3.42, 2.83, .90, 'The model answers in real time', 'A pressure at every new reading, to help steer the well.', T_VERT, VERT, sz_t=12, sz=10.5)
 bloc_titre(s, 6.57, 3.42, 2.83, .90, 'What we did not do', 'No simulation was run, no control loop was tested.', T_ORANGE, ORANGE, sz_t=12, sz=10.5)
