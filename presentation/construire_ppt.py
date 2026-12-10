@@ -380,25 +380,26 @@ for k, t in enumerate(PAS):
 
 # ================================================================ 16. Régime connu contre régime à venir : une seule carte pour les trois regroupements, au clic (A, puis B, puis C), puis la grille des hyperparamètres de Huber
 h = {g: M[g]['huber']['mae_strict'] for g in 'ABC'}; c0 = {g: M[g]['constante']['mae_strict'] for g in 'ABC'}
-FAMILLES = [('linéaire', 'linear', BLEU), ('arbres', 'trees', VERT), ('voisinage', 'neighbours & kernels', BLEU_CLAIR), ('réseau', 'neural network', SOMBRE)]; C_FAM = {f: c for f, _, c in FAMILLES}
 en_pc = lambda g, v: 100 * v / REF[g]; ptm = lambda v: f'{v:.1f}'                                  # les deux axes en % de la WHP médiane du regroupement : les trois regroupements se comparent
 P16 = {g: {m['cle']: (en_pc(g, m['mae_test']), en_pc(g, m['mae_strict'])) for m in D['modeles'][g] if m['cle'] != 'constante'} for g in 'ABC'}
 fut = {g: sorted(v[1] for v in P16[g].values()) for g in 'ABC'}; avance = {g: fut[g][1] - fut[g][0] for g in 'ABC'}; assert all(min(P16[g], key=lambda k: P16[g][k][1]) == 'huber' for g in 'ABC')
 souples = ('knn', 'svr', 'foret', 'extra', 'gbm', 'hgb', 'mlp'); GR = D['grilles']; ret = {g: next(c for c in GR[g] if c['retenu']) for g in 'ABC'}
 s = diapo('Known regime vs future regime: where each model stands', 4, ('Reading the map:', 'left = accurate on known days; low = accurate once the well has changed. Huber is the lowest of each grouping.'),
           'This slide is animated: four clicks. One map instead of rankings. Each mark is one model on one grouping. To the left, it is accurate in the known regime, on the test days of the rolling split; lower, it is accurate in the future regime, the strict walk-forward. '
-          'Both errors are in percent of the median wellhead pressure of the grouping, so the three groupings share one map. The colour is the family of the model, the shape is the grouping. '
-          f"Click one, the stars: A, well W01. Its flexible models are accurate on known days, {ptm(min(P16['A'][k][0] for k in souples))} to {ptm(max(P16['A'][k][0] for k in souples))} percent, but in the future regime every model lands between {ptm(fut['A'][0])} and {ptm(fut['A'][-2])} percent. "
-          f"The dashed red line is no model at all, {ptm(en_pc('A', c0['A']))} percent: nobody does clearly better. Huber is the lowest, at {ptm(P16['A']['huber'][1])} percent. The neural network is off the map, at {ptm(P16['A']['mlp'][1])} percent. "
-          f"Click two, the squares: B, the three wells that follow their Pd line. It is the lowest band of the map. The flexible models are far to the left, {ptm(min(P16['B'][k][0] for k in souples))} to {ptm(max(P16['B'][k][0] for k in souples))} percent on known days, "
+          'Both errors are in percent of the median wellhead pressure of the grouping, so the three groupings share one map. The colour is the grouping; the shape is the model: squares and diamonds for the linear models, triangles for the trees, '
+          'round marks for neighbours and kernels, a cross for the neural network, and a star for Huber. '
+          f"Click one, in orange: A, well W01. Its flexible models are accurate on known days, {ptm(min(P16['A'][k][0] for k in souples))} to {ptm(max(P16['A'][k][0] for k in souples))} percent, but in the future regime every model lands between {ptm(fut['A'][0])} and {ptm(fut['A'][-2])} percent. "
+          f"The dashed line is no model at all, {ptm(en_pc('A', c0['A']))} percent: nobody does clearly better. Huber is the lowest, at {ptm(P16['A']['huber'][1])} percent. The neural network is off the map, at {ptm(P16['A']['mlp'][1])} percent. "
+          f"Click two, in blue: B, the three wells that follow their Pd line. It is the lowest band of the map. The flexible models are far to the left, {ptm(min(P16['B'][k][0] for k in souples))} to {ptm(max(P16['B'][k][0] for k in souples))} percent on known days, "
           f"but once the well changes they climb, and Huber, a plain linear model, is the lowest point at {ptm(P16['B']['huber'][1])} percent. "
-          f"Click three, the circles: C, well W04. Same picture: the low points are linear models, Huber at {ptm(P16['C']['huber'][1])} percent. "
-          'So the model we keep is the one that stays low for the three groupings, not the one that is furthest left: Huber, three times. '
+          f"Click three, in green: C, well W04. Same picture: the low marks are linear models, the star of Huber at {ptm(P16['C']['huber'][1])} percent. "
+          'So the model we keep is the one that stays low for the three groupings, not the one that is furthest left: the three stars. '
           f"Honest note: its lead over the runner-up is small, {avance['B']:.1f} point on B and almost nothing on A and C, and those gaps are not established. "
           'Click four: how each of those points was tuned. Every model has hyperparameters. Huber has two: the penalty alpha and the threshold epsilon. We try every combination of a short grid, six here, score each one on validation, and keep the lowest: the framed cells. '
           f"Alpha drives the error, epsilon far less. The setting kept is not the same everywhere: alpha {ret['A']['alpha']:g} on A and B, {ret['C']['alpha']:g} on C. "
           f"The recipe is the same for the fifteen models: {D['essais']} trials per grouping, and in the strict walk-forward the whole search is redone at every round.")
-texte(s, .60, 1.20, 5.45, .24, para(*[x_ for _, n_, c_ in FAMILLES for x_ in (r('● ', 10, c_), r(n_ + '   ', 9.5, GRIS))], r('● ', 11, ORANGE), r('Huber, retained', 9.5, GRIS)), ancre='m', nom='Families')
+C_G = dict(A=ORANGE, B=BLEU, C=VERT)
+texte(s, .60, 1.20, 5.45, .24, para(r('● ', 11, ORANGE), r('A · W01      ', 9.5, GRIS), r('● ', 11, BLEU), r('B · W02, W03, W05      ', 9.5, GRIS), r('● ', 11, VERT), r('C · W04      ', 9.5, GRIS), r('★ ', 10, SOMBRE), r('Huber, retained', 9.5, GRIS)), ancre='m', nom='Groupings')
 # --- les axes, dessinés à la main : les marques et le repère restent alignés quel que soit le lecteur
 X0, X1, Y0, Y1 = 1.12, 5.95, 1.52, 3.98; BX, BY = (.8, 6.8), (3.0, 14.6)
 fx = lambda v: X0 + (v - BX[0]) / (BX[1] - BX[0]) * (X1 - X0); fy = lambda v: Y1 - (v - BY[0]) / (BY[1] - BY[0]) * (Y1 - Y0)
@@ -408,22 +409,35 @@ for v in range(4, 15, 2): trait(axes, X0, fy(v), X1, fy(v), GRILLE, .5); texte(a
 trait(axes, X0, Y1, X1, Y1, GRIS_CLAIR, .75); trait(axes, X0, Y0, X0, Y1, GRIS_CLAIR, .75)
 texte(s, X0, 4.19, X1 - X0, .24, para(r('← more accurate     ', 9, GRIS, i=True), r('Known regime: MAE, % of median WHP', 9.5, GRIS)), 'c', 'm', nom='X axis')
 ty = texte(s, .72 - (Y1 - Y0) / 2, (Y0 + Y1) / 2 - .12, Y1 - Y0, .24, para(r('← more accurate     ', 9, GRIS, i=True), r('Future regime: MAE, %', 9.5, GRIS)), 'c', 'm', nom='Y axis'); ty.rotation = 270
-# --- une marque par modèle : la forme dit le regroupement, la couleur la famille ; Huber en orange, plus gros, nommé
-FORME = dict(A=MSO_SHAPE.STAR_5_POINT, B=MSO_SHAPE.RECTANGLE, C=MSO_SHAPE.OVAL); DIAM = dict(A=.18, B=.115, C=.125)
-def marque(cible, g, x, y, couleur, k=1.0):
-    d = DIAM[g] * k; sh = forme(cible, FORME[g], x - d / 2, y - d / 2, d, d, couleur, 'FFFFFF'); sh.line.width = Pt(.5); return sh
-ETIQ = dict(A=('W01', (4.55, 13.9)), B=('W02, W03, W05', (4.15, 4.3)), C=('W04', (4.15, 7.4))); COTE_H = dict(A='l', B='r', C='r'); grp = {}
+# --- une marque par modèle : la forme dit le modèle (une classe de formes par famille), la couleur le regroupement ; Huber est l'étoile, plus grosse, cernée, nommée
+SIGNES = dict(lineaire=('carre', True, 'Linear reg.'), ridge=('carre', False, 'Ridge'), elastic=('losange', True, 'Elastic Net'), poly2=('losange', False, 'Polynomial'), splines=('biais', True, 'Splines'), huber=('etoile', True, 'Huber'),
+              arbre=('haut', True, 'Tree'), foret=('haut', False, 'Forest'), extra=('bas', True, 'Extra-Trees'), gbm=('bas', False, 'Grad. boost.'), hgb=('droite', True, 'Hist. GB'),
+              knn=('rond', True, 'k-NN'), svr=('rond', False, 'SVR'), gp=('ovale', True, 'Gauss. proc.'), mlp=('croix', True, 'Neural net.'))
+TRACE = dict(carre=(MSO_SHAPE.RECTANGLE, .86, .86, 0), losange=(MSO_SHAPE.DIAMOND, 1.15, 1.15, 0), biais=(MSO_SHAPE.PARALLELOGRAM, 1.40, .80, 0), etoile=(MSO_SHAPE.STAR_5_POINT, 1.50, 1.50, 0), rond=(MSO_SHAPE.OVAL, .95, .95, 0),
+             ovale=(MSO_SHAPE.OVAL, 1.55, .66, 0), haut=(MSO_SHAPE.ISOSCELES_TRIANGLE, 1.10, 1.0, 0), bas=(MSO_SHAPE.ISOSCELES_TRIANGLE, 1.10, 1.0, 180), droite=(MSO_SHAPE.ISOSCELES_TRIANGLE, 1.10, 1.0, 90), croix=(MSO_SHAPE.CROSS, 1.12, 1.12, 0))
+def marque(cible, cle, x, y, couleur, k=1.0, cerne=None, d=.13):
+    genre, kw, kh, rot = TRACE[SIGNES[cle][0]]; w, h_ = d * kw * k, d * kh * k; plein = SIGNES[cle][1]
+    sh = forme(cible, genre, x - w / 2, y - h_ / 2, w, h_, couleur if plein else None, (cerne or 'FFFFFF') if plein else couleur); sh.line.width = Pt(1.25 if not plein else 1.0 if cerne else .5); sh.rotation = rot; return sh
+# la légende des quinze formes, dans le coin vide de la carte (en bas à droite) : toujours visible
+LX, LY = fx(4.0), fy(9.15); leg = groupe(s, 'The fifteen models'); carte(leg, LX - .05, LY - .04, 2.50, 1.26, 'FFFFFF', GRILLE, rayon=.04)
+COLONNES = [[('Linear', ['lineaire', 'ridge', 'elastic', 'poly2', 'splines', 'huber'])], [('Trees', ['arbre', 'foret', 'extra', 'gbm', 'hgb'])], [('k-NN & kernels', ['knn', 'svr', 'gp']), ('Neural network', ['mlp'])]]
+for k_, (colonne, lx) in enumerate(zip(COLONNES, (LX, LX + .84, LX + 1.66))):
+    i_ = 0
+    for titre_, cles in colonne:
+        texte(leg, lx - .02, LY + .165 * i_, .80, .165, para(r(titre_, 8, SOMBRE, b=True)), 'l', 'm').text_frame.word_wrap = False; i_ += 1
+        for cle in cles:
+            marque(leg, cle, lx + .08, LY + .165 * i_ + .0825, GRIS, .85 if cle != 'huber' else .8); texte(leg, lx + .17, LY + .165 * i_, .64, .165, para(r(SIGNES[cle][2], 8, GRIS)), 'l', 'm').text_frame.word_wrap = False; i_ += 1
+COTE_H = dict(A='l', B='r', C='l'); grp = {}
 for g in 'ABC':
     grp[g] = groupe(s, f'Models of {g}')
     if g == 'A':                                                          # le niveau « sans modèle » de A, et le modèle hors carte
-        trait(grp[g], fx(1.9), fy(en_pc('A', c0['A'])), fx(6.2), fy(en_pc('A', c0['A'])), ROUGE, 1, True); texte(grp[g], fx(6.2) + .02, fy(en_pc('A', c0['A'])) - .10, .62, .20, para(r('no model', 8.5, ROUGE, i=True)), ancre='m')
+        trait(grp[g], fx(1.9), fy(en_pc('A', c0['A'])), fx(6.2), fy(en_pc('A', c0['A'])), C_G['A'], 1, True); texte(grp[g], fx(6.2) + .02, fy(en_pc('A', c0['A'])) - .10, .62, .20, para(r('no model', 8.5, C_G['A'], i=True)), ancre='m')
         texte(grp[g], X0 + .04, Y0, 1.55, .32, [para(r('↑ off the map: the neural', 8.5, GRIS, i=True)), para(r(f"network on A, {ptm(P16['A']['mlp'][1])} %", 8.5, GRIS, i=True))], ancre='t')
     for cle, (x, y) in sorted(P16[g].items(), key=lambda kv: kv[0] == 'huber'):
-        if BX[0] <= x <= BX[1] and BY[0] <= y <= BY[1]: marque(grp[g], g, fx(x), fy(y), ORANGE if cle == 'huber' else C_FAM[M[g][cle]['famille']], 1.45 if cle == 'huber' else 1)
+        if BX[0] <= x <= BX[1] and BY[0] <= y <= BY[1]: marque(grp[g], cle, fx(x), fy(y), C_G[g], 1.3 if cle == 'huber' else 1, SOMBRE if cle == 'huber' else None)
     hx, hy = fx(P16[g]['huber'][0]), fy(P16[g]['huber'][1])
-    if COTE_H[g] == 'r': texte(grp[g], hx + .09, hy - .07, .60, .20, para(r('Huber', 9.5, SOMBRE, b=True)), 'l', 'm')
-    else: texte(grp[g], hx - .71, hy - .10, .60, .20, para(r('Huber', 9.5, SOMBRE, b=True)), 'r', 'm')
-    nom_, (ex, ey) = ETIQ[g]; marque(grp[g], g, fx(ex), fy(ey), GRIS, 1.1); texte(grp[g], fx(ex) + .10, fy(ey) - .11, 1.75, .22, para(r(f'{g}  ', 10.5, SOMBRE, b=True), r(nom_, 9.5, GRIS)), 'l', 'm')
+    if COTE_H[g] == 'r': texte(grp[g], hx + .11, hy - .06, .60, .20, para(r('Huber', 9.5, SOMBRE, b=True)), 'l', 'm')
+    else: texte(grp[g], hx - .75, hy - (.10 if g == 'A' else .04), .60, .20, para(r('Huber', 9.5, SOMBRE, b=True)), 'r', 'm')
 # --- à droite, au dernier clic : la grille des hyperparamètres de Huber, dans chaque regroupement
 pan = groupe(s, 'Hyperparameters: the grid of Huber'); GX, GY = 6.30, 1.46; ALPHAS, EPS = [0.001, 1, 100], [1.35, 2.0]
 texte(pan, GX, GY, 3.10, .26, para(r('Hyperparameters of Huber: the grid', 11, BLEU, b=True)), ancre='m')
@@ -435,7 +449,7 @@ ligne = 0
 for gi, g in enumerate('ABC'):
     for e_ in EPS:
         y = GY + .74 + .27 * ligne + .06 * gi; ligne += 1
-        if e_ == EPS[0]: marque(pan, g, GX + .09, y + CHT / 2, GRIS, 1.0); texte(pan, GX + .18, y, .30, CHT, para(r(g, 10.5, SOMBRE, b=True)), 'l', 'm')
+        if e_ == EPS[0]: carte(pan, GX + .02, y + CHT / 2 - .07, .14, .14, C_G[g], rayon=.5); texte(pan, GX + .18, y, .30, CHT, para(r(g, 10.5, SOMBRE, b=True)), 'l', 'm')
         texte(pan, GX + .44, y, .68, CHT, para(r(f'ε = {e_}', 9, GRIS)), 'l', 'm')
         for k, a_ in enumerate(ALPHAS):
             c = next(c for c in GR[g] if c['epsilon'] == e_ and c['alpha'] == a_); v = en_pc(g, c['mae']); t = (v - v0) / (v1 - v0)
